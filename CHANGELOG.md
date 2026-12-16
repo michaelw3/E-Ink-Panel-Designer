@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.7.1 (fix): 2026-12-16
+- Fix: "Must be handling a user gesture" error when sending. The Bluetooth picker now opens straight from the Send tap, and the "Replace the screen?" question comes after you pick the label
+
 ## 0.7.0 (feature): 2026-12-16
 - Draw on blank: a standalone 648x480 canvas with the pen, fill area, box select, zoom and text tools
 - Draw on this design: start drawing on top of the current design (menorah, text and so on)

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Label Studio v0.7.0</title>
+<title>Label Studio v0.7.1</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -57,7 +57,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
 </head>
 <body>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> In Brave, open <b>brave://flags</b>, search for <b>Bluetooth</b>, set the Web Bluetooth option to Enabled and relaunch. Or open this page in Chrome. You can still design and save presets here.</div>
-<header><h1>Label Studio</h1><span class="ver">v0.7.0 · 5.8" black/white/red</span></header>
+<header><h1>Label Studio</h1><span class="ver">v0.7.1 · 5.8" black/white/red</span></header>
 
 <section class="card">
   <div class="row"><h2>Labels nearby</h2><button id="scan" class="small">Scan</button></div>
@@ -528,11 +528,13 @@ $("send").onclick = async () => {
   if (!target) { log("Scan and pick a label first."); $("scan").scrollIntoView({ behavior: "smooth" }); return; }
   const mac = macFromName(target.name);
   if (!mac) { $("manual").open = true; log("Enter this label's address under Enter address manually (from nRF Connect)."); return; }
-  if (!confirm(`Replace the screen of ${short(target.name)}?`)) return;
+  if (!navigator.bluetooth) { $("nobt").hidden = false; log("This browser can't use Bluetooth."); return; }
   busy = true; $("send").disabled = true;
   const prog = $("prog"); let device;
   try {
+    // Chrome only opens its picker straight from a tap, so ask before any dialog
     device = target.device || await navigator.bluetooth.requestDevice({ filters: [{ name: target.name }], optionalServices: [SERVICE] });
+    if (!confirm(`Replace the screen of ${short(device.name || target.name)}?`)) { log("Cancelled."); return; }
     log("Connecting…");
     const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
     const writer = await service.getCharacteristic(WRITE), notifier = await service.getCharacteristic(NOTIFY);
