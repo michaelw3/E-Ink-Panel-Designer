@@ -4,7 +4,7 @@ Design and send pictures to easyTag Bluetooth e-ink shelf labels (5.8" black/whi
 
 ## Use it
 
-1. Open the GitHub Pages address of this repository in Chrome on Android.
+1. Open the GitHub Pages address of this repository in Chrome on Android. (Brave blocks Bluetooth unless you enable it in brave://flags.)
 2. Turn on Bluetooth and Location.
 3. Tap **Scan** near the label and select it.
 4. Pick a design, type text or choose a picture, then tap **Send to label**.
@@ -17,7 +17,7 @@ Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Sa
 
 ## Notes
 
-- Labels can't send their screen back. The page remembers the last design sent to each label from this phone, and **Copy from photo** recovers a label's current design from a photo of it.
+- Labels can't send their screen back. The page remembers the last design sent to each label from this phone, and **Photo of a label** recovers a label's current design from a photo of it.
 - Presets and last-sent designs are stored in the phone's browser storage.
 - Only send to labels you own or are allowed to change.
 

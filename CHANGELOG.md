@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.5.0 (feature): 2026-12-16
+- Picture editor for both "Choose picture" and "Photo of a label": corner dragging for keystone and crop with a magnifier, Rotate, Fill / Fit whole
+- Adjust: sharp label mode (threshold, red sensitivity, speckle cleanup) or shaded picture mode (brightness, contrast, dithering, use red), swap black and white
+- Draw: eraser, black and red pens, restore brush, brush size, undo, clear edits
+- Text: place Hebrew or English text anywhere, in black, red or white, with an optional box behind it
+- "Edit picture" reopens the editor with edits kept
+- Fix: a picture that can't be opened now shows an error instead of nothing happening
+- Labels you pick are remembered; sending to a remembered label shows only that label in Chrome's picker
+- Warning banner and Brave instructions when the browser has no Bluetooth
+
 ## 0.4.0 (feature): 2026-12-16
 - Copy from photo: photograph a label, drag four corners onto its screen, and the app straightens it and converts it to black/white/red for editing or re-sending
 - Adjustable dark threshold and red sensitivity, Rotate for sideways photos
