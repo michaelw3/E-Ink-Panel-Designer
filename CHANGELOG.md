@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.5.1 (fix): 2026-12-16
+- HEIC photos (Samsung, iPhone) now open: they're converted to JPEG in the browser (heic2any, loaded only when needed)
+
 ## 0.5.0 (feature): 2026-12-16
 - Picture editor for both "Choose picture" and "Photo of a label": corner dragging for keystone and crop with a magnifier, Rotate, Fill / Fit whole
 - Adjust: sharp label mode (threshold, red sensitivity, speckle cleanup) or shaded picture mode (brightness, contrast, dithering, use red), swap black and white

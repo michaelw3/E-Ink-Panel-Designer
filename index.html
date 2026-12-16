@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Label Studio v0.5.0</title>
+<title>Label Studio v0.5.1</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -55,7 +55,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
 </head>
 <body>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> In Brave, open <b>brave://flags</b>, search for <b>Bluetooth</b>, set the Web Bluetooth option to Enabled and relaunch. Or open this page in Chrome. You can still design and save presets here.</div>
-<header><h1>Label Studio</h1><span class="ver">v0.5.0 · 5.8" black/white/red</span></header>
+<header><h1>Label Studio</h1><span class="ver">v0.5.1 · 5.8" black/white/red</span></header>
 
 <section class="card">
   <div class="row"><h2>Labels nearby</h2><button id="scan" class="small">Scan</button></div>
@@ -547,7 +547,27 @@ const ecv = $("edSrc"), ectx = ecv.getContext("2d");
 const ocv = $("edOut"), octx = ocv.getContext("2d");
 let edTab = "shape", edTimer = 0, penLast = null;
 
+// HEIC (Samsung / iPhone photos): Chrome can't decode it, so convert with heic2any, loaded only when needed
+const HEIC_LIB = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+let heicLib = null;
+const isHeic = f => /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
+function loadHeicLib() {
+  return heicLib ||= new Promise((ok, bad) => {
+    const s = document.createElement("script"); s.src = HEIC_LIB;
+    s.onload = () => ok(window.heic2any); s.onerror = () => { heicLib = null; bad(new Error("couldn't load the HEIC converter. Check the internet connection.")); };
+    document.head.append(s);
+  });
+}
+async function heicToJpeg(f) {
+  $("log").textContent = "Converting HEIC photo…";
+  const convert = await loadHeicLib();
+  try {
+    const out = await convert({ blob: f, toType: "image/jpeg", quality: 0.92 });
+    return Array.isArray(out) ? out[0] : out;
+  } catch (e) { throw new Error("couldn't convert this HEIC photo (" + (e && e.message || e) + ")"); }
+}
 async function openImage(f) {
+  if (isHeic(f)) f = await heicToJpeg(f);
   const url = URL.createObjectURL(f);
   try {
     let img;
@@ -563,7 +583,7 @@ async function openImage(f) {
 }
 async function pick(e, mode) {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  try { startEditor(await openImage(f), mode); }
+  try { startEditor(await openImage(f), mode); $("log").textContent = "Ready."; }
   catch (err) { $("log").textContent = "Couldn't open the picture: " + err.message; alert("Couldn't open the picture: " + err.message); }
 }
 $("file").onchange = e => pick(e, "picture");
