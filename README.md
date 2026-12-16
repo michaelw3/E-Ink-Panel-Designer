@@ -17,7 +17,7 @@ Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Sa
 
 ## Notes
 
-- Labels can't send their screen back. The page remembers the last design sent to each label from this phone.
+- Labels can't send their screen back. The page remembers the last design sent to each label from this phone, and **Copy from photo** recovers a label's current design from a photo of it.
 - Presets and last-sent designs are stored in the phone's browser storage.
 - Only send to labels you own or are allowed to change.
 

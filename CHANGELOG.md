@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0 (feature): 2026-12-16
+- Copy from photo: photograph a label, drag four corners onto its screen, and the app straightens it and converts it to black/white/red for editing or re-sending
+- Adjustable dark threshold and red sensitivity, Rotate for sideways photos
+- A photo copy taken while a label is selected shows under "On this label"
+
 ## 0.3.0 (feature): 2026-12-16
 - New modern layout that follows light/dark mode
 - Designs: menorah, Star of David, Shabbat candles, dreidel, heart, decorative border

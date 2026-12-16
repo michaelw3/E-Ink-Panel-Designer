@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Label Studio v0.3.0</title>
+<title>Label Studio v0.4.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -43,11 +43,16 @@ details{margin-top:10px;font-size:14px}summary{color:var(--mut);cursor:pointer}d
 .primary{background:var(--acc);color:#fff;padding:14px 24px;border-radius:16px;font-weight:650;margin-left:auto}
 .primary:disabled{opacity:.5}
 progress{width:100%;accent-color:var(--acc);margin-top:8px}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--fg);padding:16px;width:min(680px,94vw);max-height:94vh;overflow:auto}
+dialog::backdrop{background:#000a}
+#photoCv{touch-action:none;width:100%;display:block;border-radius:12px}
+dialog label{display:block;margin-top:10px;font-size:14px}
+.btns{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:14px}
 #log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;color:var(--mut);margin:0}
 </style>
 </head>
 <body>
-<header><h1>Label Studio</h1><span class="ver">v0.3.0 · 5.8" black/white/red</span></header>
+<header><h1>Label Studio</h1><span class="ver">v0.4.0 · 5.8" black/white/red</span></header>
 
 <section class="card">
   <div class="row"><h2>Labels nearby</h2><button id="scan" class="small">Scan</button></div>
@@ -65,7 +70,7 @@ progress{width:100%;accent-color:var(--acc);margin-top:8px}
 <section class="card" id="lastcard" hidden>
   <div class="row"><h2>On this label</h2><button id="lastedit" class="small">Edit this</button></div>
   <img id="lastimg" alt="">
-  <p class="hint">Last sent from this phone, <span id="lasttime"></span>.</p>
+  <p class="hint"><span id="lastsrc">Last sent from this phone</span>, <span id="lasttime"></span>.</p>
 </section>
 
 <section class="card">
@@ -89,8 +94,9 @@ progress{width:100%;accent-color:var(--acc);margin-top:8px}
   <div class="chips" data-name="layout"><button data-v="side">Side by side</button><button data-v="stack">Design above text</button></div>
   <h2>Picture</h2>
   <label class="file small"><input id="file" type="file" accept="image/*">Choose picture</label>
+  <label class="file small"><input id="photo" type="file" accept="image/*" capture="environment">Copy from photo</label>
   <button id="clearpic" class="small" hidden>Remove picture</button>
-  <p class="hint">A picture replaces the design and text.</p>
+  <p class="hint">A picture replaces the design and text. Copy from photo turns a photo of a label into its current design.</p>
 </section>
 
 <section class="card">
@@ -99,6 +105,18 @@ progress{width:100%;accent-color:var(--acc);margin-top:8px}
 </section>
 
 <section class="card"><pre id="log">Ready.</pre><progress id="prog" hidden></progress></section>
+
+<dialog id="photoDlg">
+  <h2>Copy from photo</h2>
+  <p class="hint">Drag the four dots onto the corners of the label's screen. The red edge is the top; tap Rotate if it's on the wrong side.</p>
+  <canvas id="photoCv"></canvas>
+  <div class="btns"><button id="prot" class="small">Rotate</button></div>
+  <h2>Result</h2>
+  <canvas id="photoOut" width="648" height="480"></canvas>
+  <label>Dark threshold <input id="pthr" type="range" min="20" max="80" value="50"></label>
+  <label>Red sensitivity (lower finds more red) <input id="pred" type="range" min="5" max="80" value="30"></label>
+  <div class="btns"><button id="pcancel" class="small">Cancel</button><button id="puse" class="primary" style="margin-left:0">Use this</button></div>
+</dialog>
 
 <div class="bar"><div>
   <div><small>Label</small><b id="target">None selected</b></div>
@@ -422,7 +440,7 @@ function select(name) {
 function showLast() {
   const mac = target && macFromName(target.name), last = mac && store.get("last:" + mac, null);
   $("lastcard").hidden = !last;
-  if (last) { $("lastimg").src = last.img; $("lasttime").textContent = new Date(last.t).toLocaleString(); }
+  if (last) { $("lastimg").src = last.img; $("lasttime").textContent = new Date(last.t).toLocaleString(); $("lastsrc").textContent = last.photo ? "Copied from a photo" : "Last sent from this phone"; }
 }
 $("lastedit").onclick = () => { const last = store.get("last:" + macFromName(target.name), null); if (last) apply(last.s); };
 $("addr").oninput = () => { renderDevices(); showLast(); };
@@ -488,6 +506,110 @@ $("send").onclick = async () => {
     if (device && device.gatt.connected) device.gatt.disconnect();
     busy = false; $("send").disabled = false; prog.hidden = true;
   }
+};
+
+// ---------- copy from photo ----------
+const P = { data: null, w: 0, h: 0, corners: null, roles: 0, drag: -1 };
+const pcv = $("photoCv"), pctx = pcv.getContext("2d", { willReadFrequently: true });
+$("photo").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return; e.target.value = "";
+  const bmp = await createImageBitmap(f), s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+  P.w = pcv.width = Math.round(bmp.width * s); P.h = pcv.height = Math.round(bmp.height * s);
+  pctx.drawImage(bmp, 0, 0, P.w, P.h); P.data = pctx.getImageData(0, 0, P.w, P.h);
+  const m = 0.15; P.roles = 0;
+  P.corners = [[P.w * m, P.h * m], [P.w * (1 - m), P.h * m], [P.w * (1 - m), P.h * (1 - m)], [P.w * m, P.h * (1 - m)]];
+  $("photoDlg").showModal(); paintPhoto(); convertPhoto();
+};
+function paintPhoto() {
+  pctx.putImageData(P.data, 0, 0);
+  const sc = P.w / (pcv.getBoundingClientRect().width || P.w), c = P.corners, r = P.roles;
+  pctx.lineWidth = 2.5 * sc; pctx.strokeStyle = "#2563eb";
+  pctx.beginPath(); c.forEach(p => pctx.lineTo(p[0], p[1])); pctx.closePath(); pctx.stroke();
+  pctx.lineWidth = 5 * sc; pctx.strokeStyle = "#e60000";
+  pctx.beginPath(); pctx.moveTo(...c[r]); pctx.lineTo(...c[(r + 1) % 4]); pctx.stroke();
+  c.forEach(p => { pctx.beginPath(); pctx.arc(p[0], p[1], 13 * sc, 0, 7); pctx.fillStyle = "#2563ebcc"; pctx.fill();
+    pctx.lineWidth = 3 * sc; pctx.strokeStyle = "#fff"; pctx.stroke(); });
+}
+const ppos = e => { const b = pcv.getBoundingClientRect(); return [(e.clientX - b.left) * P.w / b.width, (e.clientY - b.top) * P.h / b.height]; };
+pcv.onpointerdown = e => {
+  const p = ppos(e), sc = P.w / pcv.getBoundingClientRect().width;
+  let bd = 45 * sc; P.drag = -1;
+  P.corners.forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; P.drag = i; } });
+  if (P.drag >= 0) pcv.setPointerCapture(e.pointerId);
+};
+pcv.onpointermove = e => {
+  if (P.drag < 0) return;
+  const p = ppos(e); P.corners[P.drag] = [Math.max(0, Math.min(P.w, p[0])), Math.max(0, Math.min(P.h, p[1]))]; paintPhoto();
+};
+pcv.onpointerup = pcv.onpointercancel = () => { if (P.drag >= 0) { P.drag = -1; convertPhoto(); } };
+$("prot").onclick = () => { P.roles = (P.roles + 1) % 4; paintPhoto(); convertPhoto(); };
+$("pthr").oninput = $("pred").oninput = () => convertPhoto();
+$("pcancel").onclick = () => $("photoDlg").close();
+
+// Solves the projective map that sends `from` points to `to` points.
+function homography(from, to) {
+  const A = [], b = [];
+  for (let i = 0; i < 4; i++) {
+    const [x, y] = from[i], [X, Y] = to[i];
+    A.push([x, y, 1, 0, 0, 0, -x * X, -y * X]); b.push(X);
+    A.push([0, 0, 0, x, y, 1, -x * Y, -y * Y]); b.push(Y);
+  }
+  for (let c = 0; c < 8; c++) {
+    let p = c;
+    for (let r = c + 1; r < 8; r++) if (Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]]; [b[c], b[p]] = [b[p], b[c]];
+    for (let r = 0; r < 8; r++) {
+      if (r === c) continue;
+      const f = A[r][c] / A[c][c];
+      for (let k = c; k < 8; k++) A[r][k] -= f * A[c][k];
+      b[r] -= f * b[c];
+    }
+  }
+  return b.map((v, i) => v / A[i][i]);
+}
+function convertPhoto() {
+  const q = [0, 1, 2, 3].map(k => P.corners[(k + P.roles) % 4]);
+  const h = homography([[0, 0], [W, 0], [W, H], [0, H]], q);
+  const src = P.data.data, sw = P.w, sh = P.h, N = W * H;
+  const R = new Float32Array(N), G = new Float32Array(N), B = new Float32Array(N), hist = new Uint32Array(256);
+  for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) {
+    const uu = u + 0.5, vv = v + 0.5, d = h[6] * uu + h[7] * vv + 1;
+    const x = Math.max(0, Math.min(sw - 1.001, (h[0] * uu + h[1] * vv + h[2]) / d - 0.5));
+    const y = Math.max(0, Math.min(sh - 1.001, (h[3] * uu + h[4] * vv + h[5]) / d - 0.5));
+    const x0 = x | 0, y0 = y | 0, fx = x - x0, fy = y - y0, i = v * W + u;
+    const o = (y0 * sw + x0) * 4, o2 = o + sw * 4;
+    for (const [arr, c] of [[R, 0], [G, 1], [B, 2]]) {
+      const top = src[o + c] + (src[o + 4 + c] - src[o + c]) * fx, bot = src[o2 + c] + (src[o2 + 4 + c] - src[o2 + c]) * fx;
+      arr[i] = top + (bot - top) * fy;
+    }
+    hist[Math.round(0.299 * R[i] + 0.587 * G[i] + 0.114 * B[i])]++;
+  }
+  const pct = f => { let n = 0; for (let k = 0; k < 256; k++) { n += hist[k]; if (n >= f * N) return k; } return 255; };
+  const lo = pct(0.03), hi = pct(0.97), span = Math.max(20, hi - lo);
+  const t = lo + span * $("pthr").value / 100, rk = span * $("pred").value / 100;
+  let cls = new Uint8Array(N);
+  for (let i = 0; i < N; i++) {
+    const L = 0.299 * R[i] + 0.587 * G[i] + 0.114 * B[i];
+    cls[i] = R[i] - Math.max(G[i], B[i]) > rk && R[i] > lo + span * 0.2 ? 2 : L < t ? 0 : 1;
+  }
+  // 3x3 majority filter removes camera speckle
+  const out = cls.slice();
+  for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+    const n = [0, 0, 0];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) n[cls[(y + dy) * W + x + dx]]++;
+    const m = n[0] >= n[1] ? (n[0] >= n[2] ? 0 : 2) : (n[1] >= n[2] ? 1 : 2);
+    if (n[m] >= 6) out[y * W + x] = m;
+  }
+  const oc = $("photoOut").getContext("2d"), img = oc.createImageData(W, H);
+  out.forEach((c, i) => img.data.set([...PALETTE[c], 255], i * 4));
+  oc.putImageData(img, 0, 0);
+}
+$("puse").onclick = async () => {
+  picture = $("photoOut").toDataURL("image/png"); pictureImg = await loadImg(picture);
+  $("clearpic").hidden = false; $("photoDlg").close(); draw();
+  const mac = target && macFromName(target.name);
+  if (mac) { store.set("last:" + mac, { img: picture, s: current(), t: Date.now(), photo: true }); showLast(); }
+  $("log").textContent = "Loaded the design from the photo. Edit or send it.";
 };
 
 setVal("design", "menorah"); setVal("dcolor", "#000000"); setVal("tcolor", "#e60000"); setVal("layout", "side");
