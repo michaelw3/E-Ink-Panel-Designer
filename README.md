@@ -1,1 +1,26 @@
-# E-lnk-Panel-Designer
+# Label Studio
+
+Design and send pictures to easyTag Bluetooth e-ink shelf labels (5.8" black/white/red, model ET0580 / ETR0580-4FB) from Chrome on Android. Everything runs in the browser. There's no server and no app to install.
+
+## Use it
+
+1. Open the GitHub Pages address of this repository in Chrome on Android.
+2. Turn on Bluetooth and Location.
+3. Tap **Scan** near the label and select it.
+4. Pick a design, type text or choose a picture, then tap **Send to label**.
+
+For a live list of nearby labels with signal strength, open `chrome://flags/#enable-experimental-web-platform-features` in Chrome, set it to **Enabled** and relaunch Chrome. Without it, Scan opens Chrome's device picker.
+
+## Publish with GitHub Pages
+
+Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Save. The site appears at `https://<user>.github.io/<repo>/` within a minute or two. Web Bluetooth only works over https, and Pages provides it.
+
+## Notes
+
+- Labels can't send their screen back. The page remembers the last design sent to each label from this phone.
+- Presets and last-sent designs are stored in the phone's browser storage.
+- Only send to labels you own or are allowed to change.
+
+## Credits
+
+The easyTag Bluetooth protocol is ported from [eigger/hass-ble-esl](https://github.com/eigger/hass-ble-esl) (MIT License). See `THIRD_PARTY_NOTICES.md`.

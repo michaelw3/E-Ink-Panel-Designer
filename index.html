@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2563eb">
+<title>Label Studio v0.3.0</title>
+<style>
+:root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:680px;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,sans-serif;padding:16px 14px 120px}
+header{display:flex;align-items:baseline;gap:8px;margin:6px 4px 16px}
+h1{font-size:26px;margin:0;letter-spacing:-.02em}.ver{color:var(--mut);font-size:13px}
+.card{background:var(--card);border-radius:20px;padding:16px;margin-bottom:14px;box-shadow:0 1px 2px #0000000d,0 4px 16px #0000000a}
+h2{font-size:13px;margin:18px 0 8px;color:var(--mut);font-weight:650;text-transform:uppercase;letter-spacing:.06em}
+.card>h2:first-child,.row h2{margin:0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+button{font:inherit;border:0;cursor:pointer;color:inherit;background:none}
+.small{background:var(--line);padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:1.5px solid var(--line);padding:8px 14px;border-radius:999px;font-size:14px}
+.chips button.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc);font-weight:600}
+.chips .sw{width:36px;height:36px;padding:0;position:relative}
+.chips .sw::after{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--c)}
+textarea,input[type=text]{width:100%;font:inherit;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:transparent;color:inherit;resize:vertical}
+input[type=range]{width:100%;accent-color:var(--acc)}
+canvas{width:100%;display:block;border-radius:14px;border:1px solid var(--line)}
+.check{display:flex;align-items:center;gap:8px;margin-top:14px;font-size:15px}
+.check input{width:20px;height:20px;accent-color:var(--acc)}
+#devices{list-style:none;padding:0;margin:4px 0 0}
+#devices li{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;border:1.5px solid var(--line);margin-top:8px;cursor:pointer}
+#devices li.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.bars{display:flex;align-items:flex-end;gap:2px;height:15px}.bars i{width:4px;border-radius:2px;background:var(--line)}.bars i.f{background:var(--acc)}
+.hint{color:var(--mut);font-size:13px;margin:6px 0 0}
+details{margin-top:10px;font-size:14px}summary{color:var(--mut);cursor:pointer}details>*:not(summary){margin-top:8px}
+.preset{display:inline-flex;gap:8px;align-items:center}.preset .x{color:var(--mut);font-size:12px}
+#lastimg{width:100%;border-radius:12px;border:1px solid var(--line);margin:8px 0}
+.file{display:inline-block}.file input{display:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.bar>div{max-width:650px;margin:auto;display:flex;gap:12px;align-items:center}
+.bar small{color:var(--mut);display:block;font-size:12px}
+.primary{background:var(--acc);color:#fff;padding:14px 24px;border-radius:16px;font-weight:650;margin-left:auto}
+.primary:disabled{opacity:.5}
+progress{width:100%;accent-color:var(--acc);margin-top:8px}
+#log{white-space:pre-wrap;font:13px/1.5 ui-monospace,monospace;color:var(--mut);margin:0}
+</style>
+</head>
+<body>
+<header><h1>Label Studio</h1><span class="ver">v0.3.0 · 5.8" black/white/red</span></header>
+
+<section class="card">
+  <div class="row"><h2>Labels nearby</h2><button id="scan" class="small">Scan</button></div>
+  <p id="scanhint" class="hint">Tap Scan near the label.</p>
+  <ul id="devices"></ul>
+  <details id="manual"><summary>Enter address manually</summary>
+    <input id="addr" type="text" placeholder="4F:00:00:12:41:FE" autocomplete="off">
+    <p class="hint">Only needed if the label's name doesn't contain its full address. Copy it from nRF Connect.</p>
+  </details>
+  <details><summary>Live scan setup</summary>
+    <p class="hint">For a live list with signal strength, open <b>chrome://flags/#enable-experimental-web-platform-features</b> in Chrome, set it to Enabled and relaunch. Without it, Scan opens Chrome's picker.</p>
+  </details>
+</section>
+
+<section class="card" id="lastcard" hidden>
+  <div class="row"><h2>On this label</h2><button id="lastedit" class="small">Edit this</button></div>
+  <img id="lastimg" alt="">
+  <p class="hint">Last sent from this phone, <span id="lasttime"></span>.</p>
+</section>
+
+<section class="card">
+  <canvas id="view" width="648" height="480"></canvas>
+  <h2>Design</h2>
+  <div class="chips" data-name="design">
+    <button data-v="none">None</button><button data-v="menorah">Menorah</button><button data-v="star">Star of David</button>
+    <button data-v="candles">Shabbat candles</button><button data-v="dreidel">Dreidel</button><button data-v="heart">Heart</button>
+  </div>
+  <h2>Design color</h2>
+  <div class="chips" data-name="dcolor"><button class="sw" data-v="#000000" style="--c:#000" aria-label="Black"></button><button class="sw" data-v="#e60000" style="--c:#e60000" aria-label="Red"></button></div>
+  <label class="check"><input id="border" type="checkbox"> Decorative border</label>
+  <h2>Text</h2>
+  <textarea id="text" rows="2" dir="auto">חג
+שמח</textarea>
+  <h2>Text color</h2>
+  <div class="chips" data-name="tcolor"><button class="sw" data-v="#000000" style="--c:#000" aria-label="Black"></button><button class="sw" data-v="#e60000" style="--c:#e60000" aria-label="Red"></button></div>
+  <h2>Max text size</h2>
+  <input id="size" type="range" min="30" max="220" value="120">
+  <h2>Layout</h2>
+  <div class="chips" data-name="layout"><button data-v="side">Side by side</button><button data-v="stack">Design above text</button></div>
+  <h2>Picture</h2>
+  <label class="file small"><input id="file" type="file" accept="image/*">Choose picture</label>
+  <button id="clearpic" class="small" hidden>Remove picture</button>
+  <p class="hint">A picture replaces the design and text.</p>
+</section>
+
+<section class="card">
+  <div class="row"><h2>Presets</h2><button id="save" class="small">Save current</button></div>
+  <div class="chips" id="presets" style="margin-top:12px"></div>
+</section>
+
+<section class="card"><pre id="log">Ready.</pre><progress id="prog" hidden></progress></section>
+
+<div class="bar"><div>
+  <div><small>Label</small><b id="target">None selected</b></div>
+  <button id="send" class="primary">Send to label</button>
+</div></div>
+
+<script>
+// Protocol ported from github.com/eigger/hass-ble-esl (easytag), MIT License, Copyright (c) 2025 eigger.
+// Permission is granted to use, copy, modify and distribute; provided "AS IS", without warranty of any kind.
+const W = 648, H = 480;
+const SERVICE = "00001523-1212-efde-1523-785feabcd123";
+const WRITE = "00001525-1212-efde-1523-785feabcd123";
+const NOTIFY = "00001526-1212-efde-1523-785feabcd123";
+const KEY_TABLE =
+  "b8b26356ec4473bd3f36e6495d756703a4bb835139f0b161423b5f286c4e97d6" +
+  "0015bab2cdefb7ae0fcb099b599cc44d391645dde4b89b6e50f53dc046ec25ac" +
+  "b8b26356ec4473bd3f36e6495d756703a4bb835139f0b161423b5f286c4e97d6" +
+  "0015bab2cdefb7ae0fcb099b599ac44d391645dde4b89b6e50f53dc046ec25ac";
+const PALETTE = [[0,0,0],[250,250,250],[230,0,0]];
+
+const u16 = n => [n >> 8 & 255, n & 255];
+const u32 = n => [...u16(n >>> 16), ...u16(n & 65535)];
+
+function crc16(data) {
+  let crc = 0xFFFF;
+  for (const byte of data) {
+    crc ^= byte << 8;
+    for (let i = 0; i < 8; i++) crc = (crc & 0x8000 ? (crc << 1) ^ 0x8005 : crc << 1) & 0xFFFF;
+  }
+  return crc;
+}
+function sessionKey(mac, index) {
+  return mac.match(/[0-9a-f]{2}/gi).reduce((k, h) => k ^ parseInt(h, 16), KEY_TABLE.charCodeAt(index));
+}
+function frame(data, key, keep = -1) {
+  return Uint8Array.from([...data, ...u16(crc16(data))], (b, i) => i === keep ? b : b ^ key);
+}
+function imageFrames(mac, payload) {
+  const key = sessionKey(mac, 98), count = Math.floor((payload.length + 201) / 200);
+  const ascii = s => [...s].map(c => c.charCodeAt(0));
+  const frames = [frame([0xFF, 0xFC, ...ascii("easyTag"), 98, ...u32(payload.length), ...u16(count), ...ascii("BT")], key, 9)];
+  for (let n = 1; n <= count; n++) {
+    const chunk = new Array(200).fill(0);
+    payload.slice((n - 1) * 200, n * 200).forEach((b, i) => chunk[i] = b);
+    frames.push(frame([...u16(n), ...chunk], key));
+  }
+  return frames;
+}
+// Floyd-Steinberg down the columns, same as the original
+function quantize(rgba, w, h, dither = true) {
+  const ch = [0,1,2].map(() => new Array(w * h));
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++)
+    for (let c = 0; c < 3; c++) ch[c][x * h + y] = rgba[(y * w + x) * 4 + c];
+  const codes = new Uint8Array(w * h);
+  const add = (v, j, e) => v[j] = Math.max(0, Math.min(255, v[j] + e));
+  for (let x = 0; x < w; x++) for (let y = 0; y < h; y++) {
+    const i = x * h + y;
+    let code = 0, best = Infinity;
+    PALETTE.forEach((p, n) => {
+      const d = p.reduce((s, v, c) => s + (ch[c][i] - v) ** 2, 0);
+      if (d < best) { best = d; code = n; }
+    });
+    codes[y * w + x] = code;
+    const below = y + 1 < h, up = y - 1 > 0, right = x + 1 < w;
+    for (let c = 0; c < 3; c++) {
+      const e = ch[c][i] - PALETTE[code][c];
+      if (!e || !dither) continue;
+      if (below) add(ch[c], i + 1, e * 7 >> 4);
+      if (right) {
+        const j = i + h;
+        if (up) add(ch[c], j - 1, e * 3 >> 4);
+        add(ch[c], j, e * 5 >> 4);
+        if (below) add(ch[c], j + 1, e >> 4);
+      }
+    }
+  }
+  return codes;
+}
+function runLength(bits) {
+  const out = [];
+  for (let i = 0; i < bits.length;) {
+    const v = bits[i];
+    let run = 1;
+    while (i + run < bits.length && bits[i + run] === v && run < 0xFFFF) run++;
+    if (run < 7) {
+      let byte = 0x80;
+      for (let p = 0; p < 7; p++) byte |= (bits[i + p] || 0) << (6 - p);
+      out.push(byte); i += 7; continue;
+    }
+    if (run <= 31) out.push(v << 6 | run);
+    else if (run <= 255) out.push(v << 6 | 1, run);
+    else out.push(v << 6, run & 255, run >> 8);
+    i += run;
+  }
+  return out;
+}
+function pack(bits) {
+  const out = [];
+  for (let i = 0; i < bits.length; i += 8) out.push(bits.slice(i, i + 8).reduce((b, v) => b << 1 | v, 0));
+  return out;
+}
+// 648 and 480 are multiples of 8, so no padding is needed
+function encode(codes, w, h) {
+  const planes = [0, 2].map(color => Array.from(codes, c => c === color ? 1 : 0));
+  const runs = [], raw = [];
+  planes.forEach((bits, p) => {
+    const flag = p ? 0x8000 : 0, data = runLength(bits);
+    for (const b of [0xFC, ...u16(flag), 0, 0, ...u16(flag | (h - 1)), ...u16(w - 1), ...u32(data.length)]) runs.push(b);
+    for (const b of data) runs.push(b);
+    for (const b of [p ? 0x03 : 0xFE, 0, 0, 0, 0, ...u16(h - 1), ...u16(w - 1)]) raw.push(b);
+    for (const b of pack(bits)) raw.push(b);
+  });
+  return runs.length <= raw.length ? runs : raw;
+}
+
+</script>
+<script>
+const $ = id => document.getElementById(id);
+const ctx = $("view").getContext("2d", { willReadFrequently: true });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const store = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } },
+};
+const log = m => $("log").textContent += m + "\n";
+const short = name => name.replace(/^easyTag/i, "");
+const hasHeb = s => /[֐-׿]/.test(s);
+let codes = null, picture = null, pictureImg = null, target = null, busy = false;
+const seen = new Map();
+
+// ---------- chip groups ----------
+const val = {};
+function setVal(name, v) {
+  val[name] = v;
+  document.querySelectorAll(`.chips[data-name="${name}"] button`).forEach(b => b.classList.toggle("on", b.dataset.v === v));
+}
+document.querySelectorAll(".chips[data-name]").forEach(g => g.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  setVal(g.dataset.name, b.dataset.v); draw();
+}));
+
+// ---------- designs (drawn in a 100x100 box) ----------
+const RED = "#e60000";
+function flame(c, x, y) {
+  c.fillStyle = RED; c.beginPath(); c.moveTo(x, y - 11);
+  c.bezierCurveTo(x + 5, y - 6, x + 3, y - 1, x, y - 1);
+  c.bezierCurveTo(x - 3, y - 1, x - 5, y - 6, x, y - 11); c.fill();
+}
+const DESIGNS = {
+  star(c, col) {
+    c.strokeStyle = col; c.lineWidth = 6; c.lineJoin = "round";
+    for (const r of [0, Math.PI]) {
+      c.beginPath();
+      for (let k = 0; k < 3; k++) { const a = r + k * 2 * Math.PI / 3; c.lineTo(50 + 44 * Math.sin(a), 50 - 44 * Math.cos(a)); }
+      c.closePath(); c.stroke();
+    }
+  },
+  menorah(c, col) {
+    c.strokeStyle = col; c.lineWidth = 3.5; c.lineCap = "round";
+    for (const r of [10, 20, 30, 40]) { c.beginPath(); c.arc(50, 46, r, 0, Math.PI); c.stroke(); }
+    c.beginPath(); c.moveTo(50, 46); c.lineTo(50, 86); c.stroke();
+    c.fillStyle = col; c.beginPath(); c.moveTo(34, 93); c.lineTo(66, 93); c.lineTo(58, 86); c.lineTo(42, 86); c.closePath(); c.fill();
+    for (let k = 0; k < 9; k++) {
+      const x = 10 + k * 10, top = k === 4 ? 26 : 34;
+      c.fillStyle = col; c.fillRect(x - 2, top, 4, 46 - top);
+      flame(c, x, top);
+    }
+  },
+  dreidel(c, col) {
+    c.strokeStyle = col; c.lineWidth = 4; c.lineJoin = "round";
+    c.strokeRect(46, 8, 8, 18);
+    c.beginPath(); c.moveTo(24, 26); c.lineTo(76, 26); c.lineTo(76, 60); c.lineTo(50, 92); c.lineTo(24, 60); c.closePath(); c.stroke();
+    c.fillStyle = col; c.font = "bold 32px sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.direction = "rtl";
+    c.fillText("נ", 50, 46);
+  },
+  candles(c, col) {
+    c.strokeStyle = col; c.lineWidth = 3.5; c.lineCap = "round";
+    for (const x of [35, 65]) { c.strokeRect(x - 6, 40, 12, 46); flame(c, x, 34); c.beginPath(); c.moveTo(x, 34); c.lineTo(x, 40); c.stroke(); }
+    c.beginPath(); c.moveTo(18, 88); c.lineTo(82, 88); c.stroke();
+  },
+  heart(c, col) {
+    c.fillStyle = col; c.beginPath(); c.moveTo(50, 88);
+    c.bezierCurveTo(10, 60, 5, 35, 25, 20); c.bezierCurveTo(38, 10, 50, 20, 50, 32);
+    c.bezierCurveTo(50, 20, 62, 10, 75, 20); c.bezierCurveTo(95, 35, 90, 60, 50, 88); c.fill();
+  },
+};
+
+// ---------- drawing ----------
+function fitText(lines, box, max) {
+  let s = max;
+  for (; s > 14; s -= 2) {
+    ctx.font = `bold ${s}px system-ui, sans-serif`;
+    const w = Math.max(...lines.map(l => ctx.measureText(l).width));
+    if (w <= box[2] && lines.length * s * 1.2 <= box[3]) break;
+  }
+  return s;
+}
+function draw() {
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, W, H);
+  const text = $("text").value.trim(), lines = text ? text.split("\n") : [];
+  if (pictureImg) {
+    ctx.drawImage(pictureImg, 0, 0, W, H);
+  } else {
+    const d = val.design !== "none", heb = hasHeb(text);
+    let dBox = [30, 30, 588, 420], tBox = [36, 36, 576, 408];
+    if (d && lines.length) {
+      if (val.layout === "side") {
+        dBox = heb ? [358, 40, 250, 400] : [40, 40, 250, 400];
+        tBox = heb ? [40, 40, 308, 400] : [300, 40, 308, 400];
+      } else { dBox = [40, 34, 568, 250]; tBox = [40, 296, 568, 150]; }
+    }
+    if (d) {
+      const [x, y, w, h] = dBox, s = Math.min(w, h);
+      ctx.save(); ctx.translate(x + (w - s) / 2, y + (h - s) / 2); ctx.scale(s / 100, s / 100);
+      DESIGNS[val.design](ctx, val.dcolor); ctx.restore();
+    }
+    if (lines.length) {
+      const s = fitText(lines, tBox, +$("size").value);
+      ctx.font = `bold ${s}px system-ui, sans-serif`; ctx.fillStyle = val.tcolor;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      const cx = tBox[0] + tBox[2] / 2, cy = tBox[1] + tBox[3] / 2;
+      lines.forEach((l, i) => { ctx.direction = hasHeb(l) ? "rtl" : "ltr"; ctx.fillText(l, cx, cy + (i - (lines.length - 1) / 2) * s * 1.2); });
+    }
+  }
+  if ($("border").checked) {
+    ctx.strokeStyle = val.dcolor; ctx.lineWidth = 8; ctx.strokeRect(10, 10, W - 20, H - 20);
+    ctx.lineWidth = 2; ctx.strokeRect(24, 24, W - 48, H - 48);
+  }
+  const img = ctx.getImageData(0, 0, W, H);
+  codes = quantize(img.data, W, H, !!pictureImg);
+  codes.forEach((c, i) => img.data.set([...PALETTE[c], 255], i * 4));
+  ctx.putImageData(img, 0, 0);
+}
+["text", "size", "border"].forEach(id => $(id).addEventListener("input", draw));
+
+const loadImg = url => new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = url; });
+$("file").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const bmp = await createImageBitmap(f), off = document.createElement("canvas");
+  off.width = W; off.height = H;
+  const c = off.getContext("2d"), s = Math.max(W / bmp.width, H / bmp.height);
+  c.drawImage(bmp, (W - bmp.width * s) / 2, (H - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
+  picture = off.toDataURL("image/jpeg", 0.85); pictureImg = await loadImg(picture);
+  $("clearpic").hidden = false; e.target.value = ""; draw();
+};
+$("clearpic").onclick = () => { picture = pictureImg = null; $("clearpic").hidden = true; draw(); };
+
+// ---------- settings and presets ----------
+const current = () => ({ text: $("text").value, size: $("size").value, border: $("border").checked,
+  design: val.design, dcolor: val.dcolor, tcolor: val.tcolor, layout: val.layout, picture });
+async function apply(s) {
+  $("text").value = s.text ?? ""; $("size").value = s.size ?? 110; $("border").checked = !!s.border;
+  for (const k of ["design", "dcolor", "tcolor", "layout"]) if (s[k]) setVal(k, s[k]);
+  picture = s.picture || null; pictureImg = picture ? await loadImg(picture) : null;
+  $("clearpic").hidden = !picture; draw();
+}
+const STARTERS = [
+  { name: "חג שמח", s: { text: "חג\nשמח", size: 120, design: "menorah", dcolor: "#000000", tcolor: "#e60000", layout: "side" } },
+  { name: "Shabbat Shalom", s: { text: "שבת שלום", size: 110, design: "candles", dcolor: "#000000", tcolor: "#000000", layout: "stack", border: true } },
+  { name: "Star of David", s: { text: "", design: "star", dcolor: "#000000", layout: "side", border: true } },
+];
+let presets = store.get("presets", null) || STARTERS;
+function renderPresets() {
+  const box = $("presets"); box.innerHTML = "";
+  if (!presets.length) box.innerHTML = '<p class="hint">No presets yet.</p>';
+  presets.forEach((p, i) => {
+    const b = document.createElement("button"); b.className = "preset";
+    b.innerHTML = `<span></span><span class="x" title="Delete">✕</span>`;
+    b.firstChild.textContent = p.name;
+    b.onclick = e => {
+      if (e.target.classList.contains("x")) {
+        if (confirm(`Delete preset "${p.name}"?`)) { presets.splice(i, 1); store.set("presets", presets); renderPresets(); }
+      } else apply(p.s);
+    };
+    box.append(b);
+  });
+}
+$("save").onclick = () => {
+  const name = prompt("Preset name", $("text").value.split("\n")[0] || "My design"); if (!name) return;
+  presets.push({ name, s: current() });
+  if (!store.set("presets", presets)) { presets.pop(); alert("Couldn't save: phone storage is full. Delete a preset with a picture."); }
+  renderPresets();
+};
+
+// ---------- finding labels ----------
+function macFromName(name) {
+  const tail = (name.match(/[0-9A-F]+$/i) || [""])[0].toUpperCase();
+  if (tail.length >= 12) return tail.slice(-12);
+  const a = $("addr").value.replace(/[^0-9a-f]/gi, "").toUpperCase();
+  if (a.length === 12 && tail.length >= 4 && a.endsWith(tail)) return a;
+  return null;
+}
+const fmtMac = m => m.match(/../g).join(":");
+function bars(rssi) {
+  const n = rssi == null ? 0 : rssi > -55 ? 4 : rssi > -65 ? 3 : rssi > -75 ? 2 : 1;
+  return `<span class="bars">${[6, 9, 12, 15].map((h, i) => `<i style="height:${h}px" class="${i < n ? "f" : ""}"></i>`).join("")}</span>`;
+}
+function renderDevices() {
+  const ul = $("devices"); ul.innerHTML = "";
+  [...seen.values()].sort((a, b) => (b.rssi ?? -999) - (a.rssi ?? -999)).forEach(d => {
+    const li = document.createElement("li"), mac = macFromName(d.name);
+    li.className = target && target.name === d.name ? "on" : "";
+    li.innerHTML = `${bars(d.rssi)}<div><b></b><div class="hint"></div></div>`;
+    li.querySelector("b").textContent = short(d.name);
+    li.querySelector(".hint").textContent = (mac ? fmtMac(mac) : "address needed") + (d.rssi != null ? ` · ${d.rssi} dBm` : "");
+    li.onclick = () => select(d.name);
+    ul.append(li);
+  });
+}
+function select(name) {
+  const d = seen.get(name);
+  target = { name, device: d && d.device && d.picked ? d.device : null };
+  const tail = (name.match(/[0-9A-F]+$/i) || [""])[0].toUpperCase();
+  if (tail.length < 12 && !macFromName(name)) {
+    $("addr").value = fmtMac(("4F" + tail.padStart(10, "0")).slice(-12));
+    $("manual").open = true;
+  }
+  $("target").textContent = "…" + short(name).slice(-6);
+  renderDevices(); showLast();
+}
+function showLast() {
+  const mac = target && macFromName(target.name), last = mac && store.get("last:" + mac, null);
+  $("lastcard").hidden = !last;
+  if (last) { $("lastimg").src = last.img; $("lasttime").textContent = new Date(last.t).toLocaleString(); }
+}
+$("lastedit").onclick = () => { const last = store.get("last:" + macFromName(target.name), null); if (last) apply(last.s); };
+$("addr").oninput = () => { renderDevices(); showLast(); };
+
+$("scan").onclick = async () => {
+  const hint = $("scanhint");
+  if (!navigator.bluetooth) { hint.textContent = "This browser has no Bluetooth. Use Chrome on Android, with the page opened over https."; return; }
+  if (navigator.bluetooth.requestLEScan) {
+    try {
+      const scan = await navigator.bluetooth.requestLEScan({ filters: [{ namePrefix: "easyTag" }], keepRepeatedDevices: true });
+      hint.textContent = "Scanning for 20 seconds… closest labels first.";
+      navigator.bluetooth.onadvertisementreceived = e => {
+        if (!e.name) return;
+        const old = seen.get(e.name) || {};
+        seen.set(e.name, { ...old, name: e.name, rssi: e.rssi }); renderDevices();
+      };
+      setTimeout(() => { scan.stop(); hint.textContent = seen.size ? "Tap a label to select it." : "No labels found. Move closer and scan again."; }, 20000);
+      return;
+    } catch (e) { hint.textContent = "Live scan unavailable (" + e.message + "). Opening Chrome's picker."; }
+  } else hint.textContent = "Chrome's picker lists nearby labels. For a live list with signal strength, see Live scan setup.";
+  try {
+    const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "easyTag" }], optionalServices: [SERVICE] });
+    seen.set(d.name, { name: d.name, rssi: (seen.get(d.name) || {}).rssi ?? null, device: d, picked: true });
+    select(d.name);
+  } catch (e) { if (e.name !== "NotFoundError") hint.textContent = "Error: " + e.message; }
+};
+
+// ---------- sending ----------
+$("send").onclick = async () => {
+  if (busy) return;
+  $("log").textContent = "";
+  if (!target) { log("Scan and pick a label first."); $("scan").scrollIntoView({ behavior: "smooth" }); return; }
+  const mac = macFromName(target.name);
+  if (!mac) { $("manual").open = true; log("Enter this label's address under Enter address manually (from nRF Connect)."); return; }
+  if (!confirm(`Replace the screen of ${short(target.name)}?`)) return;
+  busy = true; $("send").disabled = true;
+  const prog = $("prog"); let device;
+  try {
+    device = target.device || await navigator.bluetooth.requestDevice({ filters: [{ name: target.name }], optionalServices: [SERVICE] });
+    log("Connecting…");
+    const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
+    const writer = await service.getCharacteristic(WRITE), notifier = await service.getCharacteristic(NOTIFY);
+    let reply = null;
+    notifier.addEventListener("characteristicvaluechanged", e => reply = e.target.value);
+    await notifier.startNotifications(); await sleep(800); reply = null;
+    const frames = imageFrames(mac, encode(codes, W, H));
+    prog.hidden = false; prog.max = frames.length;
+    for (let i = 0; i < frames.length; i++) {
+      await writer.writeValueWithoutResponse(frames[i]);
+      await sleep(i % 5 ? 20 : 23); prog.value = i + 1;
+    }
+    log("Sent. Waiting for the label to redraw…");
+    for (let t = 0; t < 200 && !reply; t++) await sleep(100);
+    if (reply) {
+      const plain = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0));
+      log(`Done. Battery ${(plain[2] / 10).toFixed(1)} V, ${(plain[3] << 24 >> 24)} °C.`);
+    } else log("No reply from the label. Check the screen.");
+    if (!store.set("last:" + mac, { img: $("view").toDataURL(), s: current(), t: Date.now() })) log("Couldn't remember this design: phone storage is full.");
+    showLast();
+  } catch (e) {
+    if (e.name !== "NotFoundError") log("Error: " + e.message);
+  } finally {
+    if (device && device.gatt.connected) device.gatt.disconnect();
+    busy = false; $("send").disabled = false; prog.hidden = true;
+  }
+};
+
+setVal("design", "menorah"); setVal("dcolor", "#000000"); setVal("tcolor", "#e60000"); setVal("layout", "side");
+renderPresets(); draw();
+</script>
+</body>
+</html>
