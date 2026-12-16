@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Label Studio v0.6.0</title>
+<title>Label Studio v0.7.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -57,7 +57,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
 </head>
 <body>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> In Brave, open <b>brave://flags</b>, search for <b>Bluetooth</b>, set the Web Bluetooth option to Enabled and relaunch. Or open this page in Chrome. You can still design and save presets here.</div>
-<header><h1>Label Studio</h1><span class="ver">v0.6.0 · 5.8" black/white/red</span></header>
+<header><h1>Label Studio</h1><span class="ver">v0.7.0 · 5.8" black/white/red</span></header>
 
 <section class="card">
   <div class="row"><h2>Labels nearby</h2><button id="scan" class="small">Scan</button></div>
@@ -97,12 +97,13 @@ dialog label{display:block;margin-top:10px;font-size:14px}
   <input id="size" type="range" min="30" max="220" value="120">
   <h2>Layout</h2>
   <div class="chips" data-name="layout"><button data-v="side">Side by side</button><button data-v="stack">Design above text</button></div>
-  <h2>Picture</h2>
+  <h2>Draw and pictures</h2>
+  <div class="chips" style="margin-bottom:10px"><button id="drawBlank" class="small">✏️ Draw on blank</button><button id="drawDesign" class="small">✏️ Draw on this design</button></div>
   <label class="file small"><input id="file" type="file" accept="image/*">Choose picture</label>
   <label class="file small"><input id="photo" type="file" accept="image/*" capture="environment">Photo of a label</label>
   <button id="editpic" class="small" hidden>Edit picture</button>
   <button id="clearpic" class="small" hidden>Remove picture</button>
-  <p class="hint">Both open the editor: straighten and crop, adjust, erase, draw and add text. "Photo of a label" copies a label's current design.</p>
+  <p class="hint">Draw opens a canvas with pen, fill, box and editable text. Pictures open the same editor plus straighten, crop and adjust. "Photo of a label" copies a label's current design.</p>
 </section>
 
 <section class="card">
@@ -113,7 +114,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
 <section class="card"><pre id="log">Ready.</pre><progress id="prog" hidden></progress></section>
 
 <dialog id="ed">
-  <div class="row"><h2>Edit picture</h2><button id="edCancel" class="small">Cancel</button></div>
+  <div class="row"><h2 id="edTitle">Edit picture</h2><button id="edCancel" class="small">Cancel</button></div>
   <div class="chips" data-name="edtab" style="margin-top:12px"><button data-v="shape">Shape</button><button data-v="adjust">Adjust</button><button data-v="draw">Draw</button><button data-v="text">Text</button></div>
   <div id="tab-shape">
     <p class="hint">Drag the dots onto the corners of the label's screen; this straightens (keystone) and crops. Fine-tune with the sliders. The red edge is the top.</p>
@@ -162,10 +163,12 @@ dialog label{display:block;margin-top:10px;font-size:14px}
     <label>Zoom <input id="edZoom" type="range" min="1" max="6" step="0.5" value="1"></label>
   </div>
   <div id="tab-text" hidden>
-    <textarea id="edText" rows="2" dir="auto" placeholder="Type, then tap the picture to place it"></textarea>
+    <p class="hint">Tap empty space to add the text below. Tap a text to select it: drag to move, and change it with the fields. Tap empty space to deselect.</p>
+    <textarea id="edText" rows="2" dir="auto" placeholder="Type your text"></textarea>
     <div class="chips" data-name="edtcol" style="margin-top:10px"><button class="sw" data-v="0" style="--c:#000" aria-label="Black"></button><button class="sw" data-v="2" style="--c:#e60000" aria-label="Red"></button><button class="sw" data-v="1" style="--c:#fff" aria-label="White"></button></div>
     <label>Text size <input id="edTsize" type="range" min="16" max="200" value="60"></label>
     <label class="check"><input id="edBox" type="checkbox"> Box behind text</label>
+    <div class="btns" style="justify-content:flex-start"><button id="edAddText" class="small">Add in center</button><button id="edDelText" class="small" hidden>Delete selected text</button></div>
   </div>
   <div class="btns"><button id="edUndo" class="small">Undo</button><button id="edClear" class="small">Clear edits</button><button id="edUse" class="primary" style="margin-left:auto">Use this</button></div>
 </dialog>
@@ -559,7 +562,7 @@ $("send").onclick = async () => {
 };
 
 // ---------- picture editor ----------
-const E = { src: null, plain: null, data: null, w: 0, h: 0, corners: null, roles: 0, drag: -1, moved: false,
+const E = { texts: [], sel: -1, blank: false, pendingUndo: false, src: null, plain: null, data: null, w: 0, h: 0, corners: null, roles: 0, drag: -1, moved: false,
   warp: null, base: null, layer: new Uint8Array(W * H).fill(255), undo: [] };
 const ecv = $("edSrc"), ectx = ecv.getContext("2d");
 const ocv = $("edOut"), octx = ocv.getContext("2d");
@@ -607,14 +610,24 @@ async function pick(e, mode) {
 $("file").onchange = e => pick(e, "picture");
 $("photo").onchange = e => pick(e, "label");
 
-function startEditor(canvas, mode) {
-  E.src = canvas; E.roles = 0; E.moved = false; E.layer.fill(255); E.undo = [];
+function startEditor(canvas, mode, blank = false) {
+  E.src = canvas; E.roles = 0; E.moved = false; E.layer.fill(255); E.undo = []; E.texts = []; E.sel = -1; E.blank = blank;
+  for (const t of ["shape", "adjust"]) document.querySelector(`.chips[data-name="edtab"] button[data-v="${t}"]`).hidden = blank;
+  $("edTitle").textContent = blank ? "Draw" : "Edit picture";
   setVal("edmode", mode); setVal("edfit", "fill"); setVal("edpen", "0"); setVal("edtcol", "0");
   setVal("edtool", "pen"); setVal("edshape", "round"); setVal("edrect", "ink");
   resetKeystone(); $("edZoom").value = 1; setZoom();
   buildSource(); resetCorners();
-  $("ed").showModal(); showTab("shape"); paintSrc(); refresh(true);
+  $("ed").showModal(); showTab(blank ? "draw" : "shape"); paintSrc(); refresh(true);
 }
+function startScratch(fromDesign) {
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+  if (fromDesign) g.drawImage($("view"), 0, 0);
+  startEditor(c, "picture", true);
+}
+$("drawBlank").onclick = () => startScratch(false);
+$("drawDesign").onclick = () => startScratch(true);
 function resetKeystone() { $("edAng").value = $("edVk").value = $("edHk").value = 0; }
 // The corners after the straighten / keystone sliders, in output order (top-left, top-right, bottom-right, bottom-left)
 function effQuad() {
@@ -790,16 +803,46 @@ function classify() {
   if ($("edInv").checked) for (let i = 0; i < N; i++) if (cls[i] < 2) cls[i] ^= 1;
   E.base = cls;
 }
-function render() {
+// Text objects stay editable; they're turned into pixels on every render
+const tcv = document.createElement("canvas"); tcv.width = W; tcv.height = H;
+const tg = tcv.getContext("2d", { willReadFrequently: true });
+function rasterText(t, out) {
+  tg.clearRect(0, 0, W, H);
+  const lines = t.t.split("\n");
+  tg.font = `bold ${t.s}px system-ui, sans-serif`; tg.textAlign = "center"; tg.textBaseline = "middle";
+  const wmax = Math.max(...lines.map(l => tg.measureText(l).width)), hh = lines.length * t.s * 1.2;
+  const bb = t.bb = [t.x - wmax / 2 - t.s * 0.25, t.y - hh / 2 - t.s * 0.1, t.x + wmax / 2 + t.s * 0.25, t.y + hh / 2 + t.s * 0.1];
+  if (t.box) { tg.fillStyle = "#00f"; tg.fillRect(bb[0], bb[1], bb[2] - bb[0], bb[3] - bb[1]); }
+  tg.fillStyle = "#f00";
+  lines.forEach((l, i) => { tg.direction = hasHeb(l) ? "rtl" : "ltr"; tg.fillText(l, t.x, t.y + (i - (lines.length - 1) / 2) * t.s * 1.2); });
+  const m = t.s * 0.3, x0 = Math.max(0, Math.floor(bb[0] - m)), y0 = Math.max(0, Math.floor(bb[1] - m));
+  const x1 = Math.min(W, Math.ceil(bb[2] + m)), y1 = Math.min(H, Math.ceil(bb[3] + m));
+  if (x1 <= x0 || y1 <= y0) return;
+  const bw = x1 - x0, d = tg.getImageData(x0, y0, bw, y1 - y0).data, boxc = t.c === 1 ? 0 : 1;
+  for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
+    const k = ((y - y0) * bw + (x - x0)) * 4;
+    if (d[k + 3] < 128) continue;
+    if (d[k] > 128) out[y * W + x] = t.c; else if (d[k + 2] > 128) out[y * W + x] = boxc;
+  }
+}
+function render(showSel = true) {
+  const cls = new Uint8Array(W * H);
+  for (let i = 0; i < W * H; i++) cls[i] = E.layer[i] !== 255 ? E.layer[i] : E.base[i];
+  for (const t of E.texts || []) rasterText(t, cls);
   const img = octx.createImageData(W, H);
-  for (let i = 0; i < W * H; i++) { const c = E.layer[i] !== 255 ? E.layer[i] : E.base[i], p = PALETTE[c]; img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255; }
+  for (let i = 0; i < W * H; i++) { const p = PALETTE[cls[i]]; img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255; }
   octx.putImageData(img, 0, 0);
+  const t = E.texts && E.texts[E.sel];
+  if (showSel && edTab === "text" && t && t.bb) {
+    octx.save(); octx.setLineDash([8, 5]); octx.lineWidth = 2; octx.strokeStyle = "#2563eb";
+    octx.strokeRect(t.bb[0] - 3, t.bb[1] - 3, t.bb[2] - t.bb[0] + 6, t.bb[3] - t.bb[1] + 6); octx.restore();
+  }
 }
 function refresh(rewarp) { if (!E.data) return; if (rewarp || !E.warp) warp(); classify(); render(); }
 
 // ---- draw and text ----
 const opos = e => { const b = ocv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
-function saveUndo() { E.undo.push(E.layer.slice()); if (E.undo.length > 25) E.undo.shift(); }
+function saveUndo() { E.undo.push({ layer: E.layer.slice(), texts: JSON.stringify(E.texts) }); if (E.undo.length > 25) E.undo.shift(); E.pendingUndo = false; }
 const comp = i => E.layer[i] !== 255 ? E.layer[i] : E.base[i];
 function dab(x, y) {
   const size = +$("edBrush").value, v = +val.edpen;
@@ -854,27 +897,40 @@ edOn("edtool", updateTool);
 $("edZoom").addEventListener("input", setZoom);
 $("edBrush").addEventListener("input", () => $("edBrushV").textContent = $("edBrush").value);
 let rectStart = null, rectEnd = null;
-function stamp(x, y) {
-  const t = $("edText").value.trim();
-  if (!t) { $("edText").focus(); return; }
-  saveUndo();
-  const c = document.createElement("canvas"); c.width = W; c.height = H;
-  const g = c.getContext("2d", { willReadFrequently: true }), s = +$("edTsize").value, lines = t.split("\n");
-  g.font = `bold ${s}px system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
-  const wmax = Math.max(...lines.map(l => g.measureText(l).width)), hh = lines.length * s * 1.2;
-  if ($("edBox").checked) { g.fillStyle = "#00f"; g.fillRect(x - wmax / 2 - s * 0.25, y - hh / 2 - s * 0.1, wmax + s * 0.5, hh + s * 0.2); }
-  g.fillStyle = "#f00";
-  lines.forEach((l, i) => { g.direction = hasHeb(l) ? "rtl" : "ltr"; g.fillText(l, x, y + (i - (lines.length - 1) / 2) * s * 1.2); });
-  const d = g.getImageData(0, 0, W, H).data, col = +val.edtcol, box = col === 1 ? 0 : 1;
-  for (let i = 0; i < W * H; i++) {
-    if (d[i * 4 + 3] < 128) continue;
-    if (d[i * 4] > 128) E.layer[i] = col; else if (d[i * 4 + 2] > 128) E.layer[i] = box;
-  }
+function selText(i) {
+  E.sel = i; E.pendingUndo = true;
+  const t = E.texts[i];
+  if (t) { $("edText").value = t.t; $("edTsize").value = t.s; setVal("edtcol", String(t.c)); $("edBox").checked = t.box; }
+  $("edDelText").hidden = !t; render();
+}
+function addText(x, y) {
+  const t = { t: $("edText").value.trim(), x, y, s: +$("edTsize").value, c: +val.edtcol, box: $("edBox").checked };
+  if (!t.t) { $("edText").focus(); $("edText").placeholder = "Type the text first"; return; }
+  saveUndo(); E.texts.push(t); selText(E.texts.length - 1);
+}
+function editSel() {
+  const t = E.texts[E.sel]; if (!t) return;
+  if (E.pendingUndo) saveUndo();
+  t.t = $("edText").value.trim() || t.t; t.s = +$("edTsize").value; t.c = +val.edtcol; t.box = $("edBox").checked;
   render();
 }
+const hitText = p => { for (let i = E.texts.length - 1; i >= 0; i--) { const b = E.texts[i].bb; if (b && p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3]) return i; } return -1; };
+$("edText").addEventListener("input", editSel);
+$("edTsize").addEventListener("input", editSel);
+$("edBox").addEventListener("change", editSel);
+edOn("edtcol", editSel);
+$("edAddText").onclick = () => addText(W / 2, H / 2);
+$("edDelText").onclick = () => { if (E.sel < 0) return; saveUndo(); E.texts.splice(E.sel, 1); selText(-1); };
+let dragText = null;
 ocv.onpointerdown = e => {
   const p = opos(e);
-  if (edTab === "text") return stamp(...p);
+  if (edTab === "text") {
+    const hit = hitText(p);
+    if (hit >= 0) { selText(hit); const t = E.texts[hit]; dragText = { dx: p[0] - t.x, dy: p[1] - t.y }; ocv.setPointerCapture(e.pointerId); }
+    else if (E.sel >= 0) selText(-1);
+    else addText(...p);
+    return;
+  }
   if (edTab !== "draw" || val.edtool === "move") return;
   if (val.edtool === "fill") return flood(...p);
   ocv.setPointerCapture(e.pointerId);
@@ -882,6 +938,11 @@ ocv.onpointerdown = e => {
   saveUndo(); penLast = p; dab(...p); render();
 };
 ocv.onpointermove = e => {
+  if (dragText) {
+    const p = opos(e), t = E.texts[E.sel]; if (!t) return;
+    if (E.pendingUndo) saveUndo();
+    t.x = p[0] - dragText.dx; t.y = p[1] - dragText.dy; render(); return;
+  }
   if (rectStart) {
     rectEnd = opos(e); render();
     octx.save(); octx.setLineDash([8, 5]); octx.lineWidth = 2; octx.strokeStyle = "#2563eb";
@@ -895,19 +956,19 @@ ocv.onpointermove = e => {
 };
 ocv.onpointerup = ocv.onpointercancel = () => {
   if (rectStart) { if (rectEnd) applyRect(rectStart, rectEnd); else render(); rectStart = rectEnd = null; }
-  penLast = null;
+  penLast = null; dragText = null;
 };
-$("edUndo").onclick = () => { const prev = E.undo.pop(); if (prev) { E.layer.set(prev); render(); } };
-$("edClear").onclick = () => { saveUndo(); E.layer.fill(255); render(); };
+$("edUndo").onclick = () => { const prev = E.undo.pop(); if (prev) { E.layer.set(prev.layer); E.texts = JSON.parse(prev.texts); selText(-1); } };
+$("edClear").onclick = () => { saveUndo(); E.layer.fill(255); E.texts = []; selText(-1); };
 
 $("edUse").onclick = async () => {
-  picture = ocv.toDataURL("image/png"); pictureImg = await loadImg(picture);
+  render(false); picture = ocv.toDataURL("image/png"); pictureImg = await loadImg(picture);
   $("clearpic").hidden = $("editpic").hidden = false; $("ed").close(); draw();
   const mac = target && macFromName(target.name);
   if (mac && val.edmode === "label") { store.set("last:" + mac, { img: picture, s: current(), t: Date.now(), photo: true }); showLast(); }
   $("log").textContent = "Picture ready. Send it, or save it as a preset.";
 };
-$("editpic").onclick = () => { if (!E.data) return; $("ed").showModal(); showTab("shape"); render(); };
+$("editpic").onclick = () => { if (!E.data) return; $("ed").showModal(); showTab(E.blank ? "draw" : "shape"); render(); };
 if (!navigator.bluetooth) $("nobt").hidden = false;
 saved().forEach(name => seen.set(name, { name, rssi: null }));
 renderDevices();

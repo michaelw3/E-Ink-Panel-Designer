@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (feature): 2026-12-16
+- Draw on blank: a standalone 648x480 canvas with the pen, fill area, box select, zoom and text tools
+- Draw on this design: start drawing on top of the current design (menorah, text and so on)
+- Editable text: tap to select, drag to move, change wording, size, color and box, delete; still editable after reopening with Edit picture
+- Undo now covers text changes too
+
 ## 0.6.0 (feature): 2026-12-16
 - Shape: Straighten (rotate) and Keystone top/bottom and left/right sliders on top of corner dragging; areas outside the photo come out white
 - Draw: tool choice of Pen, Fill area (recolor a connected shape), Box select (recolor ink inside a box, or fill the box) and Move
