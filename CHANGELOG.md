@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0 (feature): 2026-12-16
+- Shape: Straighten (rotate) and Keystone top/bottom and left/right sliders on top of corner dragging; areas outside the photo come out white
+- Draw: tool choice of Pen, Fill area (recolor a connected shape), Box select (recolor ink inside a box, or fill the box) and Move
+- Pen: size from 1 px, round or square (pixel) tip, colors black, red, white, or Original to restore
+- Zoom up to 6x for pixel-precise edits
+- Better red detection in label photos (default red sensitivity 22)
+
 ## 0.5.1 (fix): 2026-12-16
 - HEIC photos (Samsung, iPhone) now open: they're converted to JPEG in the browser (heic2any, loaded only when needed)
 
