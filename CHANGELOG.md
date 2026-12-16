@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.8.0 (feature): 2026-12-16
+- Cleaner label-photo conversion by default: even out lighting so the background comes out clean white, 3x3 sub-sampling for smooth (not jagged) edges, double edge smoothing, dark fringes along red lines join the red, outer edge cleared
+- Remove specks slider (default 40 px) replaces the speckle checkbox
+- Perfect straight lines: long thin horizontal or vertical lines become exact rectangles
+
 ## 0.7.1 (fix): 2026-12-16
 - Fix: "Must be handling a user gesture" error when sending. The Bluetooth picker now opens straight from the Send tap, and the "Replace the screen?" question comes after you pick the label
 
