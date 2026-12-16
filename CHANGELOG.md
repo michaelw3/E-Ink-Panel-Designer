@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 (feature): 2026-12-16
+- Bitbot, an original pixel mascot for the dev team, as a design (drawn pixel-perfect) and as assets/bitbot.png
+- Draw: Pixel tool on a grid with adjustable pixel size (screen pixels per drawn pixel), with grid overlay and gap-free pixel lines
+- Draw: Line tool for straight lines (snaps to the pixel grid when pixel size is above 1)
+- Image tab: insert pictures onto the canvas, move, resize, fit, actual pixels, white see-through, optional shading dots
+- Shape: Keep proportions (on for pictures) so other aspect ratios aren't stretched; "Choose picture" starts in Fit whole
+- Fix: the decorative border is no longer drawn over pictures, and pictures are no longer dithered again on the main preview (stray dotted lines)
+- A note on the main page explains that design, text and border are ignored while a picture is showing
+
 ## 0.8.1 (tweak): 2026-12-16
 - Edge smoothness slider (default 1.2) for label photos: rounds bumpy letter outlines before converting, so text looks less pixelated
 

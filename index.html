@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Label Studio v0.8.1</title>
+<title>Label Studio v0.9.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -57,7 +57,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
 </head>
 <body>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> In Brave, open <b>brave://flags</b>, search for <b>Bluetooth</b>, set the Web Bluetooth option to Enabled and relaunch. Or open this page in Chrome. You can still design and save presets here.</div>
-<header><h1>Label Studio</h1><span class="ver">v0.8.1 · 5.8" black/white/red</span></header>
+<header><h1>Label Studio</h1><span class="ver">v0.9.0 · 5.8" black/white/red</span></header>
 
 <section class="card">
   <div class="row"><h2>Labels nearby</h2><button id="scan" class="small">Scan</button></div>
@@ -83,7 +83,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
   <h2>Design</h2>
   <div class="chips" data-name="design">
     <button data-v="none">None</button><button data-v="menorah">Menorah</button><button data-v="star">Star of David</button>
-    <button data-v="candles">Shabbat candles</button><button data-v="dreidel">Dreidel</button><button data-v="heart">Heart</button>
+    <button data-v="candles">Shabbat candles</button><button data-v="dreidel">Dreidel</button><button data-v="heart">Heart</button><button data-v="bitbot">Bitbot (dev mascot)</button>
   </div>
   <h2>Design color</h2>
   <div class="chips" data-name="dcolor"><button class="sw" data-v="#000000" style="--c:#000" aria-label="Black"></button><button class="sw" data-v="#e60000" style="--c:#e60000" aria-label="Red"></button></div>
@@ -103,6 +103,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
   <label class="file small"><input id="photo" type="file" accept="image/*" capture="environment">Photo of a label</label>
   <button id="editpic" class="small" hidden>Edit picture</button>
   <button id="clearpic" class="small" hidden>Remove picture</button>
+  <p id="pichint" class="hint" hidden><b>A picture is showing</b>, so the design, text and border above are not used. Tap Remove picture to use them again.</p>
   <p class="hint">Draw opens a canvas with pen, fill, box and editable text. Pictures open the same editor plus straighten, crop and adjust. "Photo of a label" copies a label's current design.</p>
 </section>
 
@@ -115,7 +116,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
 
 <dialog id="ed">
   <div class="row"><h2 id="edTitle">Edit picture</h2><button id="edCancel" class="small">Cancel</button></div>
-  <div class="chips" data-name="edtab" style="margin-top:12px"><button data-v="shape">Shape</button><button data-v="adjust">Adjust</button><button data-v="draw">Draw</button><button data-v="text">Text</button></div>
+  <div class="chips" data-name="edtab" style="margin-top:12px"><button data-v="shape">Shape</button><button data-v="adjust">Adjust</button><button data-v="draw">Draw</button><button data-v="text">Text</button><button data-v="image">Image</button></div>
   <div id="tab-shape">
     <p class="hint">Drag the dots onto the corners of the label's screen; this straightens (keystone) and crops. Fine-tune with the sliders. The red edge is the top.</p>
     <canvas id="edSrc"></canvas>
@@ -123,6 +124,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
       <button id="edRot" class="small">Rotate</button><button id="edReset" class="small">Reset corners</button>
       <div class="chips" data-name="edfit"><button data-v="fill">Fill</button><button data-v="fit">Fit whole</button></div>
     </div>
+    <label class="check"><input id="edKeep" type="checkbox"> Keep proportions (no stretching; adds white margins)</label>
     <label>Straighten (rotate) <input id="edAng" type="range" min="-15" max="15" step="0.25" value="0"></label>
     <label>Keystone: top / bottom <input id="edVk" type="range" min="-35" max="35" step="0.5" value="0"></label>
     <label>Keystone: left / right <input id="edHk" type="range" min="-35" max="35" step="0.5" value="0"></label>
@@ -150,7 +152,7 @@ dialog label{display:block;margin-top:10px;font-size:14px}
   </div>
   <div id="tab-draw" hidden>
     <h2>Tool</h2>
-    <div class="chips" data-name="edtool"><button data-v="pen">Pen</button><button data-v="fill">Fill area</button><button data-v="rect">Box select</button><button data-v="move">Move</button></div>
+    <div class="chips" data-name="edtool"><button data-v="pen">Pen</button><button data-v="pixel">Pixel</button><button data-v="line">Line</button><button data-v="fill">Fill area</button><button data-v="rect">Box select</button><button data-v="move">Move</button></div>
     <h2>Color</h2>
     <div class="chips" data-name="edpen"><button class="sw" data-v="0" style="--c:#000" aria-label="Black"></button><button class="sw" data-v="2" style="--c:#e60000" aria-label="Red"></button><button class="sw" data-v="1" style="--c:#fff" aria-label="White (erase)"></button><button data-v="255">Original</button></div>
     <div id="opt-pen">
@@ -158,6 +160,11 @@ dialog label{display:block;margin-top:10px;font-size:14px}
       <div class="chips" data-name="edshape" style="margin-top:8px"><button data-v="round">Round</button><button data-v="square">Square (pixels)</button></div>
       <p class="hint">White erases. "Original" brings back what was there. Size 1 with Square draws single pixels; zoom in for precision.</p>
     </div>
+    <div id="opt-pixel" hidden>
+      <label>Pixel size: <b id="edCellV">4</b> screen pixels <input id="edCell" type="range" min="1" max="24" value="4"></label>
+      <p class="hint">Draws on a grid, one square at a time. Each square is that many label pixels wide, so 1 is the finest.</p>
+    </div>
+    <div id="opt-line" hidden><p class="hint">Drag from start to end for a straight line. Uses the pen size and tip below; with Pixel size above 1 it snaps to the pixel grid.</p></div>
     <div id="opt-fill" hidden><p class="hint">Tap a shape or area to recolor everything connected to it, for example turn a black line red.</p></div>
     <div id="opt-rect" hidden>
       <div class="chips" data-name="edrect"><button data-v="ink">Recolor ink inside</button><button data-v="solid">Fill whole box</button></div>
@@ -173,6 +180,14 @@ dialog label{display:block;margin-top:10px;font-size:14px}
     <label>Text size <input id="edTsize" type="range" min="16" max="200" value="60"></label>
     <label class="check"><input id="edBox" type="checkbox"> Box behind text</label>
     <div class="btns" style="justify-content:flex-start"><button id="edAddText" class="small">Add in center</button><button id="edDelText" class="small" hidden>Delete selected text</button></div>
+  </div>
+  <div id="tab-image" hidden>
+    <p class="hint">Put a picture anywhere on the canvas. Tap it to select, drag to move, and resize with the slider.</p>
+    <label class="file small"><input id="edImgFile" type="file" accept="image/*">Insert image</label>
+    <label class="check"><input id="edImgTrans" type="checkbox" checked> White is see-through</label>
+    <label class="check"><input id="edImgDither" type="checkbox"> Shading dots (for photos)</label>
+    <label>Size: <b id="edImgSizeV">100</b>% <input id="edImgSize" type="range" min="5" max="400" value="100"></label>
+    <div class="btns" style="justify-content:flex-start;flex-wrap:wrap"><button id="edImgFit" class="small">Fit to canvas</button><button id="edImgActual" class="small">Actual pixels</button><button id="edImgDel" class="small">Delete image</button></div>
   </div>
   <div class="btns"><button id="edUndo" class="small">Undo</button><button id="edClear" class="small">Clear edits</button><button id="edUse" class="primary" style="margin-left:auto">Use this</button></div>
 </dialog>
@@ -356,6 +371,46 @@ const DESIGNS = {
     for (const x of [35, 65]) { c.strokeRect(x - 6, 40, 12, 46); flame(c, x, 34); c.beginPath(); c.moveTo(x, 34); c.lineTo(x, 40); c.stroke(); }
     c.beginPath(); c.moveTo(18, 88); c.lineTo(82, 88); c.stroke();
   },
+  // Original pixel mascot of the dev team: drawn pixel-perfect, not scaled smoothly
+  bitbot: { sprite: [
+    "..................RRRR..................",
+    ".................R..RRR.................",
+    ".................RRRRRR.................",
+    "..................RRRR..................",
+    "...................BB...................",
+    "...................BB...................",
+    "...................BB...................",
+    "...................BB...................",
+    ".........BBBBBBBBBBBBBBBBBBBBBB.........",
+    "........BB....................BB........",
+    "........B......................B........",
+    "........B...BBBBBBBBBBBBBBBB...B........",
+    ".....RRRB..BBBBB.BBBB...BBBBB..BRRR.....",
+    ".....RRRB..BBB..BBBB..BB..BBB..BRRR.....",
+    ".....RRRB..BB.BBBBBB..BBBB.BB..BRRR.....",
+    ".....RRRB..BB.BBBBB..BBBBB.BB..BRRR.....",
+    ".....RRRB..BBB..BBB..BBB..BBB..BRRR.....",
+    ".....RRRB..BBBBB.B..BBB.BBBBB..BRRR.....",
+    ".....RRRB...BBBBBBBBBBBBBBBB...BRRR.....",
+    "........B......................B........",
+    "........B......R........R......B.BBBB...",
+    "........B.......RRRRRRRR.......B.B..B...",
+    "........B......................B.B..B...",
+    "........BB....................BB.BBBB...",
+    ".........BBBBBBBBBBBBBBBBBBBBBB..BB.....",
+    ".................BBBBBB.........BB......",
+    "............BBBBBBBBBBBBBBBB...BB.......",
+    "...........BB..............BB.BB........",
+    "..........BB...RR......RR...BBB.........",
+    ".........BBB...R........R...BB..........",
+    ".......BBB.B..RR........RR..B...........",
+    "...BBBBBB..B...RR..BB..RR...B...........",
+    "...B..B....BB..............BB...........",
+    "...B..B.....BBBBBBBBBBBBBBBB............",
+    "...BBBB.......BBB......BBB..............",
+    "..............BBB......BBB..............",
+    "............BBBBB......BBBBB............"
+  ] },
   heart(c, col) {
     c.fillStyle = col; c.beginPath(); c.moveTo(50, 88);
     c.bezierCurveTo(10, 60, 5, 35, 25, 20); c.bezierCurveTo(38, 10, 50, 20, 50, 32);
@@ -387,7 +442,15 @@ function draw() {
         tBox = heb ? [40, 40, 308, 400] : [300, 40, 308, 400];
       } else { dBox = [40, 34, 568, 250]; tBox = [40, 296, 568, 150]; }
     }
-    if (d) {
+    if (d && DESIGNS[val.design].sprite) {
+      const sp = DESIGNS[val.design].sprite, [x, y, w, h] = dBox;
+      const cell = Math.max(1, Math.floor(Math.min(w / sp[0].length, h / sp.length)));
+      const ox = Math.round(x + (w - cell * sp[0].length) / 2), oy = Math.round(y + (h - cell * sp.length) / 2);
+      sp.forEach((row, r) => [...row].forEach((ch, c) => {
+        if (ch === ".") return;
+        ctx.fillStyle = ch === "R" ? RED : "#000"; ctx.fillRect(ox + c * cell, oy + r * cell, cell, cell);
+      }));
+    } else if (d) {
       const [x, y, w, h] = dBox, s = Math.min(w, h);
       ctx.save(); ctx.translate(x + (w - s) / 2, y + (h - s) / 2); ctx.scale(s / 100, s / 100);
       DESIGNS[val.design](ctx, val.dcolor); ctx.restore();
@@ -400,12 +463,13 @@ function draw() {
       lines.forEach((l, i) => { ctx.direction = hasHeb(l) ? "rtl" : "ltr"; ctx.fillText(l, cx, cy + (i - (lines.length - 1) / 2) * s * 1.2); });
     }
   }
-  if ($("border").checked) {
+  $("pichint").hidden = !pictureImg;
+  if ($("border").checked && !pictureImg) {
     ctx.strokeStyle = val.dcolor; ctx.lineWidth = 8; ctx.strokeRect(10, 10, W - 20, H - 20);
     ctx.lineWidth = 2; ctx.strokeRect(24, 24, W - 48, H - 48);
   }
   const img = ctx.getImageData(0, 0, W, H);
-  codes = quantize(img.data, W, H, !!pictureImg);
+  codes = quantize(img.data, W, H, false);
   codes.forEach((c, i) => img.data.set([...PALETTE[c], 255], i * 4));
   ctx.putImageData(img, 0, 0);
 }
@@ -568,7 +632,7 @@ $("send").onclick = async () => {
 };
 
 // ---------- picture editor ----------
-const E = { texts: [], sel: -1, blank: false, pendingUndo: false, src: null, plain: null, data: null, w: 0, h: 0, corners: null, roles: 0, drag: -1, moved: false,
+const E = { imgs: [], isel: -1, texts: [], sel: -1, blank: false, pendingUndo: false, src: null, plain: null, data: null, w: 0, h: 0, corners: null, roles: 0, drag: -1, moved: false,
   warp: null, base: null, layer: new Uint8Array(W * H).fill(255), undo: [] };
 const ecv = $("edSrc"), ectx = ecv.getContext("2d");
 const ocv = $("edOut"), octx = ocv.getContext("2d");
@@ -617,10 +681,11 @@ $("file").onchange = e => pick(e, "picture");
 $("photo").onchange = e => pick(e, "label");
 
 function startEditor(canvas, mode, blank = false) {
-  E.src = canvas; E.roles = 0; E.moved = false; E.layer.fill(255); E.undo = []; E.texts = []; E.sel = -1; E.blank = blank;
+  E.src = canvas; E.roles = 0; E.moved = false; E.layer.fill(255); E.undo = []; E.texts = []; E.sel = -1; E.imgs = []; E.isel = -1; E.blank = blank;
   for (const t of ["shape", "adjust"]) document.querySelector(`.chips[data-name="edtab"] button[data-v="${t}"]`).hidden = blank;
   $("edTitle").textContent = blank ? "Draw" : "Edit picture";
-  setVal("edmode", mode); setVal("edfit", "fill"); setVal("edpen", "0"); setVal("edtcol", "0");
+  $("edKeep").checked = mode === "picture";
+  setVal("edmode", mode); setVal("edfit", mode === "picture" ? "fit" : "fill"); setVal("edpen", "0"); setVal("edtcol", "0");
   setVal("edtool", "pen"); setVal("edshape", "round"); setVal("edrect", "ink");
   resetKeystone(); $("edZoom").value = 1; setZoom();
   buildSource(); resetCorners();
@@ -674,7 +739,7 @@ function resetCorners() {
 
 function showTab(t) {
   edTab = t; setVal("edtab", t);
-  for (const n of ["shape", "adjust", "draw", "text"]) $("tab-" + n).hidden = n !== t;
+  for (const n of ["shape", "adjust", "draw", "text", "image"]) $("tab-" + n).hidden = n !== t;
   $("adj-label").hidden = val.edmode !== "label"; $("adj-picture").hidden = val.edmode !== "picture";
   updateTool();
   if (t === "shape") paintSrc();
@@ -694,6 +759,7 @@ $("edRot").onclick = () => { E.roles = (E.roles + 1) % 4; if (!E.moved) { buildS
 $("edReset").onclick = () => { buildSource(); resetCorners(); resetKeystone(); E.moved = false; paintSrc(); refresh(true); };
 const laterWarp = () => { paintSrc(); clearTimeout(edTimer); edTimer = setTimeout(() => refresh(true), 150); };
 ["edAng", "edVk", "edHk"].forEach(id => $(id).addEventListener("input", laterWarp));
+$("edKeep").addEventListener("change", () => refresh(true));
 $("edCancel").onclick = () => $("ed").close();
 
 // ---- shape: corner handles with a magnifier ----
@@ -760,13 +826,22 @@ function homography(from, to) {
 }
 // Samples the photo through the corners into a W x H image, averaging 3x3 sub-samples per pixel (no jagged edges)
 function warp() {
-  const h = homography([[0, 0], [W, 0], [W, H], [0, H]], effQuad());
+  const q = effQuad();
+  // with Keep proportions, the picture goes into the largest centered box with its own shape
+  let dx0 = 0, dy0 = 0, dx1 = W, dy1 = H;
+  if ($("edKeep").checked) {
+    const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const a = ((d(q[0], q[1]) + d(q[3], q[2])) / 2) / Math.max(1, (d(q[0], q[3]) + d(q[1], q[2])) / 2);
+    if (a > W / H) { const hh = W / a; dy0 = (H - hh) / 2; dy1 = dy0 + hh; } else { const ww = H * a; dx0 = (W - ww) / 2; dx1 = dx0 + ww; }
+  }
+  const h = homography([[dx0, dy0], [dx1, dy0], [dx1, dy1], [dx0, dy1]], q);
   const src = E.data.data, sw = E.w, sh = E.h, N = W * H, SS = 3, n = SS * SS;
   const R = new Float32Array(N), G = new Float32Array(N), B = new Float32Array(N);
   for (let v = 0; v < H; v++) for (let u = 0; u < W; u++) {
     let r = 0, g = 0, b = 0;
     for (let sy = 0; sy < SS; sy++) for (let sx = 0; sx < SS; sx++) {
       const uu = u + (sx + 0.5) / SS, vv = v + (sy + 0.5) / SS, d = h[6] * uu + h[7] * vv + 1;
+      if (uu < dx0 || uu > dx1 || vv < dy0 || vv > dy1) { r += 255; g += 255; b += 255; continue; }
       const rx = (h[0] * uu + h[1] * vv + h[2]) / d - 0.5, ry = (h[3] * uu + h[4] * vv + h[5]) / d - 0.5;
       if (rx < -1.5 || ry < -1.5 || rx > sw + 0.5 || ry > sh + 0.5) { r += 255; g += 255; b += 255; continue; }
       const x = rx < 0 ? 0 : rx > sw - 1.001 ? sw - 1.001 : rx, y = ry < 0 ? 0 : ry > sh - 1.001 ? sh - 1.001 : ry;
@@ -947,13 +1022,39 @@ function rasterText(t, out) {
     if (d[k] > 128) out[y * W + x] = t.c; else if (d[k + 2] > 128) out[y * W + x] = boxc;
   }
 }
+// Inserted images: kept as their own pixels, scaled with nearest-neighbor so pixel art stays crisp
+function rasterImg(o, out) {
+  const sw = o.w * o.sc, sh = o.h * o.sc, x0 = o.x - sw / 2, y0 = o.y - sh / 2;
+  o.bb = [x0, y0, x0 + sw, y0 + sh];
+  for (let y = Math.max(0, Math.floor(y0)); y < Math.min(H, Math.ceil(y0 + sh)); y++) {
+    const syy = Math.floor((y + 0.5 - y0) / o.sc); if (syy < 0 || syy >= o.h) continue;
+    for (let x = Math.max(0, Math.floor(x0)); x < Math.min(W, Math.ceil(x0 + sw)); x++) {
+      const sxx = Math.floor((x + 0.5 - x0) / o.sc); if (sxx < 0 || sxx >= o.w) continue;
+      const c = o.cls[syy * o.w + sxx];
+      if (o.trans && c === 1) continue;
+      out[y * W + x] = c;
+    }
+  }
+}
 function render(showSel = true) {
   const cls = new Uint8Array(W * H);
   for (let i = 0; i < W * H; i++) cls[i] = E.layer[i] !== 255 ? E.layer[i] : E.base[i];
+  for (const o of E.imgs || []) rasterImg(o, cls);
   for (const t of E.texts || []) rasterText(t, cls);
   const img = octx.createImageData(W, H);
   for (let i = 0; i < W * H; i++) { const p = PALETTE[cls[i]]; img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255; }
   octx.putImageData(img, 0, 0);
+  if (showSel && edTab === "draw" && (val.edtool === "pixel" || val.edtool === "line") && cellSize() >= 3) {
+    const c = cellSize(); octx.save(); octx.strokeStyle = "rgba(37,99,235,0.18)"; octx.lineWidth = 1; octx.beginPath();
+    for (let x = c; x < W; x += c) { octx.moveTo(x + 0.5, 0); octx.lineTo(x + 0.5, H); }
+    for (let y = c; y < H; y += c) { octx.moveTo(0, y + 0.5); octx.lineTo(W, y + 0.5); }
+    octx.stroke(); octx.restore();
+  }
+  const io = E.imgs && E.imgs[E.isel];
+  if (showSel && edTab === "image" && io && io.bb) {
+    octx.save(); octx.setLineDash([8, 5]); octx.lineWidth = 2; octx.strokeStyle = "#2563eb";
+    octx.strokeRect(io.bb[0] - 2, io.bb[1] - 2, io.bb[2] - io.bb[0] + 4, io.bb[3] - io.bb[1] + 4); octx.restore();
+  }
   const t = E.texts && E.texts[E.sel];
   if (showSel && edTab === "text" && t && t.bb) {
     octx.save(); octx.setLineDash([8, 5]); octx.lineWidth = 2; octx.strokeStyle = "#2563eb";
@@ -964,7 +1065,7 @@ function refresh(rewarp) { if (!E.data) return; if (rewarp || !E.warp) warp(); c
 
 // ---- draw and text ----
 const opos = e => { const b = ocv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width, (e.clientY - b.top) * H / b.height]; };
-function saveUndo() { E.undo.push({ layer: E.layer.slice(), texts: JSON.stringify(E.texts) }); if (E.undo.length > 25) E.undo.shift(); E.pendingUndo = false; }
+function saveUndo() { E.undo.push({ layer: E.layer.slice(), texts: JSON.stringify(E.texts), imgs: E.imgs.map(o => ({ ...o })) }); if (E.undo.length > 25) E.undo.shift(); E.pendingUndo = false; }
 const comp = i => E.layer[i] !== 255 ? E.layer[i] : E.base[i];
 function dab(x, y) {
   const size = +$("edBrush").value, v = +val.edpen;
@@ -1011,13 +1112,41 @@ function setZoom() {
   ocv.style.width = z * 100 + "%"; ocv.style.imageRendering = z > 1 ? "pixelated" : "auto";
 }
 function updateTool() {
-  for (const t of ["pen", "fill", "rect", "move"]) $("opt-" + t).hidden = val.edtool !== t;
-  const drawing = (edTab === "draw" && val.edtool !== "move") || edTab === "text";
+  for (const t of ["pen", "pixel", "line", "fill", "rect", "move"]) $("opt-" + t).hidden = val.edtool !== t;
+  $("opt-pen").hidden = !(val.edtool === "pen" || val.edtool === "line");
+  if (val.edtool === "line") $("opt-pixel").hidden = false;
+  if (E.base) render();
+  const drawing = (edTab === "draw" && val.edtool !== "move") || edTab === "text" || edTab === "image";
   ocv.style.touchAction = drawing ? "none" : "auto";
 }
 edOn("edtool", updateTool);
 $("edZoom").addEventListener("input", setZoom);
 $("edBrush").addEventListener("input", () => $("edBrushV").textContent = $("edBrush").value);
+$("edCell").addEventListener("input", () => { $("edCellV").textContent = $("edCell").value; render(); });
+const cellSize = () => +$("edCell").value;
+function pixelDab(x, y) {
+  const c = cellSize(), v = +val.edpen, cx = Math.floor(x / c) * c, cy = Math.floor(y / c) * c;
+  for (let yy = Math.max(0, cy); yy < Math.min(H, cy + c); yy++) for (let xx = Math.max(0, cx); xx < Math.min(W, cx + c); xx++) E.layer[yy * W + xx] = v;
+}
+// Bresenham on the pixel grid, so pixel lines have no gaps or doubled corners
+function pixelLine(a, b) {
+  const c = cellSize();
+  let x0 = Math.floor(a[0] / c), y0 = Math.floor(a[1] / c);
+  const x1 = Math.floor(b[0] / c), y1 = Math.floor(b[1] / c), dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+  let e = dx + dy;
+  for (;;) {
+    pixelDab(x0 * c, y0 * c);
+    if (x0 === x1 && y0 === y1) break;
+    const e2 = 2 * e;
+    if (e2 >= dy) { e += dy; x0 += sx; }
+    if (e2 <= dx) { e += dx; y0 += sy; }
+  }
+}
+function smoothLine(a, b) {
+  const step = Math.max(0.5, $("edBrush").value / 4), n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
+  for (let k = 0; k <= n; k++) dab(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n);
+}
+let lineStart = null, lineEnd = null;
 let rectStart = null, rectEnd = null;
 function selText(i) {
   E.sel = i; E.pendingUndo = true;
@@ -1043,7 +1172,7 @@ $("edBox").addEventListener("change", editSel);
 edOn("edtcol", editSel);
 $("edAddText").onclick = () => addText(W / 2, H / 2);
 $("edDelText").onclick = () => { if (E.sel < 0) return; saveUndo(); E.texts.splice(E.sel, 1); selText(-1); };
-let dragText = null;
+let dragText = null, dragImg = null;
 ocv.onpointerdown = e => {
   const p = opos(e);
   if (edTab === "text") {
@@ -1053,13 +1182,35 @@ ocv.onpointerdown = e => {
     else addText(...p);
     return;
   }
+  if (edTab === "image") {
+    const hit = hitImg(p);
+    if (hit >= 0) { selImg(hit); const o = E.imgs[hit]; dragImg = { dx: p[0] - o.x, dy: p[1] - o.y }; ocv.setPointerCapture(e.pointerId); }
+    else selImg(-1);
+    return;
+  }
   if (edTab !== "draw" || val.edtool === "move") return;
   if (val.edtool === "fill") return flood(...p);
   ocv.setPointerCapture(e.pointerId);
   if (val.edtool === "rect") { rectStart = p; rectEnd = null; return; }
-  saveUndo(); penLast = p; dab(...p); render();
+  if (val.edtool === "line") { lineStart = p; lineEnd = p; return; }
+  saveUndo(); penLast = p;
+  if (val.edtool === "pixel") pixelDab(...p); else dab(...p);
+  render();
 };
 ocv.onpointermove = e => {
+  if (dragImg) {
+    const p = opos(e), o = E.imgs[E.isel]; if (!o) return;
+    if (E.pendingUndo) saveUndo();
+    o.x = p[0] - dragImg.dx; o.y = p[1] - dragImg.dy; render(); return;
+  }
+  if (lineStart) {
+    lineEnd = opos(e); render();
+    octx.save(); const col = PALETTE[+val.edpen === 255 ? 1 : +val.edpen];
+    octx.strokeStyle = `rgb(${col})`; octx.globalAlpha = 0.7; octx.lineCap = val.edshape === "square" ? "square" : "round";
+    octx.lineWidth = cellSize() > 1 ? cellSize() : +$("edBrush").value;
+    octx.beginPath(); octx.moveTo(...lineStart); octx.lineTo(...lineEnd); octx.stroke(); octx.restore();
+    return;
+  }
   if (dragText) {
     const p = opos(e), t = E.texts[E.sel]; if (!t) return;
     if (E.pendingUndo) saveUndo();
@@ -1072,16 +1223,51 @@ ocv.onpointermove = e => {
     return;
   }
   if (!penLast) return;
-  const p = opos(e), step = Math.max(0.5, $("edBrush").value / 4), n = Math.ceil(Math.hypot(p[0] - penLast[0], p[1] - penLast[1]) / step);
-  for (let k = 1; k <= n; k++) dab(penLast[0] + (p[0] - penLast[0]) * k / n, penLast[1] + (p[1] - penLast[1]) * k / n);
+  const p = opos(e);
+  if (val.edtool === "pixel") pixelLine(penLast, p); else smoothLine(penLast, p);
   penLast = p; render();
 };
 ocv.onpointerup = ocv.onpointercancel = () => {
   if (rectStart) { if (rectEnd) applyRect(rectStart, rectEnd); else render(); rectStart = rectEnd = null; }
-  penLast = null; dragText = null;
+  if (lineStart) {
+    saveUndo();
+    if (cellSize() > 1) pixelLine(lineStart, lineEnd || lineStart); else smoothLine(lineStart, lineEnd || lineStart);
+    lineStart = lineEnd = null; render();
+  }
+  penLast = null; dragText = null; dragImg = null;
 };
-$("edUndo").onclick = () => { const prev = E.undo.pop(); if (prev) { E.layer.set(prev.layer); E.texts = JSON.parse(prev.texts); selText(-1); } };
-$("edClear").onclick = () => { saveUndo(); E.layer.fill(255); E.texts = []; selText(-1); };
+$("edUndo").onclick = () => { const prev = E.undo.pop(); if (prev) { E.layer.set(prev.layer); E.texts = JSON.parse(prev.texts); E.imgs = prev.imgs.map(o => ({ ...o })); E.isel = -1; selText(-1); } };
+$("edClear").onclick = () => { saveUndo(); E.layer.fill(255); E.texts = []; E.imgs = []; E.isel = -1; selText(-1); };
+function selImg(i) {
+  E.isel = i; E.pendingUndo = true;
+  const o = E.imgs[i];
+  if (o) { $("edImgSize").value = Math.round(o.sc * 100); $("edImgSizeV").textContent = Math.round(o.sc * 100); $("edImgTrans").checked = o.trans; $("edImgDither").checked = o.dither; }
+  render();
+}
+function convertImg(o) {
+  o.cls = quantize(o.rgba, o.w, o.h, o.dither, 3);
+}
+$("edImgFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  try {
+    const c = await openImage(f), k = Math.min(1, 640 / c.width, 470 / c.height);
+    const w = Math.max(1, Math.round(c.width * k)), h = Math.max(1, Math.round(c.height * k));
+    const t = document.createElement("canvas"); t.width = w; t.height = h;
+    const g = t.getContext("2d", { willReadFrequently: true }); g.fillStyle = "#fff"; g.fillRect(0, 0, w, h); g.drawImage(c, 0, 0, w, h);
+    const o = { rgba: g.getImageData(0, 0, w, h).data, w, h, x: W / 2, y: H / 2, sc: 1, trans: $("edImgTrans").checked, dither: $("edImgDither").checked };
+    convertImg(o);
+    o.sc = Math.min(1, (W * 0.6) / w, (H * 0.6) / h);
+    saveUndo(); E.imgs.push(o); selImg(E.imgs.length - 1);
+  } catch (err) { alert("Couldn't insert the image: " + err.message); }
+};
+function editImg(fn) { const o = E.imgs[E.isel]; if (!o) return; if (E.pendingUndo) saveUndo(); fn(o); render(); }
+$("edImgSize").addEventListener("input", () => { $("edImgSizeV").textContent = $("edImgSize").value; editImg(o => o.sc = $("edImgSize").value / 100); });
+$("edImgTrans").addEventListener("change", () => editImg(o => o.trans = $("edImgTrans").checked));
+$("edImgDither").addEventListener("change", () => editImg(o => { o.dither = $("edImgDither").checked; convertImg(o); }));
+$("edImgFit").onclick = () => editImg(o => { o.sc = Math.min(W / o.w, H / o.h); o.x = W / 2; o.y = H / 2; $("edImgSize").value = Math.round(o.sc * 100); $("edImgSizeV").textContent = Math.round(o.sc * 100); });
+$("edImgActual").onclick = () => editImg(o => { o.sc = 1; $("edImgSize").value = 100; $("edImgSizeV").textContent = 100; });
+$("edImgDel").onclick = () => { if (E.isel < 0) return; saveUndo(); E.imgs.splice(E.isel, 1); selImg(-1); };
+const hitImg = p => { for (let i = E.imgs.length - 1; i >= 0; i--) { const b = E.imgs[i].bb; if (b && p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3]) return i; } return -1; };
 
 $("edUse").onclick = async () => {
   render(false); picture = ocv.toDataURL("image/png"); pictureImg = await loadImg(picture);
