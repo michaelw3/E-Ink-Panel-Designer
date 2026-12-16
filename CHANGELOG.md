@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.8.1 (tweak): 2026-12-16
+- Edge smoothness slider (default 1.2) for label photos: rounds bumpy letter outlines before converting, so text looks less pixelated
+
 ## 0.8.0 (feature): 2026-12-16
 - Cleaner label-photo conversion by default: even out lighting so the background comes out clean white, 3x3 sub-sampling for smooth (not jagged) edges, double edge smoothing, dark fringes along red lines join the red, outer edge cleared
 - Remove specks slider (default 40 px) replaces the speckle checkbox
