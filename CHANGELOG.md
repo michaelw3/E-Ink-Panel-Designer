@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.2 (tweak): 2026-12-17
+- New app icon: blue background with wireless waves, an "LS" label with a red underline and a pen
+
 ## 0.14.1 (fix): 2026-12-17
 - Presets: no more small share and delete icons on each preset. Tap a preset to load it; ☑ Select… lets you pick one or more, then ⤴ Share or 🗑 Delete (with a confirmation), plus Select all
 - Sharing now opens Android's share sheet: presets are shared as a .txt file (Android doesn't accept .json there); Import reads .txt and .json
