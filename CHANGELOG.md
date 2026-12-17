@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 (new feature) – 2026-12-18
+- 📡 Find labels and 🏢 Projects now open as drawers from the bottom of the screen. Swipe down or tap outside to close; they close by themselves after you pick a label.
+- Live scan picks up labels that send their name in only some signals, so the list now sorts closest first and shows signal strength reliably.
+- When Chrome's live-scan setting is off, the scan drawer says so and walks you through turning it on (with a copy button).
+- QR codes have their own ▦ QR tab in the editor, with size, color and delete there.
+
 ## 0.16.0 (new feature) – 2026-12-17
 - QR code builder (Shapes → ▦ QR code): website, contact card (can include a website), Wi-Fi, phone call, email and plain text.
 - Optional caption under the QR (name, address or network name).

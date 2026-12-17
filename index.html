@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.16.0</title>
+<title>Label Studio v0.17.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -87,6 +87,12 @@ dialog.full[open]{display:flex;flex-direction:column}
 .tabs button.on{color:var(--acc);background:var(--soft)}
 .seg{display:flex;gap:4px;padding:6px 10px}.seg button{flex:1}
 .big{width:100%;padding:10px;border-radius:12px;background:var(--soft);color:var(--acc);font-weight:700;font-size:15px;margin:4px 0 6px}
+dialog.drawer{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(620px,100vw);max-width:100vw;max-height:86dvh;height:86dvh;border-radius:20px 20px 0 0;padding:0;display:none;flex-direction:column;overflow:hidden}
+dialog.drawer[open]{display:flex;animation:dup .22s ease-out}
+@keyframes dup{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
+.dhead{padding:6px 16px 4px;border-bottom:1px solid var(--line);touch-action:none}
+.dhead h2{margin:0;font-size:18px}.grab{display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 8px}
+.dbody{padding:10px 16px 18px;overflow:auto;flex:1}
 dialog.sheet{width:min(560px,96vw);max-height:88dvh;border-radius:18px;padding:14px 16px;overflow:auto}
 dialog.sheet h2{margin:0 0 6px;font-size:18px}dialog.sheet h3{font-size:14px;margin:14px 0 4px}
 dialog.sheet li{margin:3px 0;font-size:14px}dialog.sheet ul{padding-left:20px;margin:4px 0}
@@ -129,38 +135,20 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.16.0</span></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.17.0</span></div>
   <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
 
-<details class="card" id="secLabel">
-  <summary>📡 Label <span class="sum-val" id="labelSum">None selected</span></summary>
-  <div class="body">
-    <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn">Scan</button></div>
-    <ul id="devices"></ul>
-    <details class="sub" id="btCheck"><summary>🔧 Bluetooth check <span id="btSum"></span></summary>
-      <ul id="btList"></ul>
-      <div class="btnrow"><button id="btRun" class="btn">↻ Check again</button><button id="btLoc" class="btn">Test location</button><button id="btFlag" class="btn">📋 Copy flag address</button></div>
-      <p class="hint">Web pages can't open phone or Chrome settings, so follow the steps shown. "Test location" asks for location once, only to check; it isn't used or saved.</p>
-    </details>
+<section class="card" id="secLabel">
+  <div class="row"><b>📡 Label</b><span class="sum-val" id="labelSum">None selected</span></div>
+  <div class="btnrow"><button id="openScan" class="btn on">📡 Find labels</button><button id="openProj" class="btn">🏢 Projects <span id="projSum" class="hint" style="margin:0"></span></button></div>
+  <details class="sub" id="labelMore"><summary>Screen size and address</summary>
     <label class="field"><span>Screen size</span><select id="modelSel"></select></label>
     <p class="hint">Set automatically when you pick a label. Change it to design for another label size.</p>
     <details class="sub"><summary>Enter address manually</summary><input id="addr" type="text" placeholder="4F:00:00:12:41:FE" autocomplete="off"><p class="hint">Only needed when the label's name doesn't contain its full address (copy it from nRF Connect).</p></details>
-
-  </div>
-</details>
-
-<details class="card" id="secProj">
-  <summary>🏢 Projects <span class="sum-val" id="projSum"></span></summary>
-  <div class="body">
-    <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn">＋ New</button></div>
-    <div id="projTree"></div>
-    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn">＋ Floor</button><button id="projEdit" class="btn">✎ Edit</button><button id="projShare" class="btn">⤴ Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
-    <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn">⤴ Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger">🗑 Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
-    <p class="hint">Tap a label to select it for sending. ✎ Edit shows rename (✎), move (⇄) and delete (🗑). Deleting only removes it from the project; the label isn't changed.</p>
-  </div>
-</details>
+  </details>
+</section>
 
 <section class="card">
   <div class="row"><b>Design</b><span class="hint" id="canvasInfo" style="margin:0"></span></div>
@@ -186,6 +174,31 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div><small>Label</small><b id="target">None selected</b></div>
   <button id="send" class="primary">Send</button>
 </div></div>
+
+<!-- ================= drawers ================= -->
+<dialog id="scanDrawer" class="drawer">
+  <div class="dhead"><span class="grab"></span><div class="row"><h2>📡 Find labels</h2><button class="icon" data-close aria-label="Close">✕</button></div></div>
+  <div class="dbody">
+    <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn on">📡 Scan</button></div>
+    <div id="liveOff" class="warn" hidden></div>
+    <ul id="devices"></ul>
+    <details class="sub" id="btCheck"><summary>🔧 Bluetooth check <span id="btSum"></span></summary>
+      <ul id="btList"></ul>
+      <div class="btnrow"><button id="btRun" class="btn">↻ Check again</button><button id="btLoc" class="btn">Test location</button><button id="btFlag" class="btn">📋 Copy flag address</button></div>
+      <p class="hint">Web pages can't open phone or Chrome settings, so follow the steps shown. "Test location" asks for location once, only to check; it isn't used or saved.</p>
+    </details>
+  </div>
+</dialog>
+<dialog id="projDrawer" class="drawer">
+  <div class="dhead"><span class="grab"></span><div class="row"><h2>🏢 Projects</h2><button class="icon" data-close aria-label="Close">✕</button></div></div>
+  <div class="dbody">
+    <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn">＋ New</button></div>
+    <div id="projTree"></div>
+    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn">＋ Floor</button><button id="projEdit" class="btn">✎ Edit</button><button id="projShare" class="btn">⤴ Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
+    <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn">⤴ Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger">🗑 Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
+    <p class="hint">Tap a label to select it for sending. ✎ Edit shows rename (✎), move (⇄) and delete (🗑). Deleting only removes it from the project; the label isn't changed.</p>
+  </div>
+</dialog>
 
 <!-- ================= canvas editor ================= -->
 <dialog id="ed" class="full">
@@ -229,17 +242,24 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </div>
   <div class="panel" id="p-shapes" hidden>
     <div class="chips" id="sList"></div>
-    <div class="btnrow" style="margin-top:0"><button id="sQr" class="btn">▦ QR code</button></div>
     <h4>Emoji → shape</h4>
     <div class="chips" id="eList"></div>
     <div class="row" style="margin-top:6px"><input id="eText" type="text" placeholder="Or type / paste any emoji" style="flex:1"><button id="eAdd" class="btn">＋ Add</button></div>
     <h4>Shapes</h4>
     <div id="sSel" hidden>
-      <div id="qRow" class="row" style="margin-top:4px"><span class="hint" id="qInfo" style="margin:0"></span><button id="qEdit" class="btn on">✎ Edit QR</button></div>
       <label class="field"><span>Size</span><input id="sSize" type="range" min="16" max="1000" value="200"></label>
       <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="scol"></div><button id="sDel" class="btn">🗑 Delete</button></div>
     </div>
     <p class="hint">Tap a shape or emoji to add it. Tap it on the canvas to move, resize or recolor it. Emoji keep their red parts; light parts become white with a black outline.</p>
+  </div>
+  <div class="panel" id="p-qr" hidden>
+    <div class="chips" id="qrNew"><button class="chip" data-v="url">🌐 Website</button><button class="chip" data-v="vcard">👤 Contact card</button><button class="chip" data-v="wifi">📶 Wi-Fi</button><button class="chip" data-v="tel">📞 Phone call</button><button class="chip" data-v="email">✉️ Email</button><button class="chip" data-v="text">📝 Text</button></div>
+    <div id="qSel" hidden>
+      <div id="qRow" class="row" style="margin-top:8px"><span class="hint" id="qInfo" style="margin:0"></span><button id="qEdit" class="btn on">✎ Edit QR</button></div>
+      <label class="field"><span>Size</span><input id="qSize" type="range" min="40" max="1000" value="300"></label>
+      <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="qcol"></div><button id="qDel" class="btn">🗑 Delete</button></div>
+    </div>
+    <p class="hint">Tap a type to make a new QR code. A contact card can include a website. Tap a QR on the canvas to move, resize or edit it. Black on white scans best.</p>
   </div>
   <div class="panel" id="p-clean" hidden>
     <button id="cClean" class="big">✨ Clean background</button>
@@ -249,7 +269,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </div>
   <nav class="tabs" id="edTabs">
     <button data-t="move">✋<span>Move</span></button><button data-t="draw">✏️<span>Draw</span></button><button data-t="text">🔤<span>Text</span></button>
-    <button data-t="image">🖼️<span>Image</span></button><button data-t="shapes">⭐<span>Shapes</span></button><button data-t="clean">✨<span>Clean</span></button>
+    <button data-t="image">🖼️<span>Image</span></button><button data-t="shapes">⭐<span>Shapes</span></button><button data-t="qr">▦<span>QR</span></button><button data-t="clean">✨<span>Clean</span></button>
   </nav>
 </dialog>
 
@@ -323,7 +343,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <li><b>🔤 Text</b>: type, tap the canvas to place. Tap a text to edit it. Fonts, bold, italic, size, alignment, color, box.</li>
     <li><b>🖼️ Image</b>: camera or gallery. Crop and straighten, pick colors, then Import. Tap an image to resize, clean or edit it again.</li>
     <li><b>⭐ Shapes</b>: symbols, arrows, icons, Jewish holiday shapes, Bitbot, border and any emoji.</li>
-    <li><b>▦ QR code</b> (in Shapes): website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption. Tap a QR and <b>✎ Edit QR</b> to change it. The size note tells you if it's big enough to scan.</li>
+    <li><b>▦ QR</b> tab: website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption. Tap a QR and <b>✎ Edit QR</b> to change it. The size note tells you if it's big enough to scan.</li>
     <li><b>✨ Clean</b>: one tap turns grainy grey and stray dots into clean white.</li>
   </ul>
   <h3>Photos of a label</h3>
@@ -488,7 +508,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.16.0";
+const VERSION = "0.17.0";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -1231,6 +1251,18 @@ function buildColorChips() {
 }
 function status(m) { const l = $("log"); if (l) l.textContent = m; }
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+// ---------- bottom drawers (scan, projects): swipe the top bar down or tap outside to close ----------
+function openDrawer(id) { const d = $(id); if (!d.open) d.showModal(); if (id === "scanDrawer") { renderDevices(); liveBanner(); } if (id === "projDrawer") renderProjects(); }
+document.querySelectorAll("dialog.drawer").forEach(d => {
+  d.addEventListener("click", e => { if (e.target === d) d.close(); });
+  const h = d.querySelector(".dhead"); let y0 = null;
+  h.addEventListener("pointerdown", e => { y0 = e.clientY; d.style.transition = "none"; });
+  h.addEventListener("pointermove", e => { if (y0 != null) d.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
+  const end = e => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; d.style.transform = ""; if (dy > 90) d.close(); };
+  h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+});
+$("openScan").onclick = () => openDrawer("scanDrawer");
+$("openProj").onclick = () => openDrawer("projDrawer");
 
 // ================= main screen =================
 let doc = null, target = null, busy = false;
@@ -1288,7 +1320,7 @@ function renderDevices() {
       x.onclick = ev => { ev.stopPropagation(); store.set("labels", saved().filter(n => n !== d.name)); if (d.rssi == null) seen.delete(d.name); if (target && target.name === d.name) target = null; renderDevices(); updateSummary(); };
       li.append(x);
     }
-    li.onclick = () => selectLabel(d.name);
+    li.onclick = () => { selectLabel(d.name); setTimeout(() => $("scanDrawer").close(), 250); status(`Selected ${place || short(d.name)}. Tap Send to update it.`); };
     ul.append(li);
   });
 }
@@ -1297,7 +1329,7 @@ function selectLabel(name) {
   const d = seen.get(name);
   target = { name, device: d && d.picked ? d.device : null };
   const tail = (name.match(/[0-9A-F]+$/i) || [""])[0].toUpperCase();
-  if (tail.length < 12 && !macFromName(name)) { $("addr").value = fmtMac(("4F" + tail.padStart(10, "0")).slice(-12)); $("addr").closest("details").open = true; }
+  if (tail.length < 12 && !macFromName(name)) { $("addr").value = fmtMac(("4F" + tail.padStart(10, "0")).slice(-12)); $("addr").closest("details").open = true; $("labelMore").open = true; }
   const m = modelOf(name);
   if (m) setModel(m); else status("This label's screen size isn't known. Pick it under Screen size.");
   store.set("target", name);
@@ -1346,7 +1378,7 @@ $("btLoc").onclick = () => {
 $("btFlag").onclick = async () => { try { await navigator.clipboard.writeText(FLAG); $("btFlag").textContent = "✓ Copied"; } catch { prompt("Copy this address:", FLAG); } setTimeout(() => $("btFlag").textContent = "📋 Copy flag address", 2000); };
 $("btCheck").addEventListener("toggle", () => { if ($("btCheck").open) btCheck(); });
 if (navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted") $("btLoc").click(); }).catch(() => {});
-function nothingFound() { $("secLabel").open = true; $("btCheck").open = true; btCheck(); status("No label found. See the Bluetooth check under 📡 Label."); }
+function nothingFound() { openDrawer("scanDrawer"); $("btCheck").open = true; btCheck(); status("No label found. See the Bluetooth check under 📡 Label."); }
 
 // ---------- on this label ----------
 function showLast() {
@@ -1491,9 +1523,9 @@ $("save").onclick = () => {
 // ---------- sending ----------
 $("send").onclick = async () => {
   if (busy) return;
-  if (!target) { status("Pick a label first: open 📡 Label and tap Scan."); $("secLabel").open = true; $("secLabel").scrollIntoView({ behavior: "smooth" }); return; }
+  if (!target) { status("Pick a label first: tap 📡 Find labels, then Scan."); openDrawer("scanDrawer"); return; }
   const mac = macFromName(target.name);
-  if (!mac) { $("secLabel").open = true; $("addr").closest("details").open = true; status("Enter this label's address under Enter address manually (from nRF Connect)."); return; }
+  if (!mac) { $("labelMore").open = true; $("secLabel").scrollIntoView({ behavior: "smooth" }); status("Enter this label's address under Enter address manually (from nRF Connect)."); return; }
   if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser can't use Bluetooth."); return; }
   const m = modelOf(target.name);
   if (m && m !== doc.model) setModel(m);
@@ -1569,11 +1601,11 @@ $("edRedo").onclick = () => { const p = ED.redo.pop(); if (!p) return; ED.undo.p
 $("edDone").onclick = () => { doc = ED.doc; saveDoc(); drawMain(); $("ed").close(); status("Design updated. Tap Send to put it on the label."); };
 $("edCancel").onclick = () => { if (!ED.undo.length || confirm("Discard your changes?")) $("ed").close(); };
 
-const TAB_HINT = { move: "Tap to select · drag to move · corner to resize", draw: "Draws on the background layer", text: "Tap empty space to add text", image: "Add a photo or picture", shapes: "Tap a shape to add it", clean: "Clean up grainy backgrounds" };
+const TAB_HINT = { move: "Tap to select · drag to move · corner to resize", draw: "Draws on the background layer", text: "Tap empty space to add text", image: "Add a photo or picture", shapes: "Tap a shape to add it", qr: "Make a QR code", clean: "Clean up grainy backgrounds" };
 function showTab(t) {
   ED.tab = t;
   document.querySelectorAll("#edTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
-  for (const n of ["move", "draw", "text", "image", "shapes", "clean"]) $("p-" + n).hidden = n !== t;
+  for (const n of ["move", "draw", "text", "image", "shapes", "qr", "clean"]) $("p-" + n).hidden = n !== t;
   $("edHint").textContent = TAB_HINT[t];
   if (t === "shapes") fillEmoji();
   updatePanels(); edRender();
@@ -1618,7 +1650,7 @@ function edRender() {
 function select(i) {
   ED.sel = i; ED.pending = true;
   const o = sel();
-  if (o && ED.tab !== "move" && ED.tab !== "draw") { const t = { text: "text", img: "image", shape: "shapes", qr: "shapes", paint: "move" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
+  if (o && ED.tab !== "move" && ED.tab !== "draw") { const t = { text: "text", img: "image", shape: "shapes", qr: "qr", paint: "move" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
   updatePanels(); edRender();
 }
 const objName = o => o.type === "text" ? "🔤 " + o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "🖼️ Image" : o.type === "qr" ? "▦ QR code" : o.type === "paint" ? "✏️ Drawing layer" : o.kind === "emoji" ? o.ch + " Emoji" : "⭐ " + SHAPES[o.kind];
@@ -1644,10 +1676,10 @@ function updatePanels() {
   }
   $("iSel").hidden = !(o && o.type === "img");
   if (o && o.type === "img") { const pct = Math.round(o.dw / o.bw * 100); $("iSize").value = pct; $("iSizeV").textContent = pct; $("iTrans").checked = !!o.trans; $("iEdit").hidden = !o.prep; }
-  $("sSel").hidden = !(o && (o.type === "shape" || o.type === "qr"));
-  $("qRow").hidden = !(o && o.type === "qr");
-  if (o && o.type === "qr") $("qInfo").textContent = qrSummary(o);
-  if (o && (o.type === "shape" || o.type === "qr")) { $("sSize").max = Math.max(W, H) * 1.5; $("sSize").value = Math.round(o.size); setVal("scol", o.color); $("sSize").disabled = o.kind === "frame"; }
+  $("sSel").hidden = !(o && o.type === "shape");
+  $("qSel").hidden = !(o && o.type === "qr");
+  if (o && o.type === "qr") { $("qInfo").textContent = qrSummary(o); $("qSize").max = Math.min(W, H); $("qSize").value = Math.round(o.size); setVal("qcol", o.color); }
+  if (o && o.type === "shape") { $("sSize").max = Math.max(W, H) * 1.5; $("sSize").value = Math.round(o.size); setVal("scol", o.color); $("sSize").disabled = o.kind === "frame"; }
 
   const t = val.dtool;
   $("f-size").hidden = !(t === "pen" || t === "line"); $("f-tip").hidden = !(t === "pen" || t === "line");
@@ -1968,15 +2000,18 @@ function qrPreview() {
   $("qrInfo").textContent = !s ? "Fill in the fields above." : m ? `${m.n}×${m.n} squares. On this label, at least ${(m.n + 4) * 2} px wide (${(m.n + 4) * 3} px or more scans best).` : "Too much text for one QR code.";
 }
 onChip("qrType", renderQrFields); onChip("qrSec", qrPreview);
-async function openQR(existing) {
+async function openQR(existing, type) {
   try { await loadLib("qrgen"); } catch (e) { alert(e.message); return; }
   qrEditing = existing || null;
-  setVal("qrType", existing ? existing.qtype || "text" : "url");
+  setVal("qrType", existing ? existing.qtype || "text" : type || "url");
   if (existing && !existing.qtype) existing.qf = { text: existing.text };
   $("qrCap").checked = false; $("qrCapRow").hidden = !!existing; $("qrOk").textContent = existing ? "Update QR" : "Add QR";
   renderQrFields(); $("qrDlg").showModal();
 }
-$("sQr").onclick = () => openQR(null);
+$("qrNew").querySelectorAll("[data-v]").forEach(b => b.onclick = () => openQR(null, b.dataset.v));
+$("qSize").addEventListener("input", () => editSel(o => { if (o.type === "qr") o.size = +$("qSize").value; }));
+onChip("qcol", v => editSel(o => { if (o.type === "qr") o.color = +v; }));
+$("qDel").onclick = () => { const o = sel(); if (!o) return; pushUndo(); ED.doc.objects.splice(ED.doc.objects.indexOf(o), 1); select(-1); };
 $("qEdit").onclick = () => { const o = sel(); if (o && o.type === "qr") openQR(o); };
 $("qrOk").onclick = () => {
   const t = val.qrType, f = qrFieldsNow(), s = qrString(t, f);
@@ -2234,21 +2269,37 @@ const rssiOf = d => d && d.hist && d.hist.length ? d.hist.reduce((a, b) => a + b
 const fresh = d => !!(d && d.t && Date.now() - d.t < 8000);
 const sortedSeen = () => [...seen.values()].sort((a, b) => (fresh(b) - fresh(a)) || ((rssiOf(b) ?? -999) - (rssiOf(a) ?? -999)));
 const canLive = () => !!(navigator.bluetooth && navigator.bluetooth.requestLEScan);
+let liveErr = "";
+// explains in the scan drawer why there is no signal strength, and how to turn it on
+function liveBanner() {
+  const b = $("liveOff"); if (!b) return;
+  if (!navigator.bluetooth || (canLive() && !liveErr)) { b.hidden = true; return; }
+  b.hidden = false;
+  b.innerHTML = liveErr
+    ? `<b>Live scan didn't start:</b> ${esc(liveErr)}<br>Scan uses Chrome's own list instead, which this app can't sort or show signal for.`
+    : `<b>Signal strength and closest-first are off.</b> Chrome only gives them to web apps with one setting on:<ol style="margin:6px 0 4px;padding-left:20px"><li>Tap <b>📋 Copy</b>.</li><li>Paste it in Chrome's address bar and open it.</li><li>Set <b>Experimental Web Platform features</b> to <b>Enabled</b>.</li><li>Tap <b>Relaunch</b>, then open this app again.</li></ol><button class="btn" id="liveCopy">📋 Copy</button> <span class="hint">Until then, Scan opens Chrome's own list, which this app can't sort.</span>`;
+  const c = $("liveCopy"); if (c) c.onclick = () => $("btFlag").click();
+}
 // refresh at most 4 times a second (labels advertise constantly, so waiting for a pause would never refresh)
 function liveUI() { if (LIVE.ui) return; LIVE.ui = setTimeout(() => { LIVE.ui = 0; renderDevices(); if (!projEdit) renderProjects(); if ($("devPick").open) renderPick(); }, 250); }
 function scanButtons() {
   for (const id of ["scan", "dpScan"]) { const b = $(id); if (b) b.textContent = LIVE.on ? "■ Stop" : "📡 Scan"; }
-  $("scanhint").textContent = LIVE.on ? "Live scan: closest first, updating…" : canLive() ? "Tap Scan next to the label." : "Tap Scan next to the label. Turn on live scan (🔧 Bluetooth check) to see signal strength.";
+  $("scanhint").textContent = LIVE.on ? "Live scan: closest first, updating…" : canLive() ? "Tap Scan next to the label." : "Tap Scan to open Chrome's list of labels.";
 }
 async function startLive(sec = 30) {
   if (LIVE.on) { stopLive(); return true; }
-  LIVE.scan = await navigator.bluetooth.requestLEScan({ filters: [{ namePrefix: "easyTag" }], keepRepeatedDevices: true });
-  LIVE.on = true;
+  // accept all and filter here: labels often put their name only in some packets, and name filters drop the rest
+  LIVE.scan = await navigator.bluetooth.requestLEScan({ acceptAllAdvertisements: true, keepRepeatedDevices: true });
+  LIVE.on = true; liveErr = ""; liveBanner();
+  const names = LIVE.names = LIVE.names || new Map();
   navigator.bluetooth.onadvertisementreceived = e => {
-    if (!e.name) return;
-    const d = { ...(seen.get(e.name) || {}), name: e.name };
+    const id = e.device && e.device.id, nm = e.name || (e.device && e.device.name) || (id && names.get(id));
+    if (!nm || !/^easyTag/i.test(nm)) return;
+    if (id) names.set(id, nm);
+    const d = { ...(seen.get(nm) || {}), name: nm };
+    if (e.rssi == null) return;
     d.rssi = e.rssi; d.t = Date.now(); d.hist = [...(d.hist || []).slice(-4), e.rssi];
-    seen.set(e.name, d); liveUI();
+    seen.set(nm, d); liveUI();
   };
   LIVE.timer = setTimeout(() => { stopLive(); if (![...seen.values()].some(fresh)) nothingFound(); }, sec * 1000);
   scanButtons(); return true;
@@ -2257,12 +2308,21 @@ function stopLive() { clearTimeout(LIVE.timer); try { LIVE.scan && LIVE.scan.sto
 // Scan: the live list when Chrome allows it, otherwise Chrome's own picker (no signal strength there)
 async function scanAny(onPicked) {
   if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser has no Bluetooth. Use Chrome."); return; }
-  if (canLive()) { try { await startLive(); return; } catch (e) { status("Live scan unavailable (" + e.message + "). Opening Chrome's picker."); } }
+  if (canLive()) { try { await startLive(); return; } catch (e) { if (e.name === "NotAllowedError" && /cancel|denied/i.test(e.message)) { liveErr = "permission was not given. Tap Scan again and allow it."; liveBanner(); return; } liveErr = e.message; liveBanner(); } }
   try {
     const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "easyTag" }], optionalServices: [SERVICE] });
     seen.set(d.name, { ...(seen.get(d.name) || {}), name: d.name, device: d, picked: true });
     onPicked(d.name);
+    watchSignal(d);
   } catch (e) { if (e.name === "NotFoundError") nothingFound(); else status("Error: " + e.message); }
+}
+// after a pick, Chrome may report that label's signal (where supported)
+async function watchSignal(dev) {
+  if (!dev || !dev.watchAdvertisements) return;
+  try {
+    dev.addEventListener("advertisementreceived", e => { const d = seen.get(dev.name); if (!d || e.rssi == null) return; d.rssi = e.rssi; d.t = Date.now(); d.hist = [...(d.hist || []).slice(-4), e.rssi]; liveUI(); });
+    await dev.watchAdvertisements(); setTimeout(() => { try { dev.unwatchAdvertisements && dev.unwatchAdvertisements(); } catch {} }, 20000);
+  } catch {}
 }
 function sigHTML(d) {
   const r = rssiOf(d), live = fresh(d);
@@ -2307,7 +2367,7 @@ $("projSel").onchange = () => { activeProj = $("projSel").value; projEdit = fals
 $("projNew").onclick = () => {
   const name = ask("Project name (for example a building or customer)", "New project"); if (!name) return;
   const p = { id: uid(), name, floors: [{ id: uid(), name: "Ground floor", rooms: [] }] };
-  projects.push(p); activeProj = p.id; saveProjects(); renderProjects(); $("secProj").open = true;
+  projects.push(p); activeProj = p.id; saveProjects(); renderProjects(); openDrawer("projDrawer");
   status(`Project "${name}" created with one floor. Add rooms with ＋ Room.`);
 };
 $("projAddFloor").onclick = () => { const p = curProj(); if (!p) return; const n = ask("Floor or area name", `Floor ${p.floors.length}`); if (!n) return; p.floors.push({ id: uid(), name: n, rooms: [] }); saveProjects(); renderProjects(); };
@@ -2332,7 +2392,7 @@ $("projTree").onclick = e => {
   else if (a === "movD") { openMove(h); return; }
   else if (a === "pick") {
     if (!seen.has(h.d.name)) seen.set(h.d.name, { name: h.d.name, rssi: null });
-    selectLabel(h.d.name); status(`Selected ${h.d.nick || short(h.d.name)} in ${h.r.name}. Tap Send to update it.`); renderProjects(); return;
+    selectLabel(h.d.name); status(`Selected ${h.d.nick || short(h.d.name)} in ${h.r.name}. Tap Send to update it.`); renderProjects(); setTimeout(() => $("projDrawer").close(), 250); return;
   }
   saveProjects(); renderProjects();
 };
@@ -2400,7 +2460,7 @@ $("projImport").onchange = async e => {
       activeProj = p.id;
       for (const f of p.floors) for (const r of f.rooms) for (const d of r.devices) if (!saved().includes(d.name)) store.set("labels", [...saved(), d.name].slice(-50));
     }
-    saveProjects(); renderProjects(); $("secProj").open = true;
+    saveProjects(); renderProjects(); openDrawer("projDrawer");
     status(`Projects: ${added} added${replaced ? `, ${replaced} replaced` : ""}${same ? `, ${same} already up to date` : ""}${bad ? `, ${bad} couldn't be read` : ""}.`);
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
