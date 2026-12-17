@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.15.0 (feature): 2026-12-17
+- 🏢 Projects: organise labels by project → floors → rooms or areas → labels, with names like "Door" or "Reception"; add, rename, move (⇄) and delete in ✎ Edit mode; tap a label in a project to select it for sending, and the bottom bar shows its room and name
+- ＋ Label in a room opens a live list of nearby labels, closest first, showing where each one is already assigned
+- Projects can be shared, exported and imported (one or all); importing the same project again replaces it or keeps both
+- Scan: live list sorted closest first with signal bars, dBm and a "closest" badge, averaged over the last readings; labels no longer in range are dimmed; Scan becomes Stop while scanning
+- Fix: tapping a label in the scan list, or picking one in Chrome's list, didn't select it (since 0.10.0)
+
 ## 0.14.6 (tweak): 2026-12-17
 - App icon on Android home screens (which use the shaped "maskable" icon): artwork fills 88% instead of 80%, so it looks like the regular icon instead of a small label on a lot of blue
 

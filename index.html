@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.14.6</title>
+<title>Label Studio v0.15.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -99,6 +99,19 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 #pBusy{position:absolute;top:10px;right:10px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;display:flex;gap:6px;align-items:center;z-index:2}
 #pBusy .spin{width:14px;height:14px;border-width:2px}
+#projTree{margin-top:8px}
+.fl{border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;margin-top:8px}
+.rm{margin:4px 0 0 10px;padding-left:8px;border-left:2px solid var(--line)}
+.trow{display:flex;align-items:center;gap:6px;min-height:32px}.trow .sp{flex:1}.trow .hint{margin:0}
+.tb{background:var(--line);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.tb.dn{color:#ff6b6b}
+.dv{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0 4px 6px;border-radius:10px;background:color-mix(in srgb,var(--fg) 5%,transparent);cursor:pointer}
+.dv.on{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--acc)}
+.dvt{flex:1;min-width:0}.dvt b{font-size:13.5px}.dvt .hint{margin:0;font-size:11.5px}
+.sig,.sigc{display:inline-flex;align-items:center;gap:4px;flex:none}.dbm{font-size:11px;color:var(--mut);white-space:nowrap}
+.badge{font-size:10.5px;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
+#devices li.stale,#dpList li.stale{opacity:.55}
+#dpList{list-style:none;padding:0;margin:8px 0 0}#dpList li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);margin-top:6px;cursor:pointer}
 #btList{list-style:none;padding:0;margin:6px 0 0}#btList li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}#btList li>span{flex:none;width:20px}
 #btSum{color:var(--mut);font-size:12px}
 #layerList{list-style:none;padding:0;margin:6px 0 0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;max-height:150px;overflow-y:auto}
@@ -114,7 +127,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.14.6</span></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.15.0</span></div>
   <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
@@ -133,6 +146,17 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <p class="hint">Set automatically when you pick a label. Change it to design for another label size.</p>
     <details class="sub"><summary>Enter address manually</summary><input id="addr" type="text" placeholder="4F:00:00:12:41:FE" autocomplete="off"><p class="hint">Only needed when the label's name doesn't contain its full address (copy it from nRF Connect).</p></details>
 
+  </div>
+</details>
+
+<details class="card" id="secProj">
+  <summary>🏢 Projects <span class="sum-val" id="projSum"></span></summary>
+  <div class="body">
+    <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn">＋ New</button></div>
+    <div id="projTree"></div>
+    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn">＋ Floor</button><button id="projEdit" class="btn">✎ Edit</button><button id="projShare" class="btn">⤴ Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
+    <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn">⤴ Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger">🗑 Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
+    <p class="hint">Tap a label to select it for sending. ✎ Edit shows rename (✎), move (⇄) and delete (🗑). Deleting only removes it from the project; the label isn't changed.</p>
   </div>
 </details>
 
@@ -261,6 +285,17 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </div>
 </dialog>
 
+<dialog id="devPick" class="sheet">
+  <div class="row"><h2 id="dpTitle" style="margin:0">Add a label</h2><button id="dpClose" class="icon" aria-label="Close">✕</button></div>
+  <div class="row" style="margin-top:6px"><span class="hint" id="dpHint" style="margin:0"></span><button id="dpScan" class="btn on">📡 Scan</button></div>
+  <ul id="dpList"></ul>
+</dialog>
+<dialog id="moveDlg" class="sheet">
+  <h2 id="mvTitle">Move to</h2>
+  <select id="mvSel" style="width:100%;margin:8px 0"></select>
+  <div class="btnrow"><button class="btn" data-close>Cancel</button><button id="mvOk" class="btn on">Move</button></div>
+</dialog>
+
 <dialog id="help" class="sheet">
   <button class="icon sheetclose" data-close aria-label="Close">✕</button>
   <h2>Help</h2>
@@ -284,6 +319,17 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <li>Shoot straight on, in even light, without glare. Put the four dots on the corners of the grey screen, not the white frame.</li>
     <li>QR codes in photos are found and redrawn perfectly sharp (the bar under the picture shows what they contain).</li>
     <li>In <b>🎨 Colors</b>, tap <b>✨ Clean background</b>. If thin text disappears, lower <b>Remove specks</b> or raise <b>Dark → black</b>.</li>
+  </ul>
+  <h3>Projects</h3>
+  <ul>
+    <li><b>🏢 Projects → ＋ New</b> creates a project (a building, a customer). It starts with one floor; add more with <b>＋ Floor</b>.</li>
+    <li><b>＋ Room</b> adds a room or area to a floor. <b>＋ Label</b> adds a label to a room: stand next to it and pick the closest one, then give it a name like "Door".</li>
+    <li>Tap a label in the project to select it, then <b>Send</b>. The bottom bar shows its room and name.</li>
+    <li><b>✎ Edit</b> shows rename, move (⇄) and delete. <b>⤴ Share</b> sends the project to others, who use <b>⤵ Import</b>.</li>
+  </ul>
+  <h3>Closest label first</h3>
+  <ul>
+    <li>With live scan on, Scan lists labels closest first with signal bars and dBm, and marks the <b>closest</b>. Chrome only gives web pages signal strength with live scan, so turn it on once in <b>📡 Label → 🔧 Bluetooth check</b>.</li>
   </ul>
   <h3>Sharing presets</h3>
   <ul>
@@ -430,7 +476,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.14.6";
+const VERSION = "0.15.0";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -1208,8 +1254,9 @@ const fmtMac = m => m.match(/../g).join(":");
 const modelOf = name => { const m = macFromName(name); return m && MODELS[m.slice(0, 2)] ? m.slice(0, 2) : null; };
 function updateSummary() {
   const m = target && modelOf(target.name);
-  $("labelSum").textContent = target ? `…${short(target.name).slice(-6)} · ${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}` : `None · canvas ${MODELS[doc.model][0]}`;
-  $("target").textContent = target ? "…" + short(target.name).slice(-6) : "None selected";
+  const place = target && typeof placeOf === "function" ? placeOf(target.name) : null;
+  $("labelSum").textContent = target ? `${place || "…" + short(target.name).slice(-6)} · ${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}` : `None · canvas ${MODELS[doc.model][0]}`;
+  $("target").textContent = target ? (place || "…" + short(target.name).slice(-6)) : "None selected";
 }
 function bars(rssi) {
   const n = rssi == null ? 0 : rssi > -55 ? 4 : rssi > -65 ? 3 : rssi > -75 ? 2 : 1;
@@ -1218,22 +1265,22 @@ function bars(rssi) {
 const saved = () => store.get("labels", []);
 function renderDevices() {
   const ul = $("devices"); ul.innerHTML = "";
-  [...seen.values()].sort((a, b) => (b.rssi ?? -999) - (a.rssi ?? -999)).forEach(d => {
-    const li = document.createElement("li"), mac = macFromName(d.name), m = modelOf(d.name);
-    li.className = target && target.name === d.name ? "on" : "";
-    li.innerHTML = `${bars(d.rssi)}<div style="min-width:0;flex:1"><b></b><div class="hint" style="margin:0"></div></div>`;
+  sortedSeen().forEach((d, i) => {
+    const li = document.createElement("li"), mac = macFromName(d.name), m = modelOf(d.name), place = typeof placeOf === "function" ? placeOf(d.name) : null;
+    li.className = (target && target.name === d.name ? "on" : "") + (d.t && !fresh(d) ? " stale" : "");
+    li.innerHTML = `<span class="sigc">${sigHTML(d) || bars(null)}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}<div class="hint" style="margin:0"></div></div>`;
     li.querySelector("b").textContent = short(d.name);
-    li.querySelector(".hint").textContent = [m ? modelText(m) : "size unknown", mac ? fmtMac(mac) : "address needed", d.rssi != null ? d.rssi + " dBm" : ""].filter(Boolean).join(" · ");
+    li.querySelector(".hint").textContent = [place ? "📍 " + place : null, m ? modelText(m) : "size unknown", mac ? fmtMac(mac) : "address needed"].filter(Boolean).join(" · ");
     if (saved().includes(d.name)) {
       const x = document.createElement("button"); x.textContent = "✕"; x.className = "btn"; x.title = "Forget";
       x.onclick = ev => { ev.stopPropagation(); store.set("labels", saved().filter(n => n !== d.name)); if (d.rssi == null) seen.delete(d.name); if (target && target.name === d.name) target = null; renderDevices(); updateSummary(); };
       li.append(x);
     }
-    li.onclick = () => select(d.name);
+    li.onclick = () => selectLabel(d.name);
     ul.append(li);
   });
 }
-function select(name) {
+function selectLabel(name) {
   store.set("labels", [name, ...saved().filter(n => n !== name)].slice(0, 30));
   const d = seen.get(name);
   target = { name, device: d && d.picked ? d.device : null };
@@ -1242,27 +1289,10 @@ function select(name) {
   const m = modelOf(name);
   if (m) setModel(m); else status("This label's screen size isn't known. Pick it under Screen size.");
   store.set("target", name);
-  renderDevices(); updateSummary(); showLast();
+  renderDevices(); updateSummary(); showLast(); if (typeof renderProjects === "function") renderProjects();
 }
 $("addr").oninput = () => { renderDevices(); showLast(); };
-$("scan").onclick = async () => {
-  const hint = $("scanhint");
-  if (!navigator.bluetooth) { $("nobt").hidden = false; hint.textContent = "This browser has no Bluetooth. Use Chrome."; return; }
-  if (navigator.bluetooth.requestLEScan) {
-    try {
-      const scan = await navigator.bluetooth.requestLEScan({ filters: [{ namePrefix: "easyTag" }], keepRepeatedDevices: true });
-      hint.textContent = "Scanning for 20 seconds, closest first…";
-      navigator.bluetooth.onadvertisementreceived = e => { if (!e.name) return; seen.set(e.name, { ...(seen.get(e.name) || {}), name: e.name, rssi: e.rssi }); renderDevices(); };
-      setTimeout(() => { scan.stop(); hint.textContent = seen.size ? "Tap a label to select it." : "No labels found. Move closer and scan again."; if (!seen.size) nothingFound(); }, 20000);
-      return;
-    } catch (e) { hint.textContent = "Live scan unavailable. Opening Chrome's picker."; }
-  }
-  try {
-    const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "easyTag" }], optionalServices: [SERVICE] });
-    seen.set(d.name, { name: d.name, rssi: (seen.get(d.name) || {}).rssi ?? null, device: d, picked: true });
-    select(d.name);
-  } catch (e) { if (e.name === "NotFoundError") nothingFound(); else hint.textContent = "Error: " + e.message; }
-};
+$("scan").onclick = () => scanAny(selectLabel);
 
 // ---------- Bluetooth check: what this phone and browser can do, and what to fix ----------
 let locState = null; // result of the optional location test
@@ -1406,11 +1436,14 @@ $("psDelete").onclick = () => {
 const fileSafe = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 40) || "presets";
 async function sharePresets(list, title) {
   if (!list.length) { alert("There are no presets to share."); return; }
-  const data = JSON.stringify({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => ({ name: p.name, doc: p.doc })) });
-  // Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
-  const base = `Label Studio - ${fileSafe(title)}`, file = new File([data], base + ".txt", { type: "text/plain" }), name = base + ".json";
+  shareJSON({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => ({ name: p.name, doc: p.doc })) }, title,
+    `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → ⭐ Presets → Import, and pick this file.`);
+}
+// Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
+async function shareJSON(obj, title, text) {
+  const data = JSON.stringify(obj), base = `Label Studio - ${fileSafe(title)}`, file = new File([data], base + ".txt", { type: "text/plain" }), name = base + ".json";
   try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Label Studio presets", text: `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → ⭐ Presets → Import, and pick this file.` }); status(`Shared ${list.length} preset${list.length > 1 ? "s" : ""}.`); return; }
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Label Studio", text }); status(`Shared ${title}.`); return; }
   } catch (e) { if (e.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(new File([data], name, { type: "application/json" })); a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000); status(`Saved ${name} to your downloads.`);
@@ -2101,6 +2134,183 @@ $("pDone").onclick = () => {
   $("prep").close(); importPrepared(prep, PR.existing);
 };
 
+// ================= live scan: closest first, with signal =================
+const LIVE = { on: false, scan: null, timer: 0, ui: 0 };
+const rssiOf = d => d && d.hist && d.hist.length ? d.hist.reduce((a, b) => a + b, 0) / d.hist.length : d ? d.rssi ?? null : null;
+const fresh = d => !!(d && d.t && Date.now() - d.t < 8000);
+const sortedSeen = () => [...seen.values()].sort((a, b) => (fresh(b) - fresh(a)) || ((rssiOf(b) ?? -999) - (rssiOf(a) ?? -999)));
+const canLive = () => !!(navigator.bluetooth && navigator.bluetooth.requestLEScan);
+// refresh at most 4 times a second (labels advertise constantly, so waiting for a pause would never refresh)
+function liveUI() { if (LIVE.ui) return; LIVE.ui = setTimeout(() => { LIVE.ui = 0; renderDevices(); if (!projEdit) renderProjects(); if ($("devPick").open) renderPick(); }, 250); }
+function scanButtons() {
+  for (const id of ["scan", "dpScan"]) { const b = $(id); if (b) b.textContent = LIVE.on ? "■ Stop" : "📡 Scan"; }
+  $("scanhint").textContent = LIVE.on ? "Live scan: closest first, updating…" : canLive() ? "Tap Scan next to the label." : "Tap Scan next to the label. Turn on live scan (🔧 Bluetooth check) to see signal strength.";
+}
+async function startLive(sec = 30) {
+  if (LIVE.on) { stopLive(); return true; }
+  LIVE.scan = await navigator.bluetooth.requestLEScan({ filters: [{ namePrefix: "easyTag" }], keepRepeatedDevices: true });
+  LIVE.on = true;
+  navigator.bluetooth.onadvertisementreceived = e => {
+    if (!e.name) return;
+    const d = { ...(seen.get(e.name) || {}), name: e.name };
+    d.rssi = e.rssi; d.t = Date.now(); d.hist = [...(d.hist || []).slice(-4), e.rssi];
+    seen.set(e.name, d); liveUI();
+  };
+  LIVE.timer = setTimeout(() => { stopLive(); if (![...seen.values()].some(fresh)) nothingFound(); }, sec * 1000);
+  scanButtons(); return true;
+}
+function stopLive() { clearTimeout(LIVE.timer); try { LIVE.scan && LIVE.scan.stop(); } catch {} LIVE.on = false; scanButtons(); liveUI(); }
+// Scan: the live list when Chrome allows it, otherwise Chrome's own picker (no signal strength there)
+async function scanAny(onPicked) {
+  if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser has no Bluetooth. Use Chrome."); return; }
+  if (canLive()) { try { await startLive(); return; } catch (e) { status("Live scan unavailable (" + e.message + "). Opening Chrome's picker."); } }
+  try {
+    const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "easyTag" }], optionalServices: [SERVICE] });
+    seen.set(d.name, { ...(seen.get(d.name) || {}), name: d.name, device: d, picked: true });
+    onPicked(d.name);
+  } catch (e) { if (e.name === "NotFoundError") nothingFound(); else status("Error: " + e.message); }
+}
+function sigHTML(d) {
+  const r = rssiOf(d), live = fresh(d);
+  if (r == null) return "";
+  return `${bars(live ? r : null)}<span class="dbm">${live ? Math.round(r) + " dBm" : "not seen now"}</span>`;
+}
+
+// ================= projects: floors → rooms / areas → labels =================
+let projects = store.get("projects", []), activeProj = store.get("activeProject", null), projEdit = false;
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
+const curProj = () => projects.find(p => p.id === activeProj) || null;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+function saveProjects() { if (!store.set("projects", projects)) alert("Couldn't save: phone storage is full."); store.set("activeProject", activeProj); }
+function findDev(p, mac) { if (p) for (const f of p.floors) for (const r of f.rooms) for (const d of r.devices) if (d.mac === mac) return { f, r, d }; return null; }
+function placeOf(name) { const mac = macFromName(name), h = mac && findDev(curProj(), mac); return h ? `${h.r.name}${h.d.nick ? " · " + h.d.nick : ""}` : null; }
+const ask = (q, v = "") => { const a = prompt(q, v); return a === null ? null : a.trim(); };
+
+function renderProjects() {
+  const sel = $("projSel"), p = curProj();
+  sel.innerHTML = projects.length ? projects.map(q => `<option value="${q.id}">${esc(q.name)}</option>`).join("") : `<option value="">No projects yet</option>`;
+  sel.value = p ? p.id : ""; sel.disabled = !projects.length;
+  const nL = p ? p.floors.reduce((n, f) => n + f.rooms.reduce((m, r) => m + r.devices.length, 0), 0) : 0;
+  $("projSum").textContent = p ? `${p.name} · ${nL} label${nL === 1 ? "" : "s"}` : "";
+  $("projNormal").hidden = projEdit || !p; $("projEditBar").hidden = !projEdit || !p;
+  const tree = $("projTree");
+  if (!p) { tree.innerHTML = '<p class="hint">Create a project to organise labels by floor and room or area.</p>'; return; }
+  const E = projEdit, mine = target && macFromName(target.name);
+  tree.innerHTML = p.floors.map(f => `
+    <div class="fl"><div class="trow"><b>🏢 ${esc(f.name)}</b><span class="hint">${f.rooms.length} room${f.rooms.length === 1 ? "" : "s"}</span><span class="sp"></span>
+      ${E ? `<button class="tb" data-a="renF" data-f="${f.id}">✎</button><button class="tb dn" data-a="delF" data-f="${f.id}">🗑</button>` : `<button class="tb" data-a="addR" data-f="${f.id}">＋ Room</button>`}</div>
+      ${f.rooms.map(r => `
+      <div class="rm"><div class="trow"><span>🚪 ${esc(r.name)}</span><span class="sp"></span>
+        ${E ? `<button class="tb" data-a="renR" data-f="${f.id}" data-r="${r.id}">✎</button><button class="tb dn" data-a="delR" data-f="${f.id}" data-r="${r.id}">🗑</button>` : `<button class="tb" data-a="addD" data-f="${f.id}" data-r="${r.id}">＋ Label</button>`}</div>
+        ${r.devices.map(d => { const s = seen.get(d.name); return `
+        <div class="dv${d.mac === mine ? " on" : ""}" ${E ? "" : `data-a="pick" data-m="${d.mac}"`}><span>🏷️</span><div class="dvt"><b>${esc(d.nick || short(d.name))}</b><div class="hint">${esc(MODELS[d.model] ? MODELS[d.model][0] + " " + MODELS[d.model][1] + "×" + MODELS[d.model][2] : "size unknown")}${d.nick ? " · …" + esc(short(d.name).slice(-6)) : ""}</div></div>
+          ${E ? `<button class="tb" data-a="renD" data-m="${d.mac}">✎</button><button class="tb" data-a="movD" data-m="${d.mac}">⇄</button><button class="tb dn" data-a="delD" data-m="${d.mac}">🗑</button>` : `<span class="sig">${sigHTML(s)}</span>`}</div>`; }).join("")}
+        ${!r.devices.length && !E ? '<p class="hint" style="margin:2px 0 6px 26px">No labels yet</p>' : ""}
+      </div>`).join("")}
+    </div>`).join("") || '<p class="hint">No floors yet. Tap ＋ Floor.</p>';
+}
+$("projSel").onchange = () => { activeProj = $("projSel").value; projEdit = false; saveProjects(); renderProjects(); updateSummary(); };
+$("projNew").onclick = () => {
+  const name = ask("Project name (for example a building or customer)", "New project"); if (!name) return;
+  const p = { id: uid(), name, floors: [{ id: uid(), name: "Ground floor", rooms: [] }] };
+  projects.push(p); activeProj = p.id; saveProjects(); renderProjects(); $("secProj").open = true;
+  status(`Project "${name}" created with one floor. Add rooms with ＋ Room.`);
+};
+$("projAddFloor").onclick = () => { const p = curProj(); if (!p) return; const n = ask("Floor or area name", `Floor ${p.floors.length}`); if (!n) return; p.floors.push({ id: uid(), name: n, rooms: [] }); saveProjects(); renderProjects(); };
+$("projEdit").onclick = () => { projEdit = true; renderProjects(); };
+$("projEditDone").onclick = () => { projEdit = false; renderProjects(); };
+$("projRename").onclick = () => { const p = curProj(); const n = p && ask("Project name", p.name); if (!n) return; p.name = n; saveProjects(); renderProjects(); };
+$("projDelete").onclick = () => {
+  const p = curProj(); if (!p || !confirm(`Delete project "${p.name}" with all its floors, rooms and label assignments? The labels themselves aren't changed.`)) return;
+  projects = projects.filter(q => q !== p); activeProj = projects[0] ? projects[0].id : null; projEdit = false; saveProjects(); renderProjects(); updateSummary();
+};
+$("projTree").onclick = e => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const p = curProj(), a = b.dataset.a, f = p.floors.find(x => x.id === b.dataset.f), r = f && f.rooms.find(x => x.id === b.dataset.r), h = b.dataset.m && findDev(p, b.dataset.m);
+  if (a === "addR") { const n = ask(`New room or area on ${f.name}`, `Room ${f.rooms.length + 1}`); if (!n) return; f.rooms.push({ id: uid(), name: n, devices: [] }); }
+  else if (a === "addD") { openPick(f, r); return; }
+  else if (a === "renF") { const n = ask("Floor name", f.name); if (!n) return; f.name = n; }
+  else if (a === "delF") { const c = f.rooms.reduce((m, x) => m + x.devices.length, 0); if (!confirm(`Delete "${f.name}"${f.rooms.length ? ` with ${f.rooms.length} room(s)` : ""}${c ? ` and ${c} label assignment(s)` : ""}?`)) return; p.floors = p.floors.filter(x => x !== f); }
+  else if (a === "renR") { const n = ask("Room or area name", r.name); if (!n) return; r.name = n; }
+  else if (a === "delR") { if (!confirm(`Delete "${r.name}"${r.devices.length ? ` and its ${r.devices.length} label assignment(s)` : ""}?`)) return; f.rooms = f.rooms.filter(x => x !== r); }
+  else if (a === "renD") { const n = ask("Name for this label (for example Door or Meeting room)", h.d.nick || ""); if (n === null) return; h.d.nick = n; }
+  else if (a === "delD") { if (!confirm(`Remove ${h.d.nick || short(h.d.name)} from ${h.r.name}? The label itself isn't changed.`)) return; h.r.devices = h.r.devices.filter(x => x !== h.d); }
+  else if (a === "movD") { openMove(h); return; }
+  else if (a === "pick") {
+    if (!seen.has(h.d.name)) seen.set(h.d.name, { name: h.d.name, rssi: null });
+    selectLabel(h.d.name); status(`Selected ${h.d.nick || short(h.d.name)} in ${h.r.name}. Tap Send to update it.`); renderProjects(); return;
+  }
+  saveProjects(); renderProjects();
+};
+// ---------- adding a label to a room ----------
+let pickTo = null;
+function openPick(f, r) { pickTo = { f, r }; $("dpTitle").textContent = `Add a label to ${r.name}`; renderPick(); $("devPick").showModal(); if (canLive() && !LIVE.on) startLive().catch(() => {}); }
+function renderPick() {
+  const p = curProj(), list = sortedSeen();
+  $("dpHint").textContent = canLive() ? (LIVE.on ? "Live: closest first. Stand next to the label you want." : "Tap Scan to look for labels, closest first.") : "Tap Scan to pick a label in Chrome's list. For a live list with signal strength, turn on live scan in 🔧 Bluetooth check.";
+  $("dpList").innerHTML = list.length ? list.map((d, i) => {
+    const mac = macFromName(d.name), h = mac && findDev(p, mac), m = modelOf(d.name);
+    return `<li data-n="${esc(d.name)}" class="${fresh(d) ? "" : "stale"}">${sigHTML(d) || bars(null)}<div class="dvt"><b>${esc(short(d.name))}</b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}
+      <div class="hint">${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}${h ? ` · in ${esc(h.f.name)} › ${esc(h.r.name)}` : ""}</div></div></li>`;
+  }).join("") : '<p class="hint">No labels yet. Tap Scan.</p>';
+}
+$("dpList").onclick = e => { const li = e.target.closest("li[data-n]"); if (li) assign(li.dataset.n); };
+$("dpScan").onclick = () => scanAny(name => { renderPick(); assign(name); });
+$("dpClose").onclick = () => { $("devPick").close(); if (LIVE.on) stopLive(); };
+function assign(name) {
+  const p = curProj(), mac = macFromName(name); if (!p || !pickTo) return;
+  if (!mac) { alert("This label's address isn't known. Enter it under 📡 Label → Enter address manually first."); return; }
+  const h = findDev(p, mac);
+  if (h && h.r === pickTo.r) { alert("This label is already in this room."); return; }
+  if (h && !confirm(`${h.d.nick || short(name)} is in ${h.f.name} › ${h.r.name}. Move it to ${pickTo.r.name}?`)) return;
+  const nick = ask("Name for this label (optional, for example Door or Reception)", h ? h.d.nick : "");
+  if (nick === null) return;
+  if (h) h.r.devices = h.r.devices.filter(x => x !== h.d);
+  pickTo.r.devices.push({ mac, name, model: modelOf(name), nick });
+  store.set("labels", [name, ...saved().filter(n => n !== name)].slice(0, 50));
+  saveProjects(); renderProjects(); $("devPick").close(); if (LIVE.on) stopLive();
+  status(`Added ${nick || short(name)} to ${pickTo.r.name}.`);
+}
+// ---------- moving a label ----------
+let moveFrom = null;
+function openMove(h) {
+  moveFrom = h; const p = curProj();
+  $("mvSel").innerHTML = p.floors.flatMap(f => f.rooms.map(r => `<option value="${f.id}|${r.id}" ${r === h.r ? "selected" : ""}>${esc(f.name)} › ${esc(r.name)}</option>`)).join("");
+  $("mvTitle").textContent = `Move ${h.d.nick || short(h.d.name)} to`; $("moveDlg").showModal();
+}
+$("mvOk").onclick = () => {
+  const p = curProj(), [fid, rid] = $("mvSel").value.split("|"), r = p.floors.find(f => f.id === fid).rooms.find(x => x.id === rid);
+  if (r !== moveFrom.r) { moveFrom.r.devices = moveFrom.r.devices.filter(x => x !== moveFrom.d); r.devices.push(moveFrom.d); saveProjects(); renderProjects(); }
+  $("moveDlg").close();
+};
+// ---------- sharing projects ----------
+$("projShare").onclick = () => { const p = curProj(); if (p) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects: [p] }, p.name, `Label Studio project "${p.name}": open Label Studio → 🏢 Projects → Import, and pick this file.`); };
+$("projShareAll").onclick = () => { if (projects.length) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects }, "all projects", "Label Studio projects: open Label Studio → 🏢 Projects → Import, and pick this file."); };
+const validProj = p => p && typeof p.name === "string" && Array.isArray(p.floors) && p.floors.every(f => f && typeof f.name === "string" && Array.isArray(f.rooms) && f.rooms.every(r => r && typeof r.name === "string" && Array.isArray(r.devices) && r.devices.every(d => d && typeof d.mac === "string" && typeof d.name === "string")));
+function cleanProj(p) { // fresh, safe copy with string fields only
+  return { id: String(p.id || uid()), name: p.name.slice(0, 80), floors: p.floors.map(f => ({ id: String(f.id || uid()), name: f.name.slice(0, 60), rooms: f.rooms.map(r => ({ id: String(r.id || uid()), name: r.name.slice(0, 60),
+    devices: r.devices.filter(d => /^[0-9A-F]{12}$/i.test(d.mac)).map(d => ({ mac: d.mac.toUpperCase(), name: d.name.slice(0, 60), model: MODELS[d.model] ? d.model : (MODELS[d.mac.slice(0, 2).toUpperCase()] ? d.mac.slice(0, 2).toUpperCase() : null), nick: String(d.nick || "").slice(0, 60) })) })) })) };
+}
+$("projImport").onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ""; if (!file) return;
+  try {
+    const j = JSON.parse(await file.text());
+    if (!j || j.app !== "label-studio" || !Array.isArray(j.projects)) throw new Error(j && j.presets ? "this is a presets file: import it under ⭐ Presets" : "this isn't a Label Studio projects file");
+    let added = 0, replaced = 0, same = 0, bad = 0;
+    for (const raw of j.projects) {
+      if (!validProj(raw)) { bad++; continue; }
+      const p = cleanProj(raw), old = projects.find(q => q.id === p.id);
+      if (old && JSON.stringify(old) === JSON.stringify(p)) { same++; continue; }
+      if (old && confirm(`You already have project "${old.name}". Replace it with the imported version?\n(Cancel keeps both.)`)) { projects[projects.indexOf(old)] = p; replaced++; }
+      else { if (old) { p.id = uid(); p.name += " (imported)"; } projects.push(p); added++; }
+      activeProj = p.id;
+      for (const f of p.floors) for (const r of f.rooms) for (const d of r.devices) if (!saved().includes(d.name)) store.set("labels", [...saved(), d.name].slice(-50));
+    }
+    saveProjects(); renderProjects(); $("secProj").open = true;
+    status(`Projects: ${added} added${replaced ? `, ${replaced} replaced` : ""}${same ? `, ${same} already up to date` : ""}${bad ? `, ${bad} couldn't be read` : ""}.`);
+  } catch (err) { alert("Couldn't import: " + err.message + "."); }
+};
+
 // ================= start-up =================
 (async () => {
   if (!navigator.bluetooth) $("nobt").hidden = false;
@@ -2114,7 +2324,7 @@ $("pDone").onclick = () => {
   doc = deserializeDoc(store.get("doc", null)) || deserializeDoc(starters(model)[0].doc);
   if (doc.model !== model) doc = convertDoc(doc, model);
   $("modelSel").value = model; buildColorChips(); enhanceRanges();
-  renderDevices(); updateSummary(); showLast(); drawMain();
+  renderProjects(); scanButtons(); renderDevices(); updateSummary(); showLast(); drawMain();
   await loadPresets();
   await docFonts(doc); drawMain();
 })();

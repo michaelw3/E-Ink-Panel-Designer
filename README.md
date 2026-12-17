@@ -15,6 +15,10 @@ For a live list of nearby labels with signal strength, open `chrome://flags/#ena
 
 Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Save. The site appears at `https://<user>.github.io/<repo>/` within a minute or two. Web Bluetooth only works over https, and Pages provides it.
 
+## Projects
+
+Organise labels by project, floor and room in **🏢 Projects**, then tap a label there to select it for sending. Projects can be shared like presets.
+
 ## Sharing presets
 
 In **⭐ Presets**, tap **☑ Select…**, pick presets and tap **⤴ Share**. The other person taps **⤵ Import** and picks the file.
