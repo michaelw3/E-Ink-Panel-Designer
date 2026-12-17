@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.15.0</title>
+<title>Label Studio v0.16.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -44,7 +44,7 @@ details.card[open]>summary::after{transform:rotate(180deg)}
 .field>span:first-child{min-width:92px;color:var(--mut)}
 .field input[type=range]{flex:1}
 input[type=range]{accent-color:var(--acc);width:100%}
-select,textarea,input[type=text]{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:inherit;width:100%}
+select,textarea,input[type=text],input[type=tel],input[type=email],input[type=url]{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:inherit;width:100%}
 select{width:auto;max-width:100%}
 textarea{resize:vertical}
 .tog{display:inline-flex;align-items:center;gap:6px;font-size:13px}
@@ -100,6 +100,8 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 #pBusy{position:absolute;top:10px;right:10px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;display:flex;gap:6px;align-items:center;z-index:2}
 #pBusy .spin{width:14px;height:14px;border-width:2px}
 #projTree{margin-top:8px}
+.qf{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:12.5px;color:var(--mut)}
+.qf input,.qf textarea{color:var(--fg)}
 .fl{border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;margin-top:8px}
 .rm{margin:4px 0 0 10px;padding-left:8px;border-left:2px solid var(--line)}
 .trow{display:flex;align-items:center;gap:6px;min-height:32px}.trow .sp{flex:1}.trow .hint{margin:0}
@@ -127,7 +129,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.15.0</span></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.16.0</span></div>
   <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
@@ -233,7 +235,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <div class="row" style="margin-top:6px"><input id="eText" type="text" placeholder="Or type / paste any emoji" style="flex:1"><button id="eAdd" class="btn">＋ Add</button></div>
     <h4>Shapes</h4>
     <div id="sSel" hidden>
-      <label class="field" id="qRow"><span>QR text</span><input id="qText" type="text" dir="auto"></label>
+      <div id="qRow" class="row" style="margin-top:4px"><span class="hint" id="qInfo" style="margin:0"></span><button id="qEdit" class="btn on">✎ Edit QR</button></div>
       <label class="field"><span>Size</span><input id="sSize" type="range" min="16" max="1000" value="200"></label>
       <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="scol"></div><button id="sDel" class="btn">🗑 Delete</button></div>
     </div>
@@ -290,6 +292,15 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div class="row" style="margin-top:6px"><span class="hint" id="dpHint" style="margin:0"></span><button id="dpScan" class="btn on">📡 Scan</button></div>
   <ul id="dpList"></ul>
 </dialog>
+<dialog id="qrDlg" class="sheet">
+  <div class="row"><h2 style="margin:0">QR code</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="chips" data-name="qrType" style="margin-top:8px"><button class="chip" data-v="url">🌐 Website</button><button class="chip" data-v="vcard">👤 Contact card (+ website)</button><button class="chip" data-v="wifi">📶 Wi-Fi</button><button class="chip" data-v="tel">📞 Phone call</button><button class="chip" data-v="email">✉️ Email</button><button class="chip" data-v="text">📝 Text</button></div>
+  <p class="hint" id="qrHint"></p>
+  <div id="qrFields"></div>
+  <label class="tog" id="qrCapRow" style="margin-top:10px"><input id="qrCap" type="checkbox"> Show a caption under the QR (name, address or network)</label>
+  <p class="hint" id="qrInfo"></p>
+  <div class="btnrow"><button class="btn" data-close>Cancel</button><span style="flex:1"></span><button id="qrOk" class="btn on">Add QR</button></div>
+</dialog>
 <dialog id="moveDlg" class="sheet">
   <h2 id="mvTitle">Move to</h2>
   <select id="mvSel" style="width:100%;margin:8px 0"></select>
@@ -311,7 +322,8 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <li><b>✏️ Draw</b>: on the background, or on a layer on top of text and images (movable in Move). Freehand pen, pixel pen on a grid (pick the pixel size), straight lines, fill an area, recolor or fill a box. White erases.</li>
     <li><b>🔤 Text</b>: type, tap the canvas to place. Tap a text to edit it. Fonts, bold, italic, size, alignment, color, box.</li>
     <li><b>🖼️ Image</b>: camera or gallery. Crop and straighten, pick colors, then Import. Tap an image to resize, clean or edit it again.</li>
-    <li><b>⭐ Shapes</b>: symbols, arrows, icons, Jewish holiday shapes, Bitbot, border, any emoji, and QR codes from any text or link.</li>
+    <li><b>⭐ Shapes</b>: symbols, arrows, icons, Jewish holiday shapes, Bitbot, border and any emoji.</li>
+    <li><b>▦ QR code</b> (in Shapes): website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption. Tap a QR and <b>✎ Edit QR</b> to change it. The size note tells you if it's big enough to scan.</li>
     <li><b>✨ Clean</b>: one tap turns grainy grey and stray dots into clean white.</li>
   </ul>
   <h3>Photos of a label</h3>
@@ -476,7 +488,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.15.0";
+const VERSION = "0.16.0";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -1634,8 +1646,9 @@ function updatePanels() {
   if (o && o.type === "img") { const pct = Math.round(o.dw / o.bw * 100); $("iSize").value = pct; $("iSizeV").textContent = pct; $("iTrans").checked = !!o.trans; $("iEdit").hidden = !o.prep; }
   $("sSel").hidden = !(o && (o.type === "shape" || o.type === "qr"));
   $("qRow").hidden = !(o && o.type === "qr");
+  if (o && o.type === "qr") $("qInfo").textContent = qrSummary(o);
   if (o && (o.type === "shape" || o.type === "qr")) { $("sSize").max = Math.max(W, H) * 1.5; $("sSize").value = Math.round(o.size); setVal("scol", o.color); $("sSize").disabled = o.kind === "frame"; }
-  if (o && o.type === "qr" && document.activeElement !== $("qText")) $("qText").value = o.text;
+
   const t = val.dtool;
   $("f-size").hidden = !(t === "pen" || t === "line"); $("f-tip").hidden = !(t === "pen" || t === "line");
   $("f-cell").hidden = !(t === "pixel" || t === "line"); $("f-box").hidden = t !== "box";
@@ -1890,12 +1903,93 @@ $("sList").onclick = e => {
   pushUndo(); ED.doc.objects.push({ type: "shape", kind, x: W / 2, y: H / 2, size, color: 0 }); select(ED.doc.objects.length - 1);
 };
 $("sSize").addEventListener("input", () => editSel(o => o.size = +$("sSize").value));
-$("sQr").onclick = async () => {
-  const text = prompt("Text or link for the QR code", "https://"); if (!text) return;
-  try { await loadLib("qrgen"); } catch (e) { alert(e.message); return; }
-  pushUndo(); ED.doc.objects.push({ type: "qr", text, bytes: utf8Str(text), x: W / 2, y: H / 2, size: Math.round(Math.min(W, H) * 0.6), color: 0 }); select(ED.doc.objects.length - 1);
+// ---------- QR builder: website, contact card (with website), Wi-Fi, phone, email, text ----------
+const QRF = {
+  url: [["url", "Website address", "https://", "url"]],
+  vcard: [["first", "First name"], ["last", "Last name"], ["org", "Company"], ["title", "Job title"], ["mobile", "Mobile", "", "tel"], ["phone", "Work phone", "", "tel"],
+    ["email", "Email", "", "email"], ["url", "Website", "https://", "url"], ["addr", "Address"], ["note", "Note"]],
+  wifi: [["ssid", "Network name (SSID)"], ["pass", "Password"]],
+  tel: [["tel", "Phone number", "", "tel"]],
+  email: [["to", "Email address", "", "email"], ["subject", "Subject"], ["body", "Message"]],
+  text: [["text", "Text"]],
 };
-$("qText").addEventListener("input", () => editSel(o => { if (o.type !== "qr" || !$("qText").value) return; o.text = $("qText").value; o.bytes = utf8Str(o.text); }));
+const vEsc = s => String(s || "").replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/([,;])/g, "\\$1");
+const filled = v => v && v.trim() && v.trim() !== "https://";
+function qrString(t, f) {
+  if (t === "url") return filled(f.url) ? f.url.trim() : "";
+  if (t === "vcard") {
+    if (!filled(f.first) && !filled(f.last) && !filled(f.org)) return "";
+    const L = ["BEGIN:VCARD", "VERSION:3.0", `N:${vEsc(f.last)};${vEsc(f.first)};;;`, `FN:${vEsc([f.first, f.last].filter(filled).join(" ") || f.org)}`];
+    if (filled(f.org)) L.push("ORG:" + vEsc(f.org)); if (filled(f.title)) L.push("TITLE:" + vEsc(f.title));
+    if (filled(f.mobile)) L.push("TEL;TYPE=CELL:" + f.mobile.trim()); if (filled(f.phone)) L.push("TEL;TYPE=WORK:" + f.phone.trim());
+    if (filled(f.email)) L.push("EMAIL:" + f.email.trim()); if (filled(f.url)) L.push("URL:" + f.url.trim());
+    if (filled(f.addr)) L.push("ADR:;;" + vEsc(f.addr) + ";;;;"); if (filled(f.note)) L.push("NOTE:" + vEsc(f.note));
+    L.push("END:VCARD"); return L.join("\n");
+  }
+  if (t === "wifi") {
+    if (!filled(f.ssid)) return "";
+    const e = s => String(s || "").replace(/([\\;,:"])/g, "\\$1"), sec = val.qrSec || "WPA";
+    return `WIFI:T:${sec};S:${e(f.ssid)};${sec === "nopass" ? "" : `P:${e(f.pass)};`};`;
+  }
+  if (t === "tel") return filled(f.tel) ? "tel:" + f.tel.replace(/[^\d+]/g, "") : "";
+  if (t === "email") {
+    if (!filled(f.to)) return "";
+    const q = []; if (filled(f.subject)) q.push("subject=" + encodeURIComponent(f.subject)); if (filled(f.body)) q.push("body=" + encodeURIComponent(f.body));
+    return "mailto:" + f.to.trim() + (q.length ? "?" + q.join("&") : "");
+  }
+  return f.text || "";
+}
+function qrCaption(t, f) {
+  if (t === "url") return (f.url || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
+  if (t === "vcard") return [f.first, f.last].filter(filled).join(" ") || f.org || "";
+  if (t === "wifi") return "Wi-Fi: " + (f.ssid || "");
+  if (t === "tel") return f.tel || ""; if (t === "email") return f.to || "";
+  return (f.text || "").split("\n")[0];
+}
+const QRNAME = { url: "Website", vcard: "Contact card", wifi: "Wi-Fi", tel: "Phone", email: "Email", text: "Text" };
+function qrSummary(o) {
+  const m = qrMatrix(o.bytes); if (!m) return "";
+  const mod = Math.floor(o.size / (m.n + 4));
+  return `${QRNAME[o.qtype] || "QR"} · ${m.n}×${m.n} squares, ${mod} px each${mod < 2 ? " – make it bigger so phones can scan it" : mod < 3 ? " – scans best a bit bigger" : ""}`;
+}
+let qrEditing = null;
+function renderQrFields() {
+  const t = val.qrType || "url", f = qrEditing && qrEditing.qtype === t ? qrEditing.qf || {} : {};
+  $("qrFields").innerHTML = QRF[t].map(([k, label, ph, type]) => `<label class="qf"><span>${label}</span>${k === "note" || k === "text" || k === "body" ? `<textarea data-k="${k}" rows="2" dir="auto"></textarea>` : `<input data-k="${k}" type="${type || "text"}" dir="auto" placeholder="${ph || ""}">`}</label>`).join("")
+    + (t === "wifi" ? `<div class="chips" data-name="qrSec" style="margin-top:6px"><button class="chip" data-v="WPA">WPA/WPA2</button><button class="chip" data-v="WEP">WEP</button><button class="chip" data-v="nopass">No password</button></div>` : "");
+  $("qrFields").querySelectorAll("[data-k]").forEach(el => { el.value = f[el.dataset.k] || (el.placeholder === "https://" ? "https://" : ""); el.oninput = qrPreview; });
+  if (t === "wifi") setVal("qrSec", (qrEditing && qrEditing.qsec) || "WPA");
+  $("qrHint").textContent = t === "vcard" ? "Scanning saves the contact on the phone. Add a website to make it a contact + website card." : t === "wifi" ? "Scanning connects the phone to this network." : "";
+  qrPreview();
+}
+const qrFieldsNow = () => { const f = {}; $("qrFields").querySelectorAll("[data-k]").forEach(el => f[el.dataset.k] = el.value); return f; };
+function qrPreview() {
+  const s = qrString(val.qrType, qrFieldsNow()), m = s && qrMatrix(utf8Str(s));
+  $("qrInfo").textContent = !s ? "Fill in the fields above." : m ? `${m.n}×${m.n} squares. On this label, at least ${(m.n + 4) * 2} px wide (${(m.n + 4) * 3} px or more scans best).` : "Too much text for one QR code.";
+}
+onChip("qrType", renderQrFields); onChip("qrSec", qrPreview);
+async function openQR(existing) {
+  try { await loadLib("qrgen"); } catch (e) { alert(e.message); return; }
+  qrEditing = existing || null;
+  setVal("qrType", existing ? existing.qtype || "text" : "url");
+  if (existing && !existing.qtype) existing.qf = { text: existing.text };
+  $("qrCap").checked = false; $("qrCapRow").hidden = !!existing; $("qrOk").textContent = existing ? "Update QR" : "Add QR";
+  renderQrFields(); $("qrDlg").showModal();
+}
+$("sQr").onclick = () => openQR(null);
+$("qEdit").onclick = () => { const o = sel(); if (o && o.type === "qr") openQR(o); };
+$("qrOk").onclick = () => {
+  const t = val.qrType, f = qrFieldsNow(), s = qrString(t, f);
+  if (!s) { alert("Fill in at least the main field first."); return; }
+  const bytes = utf8Str(s); if (!qrMatrix(bytes)) { alert("That's too much for one QR code. Shorten it."); return; }
+  pushUndo();
+  if (qrEditing) { Object.assign(qrEditing, { text: s, bytes, qtype: t, qf: f, qsec: val.qrSec }); $("qrDlg").close(); select(ED.doc.objects.indexOf(qrEditing)); return; }
+  const m = qrMatrix(bytes), cap = $("qrCap").checked, size = Math.max((m.n + 4) * 3, Math.round(Math.min(W, H) * (cap ? 0.62 : 0.7)));
+  const o = { type: "qr", text: s, bytes, qtype: t, qf: f, qsec: val.qrSec, x: W / 2, y: H / 2 - (cap ? H * 0.06 : 0), size: Math.min(size, Math.min(W, H) - 10), color: 0 };
+  ED.doc.objects.push(o);
+  if (cap && qrCaption(t, f)) ED.doc.objects.push({ type: "text", t: qrCaption(t, f), x: W / 2, y: o.y + o.size / 2 + Math.round(H * 0.05), size: Math.round(H * 0.06), font: "Heebo", bold: true, italic: false, align: "center", color: 0, box: false });
+  $("qrDlg").close(); select(ED.doc.objects.length - (cap ? 2 : 1));
+};
 onChip("scol", v => editSel(o => o.color = +v));
 $("sDel").onclick = deleteSel;
 

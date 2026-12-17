@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.16.0 (new feature) – 2026-12-17
+- QR code builder (Shapes → ▦ QR code): website, contact card (can include a website), Wi-Fi, phone call, email and plain text.
+- Optional caption under the QR (name, address or network name).
+- Tap a QR and press ✎ Edit QR to change it; a size note says whether phones can scan it at that size.
+
 ## 0.15.0 (feature): 2026-12-17
 - 🏢 Projects: organise labels by project → floors → rooms or areas → labels, with names like "Door" or "Reception"; add, rename, move (⇄) and delete in ✎ Edit mode; tap a label in a project to select it for sending, and the bottom bar shows its room and name
 - ＋ Label in a room opens a live list of nearby labels, closest first, showing where each one is already assigned
