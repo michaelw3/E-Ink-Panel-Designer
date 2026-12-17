@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.12.1</title>
+<title>Label Studio v0.13.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -97,6 +97,8 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 @keyframes spin{to{transform:rotate(360deg)}}
 #pBusy{position:absolute;top:10px;right:10px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;display:flex;gap:6px;align-items:center;z-index:2}
 #pBusy .spin{width:14px;height:14px;border-width:2px}
+#btList{list-style:none;padding:0;margin:6px 0 0}#btList li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}#btList li>span{flex:none;width:20px}
+#btSum{color:var(--mut);font-size:12px}
 #layerList{list-style:none;padding:0;margin:6px 0 0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;max-height:150px;overflow-y:auto}
 #layerList li{padding:7px 10px;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #layerList li:last-child{border-bottom:0}#layerList li.on{background:var(--soft);color:var(--acc);font-weight:600}#layerList li.bgrow{color:var(--mut)}
@@ -110,7 +112,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.12.1</span></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.13.0</span></div>
   <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
@@ -120,10 +122,15 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div class="body">
     <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn">Scan</button></div>
     <ul id="devices"></ul>
+    <details class="sub" id="btCheck"><summary>🔧 Bluetooth check <span id="btSum"></span></summary>
+      <ul id="btList"></ul>
+      <div class="btnrow"><button id="btRun" class="btn">↻ Check again</button><button id="btLoc" class="btn">Test location</button><button id="btFlag" class="btn">📋 Copy flag address</button></div>
+      <p class="hint">Web pages can't open phone or Chrome settings, so follow the steps shown. "Test location" asks for location once, only to check; it isn't used or saved.</p>
+    </details>
     <label class="field"><span>Screen size</span><select id="modelSel"></select></label>
     <p class="hint">Set automatically when you pick a label. Change it to design for another label size.</p>
     <details class="sub"><summary>Enter address manually</summary><input id="addr" type="text" placeholder="4F:00:00:12:41:FE" autocomplete="off"><p class="hint">Only needed when the label's name doesn't contain its full address (copy it from nRF Connect).</p></details>
-    <details class="sub"><summary>Live scan with signal strength</summary><p class="hint">Open <b>chrome://flags/#enable-experimental-web-platform-features</b>, set it to Enabled and relaunch Chrome. Then Scan shows a live list, closest first. Without it, Scan opens Chrome's picker.</p></details>
+
   </div>
 </details>
 
@@ -276,9 +283,18 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </ul>
   <h3>Install as an app</h3>
   <ul><li>Tap <b>📲 Install</b> at the top when it shows, or in Chrome's ⋮ menu choose <b>Add to home screen</b> → <b>Install</b>. It opens full screen, works offline for designing, and updates itself.</li></ul>
+  <h3>Label not found?</h3>
+  <ul>
+    <li>Open <b>📡 Label → 🔧 Bluetooth check</b>: it shows what works and what to fix.</li>
+    <li><b>Location must be on</b> (quick settings). Most Android phones only find Bluetooth devices with Location on.</li>
+    <li>Chrome needs <b>Nearby devices</b> and <b>Location</b>: Settings → Apps → Chrome → Permissions → allow both.</li>
+    <li>Disconnect the label from other phones and close nRF Connect: a connected label doesn't show up.</li>
+    <li>Stand within 1–2 m and wait 10–15 seconds. Still nothing? Turn Bluetooth off and on, restart Chrome, and turn off battery saver for a moment.</li>
+    <li>Web pages can't open phone or Chrome settings themselves, so these steps are done by hand.</li>
+  </ul>
   <h3>If something doesn't work</h3>
   <ul>
-    <li>Use Chrome on Android. Turn on Bluetooth and Location. Close nRF Connect: a label accepts one connection at a time.</li>
+    <li>Use Chrome on Android (Samsung Internet and Brave block Bluetooth).</li>
     <li>Old version showing? Add <b>?v=</b> plus any number to the address to skip the cache.</li>
     <li>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</li>
   </ul>
@@ -405,7 +421,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.12.1";
+const VERSION = "0.13.0";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -1228,7 +1244,7 @@ $("scan").onclick = async () => {
       const scan = await navigator.bluetooth.requestLEScan({ filters: [{ namePrefix: "easyTag" }], keepRepeatedDevices: true });
       hint.textContent = "Scanning for 20 seconds, closest first…";
       navigator.bluetooth.onadvertisementreceived = e => { if (!e.name) return; seen.set(e.name, { ...(seen.get(e.name) || {}), name: e.name, rssi: e.rssi }); renderDevices(); };
-      setTimeout(() => { scan.stop(); hint.textContent = seen.size ? "Tap a label to select it." : "No labels found. Move closer and scan again."; }, 20000);
+      setTimeout(() => { scan.stop(); hint.textContent = seen.size ? "Tap a label to select it." : "No labels found. Move closer and scan again."; if (!seen.size) nothingFound(); }, 20000);
       return;
     } catch (e) { hint.textContent = "Live scan unavailable. Opening Chrome's picker."; }
   }
@@ -1236,8 +1252,50 @@ $("scan").onclick = async () => {
     const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "easyTag" }], optionalServices: [SERVICE] });
     seen.set(d.name, { name: d.name, rssi: (seen.get(d.name) || {}).rssi ?? null, device: d, picked: true });
     select(d.name);
-  } catch (e) { if (e.name !== "NotFoundError") hint.textContent = "Error: " + e.message; }
+  } catch (e) { if (e.name === "NotFoundError") nothingFound(); else hint.textContent = "Error: " + e.message; }
 };
+
+// ---------- Bluetooth check: what this phone and browser can do, and what to fix ----------
+let locState = null; // result of the optional location test
+const FLAG = "chrome://flags/#enable-experimental-web-platform-features";
+async function btCheck() {
+  const ua = navigator.userAgent, brave = !!navigator.brave, samsung = /SamsungBrowser/i.test(ua), other = /EdgA|OPR|YaBrowser|Firefox|FxiOS|CriOS/.test(ua);
+  const rows = [];
+  rows.push(["Browser", navigator.bluetooth ? "ok" : "bad", navigator.bluetooth ? "Bluetooth is supported here." :
+    brave ? "Brave blocks Bluetooth. Open this page in Chrome, or enable Web Bluetooth in brave://flags." :
+    samsung ? "Samsung Internet can't use Bluetooth. Open this page in Chrome." :
+    other ? "This browser can't use Bluetooth. Open this page in Chrome." : "Bluetooth isn't available in this browser. Use Chrome on Android."]);
+  if (!isSecureContext) rows.push(["Secure page", "bad", "Open the https:// address, Bluetooth only works there."]);
+  if (navigator.bluetooth && navigator.bluetooth.getAvailability) {
+    let a = null; try { a = await navigator.bluetooth.getAvailability(); } catch {}
+    rows.push(["Bluetooth on", a === null ? "unk" : a ? "ok" : "bad", a === false ? "Bluetooth seems off or missing. Turn it on in quick settings." : a ? "Bluetooth is available." : "Couldn't tell."]);
+  }
+  rows.push(["Location", locState ? locState[0] : "unk", locState ? locState[1] : "Most Android phones only find Bluetooth devices when Location is on. Tap Test location."]);
+  rows.push(["Nearby devices", "unk", "Can't be checked from a web page. Settings → Apps → Chrome → Permissions → Nearby devices → Allow."]);
+  rows.push(["Label free", "unk", "A label connected to another phone or to nRF Connect doesn't show up. Disconnect it there or close that app."]);
+  rows.push(["Live scan (optional)", navigator.bluetooth && navigator.bluetooth.requestLEScan ? "ok" : "opt",
+    navigator.bluetooth && navigator.bluetooth.requestLEScan ? "On: Scan shows a live list, closest first." : "Off: Scan uses Chrome's picker. Copy the flag address below, paste it into Chrome's address bar, set Enabled, relaunch."]);
+  const icon = { ok: "✅", bad: "❌", unk: "❔", opt: "➖" };
+  $("btList").innerHTML = rows.map(([t, s, d]) => `<li><span>${icon[s]}</span><div><b>${t}</b><div class="hint" style="margin:0">${d}</div></div></li>`).join("");
+  const bad = rows.filter(r => r[1] === "bad").length;
+  $("btSum").textContent = bad ? `${bad} problem${bad > 1 ? "s" : ""} found` : "no problems detected";
+}
+$("btRun").onclick = btCheck;
+$("btLoc").onclick = () => {
+  if (!navigator.geolocation) { locState = ["bad", "This browser has no location access."]; return btCheck(); }
+  $("btLoc").textContent = "Testing…";
+  navigator.geolocation.getCurrentPosition(
+    () => { locState = ["ok", "Location is on and Chrome may use it."]; $("btLoc").textContent = "Test location"; btCheck(); },
+    err => {
+      locState = err.code === 1 ? ["bad", "Chrome isn't allowed to use location. Allow it when asked, or Settings → Apps → Chrome → Permissions → Location → Allow."]
+        : err.code === 2 ? ["bad", "Location is off on the phone. Turn on Location in quick settings."] : ["unk", "Location didn't answer in time. Make sure Location is on."];
+      $("btLoc").textContent = "Test location"; btCheck();
+    }, { timeout: 10000, maximumAge: 600000, enableHighAccuracy: false });
+};
+$("btFlag").onclick = async () => { try { await navigator.clipboard.writeText(FLAG); $("btFlag").textContent = "✓ Copied"; } catch { prompt("Copy this address:", FLAG); } setTimeout(() => $("btFlag").textContent = "📋 Copy flag address", 2000); };
+$("btCheck").addEventListener("toggle", () => { if ($("btCheck").open) btCheck(); });
+if (navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted") $("btLoc").click(); }).catch(() => {});
+function nothingFound() { $("secLabel").open = true; $("btCheck").open = true; btCheck(); status("No label found. See the Bluetooth check under 📡 Label."); }
 
 // ---------- on this label ----------
 function showLast() {
@@ -1359,7 +1417,7 @@ $("send").onclick = async () => {
     else status("No reply from the label. Check the screen.");
     if (!store.set("last:" + mac, { img: $("view").toDataURL(), doc: serializeDoc(doc), t: Date.now() })) store.set("last:" + mac, { img: $("view").toDataURL(), t: Date.now() });
     showLast();
-  } catch (e) { if (e.name !== "NotFoundError") status("Error: " + e.message); }
+  } catch (e) { if (e.name === "NotFoundError") { if (!device) nothingFound(); } else status("Error: " + e.message); }
   finally { if (device && device.gatt.connected) device.gatt.disconnect(); busy = false; $("send").disabled = false; prog.hidden = true; }
 };
 

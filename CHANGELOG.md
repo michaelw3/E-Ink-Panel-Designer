@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.13.0 (feature): 2026-12-17
+- Bluetooth check under 📡 Label: shows whether the browser supports Bluetooth, whether Bluetooth is on and whether Location is on and allowed (Test location), with the exact steps for what a web page can't check (Nearby devices permission, label connected elsewhere) and the optional live-scan flag (copy button)
+- Opens by itself when a scan or send finds no label
+- Help: new "Label not found?" section with the same steps
+
 ## 0.12.1 (fix): 2026-12-17
 - Emoji: each one is tested on your phone before it's offered, and only those your phone's font draws and that convert into a real shape are shown; typed emoji get the same check with a message if they don't work
 - Emoji convert better: each gets its own dark/light split, so signs like 🅿️ ℹ️ ✅ ➡️ 🕎 ✡️ come out as clear black boxes with white symbols instead of blank squares
