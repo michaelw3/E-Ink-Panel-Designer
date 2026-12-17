@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.14.0</title>
+<title>Label Studio v0.14.1</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -58,7 +58,9 @@ progress{width:100%;accent-color:var(--acc)}
 #devices li.on{border-color:var(--acc);background:var(--soft)}
 .bars{display:flex;align-items:flex-end;gap:2px;height:14px}.bars i{width:3px;border-radius:2px;background:var(--line)}.bars i.f{background:var(--acc)}
 details.sub{margin-top:8px;font-size:13px}details.sub summary{color:var(--mut);cursor:pointer}details.sub>*:not(summary){margin-top:6px}
-.preset{display:inline-flex;gap:6px;align-items:center}.preset .x{color:var(--mut);font-size:11px;padding-left:2px}.preset .sh{font-size:13px}
+.preset{display:inline-flex;gap:6px;align-items:center}
+.btn.danger{background:color-mix(in srgb,#e60000 16%,var(--card));color:#ff6b6b}
+.btn:disabled{opacity:.45}
 #lastimg{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px}
 .warn{background:color-mix(in srgb,#e60000 12%,var(--card));border:1.5px solid #e6000055;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}
 .bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
@@ -112,7 +114,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.14.0</span></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.14.1</span></div>
   <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
@@ -148,8 +150,9 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 
 <details class="card" id="secPresets">
   <summary>⭐ Presets <span class="sum-val" id="presetCount"></span></summary>
-  <div class="body"><div class="chips" id="presets"></div><div class="btnrow"><button id="save" class="btn">＋ Save current design</button><button id="pExport" class="btn">⤴ Share / export all</button><label class="file btn"><input id="pImport" type="file" accept=".json,application/json">⤵ Import</label></div>
-    <p class="hint">⤴ on a preset shares just that one. Others open Label Studio → ⭐ Presets → Import and pick the file. Photos inside presets are included.</p></div>
+  <div class="body"><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn">＋ Save current</button><button id="psSelect" class="btn">☑ Select…</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
+    <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on">⤴ Share</button><span style="flex:1"></span><button id="psDelete" class="btn danger">🗑 Delete</button><button id="psDone" class="btn">Done</button></div>
+    <p class="hint">Tap a preset to load it. To share or delete, tap ☑ Select…, pick presets, then choose. Others import the shared file with ⤵ Import. Photos inside presets are included.</p></div>
 </details>
 
 <div id="busy" hidden><div><span class="spin"></span><span id="busyText">Working…</span></div></div>
@@ -284,7 +287,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </ul>
   <h3>Sharing presets</h3>
   <ul>
-    <li>In <b>⭐ Presets</b>, tap <b>⤴</b> on a preset to share it, or <b>⤴ Share / export all</b>. Send the file by WhatsApp, email or any app.</li>
+    <li>In <b>⭐ Presets</b>, tap <b>☑ Select…</b>, pick one or more presets, then <b>⤴ Share</b> (WhatsApp, email or any app) or <b>🗑 Delete</b>.</li>
     <li>To use a shared file: <b>⭐ Presets → ⤵ Import</b> and pick it. Designs are resized to your label automatically.</li>
   </ul>
   <h3>Install as an app</h3>
@@ -427,7 +430,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.14.0";
+const VERSION = "0.14.1";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -1371,34 +1374,47 @@ async function loadPresets() {
   }
   renderPresets();
 }
+// Tap a preset to load it. Select mode picks several to share or delete (no small icons next to each other)
+let pSel = null;
 function renderPresets() {
   const box = $("presets"); box.innerHTML = "";
   $("presetCount").textContent = presets.length ? presets.length + " saved" : "";
   if (!presets.length) box.innerHTML = '<p class="hint">No presets yet.</p>';
   presets.forEach((p, i) => {
-    const b = document.createElement("button"); b.className = "chip preset";
-    b.innerHTML = `<span></span><span class="x sh" title="Share">⤴</span><span class="x" title="Delete">✕</span>`; b.firstChild.textContent = p.name;
-    b.onclick = async e => {
-      if (e.target.classList.contains("sh")) { sharePresets([p], p.name); return; }
-      if (e.target.classList.contains("x")) { if (confirm(`Delete preset "${p.name}"?`)) { presets.splice(i, 1); store.set("presets2", presets); renderPresets(); } }
-      else { const d = deserializeDoc(p.doc); if (d) { await useDoc(d); status(`Preset "${p.name}" loaded.`); } }
+    const b = document.createElement("button"), on = pSel && pSel.has(i);
+    b.className = "chip preset" + (on ? " on" : ""); b.textContent = (pSel ? (on ? "☑ " : "☐ ") : "") + p.name;
+    b.onclick = async () => {
+      if (pSel) { pSel.has(i) ? pSel.delete(i) : pSel.add(i); renderPresets(); return; }
+      const d = deserializeDoc(p.doc); if (d) { await useDoc(d); status(`Preset "${p.name}" loaded.`); }
     };
     box.append(b);
   });
+  $("psNormal").hidden = !!pSel; $("psSelBar").hidden = !pSel;
+  if (pSel) { const n = pSel.size; $("psShare").textContent = `⤴ Share (${n})`; $("psDelete").textContent = `🗑 Delete (${n})`; $("psShare").disabled = $("psDelete").disabled = !n; $("psAll").textContent = n === presets.length ? "Select none" : "Select all"; }
 }
+$("psSelect").onclick = () => { pSel = new Set(); renderPresets(); };
+$("psDone").onclick = () => { pSel = null; renderPresets(); };
+$("psAll").onclick = () => { pSel = pSel.size === presets.length ? new Set() : new Set(presets.map((_, i) => i)); renderPresets(); };
+$("psShare").onclick = () => { const list = [...pSel].sort((a, b) => a - b).map(i => presets[i]); sharePresets(list, list.length === 1 ? list[0].name : list.length === presets.length ? "all presets" : list.length + " presets"); };
+$("psDelete").onclick = () => {
+  const n = pSel.size; if (!n) return;
+  const names = [...pSel].map(i => presets[i].name);
+  if (!confirm(`Delete ${n === 1 ? `"${names[0]}"` : n + " presets"}? This can't be undone.`)) return;
+  presets = presets.filter((_, i) => !pSel.has(i)); store.set("presets2", presets); pSel = new Set(); renderPresets(); status(`Deleted ${n} preset${n > 1 ? "s" : ""}.`);
+};
 // ---------- sharing presets: a .json file with the designs (pictures included) ----------
 const fileSafe = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 40) || "presets";
 async function sharePresets(list, title) {
   if (!list.length) { alert("There are no presets to share."); return; }
   const data = JSON.stringify({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => ({ name: p.name, doc: p.doc })) });
-  const name = `Label Studio - ${fileSafe(title)}.json`, file = new File([data], name, { type: "application/json" });
+  // Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
+  const base = `Label Studio - ${fileSafe(title)}`, file = new File([data], base + ".txt", { type: "text/plain" }), name = base + ".json";
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Label Studio presets", text: `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → ⭐ Presets → Import, and pick this file.` }); status(`Shared ${list.length} preset${list.length > 1 ? "s" : ""}.`); return; }
   } catch (e) { if (e.name === "AbortError") return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(file); a.download = name; document.body.append(a); a.click(); a.remove();
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new File([data], name, { type: "application/json" })); a.download = name; document.body.append(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 5000); status(`Saved ${name} to your downloads.`);
 }
-$("pExport").onclick = () => sharePresets(presets, presets.length === 1 ? presets[0].name : "all presets");
 $("pImport").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try {

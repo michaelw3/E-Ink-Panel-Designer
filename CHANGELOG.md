@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.1 (fix): 2026-12-17
+- Presets: no more small share and delete icons on each preset. Tap a preset to load it; ☑ Select… lets you pick one or more, then ⤴ Share or 🗑 Delete (with a confirmation), plus Select all
+- Sharing now opens Android's share sheet: presets are shared as a .txt file (Android doesn't accept .json there); Import reads .txt and .json
+
 ## 0.14.0 (feature): 2026-12-17
 - Share presets: ⤴ on a preset shares just that one, ⤴ Share / export all shares every preset; on phones this opens the share sheet (WhatsApp, email…), elsewhere it downloads a .json file
 - ⤵ Import adds presets from a shared file; photos inside are included, designs resize to your label, exact duplicates are skipped and same-name presets get a number

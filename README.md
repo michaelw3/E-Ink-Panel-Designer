@@ -17,7 +17,7 @@ Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Sa
 
 ## Sharing presets
 
-In **⭐ Presets**, tap **⤴** to share one preset or **⤴ Share / export all**. The other person taps **⤵ Import** and picks the file.
+In **⭐ Presets**, tap **☑ Select…**, pick presets and tap **⤴ Share**. The other person taps **⤵ Import** and picks the file.
 
 ## Install as an app
 
