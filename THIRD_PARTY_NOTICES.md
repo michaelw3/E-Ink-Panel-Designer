@@ -28,3 +28,7 @@ SOFTWARE.
 ---
 
 HEIC photos are converted with heic2any (https://github.com/alexcorvi/heic2any, MIT License), loaded from cdn.jsdelivr.net only when a HEIC file is opened.
+
+---
+
+QR codes are read with jsQR (https://github.com/cozmo/jsQR, Apache License 2.0) and drawn with qrcode-generator (https://github.com/kazuhikoarase/qrcode-generator, MIT License). Both are loaded from cdn.jsdelivr.net only when needed.

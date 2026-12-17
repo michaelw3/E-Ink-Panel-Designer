@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Label Studio v0.10.0</title>
+<title>Label Studio v0.11.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -86,11 +86,15 @@ dialog.sheet h2{margin:0 0 6px;font-size:18px}dialog.sheet h3{font-size:14px;mar
 dialog.sheet li{margin:3px 0;font-size:14px}dialog.sheet ul{padding-left:20px;margin:4px 0}
 dialog.sheet p{font-size:14px;margin:6px 0}
 .sheetclose{position:sticky;top:0;float:right}
+.num{width:62px;flex:none;padding:4px 6px;text-align:center;font-size:13px;border-radius:8px}
+.field b[id$="V"]{display:none}
+.qrbar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13px;background:var(--soft);border-top:1px solid var(--line)}
+.qrbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.10.0</span></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.11.0</span></div>
   <div style="display:flex;gap:6px"><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
@@ -169,11 +173,13 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </div>
   <div class="panel" id="p-shapes" hidden>
     <div class="chips" id="sList"></div>
+    <div class="btnrow" style="margin-top:0"><button id="sQr" class="btn">▦ QR code</button></div>
     <div id="sSel" hidden>
+      <label class="field" id="qRow"><span>QR text</span><input id="qText" type="text" dir="auto"></label>
       <label class="field"><span>Size</span><input id="sSize" type="range" min="16" max="1000" value="200"></label>
       <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="scol"></div><button id="sDel" class="btn">🗑 Delete</button></div>
     </div>
-    <p class="hint">Tap a shape to add it. Tap it on the canvas to move, resize or recolor it.</p>
+    <p class="hint">Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. QR codes always stay sharp and scannable.</p>
   </div>
   <div class="panel" id="p-clean" hidden>
     <button id="cClean" class="big">✨ Clean background</button>
@@ -192,10 +198,12 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div class="edtop"><button id="pCancel" class="icon" aria-label="Cancel">✕</button><b id="pTitle">Prepare image</b><span class="sp"></span><button id="pDone" class="primary sm">Import</button></div>
   <div class="seg chips" data-name="ptab"><button class="chip" data-v="crop">✂️ Crop &amp; straighten</button><button class="chip" data-v="colors">🎨 Colors</button></div>
   <div class="stage" id="pStage"><canvas id="pSrc"></canvas><canvas id="pOut"></canvas></div>
+  <div class="qrbar" id="pQrBar" hidden>▦ QR code found: <span id="pQrText"></span><label class="tog"><input id="pQrOn" type="checkbox" checked> Make it sharp</label></div>
   <div class="panel" id="pp-crop">
-    <p class="hint">Drag the dots onto the corners you want: this crops and straightens (keystone) in one go. The red edge is the top.</p>
+    <p class="hint">Drag a <b>corner</b> to crop and fix perspective (keystone), a <b>square</b> to move an edge, and the red <b>⟳</b> to rotate. The red edge is the top.</p>
+    <div class="chips" data-name="pratio" style="margin-top:6px"><button class="chip" data-v="free">Free</button><button class="chip" data-v="orig">Original</button><button class="chip" data-v="1:1">1:1</button><button class="chip" data-v="4:3">4:3</button><button class="chip" data-v="3:4">3:4</button><button class="chip" data-v="16:9">16:9</button><button class="chip" data-v="label">Label screen</button></div>
     <div class="btnrow"><button id="pRot" class="btn">⟳ Rotate</button><button id="pWhole" class="btn">Whole image</button><button id="pReset" class="btn">Reset</button></div>
-    <label class="field"><span>Straighten</span><input id="pAng" type="range" min="-15" max="15" step="0.25" value="0"></label>
+    <label class="field"><span>Straighten</span><input id="pAng" type="range" min="-45" max="45" step="0.25" value="0"></label>
     <label class="field"><span>Keystone ↕</span><input id="pVk" type="range" min="-35" max="35" step="0.5" value="0"></label>
     <label class="field"><span>Keystone ↔</span><input id="pHk" type="range" min="-35" max="35" step="0.5" value="0"></label>
   </div>
@@ -234,12 +242,13 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <li><b>✏️ Draw</b>: freehand pen, pixel pen on a grid (pick the pixel size), straight lines, fill an area, recolor or fill a box. White erases.</li>
     <li><b>🔤 Text</b>: type, tap the canvas to place. Tap a text to edit it. Fonts, bold, italic, size, alignment, color, box.</li>
     <li><b>🖼️ Image</b>: camera or gallery. Crop and straighten, pick colors, then Import. Tap an image to resize, clean or edit it again.</li>
-    <li><b>⭐ Shapes</b>: menorah, Star of David, candles, dreidel, heart, Bitbot, border.</li>
+    <li><b>⭐ Shapes</b>: menorah, Star of David, candles, dreidel, heart, Bitbot, border, and QR codes from any text or link.</li>
     <li><b>✨ Clean</b>: one tap turns grainy grey and stray dots into clean white.</li>
   </ul>
   <h3>Photos of a label</h3>
   <ul>
     <li>Shoot straight on, in even light, without glare. Put the four dots on the corners of the grey screen, not the white frame.</li>
+    <li>QR codes in photos are found and redrawn perfectly sharp (the bar under the picture shows what they contain).</li>
     <li>In <b>🎨 Colors</b>, tap <b>✨ Clean background</b>. If thin text disappears, lower <b>Remove specks</b> or raise <b>Dark → black</b>.</li>
   </ul>
   <h3>If something doesn't work</h3>
@@ -371,7 +380,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.10.0";
+const VERSION = "0.11.0";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -444,7 +453,7 @@ async function openImage(f) {
   try {
     let img;
     try { img = await createImageBitmap(f); } catch { img = await loadImg(url); }
-    return toCanvas(img, 1600);
+    return toCanvas(img, 2600);
   } catch { throw new Error(`this file can't be opened here (${f.type || f.name}). Try a JPG or PNG.`); }
   finally { URL.revokeObjectURL(url); }
 }
@@ -453,6 +462,45 @@ function toCanvas(img, max) {
   c.width = Math.max(1, Math.round(img.width * s)); c.height = Math.max(1, Math.round(img.height * s));
   const g = c.getContext("2d"); g.fillStyle = "#fff"; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
   return c;
+}
+
+// ---------- QR codes: read with jsQR, redraw sharp with qrcode-generator (both loaded only when needed) ----------
+const LIBS = { jsqr: ["https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js", "jsQR"], qrgen: ["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js", "qrcode"] };
+const libP = {};
+function loadLib(name) {
+  const [url, glob] = LIBS[name];
+  return libP[name] ||= new Promise((ok, bad) => {
+    if (window[glob]) return ok(window[glob]);
+    const s = document.createElement("script"); s.src = url;
+    s.onload = () => ok(window[glob]); s.onerror = () => { libP[name] = null; bad(new Error("couldn't load the QR tools. Check the internet connection.")); };
+    document.head.append(s);
+  });
+}
+const utf8Str = s => String.fromCharCode(...new TextEncoder().encode(s));
+const qrCache = new Map();
+function qrMatrix(bytes) {
+  if (!window.qrcode) return null;
+  if (qrCache.has(bytes)) return qrCache.get(bytes);
+  let m = null;
+  try {
+    const q = qrcode(0, "M"); q.addData(bytes, "Byte"); q.make();
+    const n = q.getModuleCount(), dark = new Uint8Array(n * n);
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) dark[r * n + c] = q.isDark(r, c) ? 1 : 0;
+    m = { n, dark };
+  } catch {}
+  qrCache.set(bytes, m); return m;
+}
+// Replaces the QR area of a converted image with a perfectly sharp copy (quad is in 0..1 of the image)
+function overlayQR(cls, w, h, qr) {
+  const m = qrMatrix(qr.bytes); if (!m) return;
+  const n = m.n, q = qr.quad.map(([u, v]) => [u * w, v * h]), hm = homography(q, [[0, 0], [n, 0], [n, n], [0, n]]);
+  const xs = q.map(p => p[0]), ys = q.map(p => p[1]), pad = (Math.max(...xs) - Math.min(...xs)) / n * 1.5;
+  for (let y = Math.max(0, Math.floor(Math.min(...ys) - pad)); y < Math.min(h, Math.ceil(Math.max(...ys) + pad)); y++)
+    for (let x = Math.max(0, Math.floor(Math.min(...xs) - pad)); x < Math.min(w, Math.ceil(Math.max(...xs) + pad)); x++) {
+      const X = x + 0.5, Y = y + 0.5, d = hm[6] * X + hm[7] * Y + 1, mx = (hm[0] * X + hm[1] * Y + hm[2]) / d, my = (hm[3] * X + hm[4] * Y + hm[5]) / d;
+      if (mx < -1 || my < -1 || mx >= n + 1 || my >= n + 1) continue;
+      cls[y * w + x] = mx >= 0 && my >= 0 && mx < n && my < n && m.dark[Math.floor(my) * n + Math.floor(mx)] ? 0 : 1;
+    }
 }
 
 // ---------- geometry ----------
@@ -477,8 +525,8 @@ function homography(from, to) {
   return b.map((v, i) => v / A[i][i]);
 }
 // Samples the source through quad q (TL, TR, BR, BL) into ow x oh, averaging 3x3 sub-samples per pixel
-function warpQuad(data, sw, sh, q, ow, oh) {
-  const h = homography([[0, 0], [ow, 0], [ow, oh], [0, oh]], q), src = data, N = ow * oh, SS = 3, n = SS * SS;
+function warpQuad(data, sw, sh, q, ow, oh, SS = 3) {
+  const h = homography([[0, 0], [ow, 0], [ow, oh], [0, oh]], q), src = data, N = ow * oh, n = SS * SS;
   const R = new Float32Array(N), G = new Float32Array(N), B = new Float32Array(N);
   for (let v = 0; v < oh; v++) for (let u = 0; u < ow; u++) {
     let r = 0, g = 0, b = 0;
@@ -592,7 +640,7 @@ function cleanClasses(cls, w, h, min = 60) {
 }
 
 // ---------- turning a photo or picture into black / white / red ----------
-const PREP_DEFAULTS = { mode: "sharp", thr: 50, red: 22, other: "white", flat: true, smooth: 1.2, speck: 40, lines: true, inv: false, bri: 0, con: 100, useRed: true, dither: true, ang: 0, vk: 0, hk: 0 };
+const PREP_DEFAULTS = { ratio: "free", qrOn: true, qr: null, mode: "sharp", thr: 50, red: 22, other: "white", flat: true, smooth: 1.2, speck: 40, lines: true, inv: false, bri: 0, con: 100, useRed: true, dither: true, ang: 0, vk: 0, hk: 0 };
 function classify(R, G, B, w, h, o) {
   const N = w * h;
   let cls;
@@ -661,11 +709,54 @@ function effQuad(corners, roles, o) {
   return q.map(([x, y]) => [cx + (x - cx) * co - (y - cy) * si, cy + (x - cx) * si + (y - cy) * co]);
 }
 const quadAspect = q => { const d = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]); return ((d(q[0], q[1]) + d(q[3], q[2])) / 2) / Math.max(1, (d(q[0], q[3]) + d(q[1], q[2])) / 2); };
+// The shape of the result: the crop's own shape, or a locked ratio
+function ratioValue(r, prep) {
+  if (r === "orig") return prep.data.width / prep.data.height * (prep.roles % 2 ? -1 : 1);
+  return { "1:1": 1, "4:3": 4 / 3, "3:4": 3 / 4, "16:9": 16 / 9, "label": W / H }[r];
+}
+function prepAspect(prep) {
+  const r = prep.o.ratio && prep.o.ratio !== "free" ? ratioValue(prep.o.ratio, prep) : null;
+  if (r) return r < 0 ? 1 / -r : r;
+  return quadAspect(effQuad(prep.corners, prep.roles, prep.o));
+}
 // Runs a prepared image's settings at a given output size
 function prepRun(prep, ow, oh) {
   const q = effQuad(prep.corners, prep.roles, prep.o);
   const { R, G, B } = warpQuad(prep.data.data, prep.data.width, prep.data.height, q, ow, oh);
-  return classify(R, G, B, ow, oh, prep.o);
+  const cls = classify(R, G, B, ow, oh, prep.o);
+  if (prep.o.qr && prep.o.qrOn) overlayQR(cls, ow, oh, prep.o.qr);
+  return cls;
+}
+function adaptiveThreshold(g, w, h) {
+  const I = new Float64Array((w + 1) * (h + 1)), r = Math.max(7, Math.round(Math.min(w, h) / 16)), out = new Uint8ClampedArray(w * h);
+  for (let y = 0; y < h; y++) { let row = 0; for (let x = 0; x < w; x++) { row += g[y * w + x]; I[(y + 1) * (w + 1) + x + 1] = I[y * (w + 1) + x + 1] + row; } }
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const x0 = Math.max(0, x - r), y0 = Math.max(0, y - r), x1 = Math.min(w, x + r + 1), y1 = Math.min(h, y + r + 1);
+    const mean = (I[y1 * (w + 1) + x1] - I[y0 * (w + 1) + x1] - I[y1 * (w + 1) + x0] + I[y0 * (w + 1) + x0]) / ((x1 - x0) * (y1 - y0));
+    out[y * w + x] = g[y * w + x] < mean - 6 ? 0 : 255;
+  }
+  return out;
+}
+// Looks for a QR code in the cropped image at a higher resolution, trying a few sizes
+async function detectQR(prep) {
+  const jsQR = await loadLib("jsqr"), q = effQuad(prep.corners, prep.roles, prep.o), a = prepAspect(prep);
+  // blurry close-ups read better small; adaptive contrast helps with uneven light
+  for (const long of [1800, 1200, 800, 500, 350]) {
+    const dw = Math.round(a >= 1 ? long : long * a), dh = Math.round(a >= 1 ? long / a : long);
+    const { R, G, B } = warpQuad(prep.data.data, prep.data.width, prep.data.height, q, dw, dh, long > 900 ? 1 : 2), N = dw * dh;
+    const gray = new Float32Array(N); for (let i = 0; i < N; i++) gray[i] = 0.299 * R[i] + 0.587 * G[i] + 0.114 * B[i];
+    for (const variant of ["raw", "adapt"]) {
+      const v = variant === "raw" ? gray : adaptiveThreshold(gray, dw, dh), rgba = new Uint8ClampedArray(N * 4);
+      for (let i = 0; i < N; i++) { rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = v[i]; rgba[i * 4 + 3] = 255; }
+      const code = jsQR(rgba, dw, dh, { inversionAttempts: "dontInvert" });
+      if (code && code.binaryData && code.binaryData.length) {
+        const L = code.location;
+        return { bytes: String.fromCharCode(...code.binaryData), text: code.data, quad: [L.topLeftCorner, L.topRightCorner, L.bottomRightCorner, L.bottomLeftCorner].map(p => [p.x / dw, p.y / dh]) };
+      }
+      await sleep(0);
+    }
+  }
+  return null;
 }
 
 // ================= document: background pixels + objects (text, images, shapes) =================
@@ -827,10 +918,22 @@ function rasterShape(o, out, w, h) {
     const c = p.cls[(y - y0) * p.w + (x - x0)]; if (c !== 255) out[y * w + x] = c;
   }
 }
+// QR items: whole-pixel modules with a white quiet zone, so phones can always scan them
+function rasterQR(o, out, w, h) {
+  const m = qrMatrix(o.bytes), s = Math.round(o.size);
+  if (!m) { o.bb = [o.x - s / 2, o.y - s / 2, o.x + s / 2, o.y + s / 2]; loadLib("qrgen").then(() => { if (typeof edRender === "function" && $("ed").open) edRender(); drawMain(); }).catch(() => {}); return; }
+  const n = m.n, tot = n + 4, mod = Math.max(1, Math.floor(s / tot)), px = mod * tot, x0 = Math.round(o.x - px / 2), y0 = Math.round(o.y - px / 2);
+  o.bb = [x0, y0, x0 + px, y0 + px];
+  for (let y = Math.max(0, y0); y < Math.min(h, y0 + px); y++) for (let x = Math.max(0, x0); x < Math.min(w, x0 + px); x++) {
+    const r = Math.floor((y - y0) / mod) - 2, c = Math.floor((x - x0) / mod) - 2;
+    out[y * w + x] = r >= 0 && c >= 0 && r < n && c < n && m.dark[r * n + c] ? o.color : 1;
+  }
+}
 function renderDoc(d) {
   const out = d.bg.slice();
   for (const o of d.objects) {
-    if (o.type === "text") rasterText(o, out, d.w, d.h);
+    if (o.type === "qr") rasterQR(o, out, d.w, d.h);
+    else if (o.type === "text") rasterText(o, out, d.w, d.h);
     else if (o.type === "img") rasterImg(o, out, d.w, d.h);
     else if (o.type === "shape") rasterShape(o, out, d.w, d.h);
   }
@@ -905,6 +1008,7 @@ function convertDoc(d, model) {
     const r = { ...o, x: o.x * sx, y: o.y * sy };
     if (o.type === "text") r.size = o.size * s;
     if (o.type === "shape") r.size = o.kind === "frame" ? w : o.size * s;
+    if (o.type === "qr") r.size = o.size * s;
     if (o.type === "img") { r.dw = Math.max(1, Math.round(o.dw * s)); r.dh = Math.max(1, Math.round(o.dh * s)); }
     return r;
   });
@@ -1046,6 +1150,17 @@ async function useDoc(d) {
   if (d.model !== doc.model) d = convertDoc(d, doc.model);
   doc = d; saveDoc(); drawMain(); await docFonts(doc); drawMain();
 }
+// Number boxes beside every slider, for exact values
+function enhanceRanges(root = document) {
+  root.querySelectorAll(".field input[type=range]").forEach(r => {
+    if (r.nextElementSibling && r.nextElementSibling.classList.contains("num")) return;
+    const n = document.createElement("input"); n.type = "number"; n.className = "num"; n.min = r.min; n.max = r.max; n.step = r.step || 1; n.value = r.value; n.inputMode = "decimal";
+    n.addEventListener("input", () => { if (n.value === "" || isNaN(+n.value)) return; r.value = n.value; r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); });
+    r.addEventListener("input", () => { n.value = r.value; });
+    r.after(n);
+  });
+}
+function syncNums() { document.querySelectorAll(".field input[type=range]").forEach(r => { const n = r.nextElementSibling; if (n && n.classList.contains("num")) { n.min = r.min; n.max = r.max; n.value = r.value; } }); }
 
 // ---------- presets ----------
 function starters(model) {
@@ -1219,7 +1334,7 @@ function edRender() {
 function select(i) {
   ED.sel = i; ED.pending = true;
   const o = sel();
-  if (o && ED.tab !== "move") { const t = { text: "text", img: "image", shape: "shapes" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
+  if (o && ED.tab !== "move") { const t = { text: "text", img: "image", shape: "shapes", qr: "shapes" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
   updatePanels(); edRender();
 }
 function updatePanels() {
@@ -1232,11 +1347,14 @@ function updatePanels() {
   }
   $("iSel").hidden = !(o && o.type === "img");
   if (o && o.type === "img") { const pct = Math.round(o.dw / o.bw * 100); $("iSize").value = pct; $("iSizeV").textContent = pct; $("iTrans").checked = !!o.trans; $("iEdit").hidden = !o.prep; }
-  $("sSel").hidden = !(o && o.type === "shape");
-  if (o && o.type === "shape") { $("sSize").max = Math.max(W, H) * 1.5; $("sSize").value = Math.round(o.size); setVal("scol", o.color); $("sSize").disabled = o.kind === "frame"; }
+  $("sSel").hidden = !(o && (o.type === "shape" || o.type === "qr"));
+  $("qRow").hidden = !(o && o.type === "qr");
+  if (o && (o.type === "shape" || o.type === "qr")) { $("sSize").max = Math.max(W, H) * 1.5; $("sSize").value = Math.round(o.size); setVal("scol", o.color); $("sSize").disabled = o.kind === "frame"; }
+  if (o && o.type === "qr" && document.activeElement !== $("qText")) $("qText").value = o.text;
   const t = val.dtool;
   $("f-size").hidden = !(t === "pen" || t === "line"); $("f-tip").hidden = !(t === "pen" || t === "line");
   $("f-cell").hidden = !(t === "pixel" || t === "line"); $("f-box").hidden = t !== "box";
+  syncNums();
   $("dHelp").textContent = { pen: "Freehand drawing. White erases.", pixel: "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.", line: "Drag from start to end. With pixel size above 1 the line snaps to the grid.", fill: "Tap an area of the drawing to recolor everything connected to it.", box: "Drag a box over part of the drawing." }[t] || "";
 }
 function editSel(fn) { const o = sel(); if (!o) return; if (ED.pending) pushUndo(); fn(o); edRender(); }
@@ -1407,7 +1525,7 @@ $("iCam").onchange = e => pickImage(e, true);
 $("iGal").onchange = e => pickImage(e, false);
 // Called by the preparation screen
 function importPrepared(prep, existing) {
-  const q = effQuad(prep.corners, prep.roles, prep.o), a = quadAspect(q);
+  const a = prepAspect(prep);
   if (existing) {
     pushUndo(); const o = existing; o.prep = prep; o.dh = Math.max(4, Math.round(o.dw / a)); o.bh = Math.round(o.bw / a); regenImg(o, true); select(ED.doc.objects.indexOf(o)); return;
   }
@@ -1444,6 +1562,12 @@ $("sList").onclick = e => {
   pushUndo(); ED.doc.objects.push({ type: "shape", kind, x: W / 2, y: H / 2, size, color: 0 }); select(ED.doc.objects.length - 1);
 };
 $("sSize").addEventListener("input", () => editSel(o => o.size = +$("sSize").value));
+$("sQr").onclick = async () => {
+  const text = prompt("Text or link for the QR code", "https://"); if (!text) return;
+  try { await loadLib("qrgen"); } catch (e) { alert(e.message); return; }
+  pushUndo(); ED.doc.objects.push({ type: "qr", text, bytes: utf8Str(text), x: W / 2, y: H / 2, size: Math.round(Math.min(W, H) * 0.6), color: 0 }); select(ED.doc.objects.length - 1);
+};
+$("qText").addEventListener("input", () => editSel(o => { if (o.type !== "qr" || !$("qText").value) return; o.text = $("qText").value; o.bytes = utf8Str(o.text); }));
 onChip("scol", v => editSel(o => o.color = +v));
 $("sDel").onclick = deleteSel;
 
@@ -1476,7 +1600,7 @@ function openPrep(canvas, camera, existing) {
   }
   $("pTitle").textContent = existing ? "Edit image" : camera ? "Photo" : "Picture";
   $("pDone").textContent = existing ? "Update" : "Import";
-  oToUI(); $("prep").showModal(); prepTab(camera ? "crop" : "colors"); runPrep();
+  oToUI(); $("prep").showModal(); prepTab(camera ? "crop" : "colors"); runPrep(); scheduleQR(true);
 }
 function oToUI() {
   const o = PR.o;
@@ -1487,6 +1611,7 @@ function oToUI() {
   $("pAng").value = o.ang; $("pVk").value = o.vk; $("pHk").value = o.hk;
   $("pSharp").hidden = o.mode !== "sharp"; $("pPhoto").hidden = o.mode !== "photo";
   $("pUseRed").closest("label").hidden = COLORS === "BW";
+  setVal("pratio", o.ratio || "free"); $("pQrOn").checked = o.qrOn !== false; showQR(); syncNums();
 }
 function uiToO() {
   Object.assign(PR.o, { mode: val.pmode, other: val.pother, thr: +$("pThr").value, red: +$("pRed").value, smooth: +$("pSmooth").value, speck: +$("pSpeck").value,
@@ -1500,7 +1625,7 @@ function prepTab(t) {
 onChip("ptab", prepTab);
 function sizePrep() {
   const sw = pStage.clientWidth - 16, sh = pStage.clientHeight - 16, crop = !pcv.hidden;
-  const a = quadAspect(effQuad(PR.corners, PR.roles, PR.o));
+  const a = prepAspect(curPrep());
   if (crop) {
     const ch = sh * 0.62, k = Math.min(sw / PR.canvas.width, ch / PR.canvas.height);
     pcv.style.width = Math.round(PR.canvas.width * k) + "px"; pcv.style.height = Math.round(PR.canvas.height * k) + "px";
@@ -1510,8 +1635,9 @@ function sizePrep() {
   }
 }
 window.addEventListener("resize", () => { if ($("prep").open) { sizePrep(); paintSrc(); } });
+const curPrep = () => ({ data: PR.data, corners: PR.corners, roles: PR.roles, o: PR.o });
 function outSize() {
-  const a = quadAspect(effQuad(PR.corners, PR.roles, PR.o)); let ow = W, oh = W / a;
+  const a = prepAspect(curPrep()); let ow = W, oh = W / a;
   if (oh > H) { oh = H; ow = H * a; }
   return [Math.max(4, Math.round(ow)), Math.max(4, Math.round(oh))];
 }
@@ -1519,7 +1645,7 @@ function runPrep(delay = 0) {
   clearTimeout(PR.timer);
   PR.timer = setTimeout(() => {
     uiToO(); sizePrep();
-    const [ow, oh] = outSize(), cls = prepRun({ data: PR.data, corners: PR.corners, roles: PR.roles, o: PR.o }, ow, oh);
+    const [ow, oh] = outSize(), cls = prepRun(curPrep(), ow, oh);
     paint(pout, cls, ow, oh);
   }, delay);
 }
@@ -1531,25 +1657,87 @@ function paintSrc() {
   if (PR.o.ang || PR.o.vk || PR.o.hk) { pctx.save(); pctx.setLineDash([8 * k, 5 * k]); pctx.strokeStyle = "#fff"; pctx.beginPath(); eq.forEach(p => pctx.lineTo(...p)); pctx.closePath(); pctx.stroke(); pctx.restore(); }
   pctx.lineWidth = 5 * k; pctx.strokeStyle = "#e60000"; pctx.beginPath(); pctx.moveTo(...eq[0]); pctx.lineTo(...eq[1]); pctx.stroke();
   c.forEach(p => { pctx.beginPath(); pctx.arc(p[0], p[1], 13 * k, 0, 7); pctx.fillStyle = "#2563ebcc"; pctx.fill(); pctx.lineWidth = 3 * k; pctx.strokeStyle = "#fff"; pctx.stroke(); });
-  if (PR.drag >= 0) {
+  edgeMids().forEach(p => { const s = 16 * k; pctx.fillStyle = "#2563ebcc"; pctx.fillRect(p[0] - s / 2, p[1] - s / 2, s, s); pctx.lineWidth = 2.5 * k; pctx.strokeStyle = "#fff"; pctx.strokeRect(p[0] - s / 2, p[1] - s / 2, s, s); });
+  const rk = rotKnob(k), top = [(eq[0][0] + eq[1][0]) / 2, (eq[0][1] + eq[1][1]) / 2];
+  pctx.strokeStyle = "#fff"; pctx.lineWidth = 2 * k; pctx.beginPath(); pctx.moveTo(...top); pctx.lineTo(...rk); pctx.stroke();
+  pctx.beginPath(); pctx.arc(rk[0], rk[1], 15 * k, 0, 7); pctx.fillStyle = "#e60000dd"; pctx.fill(); pctx.strokeStyle = "#fff"; pctx.lineWidth = 3 * k; pctx.stroke();
+  pctx.fillStyle = "#fff"; pctx.font = `bold ${18 * k}px sans-serif`; pctx.textAlign = "center"; pctx.textBaseline = "middle"; pctx.fillText("⟳", rk[0], rk[1] + k);
+  if (PR.drag >= 0 && PR.mode === "corner") {
     const [px, py] = c[PR.drag], Z = 120 * k, s = Z / 3, lx = px < PR.canvas.width / 2 ? PR.canvas.width - Z - 6 * k : 6 * k, ly = 6 * k;
     pctx.save(); pctx.imageSmoothingEnabled = false; pctx.drawImage(PR.canvas, px - s / 2, py - s / 2, s, s, lx, ly, Z, Z);
     pctx.strokeStyle = "#fff"; pctx.lineWidth = 3 * k; pctx.strokeRect(lx, ly, Z, Z);
     pctx.strokeStyle = "#e60000"; pctx.lineWidth = 1.5 * k; pctx.beginPath(); pctx.moveTo(lx + Z / 2, ly); pctx.lineTo(lx + Z / 2, ly + Z); pctx.moveTo(lx, ly + Z / 2); pctx.lineTo(lx + Z, ly + Z / 2); pctx.stroke(); pctx.restore();
   }
 }
+// Edge middles (move an edge) and the rotate knob above the top edge
+function edgeMids() { const c = PR.corners; return [0, 1, 2, 3].map(i => [(c[i][0] + c[(i + 1) % 4][0]) / 2, (c[i][1] + c[(i + 1) % 4][1]) / 2]); }
+function rotKnob(k) {
+  const eq = effQuad(PR.corners, PR.roles, PR.o), top = [(eq[0][0] + eq[1][0]) / 2, (eq[0][1] + eq[1][1]) / 2];
+  const cx = eq.reduce((t, p) => t + p[0], 0) / 4, cy = eq.reduce((t, p) => t + p[1], 0) / 4, dx = top[0] - cx, dy = top[1] - cy, L = Math.hypot(dx, dy) || 1;
+  const pad = 18 * k, inside = (x, y) => x >= pad && y >= pad && x <= PR.canvas.width - pad && y <= PR.canvas.height - pad;
+  let x = top[0] + dx / L * 42 * k, y = top[1] + dy / L * 42 * k;
+  if (!inside(x, y)) { x = top[0] - dx / L * 42 * k; y = top[1] - dy / L * 42 * k; } // no room outside: put it just inside the crop
+  return [Math.min(PR.canvas.width - pad, Math.max(pad, x)), Math.min(PR.canvas.height - pad, Math.max(pad, y))];
+}
 const ppos = e => { const b = pcv.getBoundingClientRect(); return [(e.clientX - b.left) * PR.canvas.width / b.width, (e.clientY - b.top) * PR.canvas.height / b.height]; };
 pcv.onpointerdown = e => {
-  const p = ppos(e), k = PR.canvas.width / pcv.getBoundingClientRect().width; let bd = 45 * k; PR.drag = -1;
-  PR.corners.forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; PR.drag = i; } });
-  if (PR.drag >= 0) { pcv.setPointerCapture(e.pointerId); paintSrc(); }
+  const p = ppos(e), k = PR.canvas.width / pcv.getBoundingClientRect().width; let bd = 40 * k; PR.drag = -1; PR.mode = null;
+  PR.corners.forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; PR.drag = i; PR.mode = "corner"; } });
+  const rk = rotKnob(k);
+  if (!PR.mode && Math.hypot(rk[0] - p[0], rk[1] - p[1]) < 30 * k) {
+    const eq = effQuad(PR.corners, PR.roles, PR.o), cx = eq.reduce((t, q) => t + q[0], 0) / 4, cy = eq.reduce((t, q) => t + q[1], 0) / 4;
+    PR.mode = "rotate"; PR.drag = 9; PR.rot = { cx, cy, a0: Math.atan2(p[1] - cy, p[0] - cx), ang0: PR.o.ang };
+  }
+  if (!PR.mode) edgeMids().forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < 32 * k && (!PR.mode || d < bd)) { bd = d; PR.drag = i; PR.mode = "edge"; PR.last = p; } });
+  if (PR.mode) { pcv.setPointerCapture(e.pointerId); paintSrc(); }
 };
-pcv.onpointermove = e => { if (PR.drag < 0) return; const p = ppos(e); PR.corners[PR.drag] = [Math.max(0, Math.min(PR.canvas.width, p[0])), Math.max(0, Math.min(PR.canvas.height, p[1]))]; paintSrc(); };
-pcv.onpointerup = pcv.onpointercancel = () => { if (PR.drag >= 0) { PR.drag = -1; paintSrc(); runPrep(); } };
-$("pRot").onclick = () => { PR.roles = (PR.roles + 1) % 4; paintSrc(); runPrep(); };
-$("pWhole").onclick = () => { PR.corners = defaultCorners(false); paintSrc(); runPrep(); };
-$("pReset").onclick = () => { PR.corners = defaultCorners($("pTitle").textContent === "Photo"); PR.roles = 0; $("pAng").value = $("pVk").value = $("pHk").value = 0; paintSrc(); runPrep(); };
-["pAng", "pVk", "pHk"].forEach(id => $(id).addEventListener("input", () => { uiToO(); paintSrc(); runPrep(150); }));
+pcv.onpointermove = e => {
+  if (PR.drag < 0) return;
+  const p = ppos(e), cw = PR.canvas.width, ch = PR.canvas.height, clamp = q => [Math.max(0, Math.min(cw, q[0])), Math.max(0, Math.min(ch, q[1]))];
+  if (PR.mode === "corner") PR.corners[PR.drag] = clamp(p);
+  else if (PR.mode === "edge") {
+    const dx = p[0] - PR.last[0], dy = p[1] - PR.last[1], i = PR.drag, j = (i + 1) % 4;
+    PR.corners[i] = clamp([PR.corners[i][0] + dx, PR.corners[i][1] + dy]); PR.corners[j] = clamp([PR.corners[j][0] + dx, PR.corners[j][1] + dy]); PR.last = p;
+  } else if (PR.mode === "rotate") {
+    let a = PR.rot.ang0 + (Math.atan2(p[1] - PR.rot.cy, p[0] - PR.rot.cx) - PR.rot.a0) * 180 / Math.PI;
+    a = ((a + 180) % 360 + 360) % 360 - 180; a = Math.max(-45, Math.min(45, Math.round(a * 4) / 4));
+    PR.o.ang = a; $("pAng").value = a; syncNums();
+  }
+  paintSrc();
+};
+pcv.onpointerup = pcv.onpointercancel = () => { if (PR.drag >= 0) { PR.drag = -1; PR.mode = null; paintSrc(); runPrep(); scheduleQR(); } };
+$("pRot").onclick = () => { PR.roles = (PR.roles + 1) % 4; if (PR.o.ratio !== "free") ratioCorners(); paintSrc(); runPrep(); scheduleQR(); };
+$("pWhole").onclick = () => { PR.corners = defaultCorners(false); setVal("pratio", "free"); PR.o.ratio = "free"; paintSrc(); runPrep(); scheduleQR(); };
+$("pReset").onclick = () => { PR.corners = defaultCorners($("pTitle").textContent === "Photo"); PR.roles = 0; $("pAng").value = $("pVk").value = $("pHk").value = 0; setVal("pratio", "free"); PR.o.ratio = "free"; syncNums(); paintSrc(); runPrep(); scheduleQR(); };
+["pAng", "pVk", "pHk"].forEach(id => $(id).addEventListener("input", () => { uiToO(); paintSrc(); runPrep(150); scheduleQR(); }));
+// Locked ratio: the crop becomes the largest centered box with that shape, and the result keeps it
+function ratioCorners() {
+  const w = PR.canvas.width, h = PR.canvas.height; let r = ratioValue(PR.o.ratio, curPrep()); if (!r) return;
+  if (r < 0) r = -r; if (PR.roles % 2) r = 1 / r;
+  let cw = w, chh = w / r; if (chh > h) { chh = h; cw = h * r; }
+  const x = (w - cw) / 2, y = (h - chh) / 2, rect = [[x, y], [x + cw, y], [x + cw, y + chh], [x, y + chh]];
+  PR.corners = [0, 1, 2, 3].map(k => rect[(k - PR.roles + 4) % 4]);
+}
+onChip("pratio", v => { PR.o.ratio = v; if (v !== "free") ratioCorners(); paintSrc(); runPrep(); scheduleQR(); });
+// QR codes: look again whenever the crop changes
+let qrKey = "", qrTimer = 0;
+function scheduleQR(force) {
+  clearTimeout(qrTimer);
+  qrTimer = setTimeout(async () => {
+    const key = JSON.stringify([PR.corners, PR.roles, PR.o.ang, PR.o.vk, PR.o.hk, PR.o.ratio]);
+    if (!force && key === qrKey) return; qrKey = key;
+    try {
+      const qr = await detectQR(curPrep());
+      if (qr) await loadLib("qrgen");
+      PR.o.qr = qr; showQR(); runPrep();
+    } catch (e) { $("pQrBar").hidden = false; $("pQrText").textContent = "QR tools unavailable (" + e.message + ")"; }
+  }, force ? 50 : 500);
+}
+function showQR() {
+  const qr = PR.o.qr; $("pQrBar").hidden = !qr;
+  if (qr) { $("pQrText").textContent = qr.text.length > 40 ? qr.text.slice(0, 40) + "…" : qr.text; $("pQrOn").closest("label").hidden = false; }
+}
+$("pQrOn").onchange = () => { PR.o.qrOn = $("pQrOn").checked; runPrep(); };
 ["pThr", "pRed", "pSmooth", "pSpeck", "pBri", "pCon"].forEach(id => $(id).addEventListener("input", () => runPrep(150)));
 ["pFlat", "pLines", "pUseRed", "pDither"].forEach(id => $(id).addEventListener("change", () => runPrep()));
 ["pInv", "pInv2"].forEach(id => $(id).addEventListener("change", e => { PR.o.inv = e.target.checked; $("pInv").checked = $("pInv2").checked = PR.o.inv; runPrep(); }));
@@ -1578,7 +1766,7 @@ $("pDone").onclick = () => {
   [, W, H, COLORS] = MODELS[model];
   doc = deserializeDoc(store.get("doc", null)) || deserializeDoc(starters(model)[0].doc);
   if (doc.model !== model) doc = convertDoc(doc, model);
-  $("modelSel").value = model; buildColorChips();
+  $("modelSel").value = model; buildColorChips(); enhanceRanges();
   renderDevices(); updateSummary(); showLast(); drawMain();
   await loadPresets();
   await docFonts(doc); drawMain();

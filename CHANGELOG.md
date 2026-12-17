@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0 (feature): 2026-12-17
+- QR codes in photos are found, decoded and redrawn perfectly sharp in the same place ("Make it sharp", on by default); works on blurry close-ups by trying several sizes and adaptive contrast
+- QR code item in the Shapes tab: any text or link, always whole-pixel modules with a quiet zone so phones can scan it
+- Crop ratios: Free, Original, 1:1, 4:3, 3:4, 16:9 and Label screen
+- On the image: drag a corner (crop and keystone), a square on an edge (move that edge) or the red ⟳ knob (rotate, up to ±45°)
+- Number boxes beside every slider for exact values
+- Photos keep more detail (up to 2600 px) so small QR codes and text read better
+
 ## 0.10.0 (feature): 2026-12-17
 - New mobile layout: compact header with Help and What's new, sections that fold away (Label, On this label, Presets), the main screen keeps just the design preview and Send
 - One canvas editor for everything, starting with the current design: Move, Draw, Text, Image, Shapes and Clean tabs at the bottom, undo and redo, zoom
