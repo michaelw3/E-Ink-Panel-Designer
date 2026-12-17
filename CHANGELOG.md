@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.5 (tweak): 2026-12-17
+- App icon: back to the first layout, with the label, "LS" and underline 15% bigger in the same proportions and place
+
 ## 0.14.4 (fix): 2026-12-17
 - App icon: the pen no longer touches the right edge
 
