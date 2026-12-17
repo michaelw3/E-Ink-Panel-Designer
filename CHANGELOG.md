@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.6 (tweak): 2026-12-17
+- App icon on Android home screens (which use the shaped "maskable" icon): artwork fills 88% instead of 80%, so it looks like the regular icon instead of a small label on a lot of blue
+
 ## 0.14.5 (tweak): 2026-12-17
 - App icon: back to the first layout, with the label, "LS" and underline 15% bigger in the same proportions and place
 
