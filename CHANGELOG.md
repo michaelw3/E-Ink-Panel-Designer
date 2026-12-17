@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.10.0 (feature): 2026-12-17
+- New mobile layout: compact header with Help and What's new, sections that fold away (Label, On this label, Presets), the main screen keeps just the design preview and Send
+- One canvas editor for everything, starting with the current design: Move, Draw, Text, Image, Shapes and Clean tabs at the bottom, undo and redo, zoom
+- Everything on the canvas is an item you can tap, move, resize with the corner square, bring to front, duplicate or delete
+- Text: 14 fonts (Hebrew and English), bold, italic, size, alignment, color, box behind
+- Image: camera or gallery, then a preparation screen (crop and straighten, colors) and Import; tap the image later to resize (re-converted sharply at the new size), clean or edit it again
+- Colors: choose what happens to colors that aren't black or red (white, nearest, black or red)
+- One-tap Clean background, in the image screen and in the Clean tab
+- Shapes tab with the menorah, Star of David, candles, dreidel, heart, Bitbot and border as movable items (replaces the old Design section)
+- Screen size from the label's name, for all 12 known easyTag sizes (1.54" to 10.2", including black/white models); the design is resized when the size changes, and the encoder now pads every size correctly (checked against the original)
+- Help screen and in-app change log
+- Older presets and the last design are carried over automatically
+
 ## 0.9.0 (feature): 2026-12-16
 - Bitbot, an original pixel mascot for the dev team, as a design (drawn pixel-perfect) and as assets/bitbot.png
 - Draw: Pixel tool on a grid with adjustable pixel size (screen pixels per drawn pixel), with grid overlay and gap-free pixel lines

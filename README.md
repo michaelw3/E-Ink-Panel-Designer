@@ -1,13 +1,13 @@
 # Label Studio
 
-Design and send pictures to easyTag Bluetooth e-ink shelf labels (5.8" black/white/red, model ET0580 / ETR0580-4FB) from Chrome on Android. Everything runs in the browser. There's no server and no app to install.
+Design and send pictures to easyTag Bluetooth e-ink shelf labels from Chrome on Android. Tested on the 5.8" black/white/red model (ET0580 / ETR0580-4FB); the other 11 easyTag sizes are supported from the protocol but untested. Everything runs in the browser. There's no server and no app to install.
 
 ## Use it
 
 1. Open the GitHub Pages address of this repository in Chrome on Android. (Brave blocks Bluetooth unless you enable it in brave://flags.)
 2. Turn on Bluetooth and Location.
 3. Tap **Scan** near the label and select it.
-4. Pick a design, type text or choose a picture, then tap **Send to label**.
+4. Tap the design to open the editor, add text, images, shapes or drawings, tap **Done**, then **Send**.
 
 For a live list of nearby labels with signal strength, open `chrome://flags/#enable-experimental-web-platform-features` in Chrome, set it to **Enabled** and relaunch Chrome. Without it, Scan opens Chrome's device picker.
 
