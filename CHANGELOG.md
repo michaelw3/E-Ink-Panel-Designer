@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.12.1 (fix): 2026-12-17
+- Emoji: each one is tested on your phone before it's offered, and only those your phone's font draws and that convert into a real shape are shown; typed emoji get the same check with a message if they don't work
+- Emoji convert better: each gets its own dark/light split, so signs like 🅿️ ℹ️ ✅ ➡️ 🕎 ✡️ come out as clear black boxes with white symbols instead of blank squares
+- 120+ emoji to choose from (was 41)
+
 ## 0.12.0 (feature): 2026-12-17
 - Install as an app: 📲 Install button (or Chrome menu → Add to home screen), full screen, works offline for designing, updates itself
 - Progress messages while photos open, HEIC converts, previews update and images are placed, and while QR codes are searched

@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.12.0</title>
+<title>Label Studio v0.12.1</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -110,7 +110,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.12.0</span></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.12.1</span></div>
   <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
@@ -405,7 +405,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.12.0";
+const VERSION = "0.12.1";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -933,15 +933,48 @@ function emojiPixels(ch, size, color) {
   sg.fillStyle = "#000"; sg.fillText(ch, S / 2, S / 2 + size * 0.04); sg.restore();
   const d = sg.getImageData(0, 0, S, S).data, cls = new Uint8Array(S * S).fill(255), on = new Uint8Array(S * S);
   for (let i = 0; i < S * S; i++) if (d[i * 4 + 3] > 110) on[i] = 1;
-  const t = Math.max(1, Math.round(size / 70));
+  // each emoji gets its own dark/light split (Otsu), so a white symbol on a grey box still shows
+  const hist = new Float64Array(256); let tot = 0;
+  for (let i = 0; i < S * S; i++) if (on[i]) { const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2]; if (!(r > 150 && r - g > 70 && r - b > 50)) { hist[Math.round(0.299 * r + 0.587 * g + 0.114 * b)]++; tot++; } }
+  let sumAll = 0; for (let k = 0; k < 256; k++) sumAll += k * hist[k];
+  let best = 110, bestV = -1, wB = 0, sumB = 0;
+  for (let k = 0; k < 256; k++) { wB += hist[k]; if (!wB || wB === tot) continue; sumB += k * hist[k]; const mB = sumB / wB, mF = (sumAll - sumB) / (tot - wB), v = wB * (tot - wB) * (mB - mF) ** 2; if (v > bestV) { bestV = v; best = k; } }
+  const thr = Math.max(70, Math.min(200, best));
+  const t = Math.max(1, Math.round(size / 70)); let edges = 0;
   for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
     const i = y * S + x; if (!on[i]) continue;
     const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], L = 0.299 * r + 0.587 * g + 0.114 * b;
     let edge = false;
     for (let dy = -t; dy <= t && !edge; dy++) for (let dx = -t; dx <= t; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S || !on[yy * S + xx]) { edge = true; break; } }
-    cls[i] = edge ? color : r > 150 && r - g > 70 && r - b > 50 ? 2 : L < 110 ? color : 1;
+    const sat = Math.max(r, g, b) - Math.min(r, g, b);
+    // red stays red; dark parts and strong darker colors (blue and green boxes like ✅ ℹ️ 🅿️) become black; light parts white
+    if (edge) edges++;
+    cls[i] = edge ? color : r > 150 && r - g > 70 && r - b > 50 ? 2 : L <= thr ? color : 1;
   }
-  return { w: S, h: S, cls };
+  return { w: S, h: S, cls, edges };
+}
+// Each phone draws emoji with its own font, so check one on this phone before offering it:
+// it must not be the "missing" box, must be one picture (not split into pieces) and must leave a real shape after converting
+let tofuSigs = null;
+function emojiSig(ch) {
+  const S = 48; scratchSize(S * 3, S);
+  sg.font = `${S * 0.86}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; sg.textAlign = "left"; sg.textBaseline = "middle"; sg.fillStyle = "#000";
+  const wdt = sg.measureText(ch).width; sg.fillText(ch, 0, S / 2);
+  const d = sg.getImageData(0, 0, S * 3, S).data, sig = new Uint8Array(S * 3 * S);
+  for (let i = 0; i < sig.length; i++) sig[i] = d[i * 4 + 3] > 110 ? 1 : 0;
+  return { sig, wdt, S };
+}
+function emojiOk(ch) {
+  if (!tofuSigs) tofuSigs = ["\u{1FAFF}", "\u{10FFFD}", "\uFFFF"].map(c => emojiSig(c).sig);
+  const { sig, wdt, S } = emojiSig(ch);
+  if (wdt > S * 1.35) return false; // split into several pictures
+  let on = 0; for (const v of sig) on += v;
+  if (on < S * S * 0.12) return false; // nothing or almost nothing drawn
+  for (const t of tofuSigs) { let diff = 0; for (let i = 0; i < sig.length; i++) diff += sig[i] !== t[i]; if (diff < sig.length * 0.02) return false; }
+  const p = emojiPixels(ch, 64, 0); let inside = 0, ink = 0;
+  for (const v of p.cls) { if (v !== 255) inside++; if (v === 0 || v === 2) ink++; }
+  // a big blank blob with only an outline isn't worth it; thin line drawings (⚙️ 🎵) are fine
+  return inside > 0 && ((ink - p.edges) / inside > 0.05 || inside / (p.w * p.h) < 0.3);
 }
 function shapePixels(kind, size, color, ch) {
   const key = kind + (ch || "") + size + "/" + color;
@@ -1383,6 +1416,7 @@ function showTab(t) {
   document.querySelectorAll("#edTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   for (const n of ["move", "draw", "text", "image", "shapes", "clean"]) $("p-" + n).hidden = n !== t;
   $("edHint").textContent = TAB_HINT[t];
+  if (t === "shapes") fillEmoji();
   updatePanels(); edRender();
 }
 document.querySelectorAll("#edTabs button").forEach(b => b.onclick = () => showTab(b.dataset.t));
@@ -1685,11 +1719,24 @@ $("iClean").onclick = () => { const o = sel(); if (!o) return; pushUndo(); clean
 
 // ---------- shapes ----------
 $("sList").innerHTML = Object.entries(SHAPES).map(([k, n]) => `<button class="chip" data-shape="${k}">${n}</button>`).join("");
-const EMOJI = "😀 😊 😎 🥳 😍 👍 👋 ❤️ ⭐ 🔥 🎉 🎂 🍕 ☕ 🕯️ 🕎 ✡️ 🌟 ☀️ 🌙 ⚡ 💡 🔧 💻 📱 ☎️ 📧 📅 ⏰ 🔒 🚫 ✅ ❌ ⚠️ ♻️ 🚻 ♿ 🅿️ 🐶 🐱 🌸 🎵".split(" ");
-$("eList").innerHTML = EMOJI.map(e => `<button class="chip emo" data-emoji="${e}">${e}</button>`).join("");
+const EMOJI = "😀 😁 😂 😉 😊 😍 🤩 😘 😎 🤓 🥳 😴 🤔 😮 😢 😡 🤖 👻 💀 👽 👍 👎 👋 👏 🙏 💪 ✌️ 👌 ❤️ 💔 💯 🔥 ☀️ 🌙 ❄️ ☂️ 🌈 🎉 🎈 🎁 🎂 🍕 🍔 🍎 🍓 🍉 ☕ 🍺 🍷 🕯️ 🕎 ✡️ 🌹 🌻 🌲 🐶 🐱 🐭 🐻 🐼 🦁 🐸 🐔 🐟 🦋 🐞 💡 🔧 🔨 ⚙️ 💻 🖥️ 🖨️ 📱 ☎️ 📞 📅 📌 📍 📎 ✂️ 🔒 🔓 🔑 🗑️ ⏰ ⌛ 🔌 📶 📷 🎵 🎧 🚗 🚲 ✈️ 🚀 🏠 🚪 🛒 ✅ ❌ ❗ ❓ ⚠️ 🚫 ⛔ ♻️ ♿ 🚻 🚹 🚺 🅿️ 🆗 🆕 ℹ️ ➡️ ⬅️ ⬆️ ⬇️ 🔴 ⚫ 🟥 ⬛".split(" ");
+// Only offer emoji that this phone's font draws and that convert well (checked in small batches, once per visit)
+let emojiChecked = false;
+async function fillEmoji() {
+  if (emojiChecked) return; emojiChecked = true;
+  const box = $("eList"); box.innerHTML = '<span class="hint">Checking which emoji work on this phone…</span>';
+  const good = [];
+  for (let i = 0; i < EMOJI.length; i++) { if (emojiOk(EMOJI[i])) good.push(EMOJI[i]); if (i % 12 === 11) await sleep(0); }
+  box.innerHTML = good.map(e => `<button class="chip emo" data-emoji="${e}">${e}</button>`).join("");
+}
 function addEmoji(ch) { pushUndo(); ED.doc.objects.push({ type: "shape", kind: "emoji", ch, x: W / 2, y: H / 2, size: Math.round(Math.min(W, H) * 0.5), color: 0 }); select(ED.doc.objects.length - 1); }
 $("eList").onclick = e => { const b = e.target.closest("[data-emoji]"); if (b) addEmoji(b.dataset.emoji); };
-$("eAdd").onclick = () => { const v = $("eText").value.trim(); if (!v) { $("eText").focus(); return; } addEmoji([...new Intl.Segmenter().segment(v)][0].segment); $("eText").value = ""; };
+$("eAdd").onclick = () => {
+  const v = $("eText").value.trim(); if (!v) { $("eText").focus(); return; }
+  const ch = [...new Intl.Segmenter().segment(v)][0].segment;
+  if (!emojiOk(ch)) { alert(`${ch} doesn't convert well on this phone (the font doesn't draw it, or it turns into a blank shape). Try another one.`); return; }
+  addEmoji(ch); $("eText").value = "";
+};
 $("sList").onclick = e => {
   const b = e.target.closest("[data-shape]"); if (!b) return;
   const kind = b.dataset.shape, size = kind === "frame" ? W : Math.round(Math.min(W, H) * 0.6);
