@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.14.0 (feature): 2026-12-17
+- Share presets: ⤴ on a preset shares just that one, ⤴ Share / export all shares every preset; on phones this opens the share sheet (WhatsApp, email…), elsewhere it downloads a .json file
+- ⤵ Import adds presets from a shared file; photos inside are included, designs resize to your label, exact duplicates are skipped and same-name presets get a number
+- Help: new "Sharing presets" section
+
 ## 0.13.0 (feature): 2026-12-17
 - Bluetooth check under 📡 Label: shows whether the browser supports Bluetooth, whether Bluetooth is on and whether Location is on and allowed (Test location), with the exact steps for what a web page can't check (Nearby devices permission, label connected elsewhere) and the optional live-scan flag (copy button)
 - Opens by itself when a scan or send finds no label
