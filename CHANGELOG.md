@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.12.0 (feature): 2026-12-17
+- Install as an app: 📲 Install button (or Chrome menu → Add to home screen), full screen, works offline for designing, updates itself
+- Progress messages while photos open, HEIC converts, previews update and images are placed, and while QR codes are searched
+- Crop view works like a photo editor: the photo turns live with Straighten while the crop box stays upright; area outside the crop is dimmed
+- Locked crop ratios now keep the box's shape: corners resize from the opposite corner, edges from the opposite edge; drag inside the box to move it
+- Draw on the background or on a drawing layer on top of text and images (movable)
+- Layers list in Move with ⤒ Front, ↑ Up, ↓ Down, ⤓ Back, Copy and Delete
+- − / + step buttons beside every slider; number boxes accept decimals with a dot or comma
+- 16 new shapes (star, circle, box, four arrows, check, cross, warning, info, home, pin, Wi-Fi, clock, speech bubble) and any emoji as a shape (dark parts black, red parts red, black outline)
+
 ## 0.11.0 (feature): 2026-12-17
 - QR codes in photos are found, decoded and redrawn perfectly sharp in the same place ("Make it sharp", on by default); works on blurry close-ups by trying several sizes and adaptive contrast
 - QR code item in the Shapes tab: any text or link, always whole-pixel modules with a quiet zone so phones can scan it

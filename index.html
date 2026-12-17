@@ -4,7 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#2563eb">
-<title>Label Studio v0.11.0</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<title>Label Studio v0.12.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
 @media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
@@ -86,7 +90,19 @@ dialog.sheet h2{margin:0 0 6px;font-size:18px}dialog.sheet h3{font-size:14px;mar
 dialog.sheet li{margin:3px 0;font-size:14px}dialog.sheet ul{padding-left:20px;margin:4px 0}
 dialog.sheet p{font-size:14px;margin:6px 0}
 .sheetclose{position:sticky;top:0;float:right}
-.num{width:62px;flex:none;padding:4px 6px;text-align:center;font-size:13px;border-radius:8px}
+.stp{width:30px;height:30px;flex:none;border-radius:8px;background:var(--line);font-size:17px;font-weight:700;line-height:1;touch-action:manipulation}
+#busy{position:fixed;inset:0;background:#0008;z-index:99;display:grid;place-items:center}
+#busy>div{background:var(--card);color:var(--fg);padding:16px 22px;border-radius:16px;display:flex;align-items:center;gap:12px;font-weight:600;box-shadow:0 4px 30px #0006}
+.spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#pBusy{position:absolute;top:10px;right:10px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;display:flex;gap:6px;align-items:center;z-index:2}
+#pBusy .spin{width:14px;height:14px;border-width:2px}
+#layerList{list-style:none;padding:0;margin:6px 0 0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;max-height:150px;overflow-y:auto}
+#layerList li{padding:7px 10px;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#layerList li:last-child{border-bottom:0}#layerList li.on{background:var(--soft);color:var(--acc);font-weight:600}#layerList li.bgrow{color:var(--mut)}
+.emo{font-size:18px;padding:3px 7px}
+.field input.num{width:50px;flex:none;padding:4px 4px;text-align:center;font-size:13px;border-radius:8px}
+.field{gap:6px}.field input[type=range]{min-width:60px}
 .field b[id$="V"]{display:none}
 .qrbar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13px;background:var(--soft);border-top:1px solid var(--line)}
 .qrbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -94,8 +110,8 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.11.0</span></div>
-  <div style="display:flex;gap:6px"><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
+  <div><h1>Label Studio</h1><span class="ver">v0.12.0</span></div>
+  <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
 
@@ -128,6 +144,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div class="body"><div class="chips" id="presets"></div><div class="btnrow"><button id="save" class="btn">＋ Save current design</button></div></div>
 </details>
 
+<div id="busy" hidden><div><span class="spin"></span><span id="busyText">Working…</span></div></div>
 <div class="bar"><div>
   <div><small>Label</small><b id="target">None selected</b></div>
   <button id="send" class="primary">Send</button>
@@ -140,10 +157,12 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div class="stage" id="edStage"><canvas id="edCanvas"></canvas></div>
   <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out">−</button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in">+</button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
   <div class="panel" id="p-move">
-    <p class="hint">Tap an item to select it. Drag to move it, drag the blue corner square to resize. Drag empty space to scroll when zoomed in.</p>
-    <div class="btnrow" id="objActs"><button id="oFront" class="btn">⬆ Bring to front</button><button id="oDup" class="btn">⧉ Duplicate</button><button id="oDel" class="btn">🗑 Delete</button></div>
+    <p class="hint" style="margin-top:0">Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Drag empty space to scroll when zoomed in.</p>
+    <div class="btnrow" id="objActs" style="margin-top:6px"><button id="oFront" class="btn" title="To front">⤒ Front</button><button id="oUp" class="btn">↑ Up</button><button id="oDown" class="btn">↓ Down</button><button id="oBack" class="btn" title="To back">⤓ Back</button><button id="oDup" class="btn">⧉ Copy</button><button id="oDel" class="btn">🗑</button></div>
+    <h4>Layers (top first)</h4><ul id="layerList"></ul>
   </div>
   <div class="panel" id="p-draw" hidden>
+    <div class="chips" data-name="dlayer" style="margin-bottom:6px"><button class="chip" data-v="bg">Draw on background</button><button class="chip" data-v="layer">Draw on a layer on top</button></div>
     <div class="chips" data-name="dtool"><button class="chip" data-v="pen">Pen</button><button class="chip" data-v="pixel">Pixel</button><button class="chip" data-v="line">Line</button><button class="chip" data-v="fill">Fill area</button><button class="chip" data-v="box">Box</button></div>
     <div class="row" style="margin-top:8px;justify-content:flex-start"><div class="chips colors" data-name="dcol"></div></div>
     <label class="field" id="f-size"><span>Size <b id="dSizeV">8</b> px</span><input id="dSize" type="range" min="1" max="60" value="8"></label>
@@ -174,12 +193,16 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div class="panel" id="p-shapes" hidden>
     <div class="chips" id="sList"></div>
     <div class="btnrow" style="margin-top:0"><button id="sQr" class="btn">▦ QR code</button></div>
+    <h4>Emoji → shape</h4>
+    <div class="chips" id="eList"></div>
+    <div class="row" style="margin-top:6px"><input id="eText" type="text" placeholder="Or type / paste any emoji" style="flex:1"><button id="eAdd" class="btn">＋ Add</button></div>
+    <h4>Shapes</h4>
     <div id="sSel" hidden>
       <label class="field" id="qRow"><span>QR text</span><input id="qText" type="text" dir="auto"></label>
       <label class="field"><span>Size</span><input id="sSize" type="range" min="16" max="1000" value="200"></label>
       <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="scol"></div><button id="sDel" class="btn">🗑 Delete</button></div>
     </div>
-    <p class="hint">Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. QR codes always stay sharp and scannable.</p>
+    <p class="hint">Tap a shape or emoji to add it. Tap it on the canvas to move, resize or recolor it. Emoji keep their red parts; light parts become white with a black outline.</p>
   </div>
   <div class="panel" id="p-clean" hidden>
     <button id="cClean" class="big">✨ Clean background</button>
@@ -197,12 +220,12 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 <dialog id="prep" class="full">
   <div class="edtop"><button id="pCancel" class="icon" aria-label="Cancel">✕</button><b id="pTitle">Prepare image</b><span class="sp"></span><button id="pDone" class="primary sm">Import</button></div>
   <div class="seg chips" data-name="ptab"><button class="chip" data-v="crop">✂️ Crop &amp; straighten</button><button class="chip" data-v="colors">🎨 Colors</button></div>
-  <div class="stage" id="pStage"><canvas id="pSrc"></canvas><canvas id="pOut"></canvas></div>
-  <div class="qrbar" id="pQrBar" hidden>▦ QR code found: <span id="pQrText"></span><label class="tog"><input id="pQrOn" type="checkbox" checked> Make it sharp</label></div>
+  <div class="stage" id="pStage"><canvas id="pSrc"></canvas><canvas id="pOut"></canvas><div id="pBusy" hidden><span class="spin"></span>Updating…</div></div>
+  <div class="qrbar" id="pQrBar" hidden>▦ <span id="pQrText"></span><label class="tog"><input id="pQrOn" type="checkbox" checked> Make it sharp</label></div>
   <div class="panel" id="pp-crop">
-    <p class="hint">Drag a <b>corner</b> to crop and fix perspective (keystone), a <b>square</b> to move an edge, and the red <b>⟳</b> to rotate. The red edge is the top.</p>
+    <p class="hint">Drag a <b>corner</b> to crop and fix perspective, a <b>square</b> to move an edge, inside the box to move it, and the red <b>⟳</b> to straighten (the photo turns live). With a locked ratio the box keeps its shape. The red edge is the top.</p>
     <div class="chips" data-name="pratio" style="margin-top:6px"><button class="chip" data-v="free">Free</button><button class="chip" data-v="orig">Original</button><button class="chip" data-v="1:1">1:1</button><button class="chip" data-v="4:3">4:3</button><button class="chip" data-v="3:4">3:4</button><button class="chip" data-v="16:9">16:9</button><button class="chip" data-v="label">Label screen</button></div>
-    <div class="btnrow"><button id="pRot" class="btn">⟳ Rotate</button><button id="pWhole" class="btn">Whole image</button><button id="pReset" class="btn">Reset</button></div>
+    <div class="btnrow"><button id="pRot" class="btn">⟳ 90°</button><button id="pWhole" class="btn">Whole image</button><button id="pReset" class="btn">Reset</button></div>
     <label class="field"><span>Straighten</span><input id="pAng" type="range" min="-45" max="45" step="0.25" value="0"></label>
     <label class="field"><span>Keystone ↕</span><input id="pVk" type="range" min="-35" max="35" step="0.5" value="0"></label>
     <label class="field"><span>Keystone ↔</span><input id="pHk" type="range" min="-35" max="35" step="0.5" value="0"></label>
@@ -238,11 +261,11 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </ul>
   <h3>Editor tabs</h3>
   <ul>
-    <li><b>✋ Move</b>: select, move and resize items (blue corner square), bring to front, duplicate, delete.</li>
-    <li><b>✏️ Draw</b>: freehand pen, pixel pen on a grid (pick the pixel size), straight lines, fill an area, recolor or fill a box. White erases.</li>
+    <li><b>✋ Move</b>: select, move and resize items (blue corner square). The layer list shows every item: move it to the front or back, or one step up or down.</li>
+    <li><b>✏️ Draw</b>: on the background, or on a layer on top of text and images (movable in Move). Freehand pen, pixel pen on a grid (pick the pixel size), straight lines, fill an area, recolor or fill a box. White erases.</li>
     <li><b>🔤 Text</b>: type, tap the canvas to place. Tap a text to edit it. Fonts, bold, italic, size, alignment, color, box.</li>
     <li><b>🖼️ Image</b>: camera or gallery. Crop and straighten, pick colors, then Import. Tap an image to resize, clean or edit it again.</li>
-    <li><b>⭐ Shapes</b>: menorah, Star of David, candles, dreidel, heart, Bitbot, border, and QR codes from any text or link.</li>
+    <li><b>⭐ Shapes</b>: symbols, arrows, icons, Jewish holiday shapes, Bitbot, border, any emoji, and QR codes from any text or link.</li>
     <li><b>✨ Clean</b>: one tap turns grainy grey and stray dots into clean white.</li>
   </ul>
   <h3>Photos of a label</h3>
@@ -251,6 +274,8 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <li>QR codes in photos are found and redrawn perfectly sharp (the bar under the picture shows what they contain).</li>
     <li>In <b>🎨 Colors</b>, tap <b>✨ Clean background</b>. If thin text disappears, lower <b>Remove specks</b> or raise <b>Dark → black</b>.</li>
   </ul>
+  <h3>Install as an app</h3>
+  <ul><li>Tap <b>📲 Install</b> at the top when it shows, or in Chrome's ⋮ menu choose <b>Add to home screen</b> → <b>Install</b>. It opens full screen, works offline for designing, and updates itself.</li></ul>
   <h3>If something doesn't work</h3>
   <ul>
     <li>Use Chrome on Android. Turn on Bluetooth and Location. Close nRF Connect: a label accepts one connection at a time.</li>
@@ -380,7 +405,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.11.0";
+const VERSION = "0.12.0";
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -801,6 +826,8 @@ const SPRITES = { bitbot: [
 ] };
 const SHAPES = {
   menorah: "Menorah", star: "Star of David", candles: "Shabbat candles", dreidel: "Dreidel", heart: "Heart", bitbot: "Bitbot (mascot)", frame: "Border",
+  star5: "★ Star", circle: "○ Circle", square: "▢ Box", arrowR: "→", arrowL: "←", arrowU: "↑", arrowD: "↓", check: "✓ Check", cross: "✗ Cross",
+  warn: "⚠ Warning", info: "ⓘ Info", home: "⌂ Home", pin: "📍 Pin", wifi: "Wi-Fi", clock: "🕒 Clock", bubble: "💬 Bubble",
 };
 function flame(c, x, y) {
   c.fillStyle = RED; c.beginPath(); c.moveTo(x, y - 11);
@@ -829,6 +856,22 @@ const VECTORS = {
     for (const x of [35, 65]) { c.strokeRect(x - 6, 40, 12, 46); flame(c, x, 34); c.beginPath(); c.moveTo(x, 34); c.lineTo(x, 40); c.stroke(); }
     c.beginPath(); c.moveTo(18, 88); c.lineTo(82, 88); c.stroke();
   },
+  star5(c, col) { c.fillStyle = col; c.beginPath(); for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + k * Math.PI / 5, r = k % 2 ? 19 : 46; c.lineTo(50 + r * Math.cos(a), 54 + r * Math.sin(a)); } c.closePath(); c.fill(); },
+  circle(c, col) { c.strokeStyle = col; c.lineWidth = 7; c.beginPath(); c.arc(50, 50, 42, 0, 7); c.stroke(); },
+  square(c, col) { c.strokeStyle = col; c.lineWidth = 7; c.beginPath(); c.roundRect ? c.roundRect(8, 8, 84, 84, 10) : c.rect(8, 8, 84, 84); c.stroke(); },
+  arrowR(c, col) { c.fillStyle = col; c.beginPath(); [[8, 38], [58, 38], [58, 18], [94, 50], [58, 82], [58, 62], [8, 62]].forEach(p => c.lineTo(...p)); c.closePath(); c.fill(); },
+  arrowL(c, col) { c.translate(100, 0); c.scale(-1, 1); VECTORS.arrowR(c, col); },
+  arrowU(c, col) { c.translate(0, 100); c.rotate(-Math.PI / 2); VECTORS.arrowR(c, col); },
+  arrowD(c, col) { c.translate(100, 0); c.rotate(Math.PI / 2); VECTORS.arrowR(c, col); },
+  check(c, col) { c.strokeStyle = col; c.lineWidth = 13; c.lineCap = "round"; c.lineJoin = "round"; c.beginPath(); c.moveTo(14, 54); c.lineTo(40, 80); c.lineTo(88, 22); c.stroke(); },
+  cross(c, col) { c.strokeStyle = col; c.lineWidth = 13; c.lineCap = "round"; c.beginPath(); c.moveTo(18, 18); c.lineTo(82, 82); c.moveTo(82, 18); c.lineTo(18, 82); c.stroke(); },
+  warn(c, col) { c.strokeStyle = col; c.lineWidth = 7; c.lineJoin = "round"; c.beginPath(); c.moveTo(50, 8); c.lineTo(94, 88); c.lineTo(6, 88); c.closePath(); c.stroke(); c.fillStyle = col; c.fillRect(46, 34, 8, 30); c.fillRect(46, 70, 8, 8); },
+  info(c, col) { c.strokeStyle = col; c.lineWidth = 7; c.beginPath(); c.arc(50, 50, 42, 0, 7); c.stroke(); c.fillStyle = col; c.fillRect(45, 42, 10, 34); c.beginPath(); c.arc(50, 29, 6, 0, 7); c.fill(); },
+  home(c, col) { c.strokeStyle = col; c.lineWidth = 7; c.lineJoin = "round"; c.beginPath(); c.moveTo(8, 48); c.lineTo(50, 10); c.lineTo(92, 48); c.moveTo(20, 40); c.lineTo(20, 90); c.lineTo(80, 90); c.lineTo(80, 40); c.stroke(); c.strokeRect(42, 62, 16, 28); },
+  pin(c, col) { c.fillStyle = col; c.beginPath(); c.arc(50, 38, 30, Math.PI * 0.85, Math.PI * 0.15); c.lineTo(50, 94); c.closePath(); c.fill(); c.globalCompositeOperation = "destination-out"; c.beginPath(); c.arc(50, 38, 12, 0, 7); c.fill(); c.globalCompositeOperation = "source-over"; },
+  wifi(c, col) { c.strokeStyle = col; c.lineWidth = 8; c.lineCap = "round"; for (const r of [16, 32, 48]) { c.beginPath(); c.arc(50, 84, r, Math.PI * 1.25, Math.PI * 1.75); c.stroke(); } c.fillStyle = col; c.beginPath(); c.arc(50, 84, 6, 0, 7); c.fill(); },
+  clock(c, col) { c.strokeStyle = col; c.lineWidth = 7; c.lineCap = "round"; c.beginPath(); c.arc(50, 50, 42, 0, 7); c.stroke(); c.beginPath(); c.moveTo(50, 50); c.lineTo(50, 22); c.moveTo(50, 50); c.lineTo(70, 60); c.stroke(); },
+  bubble(c, col) { c.strokeStyle = col; c.lineWidth = 7; c.lineJoin = "round"; c.beginPath(); c.moveTo(14, 12); c.lineTo(86, 12); c.lineTo(86, 66); c.lineTo(44, 66); c.lineTo(24, 88); c.lineTo(28, 66); c.lineTo(14, 66); c.closePath(); c.stroke(); },
   heart(c, col) {
     c.fillStyle = col; c.beginPath(); c.moveTo(50, 88);
     c.bezierCurveTo(10, 60, 5, 35, 25, 20); c.bezierCurveTo(38, 10, 50, 20, 50, 32);
@@ -836,7 +879,7 @@ const VECTORS = {
   },
 };
 const newDoc = (model = "4F") => { const [, w, h] = MODELS[model]; return { model, w, h, bg: new Uint8Array(w * h).fill(1), objects: [] }; };
-const cloneDoc = d => ({ model: d.model, w: d.w, h: d.h, bg: d.bg.slice(), objects: d.objects.map(o => ({ ...o })) });
+const cloneDoc = d => ({ model: d.model, w: d.w, h: d.h, bg: d.bg.slice(), objects: d.objects.map(o => o.type === "paint" ? { ...o, cls: o.cls.slice() } : { ...o }) });
 
 // ---------- drawing objects into a class array ----------
 const scratch = document.createElement("canvas"), sg = scratch.getContext("2d", { willReadFrequently: true });
@@ -883,11 +926,29 @@ function rasterImg(o, out, w, h) {
   }
 }
 const shapeCache = new Map();
-function shapePixels(kind, size, color) {
-  const key = kind + size + "/" + color;
+// Emoji become shapes: dark parts black, red parts red, light parts white, with a black outline so they read on the label
+function emojiPixels(ch, size, color) {
+  const pad = Math.ceil(size * 0.06) + 2, S = size + pad * 2; scratchSize(S, S);
+  sg.save(); sg.font = `${Math.round(size * 0.86)}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; sg.textAlign = "center"; sg.textBaseline = "middle";
+  sg.fillStyle = "#000"; sg.fillText(ch, S / 2, S / 2 + size * 0.04); sg.restore();
+  const d = sg.getImageData(0, 0, S, S).data, cls = new Uint8Array(S * S).fill(255), on = new Uint8Array(S * S);
+  for (let i = 0; i < S * S; i++) if (d[i * 4 + 3] > 110) on[i] = 1;
+  const t = Math.max(1, Math.round(size / 70));
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const i = y * S + x; if (!on[i]) continue;
+    const r = d[i * 4], g = d[i * 4 + 1], b = d[i * 4 + 2], L = 0.299 * r + 0.587 * g + 0.114 * b;
+    let edge = false;
+    for (let dy = -t; dy <= t && !edge; dy++) for (let dx = -t; dx <= t; dx++) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= S || yy >= S || !on[yy * S + xx]) { edge = true; break; } }
+    cls[i] = edge ? color : r > 150 && r - g > 70 && r - b > 50 ? 2 : L < 110 ? color : 1;
+  }
+  return { w: S, h: S, cls };
+}
+function shapePixels(kind, size, color, ch) {
+  const key = kind + (ch || "") + size + "/" + color;
   if (shapeCache.has(key)) return shapeCache.get(key);
   let res;
-  if (SPRITES[kind]) {
+  if (kind === "emoji") res = emojiPixels(ch, size, color);
+  else if (SPRITES[kind]) {
     const sp = SPRITES[kind], cell = Math.max(1, Math.floor(size / sp[0].length)), sw = cell * sp[0].length, sh = cell * sp.length, cls = new Uint8Array(sw * sh).fill(255);
     sp.forEach((row, r) => [...row].forEach((ch, c) => {
       if (ch === ".") return;
@@ -912,11 +973,22 @@ function rasterShape(o, out, w, h) {
     ring(m, t * 2); ring(m2, Math.max(1, Math.round(t / 2)));
     o.bb = [0, 0, w, h]; return;
   }
-  const p = shapePixels(o.kind, Math.max(8, Math.round(o.size)), o.color), x0 = Math.round(o.x - p.w / 2), y0 = Math.round(o.y - p.h / 2);
+  const p = shapePixels(o.kind, Math.max(8, Math.round(o.size)), o.color, o.ch), x0 = Math.round(o.x - p.w / 2), y0 = Math.round(o.y - p.h / 2);
   o.bb = [x0, y0, x0 + p.w, y0 + p.h];
   for (let y = Math.max(0, y0); y < Math.min(h, y0 + p.h); y++) for (let x = Math.max(0, x0); x < Math.min(w, x0 + p.w); x++) {
     const c = p.cls[(y - y0) * p.w + (x - x0)]; if (c !== 255) out[y * w + x] = c;
   }
+}
+// Drawing layers: a full-canvas pixel layer (255 = see-through) that can be moved
+function rasterPaint(o, out, w, h) {
+  const ox = Math.round(o.x - w / 2), oy = Math.round(o.y - h / 2);
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let y = 0; y < h; y++) { const Y = y + oy; for (let x = 0; x < w; x++) {
+    const v = o.cls[y * w + x]; if (v === 255) continue;
+    if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+    const X = x + ox; if (X >= 0 && Y >= 0 && X < w && Y < h) out[Y * w + X] = v;
+  } }
+  o.bb = x1 < 0 ? null : [x0 + ox, y0 + oy, x1 + ox + 1, y1 + oy + 1];
 }
 // QR items: whole-pixel modules with a white quiet zone, so phones can always scan them
 function rasterQR(o, out, w, h) {
@@ -935,6 +1007,7 @@ function renderDoc(d) {
     if (o.type === "qr") rasterQR(o, out, d.w, d.h);
     else if (o.type === "text") rasterText(o, out, d.w, d.h);
     else if (o.type === "img") rasterImg(o, out, d.w, d.h);
+    else if (o.type === "paint") rasterPaint(o, out, d.w, d.h);
     else if (o.type === "shape") rasterShape(o, out, d.w, d.h);
   }
   for (let i = 0; i < out.length; i++) { if (out[i] === 255) out[i] = 1; else if (out[i] === 2 && COLORS === "BW") out[i] = 0; }
@@ -952,6 +1025,7 @@ const docFonts = d => Promise.all(d.objects.filter(o => o.type === "text").map(l
 function serializeDoc(d) {
   return { v: 2, model: d.model, w: d.w, h: d.h, bg: rle(d.bg), objects: d.objects.map(o => {
     const s = { ...o }; delete s.bb;
+    if (o.type === "paint") s.cls = rle(o.cls);
     if (o.type === "img") {
       s.cls = rle(o.cls);
       s.prep = o.prep ? { corners: o.prep.corners, roles: o.prep.roles, o: o.prep.o, src: o.prep.src || (o.prep.src = o.prep.canvas.toDataURL("image/jpeg", 0.85)) } : null;
@@ -963,6 +1037,7 @@ function deserializeDoc(s) {
   if (!s || s.v !== 2) return null;
   const d = { model: s.model, w: s.w, h: s.h, bg: unrle(s.bg, s.w * s.h), objects: s.objects.map(o => {
     const r = { ...o };
+    if (o.type === "paint") r.cls = unrle(o.cls, s.w * s.h);
     if (o.type === "img") { r.cls = unrle(o.cls, o.cw * o.ch); r.prep = o.prep ? { ...o.prep, canvas: null, data: null } : null; }
     return r;
   }) };
@@ -1009,6 +1084,7 @@ function convertDoc(d, model) {
     if (o.type === "text") r.size = o.size * s;
     if (o.type === "shape") r.size = o.kind === "frame" ? w : o.size * s;
     if (o.type === "qr") r.size = o.size * s;
+    if (o.type === "paint") { r.cls = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) r.cls[y * w + x] = o.cls[Math.min(d.h - 1, Math.floor(y / sy)) * d.w + Math.min(d.w - 1, Math.floor(x / sx))]; }
     if (o.type === "img") { r.dw = Math.max(1, Math.round(o.dw * s)); r.dh = Math.max(1, Math.round(o.dh * s)); }
     return r;
   });
@@ -1150,17 +1226,32 @@ async function useDoc(d) {
   if (d.model !== doc.model) d = convertDoc(d, doc.model);
   doc = d; saveDoc(); drawMain(); await docFonts(doc); drawMain();
 }
-// Number boxes beside every slider, for exact values
+// − / number / + beside every slider. The number box is plain text so "7.5" and "7,5" both work on any keyboard
 function enhanceRanges(root = document) {
   root.querySelectorAll(".field input[type=range]").forEach(r => {
-    if (r.nextElementSibling && r.nextElementSibling.classList.contains("num")) return;
-    const n = document.createElement("input"); n.type = "number"; n.className = "num"; n.min = r.min; n.max = r.max; n.step = r.step || 1; n.value = r.value; n.inputMode = "decimal";
-    n.addEventListener("input", () => { if (n.value === "" || isNaN(+n.value)) return; r.value = n.value; r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); });
-    r.addEventListener("input", () => { n.value = r.value; });
-    r.after(n);
+    if (r.parentElement.querySelector(".num")) return;
+    const fire = () => { r.dispatchEvent(new Event("input", { bubbles: true })); r.dispatchEvent(new Event("change", { bubbles: true })); };
+    const n = document.createElement("input"); n.type = "text"; n.className = "num"; n.inputMode = "decimal"; n.value = r.value; n.autocomplete = "off";
+    const step = d => { const s = +(r.step || 1), v = Math.min(+r.max, Math.max(+r.min, Math.round((+r.value + d * s) / s) * s)); r.value = +v.toFixed(4); n.value = r.value; fire(); };
+    const btn = (t, d) => { const b = document.createElement("button"); b.type = "button"; b.className = "stp"; b.textContent = t; b.setAttribute("aria-label", d < 0 ? "Less" : "More");
+      let rep; const stop = () => clearInterval(rep);
+      b.onpointerdown = e => { e.preventDefault(); step(d); rep = setInterval(() => step(d), 180); }; b.onpointerup = b.onpointerleave = b.onpointercancel = stop; return b; };
+    n.addEventListener("input", () => { const v = parseFloat(n.value.replace(",", ".")); if (isNaN(v)) return; r.value = Math.min(+r.max, Math.max(+r.min, v)); fire(); });
+    n.addEventListener("blur", () => { n.value = r.value; });
+    r.addEventListener("input", () => { if (document.activeElement !== n) n.value = r.value; });
+    r.after(btn("−", -1), n, btn("+", 1));
   });
 }
-function syncNums() { document.querySelectorAll(".field input[type=range]").forEach(r => { const n = r.nextElementSibling; if (n && n.classList.contains("num")) { n.min = r.min; n.max = r.max; n.value = r.value; } }); }
+function syncNums() { document.querySelectorAll(".field input[type=range]").forEach(r => { const n = r.parentElement.querySelector(".num"); if (n && document.activeElement !== n) n.value = r.value; }); }
+// Busy message for slow steps (opening, converting, placing photos)
+function busyOn(t) { $("busyText").textContent = t; $("busy").hidden = false; }
+function busyOff() { $("busy").hidden = true; }
+// ---------- install as an app ----------
+let installEvt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("btnInstall").hidden = false; });
+window.addEventListener("appinstalled", () => { $("btnInstall").hidden = true; status("Installed. Open Label Studio from your home screen."); });
+$("btnInstall").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("btnInstall").hidden = true; };
+if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
 // ---------- presets ----------
 function starters(model) {
@@ -1316,7 +1407,7 @@ function edRender() {
     const b = o.bb, hs = 22 * k;
     ectx.save(); ectx.setLineDash([6 * k, 4 * k]); ectx.lineWidth = 2 * k; ectx.strokeStyle = "#2563eb";
     ectx.strokeRect(b[0] - 2 * k, b[1] - 2 * k, b[2] - b[0] + 4 * k, b[3] - b[1] + 4 * k); ectx.setLineDash([]);
-    if (!(o.type === "shape" && o.kind === "frame")) { ectx.fillStyle = "#2563eb"; ectx.fillRect(b[2] - hs / 2, b[3] - hs / 2, hs, hs); ectx.strokeStyle = "#fff"; ectx.strokeRect(b[2] - hs / 2, b[3] - hs / 2, hs, hs); }
+    if (!(o.type === "shape" && o.kind === "frame") && o.type !== "paint") { ectx.fillStyle = "#2563eb"; ectx.fillRect(b[2] - hs / 2, b[3] - hs / 2, hs, hs); ectx.strokeStyle = "#fff"; ectx.strokeRect(b[2] - hs / 2, b[3] - hs / 2, hs, hs); }
     ectx.restore();
   }
   if (ED.line) {
@@ -1334,12 +1425,25 @@ function edRender() {
 function select(i) {
   ED.sel = i; ED.pending = true;
   const o = sel();
-  if (o && ED.tab !== "move") { const t = { text: "text", img: "image", shape: "shapes", qr: "shapes" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
+  if (o && ED.tab !== "move" && ED.tab !== "draw") { const t = { text: "text", img: "image", shape: "shapes", qr: "shapes", paint: "move" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
   updatePanels(); edRender();
+}
+const objName = o => o.type === "text" ? "🔤 " + o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "🖼️ Image" : o.type === "qr" ? "▦ QR code" : o.type === "paint" ? "✏️ Drawing layer" : o.kind === "emoji" ? o.ch + " Emoji" : "⭐ " + SHAPES[o.kind];
+function renderLayers() {
+  const ul = $("layerList"); if (!ul) return;
+  const objs = ED.doc.objects;
+  ul.innerHTML = objs.map((o, i) => `<li data-i="${i}" class="${i === ED.sel ? "on" : ""}"></li>`).reverse().join("") + `<li data-i="-1" class="bgrow">🖌️ Background drawing</li>`;
+  ul.querySelectorAll("li[data-i]").forEach(li => { const i = +li.dataset.i; if (i >= 0) li.textContent = objName(objs[i]); li.onclick = () => select(i); });
+}
+function moveLayer(to) {
+  if (ED.sel < 0) return; const objs = ED.doc.objects, n = objs.length;
+  const j = to === "front" ? n - 1 : to === "back" ? 0 : to === "up" ? Math.min(n - 1, ED.sel + 1) : Math.max(0, ED.sel - 1);
+  if (j === ED.sel) return;
+  pushUndo(); const [o] = ED.doc.objects.splice(ED.sel, 1); ED.doc.objects.splice(j, 0, o); select(j);
 }
 function updatePanels() {
   const o = sel();
-  $("objActs").hidden = !o;
+  $("objActs").hidden = !o; renderLayers();
   $("tDel").hidden = !(o && o.type === "text");
   if (o && o.type === "text") {
     $("tText").value = o.t; $("tFont").value = o.font; $("tSize").value = Math.round(o.size); $("tSizeV").textContent = Math.round(o.size);
@@ -1365,6 +1469,12 @@ function hitObj(p) {
   const objs = ED.doc.objects, edge = Math.min(W, H) * 0.06;
   for (let i = objs.length - 1; i >= 0; i--) {
     const o = objs[i], b = o.bb; if (!b) continue;
+    if (o.type === "paint") { // drawing layers: only where something is drawn, and only in Move
+      if (ED.tab !== "move") continue;
+      const X = Math.floor(p[0] - Math.round(o.x - W / 2)), Y = Math.floor(p[1] - Math.round(o.y - H / 2));
+      if (X >= 0 && Y >= 0 && X < W && Y < H) for (let dy = -6; dy <= 6; dy += 3) for (let dx = -6; dx <= 6; dx += 3) { const xx = X + dx, yy = Y + dy; if (xx >= 0 && yy >= 0 && xx < W && yy < H && o.cls[yy * W + xx] !== 255) return i; }
+      continue;
+    }
     if (o.type === "shape" && o.kind === "frame") { if (p[0] < edge || p[1] < edge || p[0] > W - edge || p[1] > H - edge) return i; continue; }
     if (p[0] >= b[0] && p[0] <= b[2] && p[1] >= b[1] && p[1] <= b[3]) return i;
   }
@@ -1374,7 +1484,7 @@ ecv.onpointerdown = e => {
   const p = epos(e); ecv.setPointerCapture(e.pointerId);
   if (ED.tab === "draw") return drawDown(p);
   const o = sel(), k = W / ecv.getBoundingClientRect().width;
-  if (o && o.bb && !(o.type === "shape" && o.kind === "frame") && Math.hypot(p[0] - o.bb[2], p[1] - o.bb[3]) < 26 * k) {
+  if (o && o.bb && !(o.type === "shape" && o.kind === "frame") && o.type !== "paint" && Math.hypot(p[0] - o.bb[2], p[1] - o.bb[3]) < 26 * k) {
     ED.drag = { mode: "resize", start: p, orig: { ...o }, c: [(o.bb[0] + o.bb[2]) / 2, (o.bb[1] + o.bb[3]) / 2] }; return;
   }
   const hit = hitObj(p);
@@ -1405,24 +1515,35 @@ ecv.onpointerup = ecv.onpointercancel = () => {
   if (d && d.mode === "resize") { const o = sel(); if (o && o.type === "img") regenImg(o); updatePanels(); }
 };
 
-// ---------- draw tools (on the background layer) ----------
+// ---------- draw tools: on the background, or on a drawing layer above everything ----------
 const cell = () => +$("dCell").value;
-const bg = () => ED.doc.bg;
+let TG = null; // where the current stroke goes
+function drawTarget() {
+  if (val.dlayer !== "layer") return { buf: ED.doc.bg, ox: 0, oy: 0, layer: false };
+  let o = sel();
+  if (!o || o.type !== "paint") {
+    const objs = ED.doc.objects, top = objs[objs.length - 1];
+    if (top && top.type === "paint") { o = top; ED.sel = objs.length - 1; }
+    else { o = { type: "paint", cls: new Uint8Array(W * H).fill(255), x: W / 2, y: H / 2 }; objs.push(o); ED.sel = objs.length - 1; }
+  }
+  return { buf: o.cls, ox: Math.round(o.x - W / 2), oy: Math.round(o.y - H / 2), layer: true };
+}
+function put(x, y, v) { const X = x - TG.ox, Y = y - TG.oy; if (X >= 0 && Y >= 0 && X < W && Y < H) TG.buf[Y * W + X] = v; }
 function dab(x, y) {
-  const s = +$("dSize").value, v = +val.dcol, b = bg();
+  const s = +$("dSize").value, v = +val.dcol;
   if (val.dtip === "square" || s <= 2) {
     const x0 = Math.floor(x - s / 2 + 0.5), y0 = Math.floor(y - s / 2 + 0.5);
-    for (let yy = Math.max(0, y0); yy < Math.min(H, y0 + s); yy++) for (let xx = Math.max(0, x0); xx < Math.min(W, x0 + s); xx++) b[yy * W + xx] = v;
+    for (let yy = Math.max(0, y0); yy < Math.min(H, y0 + s); yy++) for (let xx = Math.max(0, x0); xx < Math.min(W, x0 + s); xx++) put(xx, yy, v);
     return;
   }
   const r = s / 2;
   for (let yy = Math.max(0, Math.floor(y - r)); yy <= Math.min(H - 1, y + r); yy++)
     for (let xx = Math.max(0, Math.floor(x - r)); xx <= Math.min(W - 1, x + r); xx++)
-      if ((xx + 0.5 - x) ** 2 + (yy + 0.5 - y) ** 2 <= r * r) b[yy * W + xx] = v;
+      if ((xx + 0.5 - x) ** 2 + (yy + 0.5 - y) ** 2 <= r * r) put(xx, yy, v);
 }
 function pixelDab(cx, cy) {
-  const c = cell(), v = +val.dcol, b = bg();
-  for (let yy = Math.max(0, cy * c); yy < Math.min(H, cy * c + c); yy++) for (let xx = Math.max(0, cx * c); xx < Math.min(W, cx * c + c); xx++) b[yy * W + xx] = v;
+  const c = cell(), v = +val.dcol;
+  for (let yy = Math.max(0, cy * c); yy < Math.min(H, cy * c + c); yy++) for (let xx = Math.max(0, cx * c); xx < Math.min(W, cx * c + c); xx++) put(xx, yy, v);
 }
 function pixelLine(a, b) {
   const c = cell();
@@ -1435,24 +1556,26 @@ function smoothLine(a, b) {
   const step = Math.max(0.5, $("dSize").value / 4), n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
   for (let k = 0; k <= n; k++) dab(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n);
 }
+// What you see decides the area on a layer; on the background it's the background itself
+const lookAt = () => val.dlayer === "layer" ? renderDoc(ED.doc) : ED.doc.bg;
 function flood(x, y) {
   x = Math.min(W - 1, Math.max(0, Math.floor(x))); y = Math.min(H - 1, Math.max(0, Math.floor(y)));
-  const b = bg(), start = y * W + x, from = b[start], to = +val.dcol;
+  const look = lookAt(), start = y * W + x, from = look[start], to = +val.dcol;
   if (from === to) return;
-  pushUndo();
-  const b2 = bg(), seen = new Uint8Array(W * H), st = [start]; seen[start] = 1;
+  pushUndo(); TG = drawTarget();
+  const seen = new Uint8Array(W * H), st = [start]; seen[start] = 1;
   while (st.length) {
-    const i = st.pop(), px = i % W; b2[i] = to;
-    for (const n of [px > 0 ? i - 1 : -1, px < W - 1 ? i + 1 : -1, i - W, i + W]) if (n >= 0 && n < W * H && !seen[n] && b2[n] === from) { seen[n] = 1; st.push(n); }
+    const i = st.pop(), px = i % W; put(px, (i / W) | 0, to);
+    for (const n of [px > 0 ? i - 1 : -1, px < W - 1 ? i + 1 : -1, i - W, i + W]) if (n >= 0 && n < W * H && !seen[n] && look[n] === from) { seen[n] = 1; st.push(n); }
   }
 }
 let penLast = null;
 function drawDown(p) {
   const t = val.dtool;
-  if (t === "fill") { flood(...p); edRender(); return; }
+  if (t === "fill") { flood(...p); edRender(); renderLayers(); return; }
   if (t === "line") { ED.line = [p, p]; return; }
   if (t === "box") { ED.box = [p, null]; return; }
-  pushUndo(); penLast = p;
+  pushUndo(); TG = drawTarget(); penLast = p;
   if (t === "pixel") pixelDab(Math.floor(p[0] / cell()), Math.floor(p[1] / cell())); else dab(...p);
   edRender();
 }
@@ -1464,20 +1587,21 @@ function drawMove(p) {
   penLast = p; edRender();
 }
 function drawUp() {
-  if (ED.line) { pushUndo(); const [a, b] = ED.line; if (cell() > 1) pixelLine(a, b); else smoothLine(a, b); ED.line = null; }
+  if (ED.line) { pushUndo(); TG = drawTarget(); const [a, b] = ED.line; if (cell() > 1) pixelLine(a, b); else smoothLine(a, b); ED.line = null; }
   if (ED.box) {
     const [a, b] = ED.box; ED.box = null;
     if (b) {
       const x0 = Math.max(0, Math.floor(Math.min(a[0], b[0]))), x1 = Math.min(W - 1, Math.floor(Math.max(a[0], b[0])));
       const y0 = Math.max(0, Math.floor(Math.min(a[1], b[1]))), y1 = Math.min(H - 1, Math.floor(Math.max(a[1], b[1])));
       if (x1 - x0 > 1 && y1 - y0 > 1) {
-        pushUndo(); const bb = bg(), to = +val.dcol, solid = val.dbox === "solid";
-        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) { const i = y * W + x; if (solid || bb[i] !== 1) bb[i] = to; }
+        const look = lookAt(); pushUndo(); TG = drawTarget(); const to = +val.dcol, solid = val.dbox === "solid";
+        for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) if (solid || look[y * W + x] !== 1) put(x, y, to);
       }
     }
   }
-  penLast = null; edRender();
+  penLast = null; edRender(); renderLayers();
 }
+onChip("dlayer", () => updatePanels());
 onChip("dtool", () => { updatePanels(); edRender(); });
 onChip("dtip", () => {}); onChip("dbox", () => {});
 $("dSize").oninput = () => $("dSizeV").textContent = $("dSize").value;
@@ -1512,19 +1636,24 @@ $("tDel").onclick = () => deleteSel();
 // ---------- object actions ----------
 function deleteSel() { if (ED.sel < 0) return; pushUndo(); ED.doc.objects.splice(ED.sel, 1); select(-1); }
 $("oDel").onclick = deleteSel;
-$("oFront").onclick = () => { if (ED.sel < 0) return; pushUndo(); const [o] = ED.doc.objects.splice(ED.sel, 1); ED.doc.objects.push(o); select(ED.doc.objects.length - 1); };
-$("oDup").onclick = () => { const o = sel(); if (!o) return; pushUndo(); ED.doc.objects.push({ ...o, x: o.x + 20, y: o.y + 20 }); select(ED.doc.objects.length - 1); };
+$("oFront").onclick = () => moveLayer("front"); $("oUp").onclick = () => moveLayer("up"); $("oDown").onclick = () => moveLayer("down"); $("oBack").onclick = () => moveLayer("back");
+$("oDup").onclick = () => { const o = sel(); if (!o) return; pushUndo(); ED.doc.objects.push({ ...o, cls: o.type === "paint" ? o.cls.slice() : o.cls, x: o.x + 20, y: o.y + 20 }); select(ED.doc.objects.length - 1); };
 
 // ---------- images ----------
 async function pickImage(e, camera) {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  try { const c = await openImage(f); openPrep(c, camera, null); }
-  catch (err) { alert("Couldn't open the picture: " + err.message); }
+  busyOn(isHeic(f) ? "Converting HEIC photo…" : "Opening photo…");
+  try { const c = await openImage(f); busyOn("Preparing the preview…"); await sleep(30); openPrep(c, camera, null); }
+  catch (err) { busyOff(); alert("Couldn't open the picture: " + err.message); }
 }
 $("iCam").onchange = e => pickImage(e, true);
 $("iGal").onchange = e => pickImage(e, false);
 // Called by the preparation screen
-function importPrepared(prep, existing) {
+async function importPrepared(prep, existing) {
+  busyOn(existing ? "Updating the image…" : "Placing the image…"); await sleep(30);
+  try { importNow(prep, existing); } finally { busyOff(); }
+}
+function importNow(prep, existing) {
   const a = prepAspect(prep);
   if (existing) {
     pushUndo(); const o = existing; o.prep = prep; o.dh = Math.max(4, Math.round(o.dw / a)); o.bh = Math.round(o.bw / a); regenImg(o, true); select(ED.doc.objects.indexOf(o)); return;
@@ -1556,6 +1685,11 @@ $("iClean").onclick = () => { const o = sel(); if (!o) return; pushUndo(); clean
 
 // ---------- shapes ----------
 $("sList").innerHTML = Object.entries(SHAPES).map(([k, n]) => `<button class="chip" data-shape="${k}">${n}</button>`).join("");
+const EMOJI = "😀 😊 😎 🥳 😍 👍 👋 ❤️ ⭐ 🔥 🎉 🎂 🍕 ☕ 🕯️ 🕎 ✡️ 🌟 ☀️ 🌙 ⚡ 💡 🔧 💻 📱 ☎️ 📧 📅 ⏰ 🔒 🚫 ✅ ❌ ⚠️ ♻️ 🚻 ♿ 🅿️ 🐶 🐱 🌸 🎵".split(" ");
+$("eList").innerHTML = EMOJI.map(e => `<button class="chip emo" data-emoji="${e}">${e}</button>`).join("");
+function addEmoji(ch) { pushUndo(); ED.doc.objects.push({ type: "shape", kind: "emoji", ch, x: W / 2, y: H / 2, size: Math.round(Math.min(W, H) * 0.5), color: 0 }); select(ED.doc.objects.length - 1); }
+$("eList").onclick = e => { const b = e.target.closest("[data-emoji]"); if (b) addEmoji(b.dataset.emoji); };
+$("eAdd").onclick = () => { const v = $("eText").value.trim(); if (!v) { $("eText").focus(); return; } addEmoji([...new Intl.Segmenter().segment(v)][0].segment); $("eText").value = ""; };
 $("sList").onclick = e => {
   const b = e.target.closest("[data-shape]"); if (!b) return;
   const kind = b.dataset.shape, size = kind === "frame" ? W : Math.round(Math.min(W, H) * 0.6);
@@ -1642,29 +1776,42 @@ function outSize() {
   return [Math.max(4, Math.round(ow)), Math.max(4, Math.round(oh))];
 }
 function runPrep(delay = 0) {
-  clearTimeout(PR.timer);
+  clearTimeout(PR.timer); $("pBusy").hidden = false;
   PR.timer = setTimeout(() => {
     uiToO(); sizePrep();
     const [ow, oh] = outSize(), cls = prepRun(curPrep(), ow, oh);
-    paint(pout, cls, ow, oh);
-  }, delay);
+    paint(pout, cls, ow, oh); $("pBusy").hidden = true; busyOff();
+  }, Math.max(30, delay));
 }
+// The crop view shows the photo turned by the Straighten angle around the crop, so the box stays upright like in a photo editor
+const pview = document.createElement("canvas");
+const cropCenter = () => { const c = PR.corners; return [c.reduce((t, p) => t + p[0], 0) / 4, c.reduce((t, p) => t + p[1], 0) / 4]; };
 function paintSrc() {
   if (pcv.hidden || !PR.canvas) return;
-  pcv.width = PR.canvas.width; pcv.height = PR.canvas.height; pctx.drawImage(PR.canvas, 0, 0);
-  const k = PR.canvas.width / (pcv.getBoundingClientRect().width || PR.canvas.width), c = PR.corners, eq = effQuad(c, PR.roles, PR.o);
+  const w = PR.canvas.width, h = PR.canvas.height, a = PR.o.ang * Math.PI / 180, [cx, cy] = cropCenter();
+  pview.width = w; pview.height = h; const v = pview.getContext("2d");
+  v.fillStyle = "#2a2d33"; v.fillRect(0, 0, w, h);
+  v.save(); v.translate(cx, cy); v.rotate(-a); v.translate(-cx, -cy); v.drawImage(PR.canvas, 0, 0); v.restore();
+  pcv.width = w; pcv.height = h; pctx.drawImage(pview, 0, 0);
+  const k = w / (pcv.getBoundingClientRect().width || w), c = PR.corners, r = PR.roles;
+  // dim everything outside the crop
+  pctx.save(); pctx.fillStyle = "rgba(0,0,0,0.45)"; pctx.beginPath(); pctx.rect(0, 0, w, h); pctx.moveTo(...c[0]); c.slice(1).forEach(p => pctx.lineTo(...p)); pctx.closePath(); pctx.fill("evenodd"); pctx.restore();
   pctx.lineWidth = 2.5 * k; pctx.strokeStyle = "#2563eb"; pctx.beginPath(); c.forEach(p => pctx.lineTo(...p)); pctx.closePath(); pctx.stroke();
-  if (PR.o.ang || PR.o.vk || PR.o.hk) { pctx.save(); pctx.setLineDash([8 * k, 5 * k]); pctx.strokeStyle = "#fff"; pctx.beginPath(); eq.forEach(p => pctx.lineTo(...p)); pctx.closePath(); pctx.stroke(); pctx.restore(); }
-  pctx.lineWidth = 5 * k; pctx.strokeStyle = "#e60000"; pctx.beginPath(); pctx.moveTo(...eq[0]); pctx.lineTo(...eq[1]); pctx.stroke();
+  if (PR.o.vk || PR.o.hk) { // keystone, shown on the upright box
+    const eq = effQuad(c, 0, { ...PR.o, ang: 0 });
+    pctx.save(); pctx.setLineDash([8 * k, 5 * k]); pctx.strokeStyle = "#fff"; pctx.lineWidth = 2 * k; pctx.beginPath(); eq.forEach(p => pctx.lineTo(...p)); pctx.closePath(); pctx.stroke(); pctx.restore();
+  }
+  pctx.lineWidth = 5 * k; pctx.strokeStyle = "#e60000"; pctx.beginPath(); pctx.moveTo(...c[r]); pctx.lineTo(...c[(r + 1) % 4]); pctx.stroke();
   c.forEach(p => { pctx.beginPath(); pctx.arc(p[0], p[1], 13 * k, 0, 7); pctx.fillStyle = "#2563ebcc"; pctx.fill(); pctx.lineWidth = 3 * k; pctx.strokeStyle = "#fff"; pctx.stroke(); });
   edgeMids().forEach(p => { const s = 16 * k; pctx.fillStyle = "#2563ebcc"; pctx.fillRect(p[0] - s / 2, p[1] - s / 2, s, s); pctx.lineWidth = 2.5 * k; pctx.strokeStyle = "#fff"; pctx.strokeRect(p[0] - s / 2, p[1] - s / 2, s, s); });
-  const rk = rotKnob(k), top = [(eq[0][0] + eq[1][0]) / 2, (eq[0][1] + eq[1][1]) / 2];
+  const rk = rotKnob(k), top = [(c[r][0] + c[(r + 1) % 4][0]) / 2, (c[r][1] + c[(r + 1) % 4][1]) / 2];
   pctx.strokeStyle = "#fff"; pctx.lineWidth = 2 * k; pctx.beginPath(); pctx.moveTo(...top); pctx.lineTo(...rk); pctx.stroke();
   pctx.beginPath(); pctx.arc(rk[0], rk[1], 15 * k, 0, 7); pctx.fillStyle = "#e60000dd"; pctx.fill(); pctx.strokeStyle = "#fff"; pctx.lineWidth = 3 * k; pctx.stroke();
   pctx.fillStyle = "#fff"; pctx.font = `bold ${18 * k}px sans-serif`; pctx.textAlign = "center"; pctx.textBaseline = "middle"; pctx.fillText("⟳", rk[0], rk[1] + k);
+  if (PR.o.ang) { pctx.font = `bold ${14 * k}px sans-serif`; pctx.fillText(`${PR.o.ang}°`, rk[0], rk[1] + 28 * k); }
   if (PR.drag >= 0 && PR.mode === "corner") {
-    const [px, py] = c[PR.drag], Z = 120 * k, s = Z / 3, lx = px < PR.canvas.width / 2 ? PR.canvas.width - Z - 6 * k : 6 * k, ly = 6 * k;
-    pctx.save(); pctx.imageSmoothingEnabled = false; pctx.drawImage(PR.canvas, px - s / 2, py - s / 2, s, s, lx, ly, Z, Z);
+    const [px, py] = c[PR.drag], Z = 120 * k, s = Z / 3, lx = px < w / 2 ? w - Z - 6 * k : 6 * k, ly = 6 * k;
+    pctx.save(); pctx.imageSmoothingEnabled = false; pctx.drawImage(pview, px - s / 2, py - s / 2, s, s, lx, ly, Z, Z);
     pctx.strokeStyle = "#fff"; pctx.lineWidth = 3 * k; pctx.strokeRect(lx, ly, Z, Z);
     pctx.strokeStyle = "#e60000"; pctx.lineWidth = 1.5 * k; pctx.beginPath(); pctx.moveTo(lx + Z / 2, ly); pctx.lineTo(lx + Z / 2, ly + Z); pctx.moveTo(lx, ly + Z / 2); pctx.lineTo(lx + Z, ly + Z / 2); pctx.stroke(); pctx.restore();
   }
@@ -1672,38 +1819,77 @@ function paintSrc() {
 // Edge middles (move an edge) and the rotate knob above the top edge
 function edgeMids() { const c = PR.corners; return [0, 1, 2, 3].map(i => [(c[i][0] + c[(i + 1) % 4][0]) / 2, (c[i][1] + c[(i + 1) % 4][1]) / 2]); }
 function rotKnob(k) {
-  const eq = effQuad(PR.corners, PR.roles, PR.o), top = [(eq[0][0] + eq[1][0]) / 2, (eq[0][1] + eq[1][1]) / 2];
-  const cx = eq.reduce((t, p) => t + p[0], 0) / 4, cy = eq.reduce((t, p) => t + p[1], 0) / 4, dx = top[0] - cx, dy = top[1] - cy, L = Math.hypot(dx, dy) || 1;
+  const c = PR.corners, r = PR.roles, top = [(c[r][0] + c[(r + 1) % 4][0]) / 2, (c[r][1] + c[(r + 1) % 4][1]) / 2];
+  const [cx, cy] = cropCenter(), dx = top[0] - cx, dy = top[1] - cy, L = Math.hypot(dx, dy) || 1;
   const pad = 18 * k, inside = (x, y) => x >= pad && y >= pad && x <= PR.canvas.width - pad && y <= PR.canvas.height - pad;
   let x = top[0] + dx / L * 42 * k, y = top[1] + dy / L * 42 * k;
-  if (!inside(x, y)) { x = top[0] - dx / L * 42 * k; y = top[1] - dy / L * 42 * k; } // no room outside: put it just inside the crop
+  if (!inside(x, y)) { x = top[0] - dx / L * 42 * k; y = top[1] - dy / L * 42 * k; }
   return [Math.min(PR.canvas.width - pad, Math.max(pad, x)), Math.min(PR.canvas.height - pad, Math.max(pad, y))];
+}
+function inQuad(p, q) { // point inside a convex quad
+  let sign = 0;
+  for (let i = 0; i < 4; i++) { const a = q[i], b = q[(i + 1) % 4], cr = (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]); if (cr) { if (sign && Math.sign(cr) !== sign) return false; sign = Math.sign(cr); } }
+  return true;
+}
+const locked = () => PR.o.ratio && PR.o.ratio !== "free";
+function lockedR() { let r = ratioValue(PR.o.ratio, curPrep()); if (r < 0) r = -r; return PR.roles % 2 ? 1 / r : r; }
+// Locked ratio: the box stays a rectangle of that shape; the opposite corner (or edge) stays put
+function setRect(x0, y0, x1, y1) { PR.corners = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
+function fitRect(x0, y0, x1, y1) { // keep inside the photo, shrinking around the anchor side
+  const W2 = PR.canvas.width, H2 = PR.canvas.height;
+  return [Math.max(0, Math.min(W2, x0)), Math.max(0, Math.min(H2, y0)), Math.max(0, Math.min(W2, x1)), Math.max(0, Math.min(H2, y1))];
+}
+function lockedCorner(i, p) {
+  const r = lockedR(), o = PR.corners[(i + 2) % 4], sx = p[0] >= o[0] ? 1 : -1, sy = p[1] >= o[1] ? 1 : -1;
+  let w = Math.abs(p[0] - o[0]), h = Math.abs(p[1] - o[1]);
+  if (w / Math.max(1, h) > r) h = w / r; else w = h * r;
+  const maxW = sx > 0 ? PR.canvas.width - o[0] : o[0], maxH = sy > 0 ? PR.canvas.height - o[1] : o[1];
+  const f = Math.min(1, maxW / Math.max(1, w), maxH / Math.max(1, h)); w = Math.max(20, w * f); h = Math.max(20 / r, h * f);
+  const xs = [o[0], o[0] + sx * w].sort((a, b) => a - b), ys = [o[1], o[1] + sy * h].sort((a, b) => a - b);
+  setRect(xs[0], ys[0], xs[1], ys[1]);
+}
+function lockedEdge(i, p) {
+  const r = lockedR(), c = PR.corners, x0 = c[0][0], y0 = c[0][1], x1 = c[2][0], y1 = c[2][1], cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  let nx0 = x0, ny0 = y0, nx1 = x1, ny1 = y1;
+  if (i === 0 || i === 2) { // top or bottom: height changes, width follows, centered
+    const hgt = Math.max(20, i === 0 ? y1 - p[1] : p[1] - y0), wid = hgt * r;
+    if (i === 0) { ny0 = y1 - hgt; } else { ny1 = y0 + hgt; } nx0 = cx - wid / 2; nx1 = cx + wid / 2;
+  } else {
+    const wid = Math.max(20, i === 3 ? x1 - p[0] : p[0] - x0), hgt = wid / r;
+    if (i === 3) { nx0 = x1 - wid; } else { nx1 = x0 + wid; } ny0 = cy - hgt / 2; ny1 = cy + hgt / 2;
+  }
+  const W2 = PR.canvas.width, H2 = PR.canvas.height;
+  if (nx0 < 0 || ny0 < 0 || nx1 > W2 || ny1 > H2) return; // would leave the photo
+  setRect(nx0, ny0, nx1, ny1);
 }
 const ppos = e => { const b = pcv.getBoundingClientRect(); return [(e.clientX - b.left) * PR.canvas.width / b.width, (e.clientY - b.top) * PR.canvas.height / b.height]; };
 pcv.onpointerdown = e => {
   const p = ppos(e), k = PR.canvas.width / pcv.getBoundingClientRect().width; let bd = 40 * k; PR.drag = -1; PR.mode = null;
   PR.corners.forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < bd) { bd = d; PR.drag = i; PR.mode = "corner"; } });
   const rk = rotKnob(k);
-  if (!PR.mode && Math.hypot(rk[0] - p[0], rk[1] - p[1]) < 30 * k) {
-    const eq = effQuad(PR.corners, PR.roles, PR.o), cx = eq.reduce((t, q) => t + q[0], 0) / 4, cy = eq.reduce((t, q) => t + q[1], 0) / 4;
-    PR.mode = "rotate"; PR.drag = 9; PR.rot = { cx, cy, a0: Math.atan2(p[1] - cy, p[0] - cx), ang0: PR.o.ang };
-  }
-  if (!PR.mode) edgeMids().forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < 32 * k && (!PR.mode || d < bd)) { bd = d; PR.drag = i; PR.mode = "edge"; PR.last = p; } });
+  if (!PR.mode && Math.hypot(rk[0] - p[0], rk[1] - p[1]) < 30 * k) { const [cx, cy] = cropCenter(); PR.mode = "rotate"; PR.drag = 9; PR.rot = { cx, cy, a0: Math.atan2(p[1] - cy, p[0] - cx), ang0: PR.o.ang }; }
+  if (!PR.mode) edgeMids().forEach((q, i) => { const d = Math.hypot(q[0] - p[0], q[1] - p[1]); if (d < 32 * k && (!PR.mode || d < bd)) { bd = d; PR.drag = i; PR.mode = "edge"; } });
+  if (!PR.mode && inQuad(p, PR.corners)) { PR.mode = "move"; PR.drag = 8; }
+  PR.last = p;
   if (PR.mode) { pcv.setPointerCapture(e.pointerId); paintSrc(); }
 };
 pcv.onpointermove = e => {
   if (PR.drag < 0) return;
   const p = ppos(e), cw = PR.canvas.width, ch = PR.canvas.height, clamp = q => [Math.max(0, Math.min(cw, q[0])), Math.max(0, Math.min(ch, q[1]))];
-  if (PR.mode === "corner") PR.corners[PR.drag] = clamp(p);
+  if (PR.mode === "corner") { if (locked()) lockedCorner(PR.drag, clamp(p)); else PR.corners[PR.drag] = clamp(p); }
   else if (PR.mode === "edge") {
-    const dx = p[0] - PR.last[0], dy = p[1] - PR.last[1], i = PR.drag, j = (i + 1) % 4;
-    PR.corners[i] = clamp([PR.corners[i][0] + dx, PR.corners[i][1] + dy]); PR.corners[j] = clamp([PR.corners[j][0] + dx, PR.corners[j][1] + dy]); PR.last = p;
-  } else if (PR.mode === "rotate") {
-    let a = PR.rot.ang0 + (Math.atan2(p[1] - PR.rot.cy, p[0] - PR.rot.cx) - PR.rot.a0) * 180 / Math.PI;
+    if (locked()) lockedEdge(PR.drag, clamp(p));
+    else { const dx = p[0] - PR.last[0], dy = p[1] - PR.last[1], i = PR.drag, j = (i + 1) % 4; PR.corners[i] = clamp([PR.corners[i][0] + dx, PR.corners[i][1] + dy]); PR.corners[j] = clamp([PR.corners[j][0] + dx, PR.corners[j][1] + dy]); }
+  } else if (PR.mode === "move") {
+    let dx = p[0] - PR.last[0], dy = p[1] - PR.last[1];
+    for (const q of PR.corners) { dx = Math.max(-q[0], Math.min(cw - q[0], dx)); dy = Math.max(-q[1], Math.min(ch - q[1], dy)); }
+    PR.corners = PR.corners.map(q => [q[0] + dx, q[1] + dy]);
+  } else if (PR.mode === "rotate") { // the photo turns with your finger
+    let a = PR.rot.ang0 - (Math.atan2(p[1] - PR.rot.cy, p[0] - PR.rot.cx) - PR.rot.a0) * 180 / Math.PI;
     a = ((a + 180) % 360 + 360) % 360 - 180; a = Math.max(-45, Math.min(45, Math.round(a * 4) / 4));
     PR.o.ang = a; $("pAng").value = a; syncNums();
   }
-  paintSrc();
+  PR.last = p; paintSrc();
 };
 pcv.onpointerup = pcv.onpointercancel = () => { if (PR.drag >= 0) { PR.drag = -1; PR.mode = null; paintSrc(); runPrep(); scheduleQR(); } };
 $("pRot").onclick = () => { PR.roles = (PR.roles + 1) % 4; if (PR.o.ratio !== "free") ratioCorners(); paintSrc(); runPrep(); scheduleQR(); };
@@ -1715,8 +1901,7 @@ function ratioCorners() {
   const w = PR.canvas.width, h = PR.canvas.height; let r = ratioValue(PR.o.ratio, curPrep()); if (!r) return;
   if (r < 0) r = -r; if (PR.roles % 2) r = 1 / r;
   let cw = w, chh = w / r; if (chh > h) { chh = h; cw = h * r; }
-  const x = (w - cw) / 2, y = (h - chh) / 2, rect = [[x, y], [x + cw, y], [x + cw, y + chh], [x, y + chh]];
-  PR.corners = [0, 1, 2, 3].map(k => rect[(k - PR.roles + 4) % 4]);
+  const x = (w - cw) / 2, y = (h - chh) / 2; setRect(x, y, x + cw, y + chh);
 }
 onChip("pratio", v => { PR.o.ratio = v; if (v !== "free") ratioCorners(); paintSrc(); runPrep(); scheduleQR(); });
 // QR codes: look again whenever the crop changes
@@ -1727,6 +1912,7 @@ function scheduleQR(force) {
     const key = JSON.stringify([PR.corners, PR.roles, PR.o.ang, PR.o.vk, PR.o.hk, PR.o.ratio]);
     if (!force && key === qrKey) return; qrKey = key;
     try {
+      $("pQrBar").hidden = false; $("pQrText").textContent = "Looking for QR codes…"; $("pQrOn").closest("label").hidden = true;
       const qr = await detectQR(curPrep());
       if (qr) await loadLib("qrgen");
       PR.o.qr = qr; showQR(); runPrep();
@@ -1735,7 +1921,7 @@ function scheduleQR(force) {
 }
 function showQR() {
   const qr = PR.o.qr; $("pQrBar").hidden = !qr;
-  if (qr) { $("pQrText").textContent = qr.text.length > 40 ? qr.text.slice(0, 40) + "…" : qr.text; $("pQrOn").closest("label").hidden = false; }
+  if (qr) { $("pQrText").textContent = "QR code found: " + (qr.text.length > 40 ? qr.text.slice(0, 40) + "…" : qr.text); $("pQrOn").closest("label").hidden = false; }
 }
 $("pQrOn").onchange = () => { PR.o.qrOn = $("pQrOn").checked; runPrep(); };
 ["pThr", "pRed", "pSmooth", "pSpeck", "pBri", "pCon"].forEach(id => $(id).addEventListener("input", () => runPrep(150)));
@@ -1757,7 +1943,7 @@ $("pDone").onclick = () => {
 // ================= start-up =================
 (async () => {
   if (!navigator.bluetooth) $("nobt").hidden = false;
-  setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
+  setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));
   const t = store.get("target", null);
   if (t && saved().includes(t)) target = { name: t, device: null };

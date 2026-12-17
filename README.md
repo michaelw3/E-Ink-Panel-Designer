@@ -15,6 +15,10 @@ For a live list of nearby labels with signal strength, open `chrome://flags/#ena
 
 Settings → Pages → Deploy from a branch → `main`, folder `/ (root)` → Save. The site appears at `https://<user>.github.io/<repo>/` within a minute or two. Web Bluetooth only works over https, and Pages provides it.
 
+## Install as an app
+
+In Chrome, tap **📲 Install** in the app's header, or ⋮ → **Add to home screen** → **Install**.
+
 ## Notes
 
 - Labels can't send their screen back. The page remembers the last design sent to each label from this phone, and **Photo of a label** recovers a label's current design from a photo of it.
