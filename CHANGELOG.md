@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.3 (tweak): 2026-12-17
+- App icon: bigger label with less blue around it, pen kept inside the edges
+
 ## 0.14.2 (tweak): 2026-12-17
 - New app icon: blue background with wireless waves, an "LS" label with a red underline and a pen
 
