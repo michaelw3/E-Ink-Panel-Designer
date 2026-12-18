@@ -8,22 +8,24 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.17.0</title>
+<title>Label Studio v0.18.0</title>
 <style>
 :root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
+:root[data-theme=dark]{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff;color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif;padding:10px 10px 88px}
 button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
 .top{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 10px}
-.top h1{font-size:20px;margin:0;letter-spacing:-.02em;display:inline}.ver{color:var(--mut);font-size:12px;margin-left:6px}
+.top h1{font-size:20px;margin:0;letter-spacing:-.02em;display:inline}.ver{color:var(--mut);font-size:12px;margin-inline-start:6px}
 .icon{width:36px;height:36px;border-radius:50%;background:var(--card);font-weight:700;display:inline-grid;place-items:center;font-size:16px;flex:none}
 .card{background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}
 details.card>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:650}
 details.card>summary::-webkit-details-marker{display:none}
-details.card>summary::after{content:"▾";margin-left:auto;color:var(--mut);transition:transform .2s}
+details.card>summary::after{content:"▾";margin-inline-start:auto;color:var(--mut);transition:transform .2s}
 details.card[open]>summary::after{transform:rotate(180deg)}
 .sum-val{color:var(--mut);font-weight:400;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .body{margin-top:10px}
@@ -87,12 +89,31 @@ dialog.full[open]{display:flex;flex-direction:column}
 .tabs button.on{color:var(--acc);background:var(--soft)}
 .seg{display:flex;gap:4px;padding:6px 10px}.seg button{flex:1}
 .big{width:100%;padding:10px;border-radius:12px;background:var(--soft);color:var(--acc);font-weight:700;font-size:15px;margin:4px 0 6px}
-dialog.drawer{position:fixed;inset:auto 0 0 0;margin:0 auto;width:min(620px,100vw);max-width:100vw;max-height:86dvh;height:86dvh;border-radius:20px 20px 0 0;padding:0;display:none;flex-direction:column;overflow:hidden}
-dialog.drawer[open]{display:flex;animation:dup .22s ease-out}
-@keyframes dup{from{transform:translateY(40%);opacity:.4}to{transform:none;opacity:1}}
-.dhead{padding:6px 16px 4px;border-bottom:1px solid var(--line);touch-action:none}
-.dhead h2{margin:0;font-size:18px}.grab{display:block;width:42px;height:5px;border-radius:3px;background:var(--line);margin:4px auto 8px}
-.dbody{padding:10px 16px 18px;overflow:auto;flex:1}
+dialog.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,94vw);max-width:94vw;height:100dvh;max-height:100dvh;border-radius:0 20px 20px 0;padding:0;border:0;display:none;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg)}
+[dir=rtl] dialog.side{inset:0 0 0 auto;border-radius:20px 0 0 20px}
+dialog.side[open]{display:flex;animation:sin .2s ease-out}
+[dir=rtl] dialog.side[open]{animation-name:sinr}
+dialog.side::backdrop{background:#0006}
+dialog.side.menu{width:min(300px,82vw)}
+@keyframes sin{from{transform:translateX(-60%);opacity:.3}to{transform:none;opacity:1}}
+@keyframes sinr{from{transform:translateX(60%);opacity:.3}to{transform:none;opacity:1}}
+.dhead{padding:12px 12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.dhead h2{margin:0;font-size:18px;flex:1}
+.dbody{padding:10px 16px 24px;overflow:auto;flex:1;touch-action:pan-y}
+[dir=rtl] .back{transform:scaleX(-1)}
+.mlist{list-style:none;margin:0;padding:6px 8px}
+.mlist button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:15.5px;font-weight:600;text-align:start}
+.mlist button:active,.mlist button:hover{background:var(--soft)}
+.mlist .mi{width:26px;text-align:center;font-size:18px}
+.mlist .ms{margin-inline-start:auto;color:var(--mut);font-weight:400;font-size:12.5px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mfoot{padding:10px 18px 16px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
+.set h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:18px 0 6px}
+.set h3:first-child{margin-top:4px}
+.set .srow{padding:8px 0;border-bottom:1px solid var(--line)}
+.set .srow:last-child{border-bottom:0}
+.set .slab{font-weight:600;font-size:14px;margin-bottom:6px}
+.btn.danger{color:#dc2626}
+#devices li.hidnote{border-style:dashed;color:var(--mut);font-size:13px;justify-content:center}
 dialog.sheet{width:min(560px,96vw);max-height:88dvh;border-radius:18px;padding:14px 16px;overflow:auto}
 dialog.sheet h2{margin:0 0 6px;font-size:18px}dialog.sheet h3{font-size:14px;margin:14px 0 4px}
 dialog.sheet li{margin:3px 0;font-size:14px}dialog.sheet ul{padding-left:20px;margin:4px 0}
@@ -135,8 +156,8 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </head>
 <body>
 <header class="top">
-  <div><h1>Label Studio</h1><span class="ver">v0.17.0</span></div>
-  <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnNews" class="icon" title="What's new" aria-label="What's new">🆕</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
+  <div style="display:flex;align-items:center;gap:10px"><button id="btnMenu" class="icon" title="Menu" aria-label="Menu">☰</button><div><h1>Label Studio</h1><span class="ver">v0.18.0</span></div></div>
+  <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
 
@@ -153,7 +174,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 <section class="card">
   <div class="row"><b>Design</b><span class="hint" id="canvasInfo" style="margin:0"></span></div>
   <canvas id="view" style="margin-top:8px" title="Tap to edit"></canvas>
-  <div class="btnrow"><button id="edit" class="btn on">✏️ Edit design</button><button id="newDesign" class="btn">New blank</button></div>
+  <div class="btnrow"><button id="edit" class="btn on">✏️ Edit design</button><button id="openPresets" class="btn">⭐ Presets <span class="hint" id="presetCount" style="margin:0"></span></button><button id="newDesign" class="btn">New blank</button></div>
   <p id="log" class="log">Ready.</p><progress id="prog" hidden></progress>
 </section>
 
@@ -162,12 +183,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <div class="body"><img id="lastimg" alt=""><div class="row" style="margin-top:6px"><span class="hint" id="lasttime" style="margin:0"></span><button id="lastedit" class="btn">Edit this</button></div></div>
 </details>
 
-<details class="card" id="secPresets">
-  <summary>⭐ Presets <span class="sum-val" id="presetCount"></span></summary>
-  <div class="body"><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn">＋ Save current</button><button id="psSelect" class="btn">☑ Select…</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
-    <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on">⤴ Share</button><span style="flex:1"></span><button id="psDelete" class="btn danger">🗑 Delete</button><button id="psDone" class="btn">Done</button></div>
-    <p class="hint">Tap a preset to load it. To share or delete, tap ☑ Select…, pick presets, then choose. Others import the shared file with ⤵ Import. Photos inside presets are included.</p></div>
-</details>
+
 
 <div id="busy" hidden><div><span class="spin"></span><span id="busyText">Working…</span></div></div>
 <div class="bar"><div>
@@ -175,9 +191,57 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <button id="send" class="primary">Send</button>
 </div></div>
 
-<!-- ================= drawers ================= -->
-<dialog id="scanDrawer" class="drawer">
-  <div class="dhead"><span class="grab"></span><div class="row"><h2>📡 Find labels</h2><button class="icon" data-close aria-label="Close">✕</button></div></div>
+<!-- ================= side panels ================= -->
+<dialog id="menu" class="side menu">
+  <div class="dhead"><h2>Label Studio</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <ul class="mlist">
+    <li><button data-go="scanDrawer"><span class="mi">📡</span>Find labels<span class="ms" id="mLabel"></span></button></li>
+    <li><button data-go="projDrawer"><span class="mi">🏢</span>Projects<span class="ms" id="mProj"></span></button></li>
+    <li><button data-go="presetsPanel"><span class="mi">⭐</span>Presets<span class="ms" id="mPresets"></span></button></li>
+    <li><button data-go="settingsPanel"><span class="mi">⚙️</span>Settings</button></li>
+    <li><button data-go="help"><span class="mi">❓</span>Help</button></li>
+    <li><button data-go="news"><span class="mi">🆕</span>What's new</button></li>
+    <li id="mInstallRow" hidden><button data-go="install"><span class="mi">📲</span>Install as app</button></li>
+  </ul>
+  <div style="flex:1"></div>
+  <div class="mfoot">Label Studio v0.18.0</div>
+</dialog>
+<dialog id="presetsPanel" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>⭐ Presets</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="dbody"><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn">＋ Save current</button><button id="psSelect" class="btn">☑ Select…</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
+    <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on">⤴ Share</button><span style="flex:1"></span><button id="psDelete" class="btn danger">🗑 Delete</button><button id="psDone" class="btn">Done</button></div>
+    <p class="hint">Tap a preset to load it. To share or delete, tap ☑ Select…, pick presets, then choose. Others import the shared file with ⤵ Import. Photos inside presets are included.</p></div>
+</dialog>
+<dialog id="settingsPanel" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>⚙️ Settings</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="dbody set">
+    <h3>Labels</h3>
+    <div class="srow"><div class="slab">Default label size</div><select id="sDefModel"></select><p class="hint">Used when no label is selected.</p></div>
+    <h3>Look</h3>
+    <div class="srow"><div class="slab">Language</div><div class="chips" data-name="sLang"><button class="chip" data-v="auto">Phone setting</button><button class="chip" data-v="en">English</button><button class="chip" data-v="he">עברית</button></div></div>
+    <div class="srow"><div class="slab">Theme</div><div class="chips" data-name="sTheme"><button class="chip" data-v="auto">Phone setting</button><button class="chip" data-v="light">☀️ Light</button><button class="chip" data-v="dark">🌙 Dark</button></div></div>
+    <h3>Scan</h3>
+    <div class="srow"><div class="slab">Scan for</div><div class="chips" data-name="sScanSec"><button class="chip" data-v="15">15 s</button><button class="chip" data-v="30">30 s</button><button class="chip" data-v="60">1 min</button><button class="chip" data-v="120">2 min</button></div></div>
+    <div class="srow"><div class="slab">Hide weak signals</div><div class="chips" data-name="sMinRssi"><button class="chip" data-v="-200">Show all</button><button class="chip" data-v="-85">Below −85 dBm</button><button class="chip" data-v="-75">Below −75 dBm</button><button class="chip" data-v="-65">Below −65 dBm</button></div><p class="hint">Weaker means farther away. Only applies with live scan.</p></div>
+    <div class="srow"><label class="tog"><input id="sOnlyProj" type="checkbox"> Only show labels in the current project</label></div>
+    <h3>Sending</h3>
+    <div class="srow"><div class="slab">Ask before replacing a screen</div><div class="chips" data-name="sConfirm"><button class="chip" data-v="always">Always</button><button class="chip" data-v="project">Not for labels in a project</button></div></div>
+    <div class="srow"><label class="tog"><input id="sRetry" type="checkbox"> Try again once if sending fails</label></div>
+    <h3>Photos and pictures</h3>
+    <div class="srow"><div class="slab">Look</div><div class="chips" data-name="sLook"><button class="chip" data-v="sharp">Sharp (text, logos)</button><button class="chip" data-v="photo">Photo (shades)</button></div></div>
+    <div class="srow"><div class="slab">Background clean-up</div><div class="chips" data-name="sClean"><button class="chip" data-v="off">Off</button><button class="chip" data-v="normal">Normal</button><button class="chip" data-v="strong">Strong</button></div><p class="hint">Starting values for new photos. You can still change them for each picture.</p></div>
+    <h3>Text</h3>
+    <div class="srow"><div class="slab">Default font</div><select id="sFont"></select></div>
+    <div class="srow"><label class="field" style="margin:0"><span>Default size</span><input id="sTSize" type="range" min="10" max="200" step="1"></label></div>
+    <h3>Backup</h3>
+    <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on">⤴ Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Restore</label></div><p class="hint">One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.</p></div>
+    <div class="srow"><button id="sReset" class="btn danger">⟲ Reset app</button><p class="hint">Deletes everything stored by this app on this phone. Back up first.</p></div>
+    <p class="hint" id="sVer" style="margin-top:14px"></p>
+  </div>
+</dialog>
+
+<dialog id="scanDrawer" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>📡 Find labels</h2><button class="icon" data-close aria-label="Close">✕</button></div>
   <div class="dbody">
     <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn on">📡 Scan</button></div>
     <div id="liveOff" class="warn" hidden></div>
@@ -189,8 +253,8 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     </details>
   </div>
 </dialog>
-<dialog id="projDrawer" class="drawer">
-  <div class="dhead"><span class="grab"></span><div class="row"><h2>🏢 Projects</h2><button class="icon" data-close aria-label="Close">✕</button></div></div>
+<dialog id="projDrawer" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>🏢 Projects</h2><button class="icon" data-close aria-label="Close">✕</button></div>
   <div class="dbody">
     <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn">＋ New</button></div>
     <div id="projTree"></div>
@@ -329,12 +393,20 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 
 <dialog id="help" class="sheet">
   <button class="icon sheetclose" data-close aria-label="Close">✕</button>
+  <div id="helpEn">
   <h2>Help</h2>
   <h3>Quick start</h3>
   <ul>
-    <li>Open <b>📡 Label</b>, tap <b>Scan</b> next to the label and pick it. The screen size is set from the label.</li>
+    <li>Tap <b>📡 Find labels</b>, then <b>Scan</b> next to the label and pick it. The screen size is set from the label.</li>
     <li>Tap the design or <b>✏️ Edit design</b> to open the editor. Tap <b>Done</b> when finished.</li>
     <li>Tap <b>Send</b>, choose the label in Chrome's list and confirm. Keep the phone close until it's done.</li>
+  </ul>
+  <h3>The ☰ menu</h3>
+  <ul><li>☰ at the top opens a side menu: Find labels, Projects, Presets, Settings, Help and What's new. Close it by swiping it toward the edge or tapping outside.</li></ul>
+  <h3>Settings</h3>
+  <ul>
+    <li><b>⚙️ Settings</b>: default label size, language (English or Hebrew), theme, scan length and hiding weak signals, asking before sending and retrying, starting values for photos, default font and text size.</li>
+    <li><b>⤴ Back up everything</b> saves one file with all presets, projects and settings. <b>⤵ Restore</b> brings it back, also on another phone.</li>
   </ul>
   <h3>Editor tabs</h3>
   <ul>
@@ -361,7 +433,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </ul>
   <h3>Closest label first</h3>
   <ul>
-    <li>With live scan on, Scan lists labels closest first with signal bars and dBm, and marks the <b>closest</b>. Chrome only gives web pages signal strength with live scan, so turn it on once in <b>📡 Label → 🔧 Bluetooth check</b>.</li>
+    <li>With live scan on, Scan lists labels closest first with signal bars and dBm, and marks the <b>closest</b>. Chrome only gives web pages signal strength with live scan, so turn it on once with the steps shown in <b>📡 Find labels</b>.</li>
   </ul>
   <h3>Sharing presets</h3>
   <ul>
@@ -372,7 +444,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <ul><li>Tap <b>📲 Install</b> at the top when it shows, or in Chrome's ⋮ menu choose <b>Add to home screen</b> → <b>Install</b>. It opens full screen, works offline for designing, and updates itself.</li></ul>
   <h3>Label not found?</h3>
   <ul>
-    <li>Open <b>📡 Label → 🔧 Bluetooth check</b>: it shows what works and what to fix.</li>
+    <li>Open <b>🔧 Bluetooth check</b> in <b>📡 Find labels</b>: it shows what works and what to fix.</li>
     <li><b>Location must be on</b> (quick settings). Most Android phones only find Bluetooth devices with Location on.</li>
     <li>Chrome needs <b>Nearby devices</b> and <b>Location</b>: Settings → Apps → Chrome → Permissions → allow both.</li>
     <li>Disconnect the label from other phones and close nRF Connect: a connected label doesn't show up.</li>
@@ -385,6 +457,70 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <li>Old version showing? Add <b>?v=</b> plus any number to the address to skip the cache.</li>
     <li>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</li>
   </ul>
+  </div>
+<div id="helpHe" dir="rtl" hidden>
+  <h2>עזרה</h2>
+  <h3>התחלה מהירה</h3>
+  <ul>
+    <li>הקישו <b>📡 חיפוש תוויות</b>, ואז <b>סריקה</b> ליד התווית ובחרו אותה. גודל המסך נקבע לפי התווית.</li>
+    <li>הקישו על העיצוב או על <b>✏️ עריכת עיצוב</b> כדי לפתוח את העורך. בסיום הקישו <b>סיום</b>.</li>
+    <li>הקישו <b>שליחה</b>, בחרו את התווית ברשימה של Chrome ואשרו. החזיקו את הטלפון קרוב עד הסוף.</li>
+  </ul>
+  <h3>התפריט ☰</h3>
+  <ul><li>הכפתור ☰ למעלה פותח תפריט צד: חיפוש תוויות, פרויקטים, תבניות, הגדרות, עזרה ומה חדש. סוגרים בהחלקה לצד או בהקשה מחוץ לחלון.</li></ul>
+  <h3>לשוניות העורך</h3>
+  <ul>
+    <li><b>✋ הזזה</b>: בחירה, הזזה ושינוי גודל (הריבוע הכחול בפינה). רשימת השכבות מציגה כל פריט: לחזית, לרקע, או צעד אחד למעלה או למטה.</li>
+    <li><b>✏️ ציור</b>: על הרקע, או בשכבה מעל טקסט ותמונות. עט חופשי, עט פיקסלים ברשת, קווים ישרים, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li>
+    <li><b>🔤 טקסט</b>: הקלידו והקישו על הקנבס כדי למקם. הקשה על טקסט עורכת אותו. גופנים, מודגש, נטוי, גודל, יישור, צבע ורקע.</li>
+    <li><b>🖼️ תמונה</b>: מצלמה או גלריה. חיתוך ויישור, בחירת צבעים ואז ייבוא. הקשה על תמונה משנה גודל, מנקה או עורכת שוב.</li>
+    <li><b>⭐ צורות</b>: סמלים, חצים, אייקונים, צורות לחגים, ביטבוט, מסגרת וכל אימוג׳י.</li>
+    <li><b>▦ QR</b>: אתר, כרטיס ביקור (אפשר עם אתר), Wi-Fi, שיחת טלפון, אימייל או טקסט, עם כיתוב לבחירה. הקישו על QR ואז <b>✎ עריכת QR</b> כדי לשנות. ההערה על הגודל אומרת אם אפשר לסרוק אותו.</li>
+    <li><b>✨ ניקוי</b>: הקשה אחת הופכת אפור מגורען ונקודות תועות ללבן נקי.</li>
+  </ul>
+  <h3>צילום של תווית</h3>
+  <ul>
+    <li>צלמו ישר מול התווית, בתאורה אחידה ובלי השתקפויות. שימו את ארבע הנקודות על פינות המסך האפור, לא על המסגרת הלבנה.</li>
+    <li>קודי QR בצילום מזוהים ומצוירים מחדש חדים לגמרי (הפס מתחת לתמונה מראה מה הם מכילים).</li>
+    <li>ב<b>🎨 צבעים</b> הקישו <b>✨ ניקוי רקע</b>. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b> או העלו את <b>כהה ← שחור</b>.</li>
+  </ul>
+  <h3>פרויקטים</h3>
+  <ul>
+    <li><b>🏢 פרויקטים ← ＋ חדש</b> יוצר פרויקט (בניין, לקוח). הוא מתחיל עם קומה אחת; מוסיפים עוד עם <b>＋ קומה</b>.</li>
+    <li><b>＋ חדר</b> מוסיף חדר או אזור לקומה. <b>＋ תווית</b> מוסיפה תווית לחדר: עמדו לידה, בחרו את הקרובה ביותר ותנו לה שם כמו "דלת".</li>
+    <li>הקישו על תווית בפרויקט כדי לבחור אותה, ואז <b>שליחה</b>. הסרגל התחתון מציג את החדר והשם.</li>
+    <li><b>✎ עריכה</b> מציגה שינוי שם, העברה (⇄) ומחיקה. <b>⤴ שיתוף</b> שולח את הפרויקט לאחרים, והם משתמשים ב<b>⤵ ייבוא</b>.</li>
+  </ul>
+  <h3>התווית הקרובה ראשונה</h3>
+  <ul><li>כשסריקה חיה פועלת, הסריקה מציגה תוויות מהקרובה לרחוקה עם פסי אות ו-dBm ומסמנת את <b>הכי קרובה</b>. Chrome נותן לדפי אינטרנט עוצמת אות רק בסריקה חיה, לכן הפעילו אותה פעם אחת לפי ההוראות בחלון חיפוש התוויות.</li></ul>
+  <h3>הגדרות</h3>
+  <ul>
+    <li><b>⚙️ הגדרות</b>: גודל תווית ברירת מחדל, שפה, ערכת נושא, משך סריקה והסתרת אותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל טקסט.</li>
+    <li><b>⤴ גיבוי של הכול</b> שומר קובץ אחד עם כל התבניות, הפרויקטים וההגדרות. <b>⤵ שחזור</b> מחזיר אותו, גם בטלפון אחר.</li>
+  </ul>
+  <h3>שיתוף תבניות</h3>
+  <ul>
+    <li>ב<b>⭐ תבניות</b> הקישו <b>☑ בחירה…</b>, בחרו תבנית אחת או יותר ואז <b>⤴ שיתוף</b> (וואטסאפ, אימייל או כל אפליקציה) או <b>🗑 מחיקה</b>.</li>
+    <li>כדי להשתמש בקובץ ששותף: <b>⭐ תבניות ← ⤵ ייבוא</b> ובחרו אותו. העיצובים מותאמים לגודל התווית שלכם אוטומטית.</li>
+  </ul>
+  <h3>התקנה כאפליקציה</h3>
+  <ul><li>הקישו <b>📲 התקנה</b> כשהוא מופיע, או בתפריט ⋮ של Chrome בחרו <b>הוספה למסך הבית</b> ← <b>התקנה</b>. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד.</li></ul>
+  <h3>התווית לא נמצאת?</h3>
+  <ul>
+    <li>פתחו <b>🔧 בדיקת Bluetooth</b> בחלון חיפוש התוויות: היא מראה מה עובד ומה צריך לתקן.</li>
+    <li><b>המיקום חייב להיות פועל</b> (הגדרות מהירות). רוב טלפוני האנדרואיד מוצאים מכשירי Bluetooth רק כשהמיקום פועל.</li>
+    <li>ל-Chrome צריך הרשאות <b>מכשירים בקרבת מקום</b> ו<b>מיקום</b>: הגדרות ← אפליקציות ← Chrome ← הרשאות ← לאפשר את שתיהן.</li>
+    <li>נתקו את התווית מטלפונים אחרים וסגרו את nRF Connect: תווית מחוברת לא מופיעה.</li>
+    <li>עמדו במרחק מטר או שניים וחכו 10–15 שניות. עדיין כלום? כבו והדליקו את ה-Bluetooth, הפעילו מחדש את Chrome וכבו זמנית את חיסכון הסוללה.</li>
+  </ul>
+  <h3>אם משהו לא עובד</h3>
+  <ul>
+    <li>השתמשו ב-Chrome באנדרואיד (Samsung Internet ו-Brave חוסמים Bluetooth).</li>
+    <li>מופיעה גרסה ישנה? הוסיפו לכתובת <b>?v=</b> ומספר כלשהו כדי לעקוף את המטמון.</li>
+    <li>תוויות לא יכולות לשלוח את המסך שלהן בחזרה. "על התווית הזו" מציג את העיצוב האחרון שנשלח מהטלפון הזה.</li>
+    <li>רשימת "מה חדש" נשארת באנגלית.</li>
+  </ul>
+</div>
 </dialog>
 
 <dialog id="news" class="sheet">
@@ -508,7 +644,14 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.17.0";
+const VERSION = "0.18.0";
+// ---------- settings (⚙️ in the side menu) ----------
+const S_DEFAULTS = { defModel: "", lang: "auto", theme: "auto", scanSec: 30, minRssi: -200, onlyProj: false, confirm: "always", retry: true, look: "sharp", clean: "normal", font: "Heebo", tsize: 48 };
+const S = Object.assign({}, S_DEFAULTS, (() => { try { return JSON.parse(localStorage.getItem("settings")) || {}; } catch { return {}; } })());
+const saveS = () => { try { localStorage.setItem("settings", JSON.stringify(S)); } catch {} };
+const LANG = S.lang === "auto" ? (/^he|^iw/i.test(navigator.language || "") ? "he" : "en") : S.lang;
+if (LANG === "he") { document.documentElement.lang = "he"; document.documentElement.dir = "rtl"; }
+if (S.theme !== "auto") document.documentElement.dataset.theme = S.theme;
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -1251,18 +1394,47 @@ function buildColorChips() {
 }
 function status(m) { const l = $("log"); if (l) l.textContent = m; }
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
-// ---------- bottom drawers (scan, projects): swipe the top bar down or tap outside to close ----------
-function openDrawer(id) { const d = $(id); if (!d.open) d.showModal(); if (id === "scanDrawer") { renderDevices(); liveBanner(); } if (id === "projDrawer") renderProjects(); }
-document.querySelectorAll("dialog.drawer").forEach(d => {
+// ---------- side menu and panels: swipe toward the edge or tap outside to close ----------
+const isRTL = () => document.documentElement.dir === "rtl";
+function openDrawer(id) {
+  document.querySelectorAll("dialog.side[open]").forEach(x => { if (x.id !== id) x.close(); });
+  const d = $(id); if (!d.open) d.showModal();
+  if (id === "scanDrawer") { renderDevices(); liveBanner(); }
+  if (id === "projDrawer") renderProjects();
+  if (id === "presetsPanel") renderPresets();
+  if (id === "menu") menuInfo();
+  if (id === "settingsPanel" && typeof settingsUI === "function") settingsUI();
+}
+function menuInfo() {
+  $("mLabel").textContent = target ? (placeOf(target.name) || "…" + short(target.name).slice(-6)) : "";
+  const p = curProj(); $("mProj").textContent = p ? p.name : "";
+  $("mPresets").textContent = presets.length ? presets.length : "";
+}
+document.querySelectorAll("dialog.side").forEach(d => {
   d.addEventListener("click", e => { if (e.target === d) d.close(); });
-  const h = d.querySelector(".dhead"); let y0 = null;
-  h.addEventListener("pointerdown", e => { y0 = e.clientY; d.style.transition = "none"; });
-  h.addEventListener("pointermove", e => { if (y0 != null) d.style.transform = `translateY(${Math.max(0, e.clientY - y0)}px)`; });
-  const end = e => { if (y0 == null) return; const dy = e.clientY - y0; y0 = null; d.style.transform = ""; if (dy > 90) d.close(); };
-  h.addEventListener("pointerup", end); h.addEventListener("pointercancel", end);
+  let x0 = null, y0 = 0, on = false;
+  d.addEventListener("pointerdown", e => { if (e.target.closest("input,select,textarea,canvas")) return; x0 = e.clientX; y0 = e.clientY; on = false; });
+  d.addEventListener("pointermove", e => {
+    if (x0 == null) return;
+    const dx = (e.clientX - x0) * (isRTL() ? -1 : 1), dy = e.clientY - y0;
+    if (!on && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5 && dx < 0) on = true;
+    if (on) d.style.transform = `translateX(${Math.min(0, dx) * (isRTL() ? -1 : 1)}px)`;
+  });
+  const end = e => { if (x0 == null) return; const dx = (e.clientX - x0) * (isRTL() ? -1 : 1); x0 = null; d.style.transform = ""; if (on && dx < -80) d.close(); on = false; };
+  d.addEventListener("pointerup", end); d.addEventListener("pointercancel", () => { x0 = null; d.style.transform = ""; on = false; });
+  const back = d.querySelector("[data-back]"); if (back) back.onclick = () => openDrawer("menu");
+});
+$("btnMenu").onclick = () => openDrawer("menu");
+document.querySelectorAll("#menu [data-go]").forEach(b => b.onclick = () => {
+  const go = b.dataset.go;
+  if (go === "help") { $("menu").close(); $("btnHelp").click(); }
+  else if (go === "news") { $("menu").close(); openNews(); }
+  else if (go === "install") { $("menu").close(); $("btnInstall").click(); }
+  else openDrawer(go);
 });
 $("openScan").onclick = () => openDrawer("scanDrawer");
 $("openProj").onclick = () => openDrawer("projDrawer");
+$("openPresets").onclick = () => openDrawer("presetsPanel");
 
 // ================= main screen =================
 let doc = null, target = null, busy = false;
@@ -1309,7 +1481,10 @@ function bars(rssi) {
 const saved = () => store.get("labels", []);
 function renderDevices() {
   const ul = $("devices"); ul.innerHTML = "";
-  sortedSeen().forEach((d, i) => {
+  const all = sortedSeen(), p = curProj();
+  const list = all.filter(d => !(fresh(d) && rssiOf(d) < S.minRssi) && !(S.onlyProj && p && !findDev(p, macFromName(d.name))));
+  const hid = all.length - list.length;
+  list.forEach((d, i) => {
     const li = document.createElement("li"), mac = macFromName(d.name), m = modelOf(d.name), place = typeof placeOf === "function" ? placeOf(d.name) : null;
     li.className = (target && target.name === d.name ? "on" : "") + (d.t && !fresh(d) ? " stale" : "");
     li.innerHTML = `<span class="sigc">${sigHTML(d) || bars(null)}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}<div class="hint" style="margin:0"></div></div>`;
@@ -1323,6 +1498,7 @@ function renderDevices() {
     li.onclick = () => { selectLabel(d.name); setTimeout(() => $("scanDrawer").close(), 250); status(`Selected ${place || short(d.name)}. Tap Send to update it.`); };
     ul.append(li);
   });
+  if (hid) { const li = document.createElement("li"); li.className = "hidnote"; li.textContent = `${hid} more hidden by your scan settings (⚙️ Settings).`; li.onclick = () => openDrawer("settingsPanel"); ul.append(li); }
 }
 function selectLabel(name) {
   store.set("labels", [name, ...saved().filter(n => n !== name)].slice(0, 30));
@@ -1422,9 +1598,9 @@ function busyOn(t) { $("busyText").textContent = t; $("busy").hidden = false; }
 function busyOff() { $("busy").hidden = true; }
 // ---------- install as an app ----------
 let installEvt = null;
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("btnInstall").hidden = false; });
-window.addEventListener("appinstalled", () => { $("btnInstall").hidden = true; status("Installed. Open Label Studio from your home screen."); });
-$("btnInstall").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("btnInstall").hidden = true; };
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("btnInstall").hidden = false; $("mInstallRow").hidden = false; });
+window.addEventListener("appinstalled", () => { $("btnInstall").hidden = true; $("mInstallRow").hidden = true; status("Installed. Open Label Studio from your home screen."); });
+$("btnInstall").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("btnInstall").hidden = true; $("mInstallRow").hidden = true; };
 if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
 // ---------- presets ----------
@@ -1452,7 +1628,7 @@ async function loadPresets() {
 let pSel = null;
 function renderPresets() {
   const box = $("presets"); box.innerHTML = "";
-  $("presetCount").textContent = presets.length ? presets.length + " saved" : "";
+  $("presetCount").textContent = presets.length ? presets.length : "";
   if (!presets.length) box.innerHTML = '<p class="hint">No presets yet.</p>';
   presets.forEach((p, i) => {
     const b = document.createElement("button"), on = pSel && pSel.has(i);
@@ -1508,7 +1684,7 @@ $("pImport").onchange = async e => {
       presets.push({ name, doc: p.doc }); added++;
     }
     if (!store.set("presets2", presets)) { presets.splice(presets.length - added, added); throw new Error("phone storage is full. Delete some presets with photos and try again"); }
-    renderPresets(); $("secPresets").open = true;
+    renderPresets(); openDrawer("presetsPanel");
     status(`Imported ${added} preset${added === 1 ? "" : "s"}${same ? `, ${same} you already had` : ""}${skipped ? `, skipped ${skipped} that couldn't be read` : ""}.${added ? " Tap one to use it." : ""}`);
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
@@ -1534,16 +1710,23 @@ $("send").onclick = async () => {
   try {
     // Chrome only opens its picker straight from a tap, so ask before any other dialog
     device = target.device || await navigator.bluetooth.requestDevice({ filters: [{ name: target.name }], optionalServices: [SERVICE] });
-    if (!confirm(`Replace the screen of ${short(device.name || target.name)}?`)) { status("Cancelled."); return; }
-    status("Connecting…");
-    const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
-    const writer = await service.getCharacteristic(WRITE), notifier = await service.getCharacteristic(NOTIFY);
-    let reply = null;
-    notifier.addEventListener("characteristicvaluechanged", e => reply = e.target.value);
-    await notifier.startNotifications(); await sleep(800); reply = null;
+    const inProj = S.confirm === "project" && placeOf(target.name);
+    if (!inProj && !confirm(`Replace the screen of ${short(device.name || target.name)}?`)) { status("Cancelled."); return; }
     const codes = renderDoc(doc), frames = imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
-    prog.hidden = false; prog.max = frames.length;
-    for (let i = 0; i < frames.length; i++) { await writer.writeValueWithoutResponse(frames[i]); await sleep(i % 5 ? 20 : 23); prog.value = i + 1; }
+    let reply = null;
+    for (let attempt = 0; ; attempt++) {
+      try {
+        status(attempt ? "Sending failed. Trying again…" : "Connecting…");
+        if (device.gatt.connected) device.gatt.disconnect();
+        const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
+        const writer = await service.getCharacteristic(WRITE), notifier = await service.getCharacteristic(NOTIFY);
+        notifier.addEventListener("characteristicvaluechanged", e => reply = e.target.value);
+        await notifier.startNotifications(); await sleep(800); reply = null;
+        prog.hidden = false; prog.max = frames.length;
+        for (let i = 0; i < frames.length; i++) { await writer.writeValueWithoutResponse(frames[i]); await sleep(i % 5 ? 20 : 23); prog.value = i + 1; }
+        break;
+      } catch (e) { if (!S.retry || attempt >= 1 || e.name === "NotFoundError") throw e; await sleep(1500); }
+    }
     status("Sent. Waiting for the label to redraw…");
     for (let t = 0; t < 200 && !reply; t++) await sleep(100);
     if (reply) { const p = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0)); status(`Done. Battery ${(p[2] / 10).toFixed(1)} V, ${(p[3] << 24 >> 24)} °C.`); }
@@ -1556,7 +1739,7 @@ $("send").onclick = async () => {
 
 // ---------- help and what's new ----------
 $("btnHelp").onclick = () => $("help").showModal();
-$("btnNews").onclick = async () => {
+const openNews = async () => {
   $("news").showModal();
   try {
     const md = await (await fetch("CHANGELOG.md?" + Date.now())).text();
@@ -1582,6 +1765,7 @@ const sel = () => ED.doc.objects[ED.sel];
 function openEditor() {
   ED.doc = cloneDoc(doc); ED.sel = -1; ED.undo = []; ED.redo = []; ED.zoom = 0;
   if (!$("tFont").options.length) $("tFont").innerHTML = FONTS.map(f => `<option value="${f[0]}">${f[1]}</option>`).join("");
+  $("tFont").value = S.font; $("tSize").value = S.tsize; $("tSizeV").textContent = S.tsize; syncNums();
   buildColorChips(); $("ed").showModal(); showTab("move"); sizeCanvas(); edRender();
   docFonts(ED.doc).then(edRender);
 }
@@ -2022,7 +2206,7 @@ $("qrOk").onclick = () => {
   const m = qrMatrix(bytes), cap = $("qrCap").checked, size = Math.max((m.n + 4) * 3, Math.round(Math.min(W, H) * (cap ? 0.62 : 0.7)));
   const o = { type: "qr", text: s, bytes, qtype: t, qf: f, qsec: val.qrSec, x: W / 2, y: H / 2 - (cap ? H * 0.06 : 0), size: Math.min(size, Math.min(W, H) - 10), color: 0 };
   ED.doc.objects.push(o);
-  if (cap && qrCaption(t, f)) ED.doc.objects.push({ type: "text", t: qrCaption(t, f), x: W / 2, y: o.y + o.size / 2 + Math.round(H * 0.05), size: Math.round(H * 0.06), font: "Heebo", bold: true, italic: false, align: "center", color: 0, box: false });
+  if (cap && qrCaption(t, f)) ED.doc.objects.push({ type: "text", t: qrCaption(t, f), x: W / 2, y: o.y + o.size / 2 + Math.round(H * 0.05), size: Math.round(H * 0.06), font: S.font, bold: true, italic: false, align: "center", color: 0, box: false });
   $("qrDlg").close(); select(ED.doc.objects.length - (cap ? 2 : 1));
 };
 onChip("scol", v => editSel(o => o.color = +v));
@@ -2054,6 +2238,10 @@ function openPrep(canvas, camera, existing) {
   else {
     PR.corners = defaultCorners(camera); PR.roles = 0;
     PR.o = camera ? { ...PREP_DEFAULTS } : { ...PREP_DEFAULTS, flat: false, other: "nearest", speck: 10, smooth: 0.6, lines: false };
+    // starting values from ⚙️ Settings
+    PR.o.mode = S.look;
+    if (S.clean === "off") Object.assign(PR.o, { flat: false, speck: 0, other: "nearest" });
+    if (S.clean === "strong") Object.assign(PR.o, { flat: true, speck: 80, other: "white", lines: true });
   }
   $("pTitle").textContent = existing ? "Edit image" : camera ? "Photo" : "Picture";
   $("pDone").textContent = existing ? "Update" : "Import";
@@ -2308,7 +2496,7 @@ function stopLive() { clearTimeout(LIVE.timer); try { LIVE.scan && LIVE.scan.sto
 // Scan: the live list when Chrome allows it, otherwise Chrome's own picker (no signal strength there)
 async function scanAny(onPicked) {
   if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser has no Bluetooth. Use Chrome."); return; }
-  if (canLive()) { try { await startLive(); return; } catch (e) { if (e.name === "NotAllowedError" && /cancel|denied/i.test(e.message)) { liveErr = "permission was not given. Tap Scan again and allow it."; liveBanner(); return; } liveErr = e.message; liveBanner(); } }
+  if (canLive()) { try { await startLive(S.scanSec); return; } catch (e) { if (e.name === "NotAllowedError" && /cancel|denied/i.test(e.message)) { liveErr = "permission was not given. Tap Scan again and allow it."; liveBanner(); return; } liveErr = e.message; liveBanner(); } }
   try {
     const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "easyTag" }], optionalServices: [SERVICE] });
     seen.set(d.name, { ...(seen.get(d.name) || {}), name: d.name, device: d, picked: true });
@@ -2366,7 +2554,7 @@ function renderProjects() {
 $("projSel").onchange = () => { activeProj = $("projSel").value; projEdit = false; saveProjects(); renderProjects(); updateSummary(); };
 $("projNew").onclick = () => {
   const name = ask("Project name (for example a building or customer)", "New project"); if (!name) return;
-  const p = { id: uid(), name, floors: [{ id: uid(), name: "Ground floor", rooms: [] }] };
+  const p = { id: uid(), name, floors: [{ id: uid(), name: tr("Ground floor"), rooms: [] }] };
   projects.push(p); activeProj = p.id; saveProjects(); renderProjects(); openDrawer("projDrawer");
   status(`Project "${name}" created with one floor. Add rooms with ＋ Room.`);
 };
@@ -2398,9 +2586,9 @@ $("projTree").onclick = e => {
 };
 // ---------- adding a label to a room ----------
 let pickTo = null;
-function openPick(f, r) { pickTo = { f, r }; $("dpTitle").textContent = `Add a label to ${r.name}`; renderPick(); $("devPick").showModal(); if (canLive() && !LIVE.on) startLive().catch(() => {}); }
+function openPick(f, r) { pickTo = { f, r }; $("dpTitle").textContent = `Add a label to ${r.name}`; renderPick(); $("devPick").showModal(); if (canLive() && !LIVE.on) startLive(S.scanSec).catch(() => {}); }
 function renderPick() {
-  const p = curProj(), list = sortedSeen();
+  const p = curProj(), list = sortedSeen().filter(d => !(fresh(d) && rssiOf(d) < S.minRssi));
   $("dpHint").textContent = canLive() ? (LIVE.on ? "Live: closest first. Stand next to the label you want." : "Tap Scan to look for labels, closest first.") : "Tap Scan to pick a label in Chrome's list. For a live list with signal strength, turn on live scan in 🔧 Bluetooth check.";
   $("dpList").innerHTML = list.length ? list.map((d, i) => {
     const mac = macFromName(d.name), h = mac && findDev(p, mac), m = modelOf(d.name);
@@ -2465,6 +2653,283 @@ $("projImport").onchange = async e => {
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
 
+// ================= ⚙️ settings panel, backup and reset =================
+const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings"].includes(k) || k.startsWith("last:");
+let sBuilt = false;
+function settingsUI() {
+  if (!sBuilt) {
+    sBuilt = true;
+    $("sDefModel").innerHTML = `<option value="">Last used</option>` + Object.keys(MODELS).map(k => `<option value="${k}">${MODELS[k][0]} ${MODELS[k][1]}×${MODELS[k][2]} ${MODELS[k][3] === "BW" ? "B/W" : "B/W/R"}</option>`).join("");
+    $("sFont").innerHTML = FONTS.map(f => `<option value="${f[0]}">${f[1]}</option>`).join("");
+  }
+  $("sDefModel").value = S.defModel; $("sFont").value = S.font; $("sTSize").value = S.tsize; syncNums();
+  setVal("sLang", S.lang); setVal("sTheme", S.theme); setVal("sScanSec", String(S.scanSec)); setVal("sMinRssi", String(S.minRssi));
+  setVal("sConfirm", S.confirm); setVal("sLook", S.look); setVal("sClean", S.clean);
+  $("sOnlyProj").checked = S.onlyProj; $("sRetry").checked = S.retry;
+  $("sVer").textContent = `Label Studio v${VERSION}`;
+}
+const setS = (k, v) => { S[k] = v; saveS(); };
+$("sDefModel").onchange = () => {
+  setS("defModel", $("sDefModel").value);
+  if (S.defModel && !target) { setModel(S.defModel); drawMain(); status(`Canvas set to ${modelText(S.defModel)}.`); }
+};
+onChip("sLang", v => { setS("lang", v); const l = v === "auto" ? (/^he|^iw/i.test(navigator.language || "") ? "he" : "en") : v; if (l !== LANG) { status("Switching language…"); setTimeout(() => location.reload(), 150); } });
+onChip("sTheme", v => { setS("theme", v); if (v === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v; });
+onChip("sScanSec", v => setS("scanSec", +v));
+onChip("sMinRssi", v => { setS("minRssi", +v); renderDevices(); });
+onChip("sConfirm", v => setS("confirm", v));
+onChip("sLook", v => setS("look", v));
+onChip("sClean", v => setS("clean", v));
+$("sOnlyProj").onchange = () => { setS("onlyProj", $("sOnlyProj").checked); renderDevices(); };
+$("sRetry").onchange = () => setS("retry", $("sRetry").checked);
+$("sFont").onchange = () => setS("font", $("sFont").value);
+$("sTSize").addEventListener("input", () => setS("tsize", +$("sTSize").value));
+
+// ---------- backup: every key this app stores, in one file ----------
+$("sExport").onclick = () => {
+  const data = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (APP_KEYS(k)) data[k] = localStorage.getItem(k); }
+  const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  shareJSON({ app: "label-studio", kind: "backup", v: 1, version: VERSION, exported: d.toISOString(), data }, "Backup " + stamp,
+    `Label Studio backup: ${presets.length} presets, ${projects.length} projects. Restore it in ⚙️ Settings → Restore.`);
+};
+$("sImport").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  let j; try { j = JSON.parse(await f.text()); } catch { alert("That file isn't a Label Studio backup."); return; }
+  if (!j || j.app !== "label-studio" || j.kind !== "backup" || !j.data || typeof j.data !== "object") {
+    alert(j && j.app === "label-studio" ? "That's a presets or projects file. Import it from ⭐ Presets or 🏢 Projects instead." : "That file isn't a Label Studio backup."); return;
+  }
+  const keys = Object.keys(j.data).filter(APP_KEYS);
+  if (!confirm(`Replace everything in this app with the backup from ${j.exported ? new Date(j.exported).toLocaleString() : "the file"}? What's here now will be lost.`)) return;
+  for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (APP_KEYS(k)) localStorage.removeItem(k); }
+  try { for (const k of keys) if (typeof j.data[k] === "string") localStorage.setItem(k, j.data[k]); }
+  catch { alert("The phone's storage is full; part of the backup couldn't be restored."); }
+  location.reload();
+};
+$("sReset").onclick = () => {
+  if (!confirm("Reset the app? This deletes all presets, projects, saved labels, settings and the current design on this phone.")) return;
+  if (!confirm("Are you sure? This can't be undone.")) return;
+  for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (APP_KEYS(k)) localStorage.removeItem(k); }
+  location.reload();
+};
+
+// ================= Hebrew interface (⚙️ Settings → Language) =================
+// Whole pieces of interface text are looked up here; anything not listed stays in English.
+const HE = {
+  "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
+  "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
+  "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
+  "📡 Label": "📡 תווית", "None selected": "לא נבחרה", "📡 Find labels": "📡 חיפוש תוויות", "🏢 Projects": "🏢 פרויקטים",
+  "Screen size and address": "גודל מסך וכתובת", "Screen size": "גודל מסך",
+  "Set automatically when you pick a label. Change it to design for another label size.": "נקבע אוטומטית כשבוחרים תווית. שנו כדי לעצב לגודל תווית אחר.",
+  "Enter address manually": "הזנת כתובת ידנית",
+  "Only needed when the label's name doesn't contain its full address (copy it from nRF Connect).": "נחוץ רק כששם התווית לא כולל את הכתובת המלאה (העתיקו מ-nRF Connect).",
+  "Design": "עיצוב", "Tap to edit": "הקישו לעריכה", "✏️ Edit design": "✏️ עריכת עיצוב", "⭐ Presets": "⭐ תבניות", "New blank": "חדש ריק",
+  "Ready.": "מוכן.", "🏷️ On this label": "🏷️ על התווית הזו", "Edit this": "לעריכה", "Working…": "עובד…", "Label": "תווית", "Send": "שליחה",
+  "Find labels": "חיפוש תוויות", "Projects": "פרויקטים", "Presets": "תבניות", "Settings": "הגדרות", "What's new": "מה חדש", "Install as app": "התקנה כאפליקציה",
+  "＋ Save current": "＋ שמירת הנוכחי", "☑ Select…": "☑ בחירה…", "⤵ Import": "⤵ ייבוא", "Select all": "בחירת הכול", "Select none": "ביטול הבחירה",
+  "⤴ Share": "⤴ שיתוף", "🗑 Delete": "🗑 מחיקה", "Done": "סיום",
+  "Tap a preset to load it. To share or delete, tap ☑ Select…, pick presets, then choose. Others import the shared file with ⤵ Import. Photos inside presets are included.": "הקישו על תבנית כדי לטעון אותה. לשיתוף או מחיקה, הקישו ☑ בחירה…, בחרו תבניות ואז את הפעולה. אחרים מייבאים את הקובץ ששותף עם ⤵ ייבוא. תמונות בתוך התבניות נכללות.",
+  "⚙️ Settings": "⚙️ הגדרות", "Labels": "תוויות", "Default label size": "גודל תווית ברירת מחדל", "Used when no label is selected.": "בשימוש כשלא נבחרה תווית.",
+  "Last used": "האחרון שנבחר", "Look": "מראה", "Language": "שפה", "Phone setting": "לפי הטלפון", "Theme": "ערכת נושא", "☀️ Light": "☀️ בהיר", "🌙 Dark": "🌙 כהה",
+  "Scan": "סריקה", "Scan for": "משך הסריקה", "15 s": "15 שנ׳", "30 s": "30 שנ׳", "1 min": "דקה", "2 min": "2 דק׳",
+  "Hide weak signals": "הסתרת אותות חלשים", "Show all": "הצגת הכול", "Below −85 dBm": "חלש מ-−85 dBm", "Below −75 dBm": "חלש מ-−75 dBm", "Below −65 dBm": "חלש מ-−65 dBm",
+  "Weaker means farther away. Only applies with live scan.": "חלש יותר = רחוק יותר. פועל רק בסריקה חיה.",
+  "Only show labels in the current project": "להציג רק תוויות בפרויקט הנוכחי",
+  "Sending": "שליחה", "Ask before replacing a screen": "לשאול לפני החלפת מסך", "Always": "תמיד", "Not for labels in a project": "לא לתוויות בפרויקט",
+  "Try again once if sending fails": "לנסות שוב פעם אחת אם השליחה נכשלת",
+  "Photos and pictures": "צילומים ותמונות", "Sharp (text, logos)": "חד (טקסט, לוגו)", "Photo (shades)": "צילום (גוונים)", "Background clean-up": "ניקוי רקע",
+  "Off": "כבוי", "Normal": "רגיל", "Strong": "חזק", "Starting values for new photos. You can still change them for each picture.": "ערכי התחלה לצילומים חדשים. אפשר עדיין לשנות לכל תמונה.",
+  "Text": "טקסט", "Default font": "גופן ברירת מחדל", "Default size": "גודל ברירת מחדל", "Backup": "גיבוי", "⤴ Back up everything": "⤴ גיבוי של הכול", "⤵ Restore": "⤵ שחזור",
+  "One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.": "קובץ אחד עם התבניות, הפרויקטים, התוויות, ההגדרות והעיצוב הנוכחי. אפשר לשחזר אותו בטלפון אחר או אחרי איפוס.",
+  "⟲ Reset app": "⟲ איפוס האפליקציה", "Deletes everything stored by this app on this phone. Back up first.": "מוחק את כל מה שהאפליקציה שמרה בטלפון הזה. גבו קודם.",
+  "Tap Scan next to the label.": "הקישו סריקה ליד התווית.", "📡 Scan": "📡 סריקה", "■ Stop": "■ עצירה", "🔧 Bluetooth check": "🔧 בדיקת Bluetooth", "↻ Check again": "↻ בדיקה חוזרת",
+  "Test location": "בדיקת מיקום", "📋 Copy flag address": "📋 העתקת כתובת ההגדרה", "📋 Copy": "📋 העתקה", "✓ Copied": "✓ הועתק", "Testing…": "בודק…",
+  "Web pages can't open phone or Chrome settings, so follow the steps shown. \"Test location\" asks for location once, only to check; it isn't used or saved.": "דף אינטרנט לא יכול לפתוח הגדרות של הטלפון או של Chrome, לכן בצעו את השלבים המוצגים. \"בדיקת מיקום\" מבקשת מיקום פעם אחת, רק לבדיקה; הוא לא נשמר ולא משמש לשום דבר.",
+  "＋ New": "＋ חדש", "＋ Floor": "＋ קומה", "✎ Edit": "✎ עריכה", "Rename project": "שינוי שם הפרויקט", "⤴ Share all projects": "⤴ שיתוף כל הפרויקטים", "🗑 Delete project": "🗑 מחיקת הפרויקט",
+  "Tap a label to select it for sending. ✎ Edit shows rename (✎), move (⇄) and delete (🗑). Deleting only removes it from the project; the label isn't changed.": "הקישו על תווית כדי לבחור אותה לשליחה. ✎ עריכה מציגה שינוי שם (✎), העברה (⇄) ומחיקה (🗑). מחיקה רק מסירה מהפרויקט; התווית עצמה לא משתנה.",
+  "Cancel": "ביטול", "Edit design": "עריכת עיצוב", "Undo": "ביטול פעולה", "Redo": "ביצוע מחדש", "Zoom out": "הקטנה", "Fit": "התאמה", "Zoom in": "הגדלה",
+  "Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Drag empty space to scroll when zoomed in.": "הקישו על פריט בקנבס או ברשימה. גררו להזזה, גררו את הריבוע הכחול בפינה לשינוי גודל. בזום, גררו שטח ריק כדי לגלול.",
+  "To front": "לחזית", "⤒ Front": "⤒ לחזית", "↑ Up": "↑ למעלה", "↓ Down": "↓ למטה", "To back": "לרקע", "⤓ Back": "⤓ לאחור", "⧉ Copy": "⧉ שכפול",
+  "Layers (top first)": "שכבות (העליונה ראשונה)", "Draw on background": "ציור על הרקע", "Draw on a layer on top": "ציור בשכבה עליונה",
+  "Pen": "עט", "Pixel": "פיקסל", "Line": "קו", "Fill area": "מילוי אזור", "Box": "מלבן", "Size": "גודל", "Pixel size": "גודל פיקסל", "Round tip": "קצה עגול", "Square tip": "קצה מרובע",
+  "Recolor ink in box": "צביעה מחדש במלבן", "Fill whole box": "מילוי כל המלבן", "Type text, then tap the canvas to place it": "הקלידו טקסט ואז הקישו על הקנבס כדי למקם",
+  "⇥ Right": "⇥ ימין", "Center": "מרכז", "⇤ Left": "⇤ שמאל", "Box behind": "רקע מלבני", "＋ Add in center": "＋ הוספה במרכז", "🗑 Delete text": "🗑 מחיקת טקסט",
+  "📷 Camera": "📷 מצלמה", "🖼️ Gallery": "🖼️ גלריה", "Fit canvas": "התאמה לקנבס", "🎛 Edit image": "🎛 עריכת תמונה", "✨ Clean": "✨ ניקוי", "White see-through": "לבן שקוף",
+  "Take a photo or pick one. You'll crop and adjust it, then it's placed on the canvas. Tap it later to move, resize or edit it again.": "צלמו או בחרו תמונה. אחרי חיתוך והתאמה היא תמוקם על הקנבס. הקישו עליה אחר כך כדי להזיז, לשנות גודל או לערוך שוב.",
+  "Emoji → shape": "אימוג׳י ← צורה", "Or type / paste any emoji": "או הקלידו / הדביקו אימוג׳י", "＋ Add": "＋ הוספה", "Shapes": "צורות",
+  "Tap a shape or emoji to add it. Tap it on the canvas to move, resize or recolor it. Emoji keep their red parts; light parts become white with a black outline.": "הקישו על צורה או אימוג׳י כדי להוסיף. הקישו עליהם בקנבס כדי להזיז, לשנות גודל או צבע. החלקים האדומים באימוג׳י נשמרים; חלקים בהירים הופכים ללבן עם קו מתאר שחור.",
+  "🌐 Website": "🌐 אתר", "👤 Contact card": "👤 כרטיס ביקור", "📶 Wi-Fi": "📶 Wi-Fi", "📞 Phone call": "📞 שיחת טלפון", "✉️ Email": "✉️ אימייל", "📝 Text": "📝 טקסט", "✎ Edit QR": "✎ עריכת QR",
+  "Tap a type to make a new QR code. A contact card can include a website. Tap a QR on the canvas to move, resize or edit it. Black on white scans best.": "הקישו על סוג כדי ליצור קוד QR חדש. כרטיס ביקור יכול לכלול גם אתר. הקישו על QR בקנבס כדי להזיז, לשנות גודל או לערוך. שחור על לבן נסרק הכי טוב.",
+  "✨ Clean background": "✨ ניקוי רקע", "Remove specks up to": "הסרת נקודות עד",
+  "Turns grainy grey and stray red or black dots in the drawing and photos into clean white, and smooths edges. Text and shapes stay as they are. Undo if something disappears.": "הופך אפור מגורען ונקודות אדומות או שחורות תועות בציור ובתמונות ללבן נקי ומחליק קצוות. טקסט וצורות נשארים כמו שהם. בטלו אם משהו נעלם.",
+  "Erase drawing": "מחיקת הציור", "Clear everything": "ניקוי הכול", "Move": "הזזה", "Draw": "ציור", "Image": "תמונה", "QR": "QR", "Clean": "ניקוי",
+  "Prepare image": "הכנת תמונה", "Import": "ייבוא", "Update": "עדכון", "✂️ Crop & straighten": "✂️ חיתוך ויישור", "🎨 Colors": "🎨 צבעים", "Updating…": "מעדכן…", "Make it sharp": "חידוד",
+  "Drag a": "גררו", "corner": "פינה", "to crop and fix perspective, a": "כדי לחתוך ולתקן פרספקטיבה,", "square": "ריבוע",
+  "to move an edge, inside the box to move it, and the red": "כדי להזיז צלע, בתוך המסגרת כדי להזיז אותה, ואת האדום",
+  "to straighten (the photo turns live). With a locked ratio the box keeps its shape. The red edge is the top.": "כדי ליישר (התמונה מסתובבת בזמן אמת). ביחס נעול המסגרת שומרת על הצורה. הצלע האדומה היא החלק העליון.",
+  "Free": "חופשי", "Original": "מקורי", "Label screen": "מסך התווית", "Whole image": "כל התמונה", "Reset": "איפוס", "Straighten": "יישור", "Keystone ↕": "תיקון אלכסון ↕", "Keystone ↔": "תיקון אלכסון ↔",
+  "Sharp: text, logos, label photos": "חד: טקסט, לוגו, צילומי תוויות", "Photo: shading dots": "צילום: נקודות הצללה", "Colors that aren't black or red become": "צבעים שאינם שחור או אדום הופכים ל",
+  "White": "לבן", "Nearest": "הקרוב ביותר", "Black": "שחור", "Red": "אדום", "Dark → black": "כהה ← שחור", "Red sensitivity": "רגישות לאדום", "Smooth edges": "החלקת קצוות", "Remove specks": "הסרת נקודות",
+  "Even out lighting": "איזון תאורה", "Straight lines": "קווים ישרים", "Swap black/white": "החלפת שחור/לבן", "Brightness": "בהירות", "Contrast": "ניגודיות", "Use red": "שימוש באדום", "Shading dots": "נקודות הצללה",
+  "Add a label": "הוספת תווית", "QR code": "קוד QR", "👤 Contact card (+ website)": "👤 כרטיס ביקור (+ אתר)", "Show a caption under the QR (name, address or network)": "כיתוב מתחת ל-QR (שם, כתובת או רשת)",
+  "Add QR": "הוספת QR", "Update QR": "עדכון QR", "Move to": "העברה אל", "Loading…": "טוען…", "Less": "פחות", "More": "יותר",
+  // scan and Bluetooth check
+  "closest": "הכי קרובה", "size unknown": "גודל לא ידוע", "address needed": "חסרה כתובת", "not seen now": "לא נראית כעת", "Forget": "הסרה מהרשימה",
+  "This label's screen size isn't known. Pick it under Screen size.": "גודל המסך של התווית לא ידוע. בחרו אותו תחת גודל מסך.",
+  "Browser": "דפדפן", "Bluetooth is supported here.": "Bluetooth נתמך כאן.", "Brave blocks Bluetooth. Open this page in Chrome, or enable Web Bluetooth in brave://flags.": "Brave חוסם Bluetooth. פתחו את הדף ב-Chrome או הפעילו Web Bluetooth ב-brave://flags.",
+  "Samsung Internet can't use Bluetooth. Open this page in Chrome.": "Samsung Internet לא תומך ב-Bluetooth. פתחו את הדף ב-Chrome.", "This browser can't use Bluetooth. Open this page in Chrome.": "הדפדפן לא תומך ב-Bluetooth. פתחו את הדף ב-Chrome.",
+  "Bluetooth isn't available in this browser. Use Chrome on Android.": "Bluetooth לא זמין בדפדפן הזה. השתמשו ב-Chrome באנדרואיד.", "Secure page": "דף מאובטח", "Open the https:// address, Bluetooth only works there.": "פתחו את הכתובת עם https://, רק שם Bluetooth עובד.",
+  "Bluetooth on": "Bluetooth פועל", "Bluetooth seems off or missing. Turn it on in quick settings.": "נראה ש-Bluetooth כבוי או חסר. הפעילו אותו בהגדרות המהירות.", "Bluetooth is available.": "Bluetooth זמין.", "Couldn't tell.": "לא ניתן לדעת.",
+  "Location": "מיקום", "Most Android phones only find Bluetooth devices when Location is on. Tap Test location.": "רוב טלפוני האנדרואיד מוצאים מכשירי Bluetooth רק כשהמיקום פועל. הקישו בדיקת מיקום.",
+  "Nearby devices": "מכשירים בקרבת מקום", "Can't be checked from a web page. Settings → Apps → Chrome → Permissions → Nearby devices → Allow.": "אי אפשר לבדוק מדף אינטרנט. הגדרות ← אפליקציות ← Chrome ← הרשאות ← מכשירים בקרבת מקום ← לאפשר.",
+  "Label free": "התווית פנויה", "A label connected to another phone or to nRF Connect doesn't show up. Disconnect it there or close that app.": "תווית שמחוברת לטלפון אחר או ל-nRF Connect לא תופיע. נתקו אותה שם או סגרו את האפליקציה.",
+  "Live scan (optional)": "סריקה חיה (רשות)", "On: Scan shows a live list, closest first.": "פועלת: הסריקה מציגה רשימה חיה, הקרובה ראשונה.",
+  "Off: Scan uses Chrome's picker. Copy the flag address below, paste it into Chrome's address bar, set Enabled, relaunch.": "כבויה: הסריקה משתמשת ברשימה של Chrome. העתיקו את כתובת ההגדרה למטה, הדביקו בשורת הכתובת של Chrome, בחרו Enabled והפעילו מחדש.",
+  "no problems detected": "לא נמצאו בעיות", "This browser has no location access.": "לדפדפן הזה אין גישה למיקום.", "Location is on and Chrome may use it.": "המיקום פועל ו-Chrome רשאי להשתמש בו.",
+  "Chrome isn't allowed to use location. Allow it when asked, or Settings → Apps → Chrome → Permissions → Location → Allow.": "ל-Chrome אין הרשאת מיקום. אשרו כשמתבקש, או הגדרות ← אפליקציות ← Chrome ← הרשאות ← מיקום ← לאפשר.",
+  "Location is off on the phone. Turn on Location in quick settings.": "המיקום כבוי בטלפון. הפעילו מיקום בהגדרות המהירות.", "Location didn't answer in time. Make sure Location is on.": "המיקום לא ענה בזמן. ודאו שהמיקום פועל.",
+  "Copy this address:": "העתיקו את הכתובת:", "No label found. See the Bluetooth check under 📡 Label.": "לא נמצאה תווית. ראו בדיקת Bluetooth בחיפוש תוויות.",
+  "Live scan: closest first, updating…": "סריקה חיה: הקרובה ראשונה, מתעדכן…", "Tap Scan to open Chrome's list of labels.": "הקישו סריקה כדי לפתוח את רשימת התוויות של Chrome.",
+  "This browser has no Bluetooth. Use Chrome.": "לדפדפן הזה אין Bluetooth. השתמשו ב-Chrome.", "Live scan didn't start:": "הסריקה החיה לא התחילה:",
+  "Scan uses Chrome's own list instead, which this app can't sort or show signal for.": "במקום זאת הסריקה משתמשת ברשימה של Chrome, שהאפליקציה לא יכולה למיין או להציג בה עוצמת אות.",
+  "Signal strength and closest-first are off.": "עוצמת אות ומיון לפי קרבה כבויים.", "Chrome only gives them to web apps with one setting on:": "Chrome נותן אותם לאפליקציות אינטרנט רק כשהגדרה אחת מופעלת:",
+  "Tap": "הקישו", "Paste it in Chrome's address bar and open it.": "הדביקו בשורת הכתובת של Chrome ופתחו.", "Set": "הגדירו את", "to": "ל-", "Experimental Web Platform features": "Experimental Web Platform features", "Enabled": "Enabled",
+  "Relaunch": "Relaunch", ", then open this app again.": "ואז פתחו את האפליקציה שוב.", ".": ".",
+  "Until then, Scan opens Chrome's own list, which this app can't sort.": "עד אז, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.",
+  "permission was not given. Tap Scan again and allow it.": "לא ניתנה הרשאה. הקישו סריקה שוב ואשרו.",
+  // main screen messages
+  "copied from a photo": "הועתק מצילום", "last sent from this phone": "נשלח לאחרונה מהטלפון הזה", "Loaded. Tap Edit design to change it.": "נטען. הקישו עריכת עיצוב כדי לשנות.",
+  "Installed. Open Label Studio from your home screen.": "הותקן. פתחו את Label Studio ממסך הבית.", "No presets yet.": "אין עדיין תבניות.", "There are no presets to share.": "אין תבניות לשיתוף.",
+  "Preset name": "שם התבנית", "My design": "העיצוב שלי", "Couldn't save: phone storage is full. Delete a preset that has photos.": "לא ניתן לשמור: אחסון הטלפון מלא. מחקו תבנית עם תמונות.",
+  "Couldn't save the design: phone storage is full. Delete a preset.": "לא ניתן לשמור את העיצוב: אחסון הטלפון מלא. מחקו תבנית.",
+  "Pick a label first: tap 📡 Find labels, then Scan.": "בחרו תווית קודם: הקישו 📡 חיפוש תוויות ואז סריקה.",
+  "Enter this label's address under Enter address manually (from nRF Connect).": "הזינו את כתובת התווית תחת הזנת כתובת ידנית (מ-nRF Connect).",
+  "Cancelled.": "בוטל.", "Sending failed. Trying again…": "השליחה נכשלה. מנסה שוב…", "Connecting…": "מתחבר…", "Sent. Waiting for the label to redraw…": "נשלח. ממתין שהתווית תתעדכן…",
+  "No reply from the label. Check the screen.": "אין תשובה מהתווית. בדקו את המסך.", "Couldn't load the change log. Check the internet connection.": "לא ניתן לטעון את רשימת השינויים. בדקו את החיבור לאינטרנט.",
+  "Start a new blank design? (Save the current one as a preset first if you want to keep it.)": "להתחיל עיצוב ריק חדש? (שמרו את הנוכחי כתבנית קודם אם רוצים לשמור אותו.)",
+  "Couldn't save: phone storage is full.": "לא ניתן לשמור: אחסון הטלפון מלא.",
+  // projects
+  "No projects yet": "אין עדיין פרויקטים", "Create a project to organise labels by floor and room or area.": "צרו פרויקט כדי לארגן תוויות לפי קומה וחדר או אזור.",
+  "＋ Room": "＋ חדר", "＋ Label": "＋ תווית", "No labels yet": "אין עדיין תוויות", "No floors yet. Tap ＋ Floor.": "אין עדיין קומות. הקישו ＋ קומה.",
+  "Project name (for example a building or customer)": "שם הפרויקט (למשל בניין או לקוח)", "New project": "פרויקט חדש", "Ground floor": "קומת קרקע", "Floor or area name": "שם הקומה או האזור",
+  "Project name": "שם הפרויקט", "Floor name": "שם הקומה", "Room or area name": "שם החדר או האזור", "Name for this label (for example Door or Meeting room)": "שם לתווית (למשל דלת או חדר ישיבות)",
+  "Live: closest first. Stand next to the label you want.": "חי: הקרובה ראשונה. עמדו ליד התווית הרצויה.", "Tap Scan to look for labels, closest first.": "הקישו סריקה כדי לחפש תוויות, הקרובה ראשונה.",
+  "Tap Scan to pick a label in Chrome's list. For a live list with signal strength, turn on live scan in 🔧 Bluetooth check.": "הקישו סריקה כדי לבחור תווית ברשימה של Chrome. לרשימה חיה עם עוצמת אות, הפעילו סריקה חיה בבדיקת Bluetooth.",
+  "No labels yet. Tap Scan.": "אין עדיין תוויות. הקישו סריקה.", "This label's address isn't known. Enter it under 📡 Label → Enter address manually first.": "כתובת התווית לא ידועה. הזינו אותה קודם תחת גודל מסך וכתובת ← הזנת כתובת ידנית.",
+  "This label is already in this room.": "התווית כבר בחדר הזה.", "Name for this label (optional, for example Door or Reception)": "שם לתווית (רשות, למשל דלת או קבלה)",
+  "this is a presets file: import it under ⭐ Presets": "זה קובץ תבניות: ייבאו אותו בתבניות", "this isn't a Label Studio projects file": "זה לא קובץ פרויקטים של Label Studio",
+  "this isn't a Label Studio presets file": "זה לא קובץ תבניות של Label Studio", "all projects": "כל הפרויקטים", "all presets": "כל התבניות",
+  // editor
+  "Design updated. Tap Send to put it on the label.": "העיצוב עודכן. הקישו שליחה כדי להעביר לתווית.", "Discard your changes?": "לבטל את השינויים?",
+  "Tap to select · drag to move · corner to resize": "הקישו לבחירה · גררו להזזה · פינה לשינוי גודל", "Draws on the background layer": "מצייר על שכבת הרקע", "Tap empty space to add text": "הקישו על שטח ריק כדי להוסיף טקסט",
+  "Add a photo or picture": "הוספת צילום או תמונה", "Tap a shape to add it": "הקישו על צורה כדי להוסיף", "Make a QR code": "יצירת קוד QR", "Clean up grainy backgrounds": "ניקוי רקע מגורען",
+  "▦ QR code": "▦ קוד QR", "✏️ Drawing layer": "✏️ שכבת ציור", "🖌️ Background drawing": "🖌️ ציור רקע",
+  "Freehand drawing. White erases.": "ציור חופשי. לבן מוחק.", "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.": "מצייר ריבועים שלמים ברשת. גודל פיקסל = פיקסלים של התווית בכל ריבוע; 1 הכי עדין.",
+  "Drag from start to end. With pixel size above 1 the line snaps to the grid.": "גררו מההתחלה לסוף. בגודל פיקסל מעל 1 הקו נצמד לרשת.", "Tap an area of the drawing to recolor everything connected to it.": "הקישו על אזור בציור כדי לצבוע מחדש את כל מה שמחובר אליו.",
+  "Drag a box over part of the drawing.": "גררו מלבן על חלק מהציור.", "Type the text first": "הקלידו קודם את הטקסט", "Converting HEIC photo…": "ממיר תמונת HEIC…", "Opening photo…": "פותח תמונה…",
+  "Preparing the preview…": "מכין תצוגה מקדימה…", "Updating the image…": "מעדכן את התמונה…", "Placing the image…": "ממקם את התמונה…", "Image cleaned.": "התמונה נוקתה.", "Checking which emoji work on this phone…": "בודק אילו אימוג׳י עובדים בטלפון הזה…",
+  "Website address": "כתובת אתר", "First name": "שם פרטי", "Last name": "שם משפחה", "Company": "חברה", "Job title": "תפקיד", "Mobile": "נייד", "Work phone": "טלפון בעבודה", "Email": "אימייל", "Website": "אתר",
+  "Address": "כתובת", "Note": "הערה", "Network name (SSID)": "שם הרשת (SSID)", "Password": "סיסמה", "Phone number": "מספר טלפון", "Email address": "כתובת אימייל", "Subject": "נושא", "Message": "הודעה",
+  "No password": "ללא סיסמה", "Scanning saves the contact on the phone. Add a website to make it a contact + website card.": "סריקה שומרת את איש הקשר בטלפון. הוסיפו אתר כדי ליצור כרטיס איש קשר + אתר.",
+  "Scanning connects the phone to this network.": "סריקה מחברת את הטלפון לרשת הזו.", "Fill in the fields above.": "מלאו את השדות למעלה.", "Too much text for one QR code.": "יותר מדי טקסט לקוד QR אחד.",
+  "Fill in at least the main field first.": "מלאו קודם לפחות את השדה הראשי.", "That's too much for one QR code. Shorten it.": "זה יותר מדי לקוד QR אחד. קצרו.",
+  "Cleaned. Undo (↶) if something you wanted disappeared.": "נוקה. בטלו (↶) אם משהו שרציתם נעלם.", "Clear the whole canvas?": "לנקות את כל הקנבס?", "Edit image": "עריכת תמונה", "Photo": "צילום", "Picture": "תמונה",
+  "Looking for QR codes…": "מחפש קודי QR…", "Size": "גודל", "Color": "צבע", "Text or link for the QR code": "טקסט או קישור לקוד QR",
+  "Menorah": "חנוכייה", "Star of David": "מגן דוד", "Shabbat candles": "נרות שבת", "Dreidel": "סביבון", "Heart": "לב", "Bitbot (mascot)": "ביטבוט (קמע)", "Border": "מסגרת",
+  "★ Star": "★ כוכב", "○ Circle": "○ עיגול", "▢ Box": "▢ ריבוע", "✓ Check": "✓ וי", "✗ Cross": "✗ איקס", "⚠ Warning": "⚠ אזהרה", "ⓘ Info": "ⓘ מידע", "⌂ Home": "⌂ בית", "📍 Pin": "📍 נעץ", "🕒 Clock": "🕒 שעון", "💬 Bubble": "💬 בועה",
+  "Phone default": "ברירת המחדל של הטלפון",
+  // settings messages
+  "Switching language…": "מחליף שפה…", "That file isn't a Label Studio backup.": "הקובץ הזה אינו גיבוי של Label Studio.",
+  "That's a presets or projects file. Import it from ⭐ Presets or 🏢 Projects instead.": "זה קובץ תבניות או פרויקטים. ייבאו אותו מתבניות או מפרויקטים.",
+  "The phone's storage is full; part of the backup couldn't be restored.": "אחסון הטלפון מלא; חלק מהגיבוי לא שוחזר.",
+  "Reset the app? This deletes all presets, projects, saved labels, settings and the current design on this phone.": "לאפס את האפליקציה? הפעולה מוחקת את כל התבניות, הפרויקטים, התוויות השמורות, ההגדרות והעיצוב הנוכחי בטלפון הזה.",
+  "Are you sure? This can't be undone.": "בטוחים? אי אפשר לבטל את זה.",
+};
+const HE_RX = [
+  [/^⭐ (Menorah|Star of David|Shabbat candles|Heart)$/, (m, a) => "⭐ " + HE[a]],
+  [/^Selected (.+) in (.+)\. Tap Send to update it\.$/, "נבחרה $1 ב$2. הקישו שליחה כדי לעדכן."],
+  [/^Selected (.+)\. Tap Send to update it\.$/, "נבחרה $1. הקישו שליחה כדי לעדכן."],
+  [/^(\d+) more hidden by your scan settings \(⚙️ Settings\)\.$/, "עוד $1 מוסתרות לפי הגדרות הסריקה (⚙️ הגדרות)."],
+  [/^Canvas changed to (.+)\. The design was resized to fit\.$/, "גודל הקנבס שונה ל-$1. העיצוב הותאם."],
+  [/^Canvas set to (.+)\.$/, "גודל הקנבס הוגדר ל-$1."],
+  [/^None · canvas (.+)$/, "לא נבחרה · קנבס $1"],
+  [/^(\d+) problems? found$/, "נמצאו בעיות: $1"],
+  [/^Preset "(.+)" loaded\.$/, "התבנית \"$1\" נטענה."],
+  [/^⤴ Share \((\d+)\)$/, "⤴ שיתוף ($1)"], [/^🗑 Delete \((\d+)\)$/, "🗑 מחיקה ($1)"],
+  [/^Delete (\d+) presets\? This can't be undone\.$/, "למחוק $1 תבניות? אי אפשר לבטל."],
+  [/^Delete "(.+)"\? This can't be undone\.$/, "למחוק את \"$1\"? אי אפשר לבטל."],
+  [/^Deleted (\d+) presets?\.$/, "נמחקו תבניות: $1."],
+  [/^Shared (.+)\.$/, "שותף: $1."], [/^Saved (.+) to your downloads\.$/, "$1 נשמר בהורדות."],
+  [/^Imported (\d+) presets?(?:, (\d+) you already had)?(?:, skipped (\d+) that couldn't be read)?\.(?: Tap one to use it\.)?$/, (m, a, b, c) => `יובאו תבניות: ${a}${b ? `, ${b} כבר היו` : ""}${c ? `, ${c} לא נקראו` : ""}.${+a ? " הקישו על אחת כדי להשתמש בה." : ""}`],
+  [/^Projects: (\d+) added(?:, (\d+) replaced)?(?:, (\d+) already up to date)?(?:, (\d+) couldn't be read)?\.$/, (m, a, b, c, d) => `פרויקטים: ${a} נוספו${b ? `, ${b} הוחלפו` : ""}${c ? `, ${c} כבר מעודכנים` : ""}${d ? `, ${d} לא נקראו` : ""}.`],
+  [/^Couldn't import: (.+)\.$/, (m, a) => `הייבוא נכשל: ${tr(a)}.`],
+  [/^Replace the screen of (.+)\?$/, "להחליף את המסך של $1?"],
+  [/^Done\. Battery (.+) V, (.+) °C\.$/, "בוצע. סוללה $1 וולט, $2 °C."],
+  [/^Error: (.+)$/, "שגיאה: $1"],
+  [/^(.+) · (\d+) labels?$/, (m, a, b) => `${a} · ${b === "1" ? "תווית אחת" : b + " תוויות"}`],
+  [/^(\d+) rooms?$/, (m, a) => a === "1" ? "חדר אחד" : `${a} חדרים`],
+  [/^Project "(.+)" created with one floor\. Add rooms with ＋ Room\.$/, "הפרויקט \"$1\" נוצר עם קומה אחת. הוסיפו חדרים עם ＋ חדר."],
+  [/^Floor (\d+)$/, "קומה $1"], [/^Room (\d+)$/, "חדר $1"],
+  [/^New room or area on (.+)$/, "חדר או אזור חדש ב$1"],
+  [/^Delete project "(.+)" with all its floors, rooms and label assignments\? The labels themselves aren't changed\.$/, "למחוק את הפרויקט \"$1\" עם כל הקומות, החדרים ושיוכי התוויות? התוויות עצמן לא משתנות."],
+  [/^Delete "(.+?)"(?: with (\d+) room\(s\))?(?: and (?:its )?(\d+) label assignment\(s\))?\?$/, (m, a, b, c) => `למחוק את "${a}"${b ? ` עם ${b} חדרים` : ""}${c ? ` ו-${c} שיוכי תוויות` : ""}?`],
+  [/^Remove (.+) from (.+)\? The label itself isn't changed\.$/, "להסיר את $1 מ$2? התווית עצמה לא משתנה."],
+  [/^Add a label to (.+)$/, "הוספת תווית ל$1"],
+  [/^(.+) is in (.+) › (.+)\. Move it to (.+)\?$/, "$1 נמצאת ב$2 › $3. להעביר ל$4?"],
+  [/^Added (.+) to (.+)\.$/, "$1 נוספה ל$2."],
+  [/^Move (.+) to$/, "העברת $1 אל"],
+  [/^You already have project "(.+)"\. Replace it with the imported version\?\n\(Cancel keeps both\.\)$/, "כבר יש פרויקט \"$1\". להחליף אותו בגרסה המיובאת?\n(ביטול ישמור את שניהם.)"],
+  [/^Label Studio project "(.+)": open Label Studio → 🏢 Projects → Import, and pick this file\.$/, "פרויקט Label Studio \"$1\": פתחו את Label Studio ← פרויקטים ← ייבוא ובחרו את הקובץ."],
+  [/^Label Studio projects: open Label Studio → 🏢 Projects → Import, and pick this file\.$/, "פרויקטים של Label Studio: פתחו את Label Studio ← פרויקטים ← ייבוא ובחרו את הקובץ."],
+  [/^Label Studio presets?: open Label Studio → ⭐ Presets → Import, and pick this file\.$/, "תבניות Label Studio: פתחו את Label Studio ← תבניות ← ייבוא ובחרו את הקובץ."],
+  [/^(.+) · (\d+)×\d+ squares, (\d+) px each(.*)$/, (m, a, n, px, rest) => `${tr(a)} · ${n}×${n} ריבועים, ${px} פיקסלים כל אחד${rest.includes("make it bigger") ? " – הגדילו כדי שטלפונים יוכלו לסרוק" : rest.includes("bit bigger") ? " – נסרק טוב יותר מעט גדול יותר" : ""}`],
+  [/^(\d+)×\d+ squares\. On this label, at least (\d+) px wide \((\d+) px or more scans best\)\.$/, "$1×$1 ריבועים. בתווית הזו, רוחב של לפחות $2 פיקסלים ($3 ומעלה נסרק הכי טוב)."],
+  [/^(.+) doesn't convert well on this phone \(the font doesn't draw it, or it turns into a blank shape\)\. Try another one\.$/, "$1 לא מומר טוב בטלפון הזה (הגופן לא מצייר אותו או שהוא הופך לצורה ריקה). נסו אחר."],
+  [/^Couldn't open the picture: (.+)$/, (m, a) => `לא ניתן לפתוח את התמונה: ${tr(a)}`],
+  [/^QR code found: (.+)$/, "נמצא קוד QR: $1"], [/^QR codes found: (.+)$/, "נמצאו קודי QR: $1"],
+  [/^Label Studio backup: (\d+) presets, (\d+) projects\. Restore it in ⚙️ Settings → Restore\.$/, "גיבוי Label Studio: $1 תבניות, $2 פרויקטים. משחזרים בהגדרות ← שחזור."],
+  [/^Replace everything in this app with the backup from (.+)\? What's here now will be lost\.$/, "להחליף את כל מה שבאפליקציה בגיבוי מ-$1? מה שיש כאן עכשיו יימחק."],
+  [/^Waiting for the label… (\d+) s$/, "ממתין לתווית… $1 שנ׳"],
+];
+// pieces inside longer lines (label size details, places)
+const HE_SUB = [["black/white/red", "שחור/לבן/אדום"], ["black/white", "שחור/לבן"], ["size unknown", "גודל לא ידוע"], ["address needed", "חסרה כתובת"], ["not seen now", "לא נראית כעת"], ["unknown model", "דגם לא ידוע"]];
+// keep sizes like 648×480 and signals like −48 dBm in reading order inside right-to-left text
+const LRI = "\u2066", PDI = "\u2069";
+function isoNums(t) {
+  if (t.includes(LRI)) return t;
+  return t.replace(/\d+×\d+/g, m => LRI + m + PDI).replace(/[−-]\d+ dBm/g, m => LRI + m + PDI);
+}
+function tr(s) {
+  if (LANG !== "he" || typeof s !== "string") return s;
+  const k = s.replace(/\s+/g, " ").trim(); if (!k) return s;
+  if (HE[k] !== undefined) return isoNums(HE[k]);
+  for (const [rx, to] of HE_RX) if (rx.test(k)) return isoNums(k.replace(rx, to));
+  let out = k;
+  for (const [a, b] of HE_SUB) if (out.includes(a)) out = out.split(a).join(b);
+  out = isoNums(out);
+  return out !== k ? out : s;
+}
+function trNode(n) {
+  if (n.nodeType === 3) {
+    const p = n.parentElement; if (!p || /^(SCRIPT|STYLE|TEXTAREA)$/.test(p.tagName) || p.closest("#helpEn,#newsBody,[data-notr]")) return;
+    const t = tr(n.data); if (t !== n.data) { const m = n.data.match(/^(\s*)[\s\S]*?(\s*)$/); n.data = m[1] + t + m[2]; }
+  } else if (n.nodeType === 1) {
+    if (n.closest("#helpEn,#newsBody,[data-notr]")) return;
+    for (const a of ["placeholder", "title", "aria-label"]) { const v = n.getAttribute && n.getAttribute(a); if (v) { const t = tr(v); if (t !== v) n.setAttribute(a, t); } }
+    const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let c; while ((c = w.nextNode())) { if (c.nodeType === 3) trNode(c); else for (const a of ["placeholder", "title", "aria-label"]) { const v = c.getAttribute(a); if (v) { const t = tr(v); if (t !== v) c.setAttribute(a, t); } } }
+  }
+}
+if (LANG === "he") {
+  trNode(document.body); document.title = document.title;
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === "characterData") trNode(m.target); else m.addedNodes.forEach(trNode); } })
+    .observe(document.body, { childList: true, subtree: true, characterData: true });
+  const A = window.alert.bind(window), C = window.confirm.bind(window), P = window.prompt.bind(window);
+  window.alert = m => A(tr(String(m))); window.confirm = m => C(tr(String(m))); window.prompt = (m, d) => P(tr(String(m)), d == null ? d : tr(String(d)));
+  $("helpEn").hidden = true; $("helpHe").hidden = false;
+}
+
 // ================= start-up =================
 (async () => {
   if (!navigator.bluetooth) $("nobt").hidden = false;
@@ -2472,7 +2937,7 @@ $("projImport").onchange = async e => {
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));
   const t = store.get("target", null);
   if (t && saved().includes(t)) target = { name: t, device: null };
-  let model = (target && modelOf(target.name)) || store.get("model", "4F");
+  let model = (target && modelOf(target.name)) || (S.defModel && MODELS[S.defModel] ? S.defModel : store.get("model", "4F"));
   if (!MODELS[model]) model = "4F";
   [, W, H, COLORS] = MODELS[model];
   doc = deserializeDoc(store.get("doc", null)) || deserializeDoc(starters(model)[0].doc);

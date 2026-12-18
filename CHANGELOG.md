@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.18.0 (new feature) – 2026-12-18
+- ☰ Side menu: Find labels, Projects, Presets, Settings, Help and What's new. Find labels, Projects, Presets and Settings open as side panels (← goes back to the menu; swipe toward the edge or tap outside to close).
+- ⚙️ Settings: default label size, language (English or Hebrew, right-to-left), theme (light, dark or phone setting), scan length, hide weak signals, only show labels in the current project, ask before replacing a screen (always or not for project labels), retry once if sending fails, starting look and clean-up for photos, default font and text size.
+- Back up everything to one file, restore it (also on another phone), or reset the app.
+- Presets moved from the main screen into the menu (⭐ Presets button next to Edit design).
+
 ## 0.17.0 (new feature) – 2026-12-18
 - 📡 Find labels and 🏢 Projects now open as drawers from the bottom of the screen. Swipe down or tap outside to close; they close by themselves after you pick a label.
 - Live scan picks up labels that send their name in only some signals, so the list now sorts closest first and shows signal strength reliably.
