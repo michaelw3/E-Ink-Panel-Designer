@@ -36,3 +36,9 @@ In Chrome, tap **📲 Install** in the app's header, or ⋮ → **Add to home sc
 ## Credits
 
 The easyTag Bluetooth protocol is ported from [eigger/hass-ble-esl](https://github.com/eigger/hass-ble-esl) (MIT License). See `THIRD_PARTY_NOTICES.md`.
+
+## Android app
+
+Label Studio is also an Android app with built-in Bluetooth (real signal strength, closest label first, no Chrome device list):
+[download LabelStudio.apk](https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk).
+It's built from the same `index.html` by GitHub Actions; see [android-app/README.md](android-app/README.md).

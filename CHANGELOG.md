@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.20.0 (new feature) – 2026-12-18
+- Label Studio for Android: the same app as an installable APK (Menu → Android app). It has Bluetooth built in, so it always shows real signal strength, sorts labels closest first, and sends straight to the label without Chrome's device list. Sharing presets, projects and backups uses the phone's share sheet.
+- The web app keeps working as before; both are built from the same code. A new APK is built on GitHub for every update.
+
 ## 0.19.3 (bug fix) – 2026-12-18
 - Swiping the menu open no longer makes it jump closed and slide in again; it stays where your finger leaves it and settles smoothly.
 

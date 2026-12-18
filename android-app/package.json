@@ -1,0 +1,21 @@
+{
+  "name": "label-studio-android",
+  "private": true,
+  "description": "Label Studio as an Android app: the same web app, with native Bluetooth (real signal strength, no picker).",
+  "scripts": {
+    "www": "node prepare.mjs",
+    "version": "node set-version.mjs"
+  },
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "9.0.0",
+    "@capacitor/android": "9.2.0",
+    "@capacitor/core": "9.2.0",
+    "@capacitor/filesystem": "9.0.0",
+    "@capacitor/share": "9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "9.2.0",
+    "esbuild": "^0.25.0"
+  }
+}

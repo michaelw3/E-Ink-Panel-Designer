@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.19.3</title>
+<title>Label Studio v0.20.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -218,7 +218,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.3</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.20.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -268,10 +268,11 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     </ul><div class="msep"></div><ul class="mlist"><li><button data-go="settingsPanel"><span class="mi"><i data-ic="sliders"></i></span>Settings</button></li>
     <li><button data-go="help"><span class="mi"><i data-ic="help"></i></span>Help</button></li>
     <li><button data-go="news"><span class="mi"><i data-ic="spark"></i></span>What's new</button></li>
+    <li id="mApkRow"><button data-go="apk"><span class="mi"><i data-ic="phoneDev"></i></span>Android app<span class="ms">APK</span></button></li>
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.19.3</div>
+  <div class="mfoot">Version 0.20.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -520,6 +521,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li>In <b><i data-ic="bookmark" class="hi"></i>Presets</b>, tap <b><i data-ic="select" class="hi"></i>Select</b>, pick one or more presets, then <b><i data-ic="share" class="hi"></i>Share</b> (WhatsApp, email or any app) or <b><i data-ic="trash" class="hi"></i>Delete</b>.</li>
     <li>To use a shared file: <b><i data-ic="bookmark" class="hi"></i>Presets → <i data-ic="import" class="hi"></i>Import</b> and pick it. Designs are resized to your label automatically.</li>
   </ul>
+  <h3>Android app</h3>
+  <ul><li>Menu → <b>Android app</b> downloads Label Studio as an Android app (APK). It shows real signal strength and sorts labels closest first without any Chrome setting, and sends to a label without Chrome's list. Open the downloaded file and allow installing from this source when Android asks. Presets and projects move over with Settings → Back up everything / Restore.</li></ul>
   <h3>Install as an app</h3>
   <ul><li>Tap <b><i data-ic="install" class="hi"></i>Install</b> at the top when it shows, or in Chrome's ⋮ menu choose <b>Add to home screen</b> → <b>Install</b>. It opens full screen, works offline for designing, and updates itself.</li></ul>
   <h3>Label not found?</h3>
@@ -583,6 +586,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li>ב<b><i data-ic="bookmark" class="hi"></i>תבניות</b> הקישו <b><i data-ic="select" class="hi"></i>בחירה</b>, בחרו תבנית אחת או יותר ואז <b><i data-ic="share" class="hi"></i>שיתוף</b> (וואטסאפ, אימייל או כל אפליקציה) או <b><i data-ic="trash" class="hi"></i>מחיקה</b>.</li>
     <li>כדי להשתמש בקובץ ששותף: <b><i data-ic="bookmark" class="hi"></i>תבניות ← <i data-ic="import" class="hi"></i>ייבוא</b> ובחרו אותו. העיצובים מותאמים לגודל התווית שלכם אוטומטית.</li>
   </ul>
+  <h3>אפליקציית אנדרואיד</h3>
+  <ul><li>תפריט ← <b>אפליקציית אנדרואיד</b> מוריד את Label Studio כאפליקציית אנדרואיד (APK). היא מציגה עוצמת אות אמיתית וממיינת תוויות מהקרובה ביותר בלי שום הגדרה ב-Chrome, ושולחת לתווית בלי הרשימה של Chrome. פתחו את הקובץ שהורד ואשרו התקנה מהמקור הזה כשאנדרואיד שואל. תבניות ופרויקטים עוברים עם הגדרות ← גיבוי של הכול / שחזור.</li></ul>
   <h3>התקנה כאפליקציה</h3>
   <ul><li>הקישו <b><i data-ic="install" class="hi"></i>התקנה</b> כשהוא מופיע, או בתפריט ⋮ של Chrome בחרו <b>הוספה למסך הבית</b> ← <b>התקנה</b>. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד.</li></ul>
   <h3>התווית לא נמצאת?</h3>
@@ -724,7 +729,10 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.19.3";
+const VERSION = "0.20.0";
+// true inside the Android app (its Bluetooth bridge loads before this script)
+const NATIVE = !!window.LS_NATIVE;
+const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
 // ---------- line icons (24×24, drawn with the text colour) ----------
 const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 6l-6 6 6 6"/>', chev: '<path d="M9.5 6l6 6-6 6"/>', down: '<path d="M6 9.5l6 6 6-6"/>',
@@ -1610,6 +1618,7 @@ document.querySelectorAll("#menu [data-go]").forEach(b => b.onclick = () => {
   if (go === "help") { closeSide($("menu")); $("btnHelp").click(); }
   else if (go === "news") { closeSide($("menu")); openNews(); }
   else if (go === "install") { closeSide($("menu")); $("btnInstall").click(); }
+  else if (go === "apk") { closeSide($("menu")); location.href = APK_URL; }
   else openDrawer(go);
 });
 $("openScan").onclick = () => openDrawer("scanDrawer");
@@ -1705,6 +1714,18 @@ const FLAG = "chrome://flags/#enable-experimental-web-platform-features";
 async function btCheck() {
   const ua = navigator.userAgent, brave = !!navigator.brave, samsung = /SamsungBrowser/i.test(ua), other = /EdgA|OPR|YaBrowser|Firefox|FxiOS|CriOS/.test(ua);
   const rows = [];
+  if (NATIVE) { // Android app: Bluetooth is built in, signal strength always on
+    let a = null; try { a = await navigator.bluetooth.getAvailability(); } catch {}
+    rows.push(["App", "ok", "Bluetooth is built into this app, with signal strength."]);
+    rows.push(["Bluetooth on", a === null ? "unk" : a ? "ok" : "bad", a === false ? "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings." : a ? "Bluetooth is available." : "Couldn't tell."]);
+    rows.push(["Permissions", "unk", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location."]);
+    rows.push(["Label free", "unk", "A label connected to another phone or to nRF Connect doesn't show up. Disconnect it there or close that app."]);
+    $("btList").innerHTML = rows.map(([t, s, d]) => `<li><span class="s-${s}">${ic(s)}</span><div><b>${t}</b><div class="hint" style="margin:0">${d}</div></div></li>`).join("");
+    const bad = rows.filter(r => r[1] === "bad").length;
+    $("btSum").textContent = bad ? `${bad} problem${bad > 1 ? "s" : ""} found` : "no problems detected";
+    $("btLoc").hidden = $("btFlag").hidden = true;
+    return;
+  }
   rows.push(["Browser", navigator.bluetooth ? "ok" : "bad", navigator.bluetooth ? "Bluetooth is supported here." :
     brave ? "Brave blocks Bluetooth. Open this page in Chrome, or enable Web Bluetooth in brave://flags." :
     samsung ? "Samsung Internet can't use Bluetooth. Open this page in Chrome." :
@@ -1785,7 +1806,7 @@ let installEvt = null;
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; $("btnInstall").hidden = false; $("mInstallRow").hidden = false; });
 window.addEventListener("appinstalled", () => { $("btnInstall").hidden = true; $("mInstallRow").hidden = true; status("Installed. Open Label Studio from your home screen."); });
 $("btnInstall").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("btnInstall").hidden = true; $("mInstallRow").hidden = true; };
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
+if (!NATIVE && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
 // ---------- presets ----------
 function starters(model) {
@@ -1846,6 +1867,10 @@ async function sharePresets(list, title) {
 // Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
 async function shareJSON(obj, title, text) {
   const data = JSON.stringify(obj), base = `Label Studio - ${fileSafe(title)}`, file = new File([data], base + ".txt", { type: "text/plain" }), name = base + ".json";
+  if (window.LS_shareFile) { // Android app: the phone's share sheet
+    try { await window.LS_shareFile(base + ".txt", data, text); status(`Shared ${title}.`); } catch (e) { if (!/cancel/i.test(e.message || "")) status("Couldn't share: " + e.message); }
+    return;
+  }
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Label Studio", text }); status(`Shared ${title}.`); return; }
   } catch (e) { if (e.name === "AbortError") return; }
@@ -3045,6 +3070,10 @@ Object.assign(HE, {
   "Tap a label to select it for sending. Edit shows rename, move and delete. Deleting only removes it from the project; the label isn't changed.": "הקישו על תווית כדי לבחור אותה לשליחה. עריכה מציגה שינוי שם, העברה ומחיקה. מחיקה רק מסירה מהפרויקט; התווית עצמה לא משתנה.",
   "This label's address isn't known. Enter it under Screen size and address → Enter address manually first.": "כתובת התווית לא ידועה. הזינו אותה קודם תחת גודל מסך וכתובת ← הזנת כתובת ידנית.",
   "this is a presets file: import it under Presets": "זה קובץ תבניות: ייבאו אותו בתבניות", "90°": "90°",
+  "Android app": "אפליקציית אנדרואיד", "App": "אפליקציה", "Bluetooth is built into this app, with signal strength.": "Bluetooth מובנה באפליקציה, כולל עוצמת אות.",
+  "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
+  "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
+  "Label not found nearby.": "התווית לא נמצאה בסביבה.",
 });
 for (const [k, v] of Object.entries(HE)) {
   const strip = t => t.replace(/^[^\p{L}\p{N}("'«]+/u, "").trim();
@@ -3056,6 +3085,7 @@ const HE_RX = [
   [/^Selected (.+)\. Tap Send to update it\.$/, "נבחרה $1. הקישו שליחה כדי לעדכן."],
   [/^(\d+) more hidden by your scan settings\.$/, "עוד $1 מוסתרות לפי הגדרות הסריקה."],
   [/^Version (.+)$/, "גרסה $1"],
+  [/^Couldn't share: (.+)$/, "השיתוף נכשל: $1"],
   [/^Share \((\d+)\)$/, "שיתוף ($1)"], [/^Delete \((\d+)\)$/, "מחיקה ($1)"],
   [/^Tap to find a label · canvas (.+)$/, "הקישו לחיפוש תווית · קנבס $1"],
   [/^Canvas changed to (.+)\. The design was resized to fit\.$/, "גודל הקנבס שונה ל-$1. העיצוב הותאם."],
@@ -3140,6 +3170,7 @@ if (LANG === "he") {
 // ================= start-up =================
 (async () => {
   if (!navigator.bluetooth) $("nobt").hidden = false;
+  if (NATIVE) { $("mApkRow").hidden = true; $("btnInstall").hidden = true; }
   setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));
   const t = store.get("target", null);

@@ -1,0 +1,10 @@
+{
+  "appId": "io.github.michaelw3.labelstudio",
+  "appName": "Label Studio",
+  "webDir": "www",
+  "backgroundColor": "#0e1014",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SystemBars": { "insetsHandling": "native", "style": "DARK" }
+  }
+}

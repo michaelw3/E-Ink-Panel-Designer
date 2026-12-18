@@ -1,0 +1,109 @@
+// Label Studio — Android app bridge.
+// In the Android app (Capacitor) there is no Web Bluetooth, so this gives the web app the same
+// navigator.bluetooth calls it already uses, built on the native Bluetooth plugin. Native scanning
+// always reports signal strength, and labels seen in a scan are connected to directly, with no picker.
+import { Capacitor } from "@capacitor/core";
+import { BleClient, ScanMode } from "@capacitor-community/bluetooth-le";
+import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
+import { Share } from "@capacitor/share";
+
+if (Capacitor.isNativePlatform()) {
+  let ready = null;
+  const init = () => (ready ||= BleClient.initialize({ androidNeverForLocation: false }));
+  const known = new Map(); // label name -> deviceId, from every scan result
+  let scanning = false, scanOwner = null;
+  const toDV = v => v instanceof DataView ? v : new DataView(v.buffer ? v.buffer.slice(v.byteOffset, v.byteOffset + v.byteLength) : v);
+
+  async function startScan(onResult) {
+    await init();
+    if (scanning) { try { await BleClient.stopLEScan(); } catch {} }
+    scanning = true; scanOwner = onResult;
+    await BleClient.requestLEScan({ allowDuplicates: true, scanMode: ScanMode.SCAN_MODE_LOW_LATENCY }, r => {
+      const name = r.localName || (r.device && r.device.name);
+      if (name && r.device) known.set(name, r.device.deviceId);
+      if (scanOwner === onResult) onResult(r, name);
+    });
+  }
+  async function stopScan(owner) { if (scanOwner !== owner) return; scanning = false; scanOwner = null; try { await BleClient.stopLEScan(); } catch {} }
+
+  // find one label by exact name or name prefix, scanning briefly if it hasn't been seen yet
+  function findDevice(filters, ms = 10000) {
+    const f = (filters && filters[0]) || {};
+    const match = n => n && (f.name ? n === f.name : f.namePrefix ? n.startsWith(f.namePrefix) : true);
+    if (f.name && known.has(f.name)) return Promise.resolve({ deviceId: known.get(f.name), name: f.name });
+    return new Promise((resolve, reject) => {
+      const owner = (r, n) => { if (match(n)) { clearTimeout(t); stopScan(owner); resolve({ deviceId: r.device.deviceId, name: n }); } };
+      const t = setTimeout(() => { stopScan(owner); reject(Object.assign(new Error("Label not found nearby."), { name: "NotFoundError" })); }, ms);
+      startScan(owner).catch(e => { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function makeDevice({ deviceId, name }) {
+    const dev = {
+      id: deviceId, name,
+      gatt: {
+        connected: false,
+        async connect() {
+          await init();
+          await BleClient.connect(deviceId, () => { dev.gatt.connected = false; });
+          dev.gatt.connected = true;
+          try { await BleClient.requestConnectionPriority(deviceId, 1); } catch {} // high priority: faster image upload
+          return {
+            async getPrimaryService(service) {
+              return {
+                async getCharacteristic(ch) {
+                  const listeners = [];
+                  const c = {
+                    value: null,
+                    addEventListener(type, fn) { if (type === "characteristicvaluechanged") listeners.push(fn); },
+                    async startNotifications() {
+                      await BleClient.startNotifications(deviceId, service, ch, v => { c.value = v; listeners.forEach(fn => fn({ target: c })); });
+                      return c;
+                    },
+                    writeValueWithoutResponse: v => BleClient.writeWithoutResponse(deviceId, service, ch, toDV(v)),
+                    writeValue: v => BleClient.write(deviceId, service, ch, toDV(v)),
+                  };
+                  return c;
+                },
+              };
+            },
+          };
+        },
+        disconnect() { dev.gatt.connected = false; BleClient.disconnect(deviceId).catch(() => {}); },
+      },
+    };
+    return dev;
+  }
+
+  const bt = {
+    native: true,
+    async getAvailability() { try { await init(); return await BleClient.isEnabled(); } catch { return false; } },
+    async requestDevice(opts) {
+      await init();
+      const f = (opts && opts.filters) || [];
+      // a specific label (sending): connect straight to it
+      if (f[0] && f[0].name) return makeDevice(await findDevice(f));
+      // otherwise the native device list
+      const d = await BleClient.requestDevice({ namePrefix: f[0] && f[0].namePrefix, optionalServices: opts && opts.optionalServices });
+      if (d.name) known.set(d.name, d.deviceId);
+      return makeDevice(d);
+    },
+    async requestLEScan() {
+      const owner = (r, name) => {
+        if (!name || r.rssi == null || !bt.onadvertisementreceived) return;
+        bt.onadvertisementreceived({ name, rssi: r.rssi, device: { id: r.device.deviceId, name } });
+      };
+      await startScan(owner);
+      return { active: true, stop() { this.active = false; stopScan(owner); } };
+    },
+    onadvertisementreceived: null,
+  };
+  Object.defineProperty(navigator, "bluetooth", { value: bt, configurable: true });
+  // sharing presets, projects and backups through the phone's share sheet
+  window.LS_shareFile = async (name, text, message) => {
+    const w = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
+    await Share.share({ title: "Label Studio", text: message, files: [w.uri], dialogTitle: "Share" });
+  };
+  window.LS_NATIVE = true;
+  document.documentElement.classList.add("native");
+}
