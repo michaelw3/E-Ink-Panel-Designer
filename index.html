@@ -8,162 +8,219 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.18.0</title>
+<title>Label Studio v0.19.0</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
-:root{--bg:#f3f4f7;--card:#fff;--fg:#15171b;--mut:#6b7280;--line:#e3e6eb;--acc:#2563eb;--soft:color-mix(in srgb,var(--acc) 13%,transparent);color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff}}
-:root[data-theme=dark]{--bg:#0e1014;--card:#181b21;--fg:#e8eaed;--mut:#9aa0a6;--line:#2b2f37;--acc:#6b95ff;color-scheme:dark}
-:root[data-theme=light]{color-scheme:light}
+/* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
+:root{--bg:#0e1014;--card:#171a21;--card2:#1f232c;--fg:#e8eaf0;--mut:#9aa1ad;--line:#2a2f3a;--acc:#8fb0ff;--onacc:#0b1530;--soft:rgba(143,176,255,.14);--stage:#0a0c10;--ok:#4ade80;--bad:#ff6b6b;--red:#d0021b;color-scheme:dark}
+:root[data-theme=light]{--bg:#f3f4f7;--card:#fff;--card2:#eef0f4;--fg:#15171c;--mut:#5d6470;--line:#dde0e6;--acc:#3d63dd;--onacc:#fff;--soft:rgba(61,99,221,.1);--stage:#e4e6eb;--ok:#15803d;--bad:#c62828;color-scheme:light}
+@media(prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f4f7;--card:#fff;--card2:#eef0f4;--fg:#15171c;--mut:#5d6470;--line:#dde0e6;--acc:#3d63dd;--onacc:#fff;--soft:rgba(61,99,221,.1);--stage:#e4e6eb;--ok:#15803d;--bad:#c62828;color-scheme:light}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:15px/1.4 system-ui,sans-serif;padding:10px 10px 88px}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,Heebo,system-ui,sans-serif;padding:8px 14px 96px}
+h1,h2,.dhead h2,.edtop b{font-family:"Space Grotesk",Inter,Heebo,sans-serif;letter-spacing:-.01em}
 button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
-.top{display:flex;align-items:center;justify-content:space-between;margin:2px 4px 10px}
-.top h1{font-size:20px;margin:0;letter-spacing:-.02em;display:inline}.ver{color:var(--mut);font-size:12px;margin-inline-start:6px}
-.icon{width:36px;height:36px;border-radius:50%;background:var(--card);font-weight:700;display:inline-grid;place-items:center;font-size:16px;flex:none}
-.card{background:var(--card);border-radius:16px;padding:12px;margin-bottom:10px;box-shadow:0 1px 2px #0000000d}
-details.card>summary{list-style:none;display:flex;align-items:center;gap:8px;cursor:pointer;font-weight:650}
+svg.ic{width:20px;height:20px;flex:none;display:block}
+.top{display:flex;align-items:center;gap:10px;margin:2px 0 12px;min-height:56px}
+.top .ttl{flex:1;min-width:0}.top h1{font-size:19px;font-weight:600;margin:0;display:inline}.ver{color:var(--mut);font-size:11.5px;margin-inline-start:6px}
+.icon{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:inline-grid;place-items:center;flex:none;color:var(--fg)}
+.icon:active{background:var(--card2)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+details.card>summary{list-style:none;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;min-height:28px}
 details.card>summary::-webkit-details-marker{display:none}
-details.card>summary::after{content:"▾";margin-inline-start:auto;color:var(--mut);transition:transform .2s}
-details.card[open]>summary::after{transform:rotate(180deg)}
+details.card>summary::after{content:"";width:8px;height:8px;border-right:1.8px solid var(--mut);border-bottom:1.8px solid var(--mut);transform:rotate(45deg);margin-inline-start:auto;transition:transform .2s}
+details.card[open]>summary::after{transform:rotate(225deg)}
 .sum-val{color:var(--mut);font-weight:400;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .body{margin-top:10px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.btn{background:var(--line);padding:7px 13px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
-.btn.on,.chip.on{background:var(--soft);color:var(--acc);box-shadow:inset 0 0 0 1.5px var(--acc)}
-.primary{background:var(--acc);color:#fff;padding:11px 22px;border-radius:14px;font-weight:700}
-.primary.sm{padding:7px 16px;border-radius:999px;font-size:14px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap;color:var(--fg)}
+.btn svg.ic{width:18px;height:18px}
+.btn.on{background:var(--soft);color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.btn.danger{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 35%,var(--line))}
+.btn:disabled{opacity:.45}
+.primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--acc);color:var(--onacc);min-height:52px;padding:0 22px;border-radius:14px;font-weight:600;font-size:15.5px}
+.primary.sm{min-height:40px;padding:0 16px;border-radius:12px;font-size:14px}
 .primary:disabled{opacity:.5}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{border:1.5px solid var(--line);padding:5px 11px;border-radius:999px;font-size:13px;white-space:nowrap}
-.sw{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);position:relative;padding:0}
-.sw::after{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--c)}
-.sw.on{box-shadow:0 0 0 2px var(--acc)}
-.hint{color:var(--mut);font-size:12.5px;margin:4px 0 0}
-.field{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;border:1px solid var(--line);background:transparent;color:var(--mut);padding:0 12px;border-radius:10px;font-size:13.5px;font-weight:500;white-space:nowrap}
+.chip svg.ic{width:17px;height:17px}
+.chip.on{background:var(--card2);color:var(--fg);border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.chips.segm{flex-wrap:nowrap;gap:0;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.chips.segm .chip{flex:1;justify-content:center;border:0;border-radius:9px;min-height:36px;padding:0 8px}
+.chips.segm .chip.on{box-shadow:none;background:var(--card2)}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);position:relative;padding:0}
+.sw::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--c)}
+.sw.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--soft)}
+.hint{color:var(--mut);font-size:12.5px;margin:6px 0 0}
+.field{display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px}
 .field>span:first-child{min-width:92px;color:var(--mut)}
 .field input[type=range]{flex:1}
-input[type=range]{accent-color:var(--acc);width:100%}
-select,textarea,input[type=text],input[type=tel],input[type=email],input[type=url]{font:inherit;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:inherit;width:100%}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--acc);margin-top:-8px;border:0}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--acc);border:0}
+select,textarea,input[type=text],input[type=tel],input[type=email],input[type=url]{font:inherit;font-size:14.5px;min-height:44px;padding:9px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg);width:100%}
 select{width:auto;max-width:100%}
-textarea{resize:vertical}
-.tog{display:inline-flex;align-items:center;gap:6px;font-size:13px}
-.tog input{width:18px;height:18px;accent-color:var(--acc)}
+select:focus,textarea:focus,input:focus{outline:2px solid color-mix(in srgb,var(--acc) 60%,transparent);outline-offset:0}
+textarea{resize:vertical;min-height:64px}
+.tog{display:flex;align-items:center;gap:12px;font-size:14px;cursor:pointer;min-height:40px}
+.tog input{-webkit-appearance:none;appearance:none;flex:none;width:44px;height:26px;border-radius:13px;background:var(--line);position:relative;cursor:pointer;margin:0;transition:background .15s}
+.tog input::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--mut);transition:transform .15s,background .15s}
+.tog input:checked{background:var(--acc)}.tog input:checked::after{transform:translateX(18px);background:var(--onacc)}
+[dir=rtl] .tog input:checked::after{transform:translateX(-18px)}[dir=rtl] .tog input::after{left:auto;right:3px}
 canvas{display:block}
-#view{width:100%;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
-.log{color:var(--mut);font:12px/1.4 ui-monospace,monospace;margin:8px 0 0;white-space:pre-wrap}
-progress{width:100%;accent-color:var(--acc)}
-#devices{list-style:none;padding:0;margin:6px 0 0}
-#devices li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1.5px solid var(--line);margin-top:6px;cursor:pointer}
-#devices li.on{border-color:var(--acc);background:var(--soft)}
-.bars{display:flex;align-items:flex-end;gap:2px;height:14px}.bars i{width:3px;border-radius:2px;background:var(--line)}.bars i.f{background:var(--acc)}
-details.sub{margin-top:8px;font-size:13px}details.sub summary{color:var(--mut);cursor:pointer}details.sub>*:not(summary){margin-top:6px}
-.preset{display:inline-flex;gap:6px;align-items:center}
-.btn.danger{background:color-mix(in srgb,#e60000 16%,var(--card));color:#ff6b6b}
-.btn:disabled{opacity:.45}
-#lastimg{width:100%;border-radius:10px;border:1px solid var(--line);margin-top:8px}
-.warn{background:color-mix(in srgb,#e60000 12%,var(--card));border:1.5px solid #e6000055;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:13px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 12px calc(8px + env(safe-area-inset-bottom));z-index:5}
-.bar>div{max-width:620px;margin:auto;display:flex;gap:10px;align-items:center}
-.bar small{color:var(--mut);display:block;font-size:11px}.bar b{font-size:14px}
-.bar .primary{margin-left:auto}
-.file{display:inline-block;cursor:pointer}.file input{display:none}
-/* full-screen editors */
+/* home */
+.lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:48px}
+.tile{width:44px;height:44px;border-radius:12px;background:var(--card2);color:var(--acc);display:grid;place-items:center;flex:none}
+.lt{flex:1;min-width:0;display:flex;flex-direction:column}.lt b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chev{color:var(--mut)}[dir=rtl] .chev,[dir=rtl] .back svg{transform:scaleX(-1)}
+#labelMore{margin-top:10px}
+.stagecard{padding:0;overflow:hidden}
+.viewwrap{background:var(--card2);padding:22px 18px 12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#view{width:100%;border-radius:6px;background:#fff;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.35)}
+:root[data-theme=light] #view{box-shadow:0 6px 20px rgba(0,0,0,.12)}
+#canvasInfo{margin:0;font-size:12px}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:14px}
+.tool{position:relative;min-height:72px;border-radius:14px;border:1px solid var(--line);background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:12.5px;font-weight:500;color:var(--fg)}
+.tool svg.ic{color:var(--acc);width:22px;height:22px}
+.cnt{position:absolute;top:6px;inset-inline-end:6px;font-size:10.5px;min-width:18px;padding:1px 5px;border-radius:9px;background:var(--card2);color:var(--mut)}
+.cnt:empty{display:none}
+.log{color:var(--mut);font-size:12.5px;margin:0;padding:0 16px 14px;white-space:pre-wrap}
+progress{display:block;width:calc(100% - 32px);margin:0 16px 14px;height:6px;border:0;border-radius:3px;background:var(--line);accent-color:var(--acc)}
+progress::-webkit-progress-bar{background:var(--line);border-radius:3px}progress::-webkit-progress-value{background:var(--acc);border-radius:3px}
+#lastimg{width:100%;border-radius:8px;border:1px solid var(--line);margin-top:8px;background:#fff}
+.warn{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px}
+.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 14px calc(14px + env(safe-area-inset-bottom));z-index:5}
+.bar>div{max-width:612px;margin:auto}
+.bar .primary{width:100%}
+.file{cursor:pointer}.file input{display:none}
+/* lists */
+#devices{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}
+#devices li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
+#devices li.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+#devices li.hidnote{border-style:dashed;background:transparent;color:var(--mut);font-size:12.5px;justify-content:center}
+.bars{display:flex;align-items:flex-end;gap:2px;height:14px;direction:ltr}.bars i{width:3px;border-radius:1.5px;background:var(--line)}.bars i.f{background:var(--acc)}
+.sig,.sigc{display:inline-flex;flex-direction:column;align-items:center;gap:3px;flex:none;min-width:40px}.dbm{font-size:10.5px;color:var(--mut);white-space:nowrap}
+.badge{white-space:nowrap;display:inline-block;font-size:10.5px;font-weight:600;background:var(--acc);color:var(--onacc);border-radius:7px;padding:1px 7px;margin-inline-start:6px;vertical-align:middle}
+#devices li.stale,#dpList li.stale{opacity:.55}
+details.sub{margin-top:10px;font-size:13px}details.sub>summary{color:var(--mut);cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px;list-style:none}details.sub>summary::-webkit-details-marker{display:none}
+details.sub>summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin:0 4px}
+details.sub[open]>summary::before{transform:rotate(45deg)}[dir=rtl] details.sub:not([open])>summary::before{transform:rotate(135deg)}
+details.sub>*:not(summary){margin-top:6px}
+#btCheck{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin-top:16px}
+#btCheck>summary{color:var(--fg);font-weight:500;font-size:14px;min-height:44px}
+#btCheck>summary svg.ic{color:var(--acc)}
+#btList{list-style:none;padding:0;margin:6px 0 0}#btList li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}#btList li>span{flex:none;padding-top:1px}
+#btList .s-ok{color:var(--ok)}#btList .s-bad{color:var(--bad)}#btList .s-unk,#btList .s-opt{color:var(--mut)}
+#btSum{color:var(--mut);font-size:12px;margin-inline-start:auto}
+/* dialogs */
 dialog{border:0;padding:0;background:var(--card);color:var(--fg)}
-dialog::backdrop{background:#000a}
-dialog.full{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog.full{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;background:var(--bg)}
 dialog.full[open]{display:flex;flex-direction:column}
-.edtop{display:flex;align-items:center;gap:8px;padding:8px 10px;border-bottom:1px solid var(--line)}
-.edtop b{font-size:15px}.edtop .sp{flex:1}
-.stage{flex:1;min-height:120px;overflow:auto;background:color-mix(in srgb,var(--fg) 6%,var(--bg));display:flex;align-items:safe center;justify-content:safe center;padding:8px;position:relative}
-.stage canvas{max-width:none;background:#fff;box-shadow:0 1px 6px #0003;touch-action:none;image-rendering:pixelated}
-.zoombar{display:flex;align-items:center;gap:6px;padding:4px 10px;font-size:12px;color:var(--mut)}
-.zoombar .icon{width:28px;height:28px;font-size:15px;background:var(--line)}
-.panel{padding:6px 12px 8px;max-height:38dvh;overflow:auto;border-top:1px solid var(--line)}
-.panel h4{margin:8px 0 4px;font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.tabs{display:flex;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabs button{flex:1;padding:6px 0 7px;font-size:18px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--mut)}
-.tabs button span{font-size:10.5px;font-weight:600}
-.tabs button.on{color:var(--acc);background:var(--soft)}
-.seg{display:flex;gap:4px;padding:6px 10px}.seg button{flex:1}
-.big{width:100%;padding:10px;border-radius:12px;background:var(--soft);color:var(--acc);font-weight:700;font-size:15px;margin:4px 0 6px}
-dialog.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,94vw);max-width:94vw;height:100dvh;max-height:100dvh;border-radius:0 20px 20px 0;padding:0;border:0;display:none;flex-direction:column;overflow:hidden;background:var(--card);color:var(--fg)}
-[dir=rtl] dialog.side{inset:0 0 0 auto;border-radius:20px 0 0 20px}
-dialog.side[open]{display:flex;animation:sin .2s ease-out}
+.edtop{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:60px}
+.edtop b{font-size:17px;font-weight:600;padding-inline-start:4px}.edtop .sp{flex:1}
+.edtop .icon.plain{background:none;border:0}
+.stage{flex:1;min-height:120px;overflow:auto;background:var(--stage);display:flex;align-items:safe center;justify-content:safe center;padding:10px;position:relative}
+.stage canvas{max-width:none;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.45);touch-action:none;image-rendering:pixelated}
+.zoombar{display:flex;align-items:center;gap:8px;padding:4px 12px;font-size:12px;color:var(--mut);background:var(--stage)}
+.zoombar .icon{width:34px;height:34px;border-radius:10px}
+.zoombar .icon svg.ic{width:16px;height:16px}
+.panel{padding:12px 16px 10px;max-height:38dvh;overflow:auto;background:var(--card);border-top:1px solid var(--line)}
+.panel h4{margin:12px 0 6px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.tabs{display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}
+.tabs button{flex:1;position:relative;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);min-height:56px}
+.tabs button svg.ic{width:21px;height:21px}
+.tabs button span{font-size:10.5px;font-weight:500}
+.tabs button.on{color:var(--acc)}.tabs button.on span{font-weight:600}
+.tabs button.on::before{content:"";position:absolute;top:0;width:28px;height:3px;border-radius:0 0 2px 2px;background:var(--acc)}
+.seg{display:flex;gap:4px;padding:8px 12px}.seg button{flex:1;justify-content:center}
+.big{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:15px;margin:2px 0 6px}
+/* side menu and panels */
+dialog.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,94vw);max-width:94vw;height:100dvh;max-height:100dvh;border-radius:0;padding:0;border:0;border-inline-end:1px solid var(--line);display:none;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--fg)}
+[dir=rtl] dialog.side{inset:0 0 0 auto}
+dialog.side[open]{display:flex;animation:sin .22s cubic-bezier(.2,.8,.2,1)}
 [dir=rtl] dialog.side[open]{animation-name:sinr}
-dialog.side::backdrop{background:#0006}
-dialog.side.menu{width:min(300px,82vw)}
-@keyframes sin{from{transform:translateX(-60%);opacity:.3}to{transform:none;opacity:1}}
-@keyframes sinr{from{transform:translateX(60%);opacity:.3}to{transform:none;opacity:1}}
-.dhead{padding:12px 12px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
-.dhead h2{margin:0;font-size:18px;flex:1}
-.dbody{padding:10px 16px 24px;overflow:auto;flex:1;touch-action:pan-y}
-[dir=rtl] .back{transform:scaleX(-1)}
-.mlist{list-style:none;margin:0;padding:6px 8px}
-.mlist button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 10px;border-radius:12px;font-size:15.5px;font-weight:600;text-align:start}
-.mlist button:active,.mlist button:hover{background:var(--soft)}
-.mlist .mi{width:26px;text-align:center;font-size:18px}
-.mlist .ms{margin-inline-start:auto;color:var(--mut);font-weight:400;font-size:12.5px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mfoot{padding:10px 18px 16px;color:var(--mut);font-size:12px;border-top:1px solid var(--line)}
-.set h3{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);margin:18px 0 6px}
-.set h3:first-child{margin-top:4px}
-.set .srow{padding:8px 0;border-bottom:1px solid var(--line)}
+dialog.side.menu{width:min(304px,84vw);background:var(--card)}
+@keyframes sin{from{transform:translateX(-40%);opacity:.2}to{transform:none;opacity:1}}
+@keyframes sinr{from{transform:translateX(40%);opacity:.2}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){dialog.side[open]{animation:none}}
+.dhead{padding:8px 12px;min-height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.dhead h2{margin:0;font-size:18px;font-weight:600;flex:1}
+.dbody{padding:14px 16px 28px;overflow:auto;flex:1;touch-action:pan-y}
+.mhead{display:flex;align-items:center;gap:12px;padding:16px 18px 14px}
+.mhead .logo{width:38px;height:38px;border-radius:10px;background:var(--acc);color:var(--onacc);display:grid;place-items:center}
+.mhead b{font-family:"Space Grotesk",Inter,sans-serif;font-size:16px;font-weight:600;display:block}.mhead small{color:var(--mut);font-size:12px}
+.mlist{list-style:none;margin:0;padding:4px 10px;display:flex;flex-direction:column;gap:2px}
+.mlist button{display:flex;align-items:center;gap:14px;width:100%;min-height:50px;padding:0 14px;border-radius:12px;font-size:15px;font-weight:500;text-align:start}
+.mlist button:active,.mlist button:hover{background:var(--card2)}
+.mlist .mi{color:var(--mut);display:grid}
+.mlist .ms{margin-inline-start:auto;color:var(--mut);font-weight:500;font-size:11.5px;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:var(--card2);border-radius:8px;padding:2px 8px}
+.mlist .ms:empty{display:none}
+.msep{height:1px;background:var(--line);margin:10px 20px}
+.mfoot{padding:12px 20px 18px;color:var(--mut);font-size:12px}
+.set h3{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:20px 2px 8px}
+.set h3:first-child{margin-top:2px}
+.set .grp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2px 14px}
+.set .srow{padding:12px 0;border-bottom:1px solid var(--line)}
 .set .srow:last-child{border-bottom:0}
-.set .slab{font-weight:600;font-size:14px;margin-bottom:6px}
-.btn.danger{color:#dc2626}
-#devices li.hidnote{border-style:dashed;color:var(--mut);font-size:13px;justify-content:center}
-dialog.sheet{width:min(560px,96vw);max-height:88dvh;border-radius:18px;padding:14px 16px;overflow:auto}
-dialog.sheet h2{margin:0 0 6px;font-size:18px}dialog.sheet h3{font-size:14px;margin:14px 0 4px}
-dialog.sheet li{margin:3px 0;font-size:14px}dialog.sheet ul{padding-left:20px;margin:4px 0}
+.set .slab{font-weight:500;font-size:14px;margin-bottom:8px}
+.set select{width:100%}
+dialog.sheet{width:min(560px,94vw);max-height:88dvh;border-radius:18px;padding:16px 18px;overflow:auto;border:1px solid var(--line)}
+dialog.sheet h2{margin:0 0 8px;font-size:19px;font-weight:600}dialog.sheet h3{font-size:14px;margin:16px 0 4px}
+dialog.sheet li{margin:4px 0;font-size:14px}dialog.sheet ul{padding-inline-start:20px;margin:4px 0}
 dialog.sheet p{font-size:14px;margin:6px 0}
-.sheetclose{position:sticky;top:0;float:right}
-.stp{width:30px;height:30px;flex:none;border-radius:8px;background:var(--line);font-size:17px;font-weight:700;line-height:1;touch-action:manipulation}
-#busy{position:fixed;inset:0;background:#0008;z-index:99;display:grid;place-items:center}
-#busy>div{background:var(--card);color:var(--fg);padding:16px 22px;border-radius:16px;display:flex;align-items:center;gap:12px;font-weight:600;box-shadow:0 4px 30px #0006}
+.sheetclose{position:sticky;top:0;float:right}[dir=rtl] .sheetclose{float:left}
+.stp{width:32px;height:32px;flex:none;border-radius:9px;background:var(--card2);border:1px solid var(--line);font-size:16px;font-weight:600;line-height:1;touch-action:manipulation;color:var(--fg)}
+#busy{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:grid;place-items:center}
+#busy>div{background:var(--card);border:1px solid var(--line);color:var(--fg);padding:16px 22px;border-radius:16px;display:flex;align-items:center;gap:12px;font-weight:500;box-shadow:0 10px 40px rgba(0,0,0,.4)}
 .spin{width:22px;height:22px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-#pBusy{position:absolute;top:10px;right:10px;background:var(--card);border-radius:999px;padding:4px 10px;font-size:12px;display:flex;gap:6px;align-items:center;z-index:2}
+#pBusy{position:absolute;top:10px;right:10px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;display:flex;gap:6px;align-items:center;z-index:2}
 #pBusy .spin{width:14px;height:14px;border-width:2px}
-#projTree{margin-top:8px}
-.qf{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:12.5px;color:var(--mut)}
+#projTree{margin-top:12px}
+.qf{display:flex;flex-direction:column;gap:4px;margin-top:10px;font-size:12px;color:var(--mut)}
 .qf input,.qf textarea{color:var(--fg)}
-.fl{border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;margin-top:8px}
-.rm{margin:4px 0 0 10px;padding-left:8px;border-left:2px solid var(--line)}
-.trow{display:flex;align-items:center;gap:6px;min-height:32px}.trow .sp{flex:1}.trow .hint{margin:0}
-.tb{background:var(--line);border-radius:8px;padding:4px 9px;font-size:12.5px;font-weight:600;white-space:nowrap}
-.tb.dn{color:#ff6b6b}
-.dv{display:flex;align-items:center;gap:8px;padding:6px 8px;margin:4px 0 4px 6px;border-radius:10px;background:color-mix(in srgb,var(--fg) 5%,transparent);cursor:pointer}
-.dv.on{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--acc)}
-.dvt{flex:1;min-width:0}.dvt b{font-size:13.5px}.dvt .hint{margin:0;font-size:11.5px}
-.sig,.sigc{display:inline-flex;align-items:center;gap:4px;flex:none}.dbm{font-size:11px;color:var(--mut);white-space:nowrap}
-.badge{font-size:10.5px;background:var(--acc);color:#fff;border-radius:999px;padding:1px 7px;margin-left:4px;vertical-align:middle}
-#devices li.stale,#dpList li.stale{opacity:.55}
-#dpList{list-style:none;padding:0;margin:8px 0 0}#dpList li{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);margin-top:6px;cursor:pointer}
-#btList{list-style:none;padding:0;margin:6px 0 0}#btList li{display:flex;gap:8px;align-items:flex-start;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}#btList li>span{flex:none;width:20px}
-#btSum{color:var(--mut);font-size:12px}
-#layerList{list-style:none;padding:0;margin:6px 0 0;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;max-height:150px;overflow-y:auto}
-#layerList li{padding:7px 10px;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#layerList li:last-child{border-bottom:0}#layerList li.on{background:var(--soft);color:var(--acc);font-weight:600}#layerList li.bgrow{color:var(--mut)}
-.emo{font-size:18px;padding:3px 7px}
-.field input.num{width:50px;flex:none;padding:4px 4px;text-align:center;font-size:13px;border-radius:8px}
+.fl{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:8px 10px;margin-top:10px}
+.rm{margin:6px 0 0 6px;padding-inline-start:10px;border-inline-start:2px solid var(--line)}
+.trow{display:flex;align-items:center;gap:8px;min-height:36px}.trow .sp{flex:1}.trow .hint{margin:0}.trow svg.ic{width:18px;height:18px;color:var(--mut)}
+.tb{display:inline-flex;align-items:center;gap:6px;background:var(--card2);border:1px solid var(--line);border-radius:10px;min-height:34px;min-width:34px;justify-content:center;padding:0 10px;font-size:12.5px;font-weight:500;white-space:nowrap}
+.tb svg.ic{width:16px;height:16px}
+.tb.dn{color:var(--bad)}
+.dv{display:flex;align-items:center;gap:10px;padding:8px 10px;margin:6px 0 6px 4px;border-radius:12px;background:var(--card2);border:1px solid transparent;cursor:pointer}
+.dv>svg.ic{color:var(--acc);width:18px;height:18px}
+.dv.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.dvt{flex:1;min-width:0}.dvt b{font-size:13.5px;font-weight:600}.dvt .hint{margin:0;font-size:11.5px}
+#dpList{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-direction:column;gap:8px}#dpList li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card2);cursor:pointer}
+#layerList{list-style:none;padding:0;margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:150px;overflow-y:auto;background:var(--bg)}
+#layerList li{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#layerList li svg.ic{width:16px;height:16px;color:var(--mut)}
+#layerList li:last-child{border-bottom:0}#layerList li.on{background:var(--soft);color:var(--acc);font-weight:600}#layerList li.on svg.ic{color:var(--acc)}#layerList li.bgrow{color:var(--mut)}
+.emo{font-size:18px;padding:0 8px}
+.field input.num{width:52px;flex:none;min-height:32px;padding:4px;text-align:center;font-size:13px;border-radius:9px}
 .field{gap:6px}.field input[type=range]{min-width:60px}
 .field b[id$="V"]{display:none}
-.qrbar{display:flex;align-items:center;gap:8px;padding:6px 12px;font-size:13px;background:var(--soft);border-top:1px solid var(--line)}
+.qrbar{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:13px;background:var(--soft);border-top:1px solid var(--line)}
 .qrbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.colors .sw{margin:0 2px}
 </style>
 </head>
 <body>
 <header class="top">
-  <div style="display:flex;align-items:center;gap:10px"><button id="btnMenu" class="icon" title="Menu" aria-label="Menu">☰</button><div><h1>Label Studio</h1><span class="ver">v0.18.0</span></div></div>
-  <div style="display:flex;gap:6px"><button id="btnInstall" class="btn on" hidden>📲 Install</button><button id="btnHelp" class="icon" title="Help" aria-label="Help">?</button></div>
+  <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.0</span></div>
+  <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
+  <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
 
 <section class="card" id="secLabel">
-  <div class="row"><b>📡 Label</b><span class="sum-val" id="labelSum">None selected</span></div>
-  <div class="btnrow"><button id="openScan" class="btn on">📡 Find labels</button><button id="openProj" class="btn">🏢 Projects <span id="projSum" class="hint" style="margin:0"></span></button></div>
+  <button id="openScan" class="lrow" aria-label="Find labels"><span class="tile"><i data-ic="bt"></i></span><span class="lt"><b id="labelName">No label selected</b><span class="sum-val" id="labelSum" dir="auto">None selected</span></span><span id="labelSig" class="sigc"></span><i data-ic="chev" class="chev"></i></button>
+  <span id="projSum" hidden></span>
   <details class="sub" id="labelMore"><summary>Screen size and address</summary>
     <label class="field"><span>Screen size</span><select id="modelSel"></select></label>
     <p class="hint">Set automatically when you pick a label. Change it to design for another label size.</p>
@@ -171,15 +228,19 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   </details>
 </section>
 
-<section class="card">
-  <div class="row"><b>Design</b><span class="hint" id="canvasInfo" style="margin:0"></span></div>
-  <canvas id="view" style="margin-top:8px" title="Tap to edit"></canvas>
-  <div class="btnrow"><button id="edit" class="btn on">✏️ Edit design</button><button id="openPresets" class="btn">⭐ Presets <span class="hint" id="presetCount" style="margin:0"></span></button><button id="newDesign" class="btn">New blank</button></div>
+<section class="card stagecard" aria-label="Design">
+  <div class="viewwrap"><canvas id="view" title="Tap to edit"></canvas><span class="hint" id="canvasInfo"></span></div>
+  <div class="tools">
+    <button id="edit" class="tool"><i data-ic="edit"></i>Edit</button>
+    <button id="openPresets" class="tool"><i data-ic="bookmark"></i>Presets<span class="cnt" id="presetCount"></span></button>
+    <button id="openProj" class="tool"><i data-ic="building"></i>Projects</button>
+    <button id="newDesign" class="tool"><i data-ic="plus"></i>New</button>
+  </div>
   <p id="log" class="log">Ready.</p><progress id="prog" hidden></progress>
 </section>
 
 <details class="card" id="secLast" hidden>
-  <summary>🏷️ On this label <span class="sum-val" id="lastsrc"></span></summary>
+  <summary><i data-ic="tag"></i>On this label <span class="sum-val" id="lastsrc"></span></summary>
   <div class="body"><img id="lastimg" alt=""><div class="row" style="margin-top:6px"><span class="hint" id="lasttime" style="margin:0"></span><button id="lastedit" class="btn">Edit this</button></div></div>
 </details>
 
@@ -187,96 +248,110 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 
 <div id="busy" hidden><div><span class="spin"></span><span id="busyText">Working…</span></div></div>
 <div class="bar"><div>
-  <div><small>Label</small><b id="target">None selected</b></div>
-  <button id="send" class="primary">Send</button>
+  <b id="target" hidden>None selected</b>
+  <button id="send" class="primary"><i data-ic="send"></i>Send to label</button>
 </div></div>
 
 <!-- ================= side panels ================= -->
 <dialog id="menu" class="side menu">
-  <div class="dhead"><h2>Label Studio</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="mhead"><span class="logo"><i data-ic="layers"></i></span><div style="flex:1"><b>Label Studio</b><small id="mSub">Design e-ink labels</small></div><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <ul class="mlist">
-    <li><button data-go="scanDrawer"><span class="mi">📡</span>Find labels<span class="ms" id="mLabel"></span></button></li>
-    <li><button data-go="projDrawer"><span class="mi">🏢</span>Projects<span class="ms" id="mProj"></span></button></li>
-    <li><button data-go="presetsPanel"><span class="mi">⭐</span>Presets<span class="ms" id="mPresets"></span></button></li>
-    <li><button data-go="settingsPanel"><span class="mi">⚙️</span>Settings</button></li>
-    <li><button data-go="help"><span class="mi">❓</span>Help</button></li>
-    <li><button data-go="news"><span class="mi">🆕</span>What's new</button></li>
-    <li id="mInstallRow" hidden><button data-go="install"><span class="mi">📲</span>Install as app</button></li>
+    <li><button data-go="scanDrawer"><span class="mi"><i data-ic="bt"></i></span>Find labels<span class="ms" id="mLabel"></span></button></li>
+    <li><button data-go="projDrawer"><span class="mi"><i data-ic="building"></i></span>Projects<span class="ms" id="mProj"></span></button></li>
+    <li><button data-go="presetsPanel"><span class="mi"><i data-ic="bookmark"></i></span>Presets<span class="ms" id="mPresets"></span></button></li>
+    </ul><div class="msep"></div><ul class="mlist"><li><button data-go="settingsPanel"><span class="mi"><i data-ic="sliders"></i></span>Settings</button></li>
+    <li><button data-go="help"><span class="mi"><i data-ic="help"></i></span>Help</button></li>
+    <li><button data-go="news"><span class="mi"><i data-ic="spark"></i></span>What's new</button></li>
+    <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Label Studio v0.18.0</div>
+  <div class="mfoot">Version 0.19.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
-  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>⭐ Presets</h2><button class="icon" data-close aria-label="Close">✕</button></div>
-  <div class="dbody"><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn">＋ Save current</button><button id="psSelect" class="btn">☑ Select…</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
-    <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on">⤴ Share</button><span style="flex:1"></span><button id="psDelete" class="btn danger">🗑 Delete</button><button id="psDone" class="btn">Done</button></div>
-    <p class="hint">Tap a preset to load it. To share or delete, tap ☑ Select…, pick presets, then choose. Others import the shared file with ⤵ Import. Photos inside presets are included.</p></div>
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <div class="dbody"><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+    <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on"><i data-ic="share"></i>Share</button><span style="flex:1"></span><button id="psDelete" class="btn danger"><i data-ic="trash"></i>Delete</button><button id="psDone" class="btn">Done</button></div>
+    <p class="hint">Tap a preset to load it. To share or delete, tap Select, pick presets, then choose. Others import the shared file with Import. Photos inside presets are included.</p></div>
 </dialog>
 <dialog id="settingsPanel" class="side">
-  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>⚙️ Settings</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Settings</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody set">
     <h3>Labels</h3>
+    <div class="grp">
     <div class="srow"><div class="slab">Default label size</div><select id="sDefModel"></select><p class="hint">Used when no label is selected.</p></div>
+    </div>
     <h3>Look</h3>
-    <div class="srow"><div class="slab">Language</div><div class="chips" data-name="sLang"><button class="chip" data-v="auto">Phone setting</button><button class="chip" data-v="en">English</button><button class="chip" data-v="he">עברית</button></div></div>
-    <div class="srow"><div class="slab">Theme</div><div class="chips" data-name="sTheme"><button class="chip" data-v="auto">Phone setting</button><button class="chip" data-v="light">☀️ Light</button><button class="chip" data-v="dark">🌙 Dark</button></div></div>
+    <div class="grp">
+    <div class="srow"><div class="slab">Language</div><div class="chips segm" data-name="sLang"><button class="chip" data-v="auto">Phone setting</button><button class="chip" data-v="en">English</button><button class="chip" data-v="he">עברית</button></div></div>
+    <div class="srow"><div class="slab">Theme</div><div class="chips segm" data-name="sTheme"><button class="chip" data-v="auto">Phone setting</button><button class="chip" data-v="light"><i data-ic="sun"></i>Light</button><button class="chip" data-v="dark"><i data-ic="moon"></i>Dark</button></div></div>
+    </div>
     <h3>Scan</h3>
-    <div class="srow"><div class="slab">Scan for</div><div class="chips" data-name="sScanSec"><button class="chip" data-v="15">15 s</button><button class="chip" data-v="30">30 s</button><button class="chip" data-v="60">1 min</button><button class="chip" data-v="120">2 min</button></div></div>
+    <div class="grp">
+    <div class="srow"><div class="slab">Scan for</div><div class="chips segm" data-name="sScanSec"><button class="chip" data-v="15">15 s</button><button class="chip" data-v="30">30 s</button><button class="chip" data-v="60">1 min</button><button class="chip" data-v="120">2 min</button></div></div>
     <div class="srow"><div class="slab">Hide weak signals</div><div class="chips" data-name="sMinRssi"><button class="chip" data-v="-200">Show all</button><button class="chip" data-v="-85">Below −85 dBm</button><button class="chip" data-v="-75">Below −75 dBm</button><button class="chip" data-v="-65">Below −65 dBm</button></div><p class="hint">Weaker means farther away. Only applies with live scan.</p></div>
     <div class="srow"><label class="tog"><input id="sOnlyProj" type="checkbox"> Only show labels in the current project</label></div>
+    </div>
     <h3>Sending</h3>
-    <div class="srow"><div class="slab">Ask before replacing a screen</div><div class="chips" data-name="sConfirm"><button class="chip" data-v="always">Always</button><button class="chip" data-v="project">Not for labels in a project</button></div></div>
+    <div class="grp">
+    <div class="srow"><div class="slab">Ask before replacing a screen</div><div class="chips segm" data-name="sConfirm"><button class="chip" data-v="always">Always</button><button class="chip" data-v="project">Not for labels in a project</button></div></div>
     <div class="srow"><label class="tog"><input id="sRetry" type="checkbox"> Try again once if sending fails</label></div>
+    </div>
     <h3>Photos and pictures</h3>
-    <div class="srow"><div class="slab">Look</div><div class="chips" data-name="sLook"><button class="chip" data-v="sharp">Sharp (text, logos)</button><button class="chip" data-v="photo">Photo (shades)</button></div></div>
-    <div class="srow"><div class="slab">Background clean-up</div><div class="chips" data-name="sClean"><button class="chip" data-v="off">Off</button><button class="chip" data-v="normal">Normal</button><button class="chip" data-v="strong">Strong</button></div><p class="hint">Starting values for new photos. You can still change them for each picture.</p></div>
+    <div class="grp">
+    <div class="srow"><div class="slab">Look</div><div class="chips segm" data-name="sLook"><button class="chip" data-v="sharp">Sharp (text, logos)</button><button class="chip" data-v="photo">Photo (shades)</button></div></div>
+    <div class="srow"><div class="slab">Background clean-up</div><div class="chips segm" data-name="sClean"><button class="chip" data-v="off">Off</button><button class="chip" data-v="normal">Normal</button><button class="chip" data-v="strong">Strong</button></div><p class="hint">Starting values for new photos. You can still change them for each picture.</p></div>
+    </div>
     <h3>Text</h3>
+    <div class="grp">
     <div class="srow"><div class="slab">Default font</div><select id="sFont"></select></div>
     <div class="srow"><label class="field" style="margin:0"><span>Default size</span><input id="sTSize" type="range" min="10" max="200" step="1"></label></div>
+    </div>
     <h3>Backup</h3>
-    <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on">⤴ Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Restore</label></div><p class="hint">One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.</p></div>
-    <div class="srow"><button id="sReset" class="btn danger">⟲ Reset app</button><p class="hint">Deletes everything stored by this app on this phone. Back up first.</p></div>
+    <div class="grp">
+    <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on"><i data-ic="share"></i>Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Restore</label></div><p class="hint">One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.</p></div>
+    <div class="srow"><button id="sReset" class="btn danger"><i data-ic="refresh"></i>Reset app</button><p class="hint">Deletes everything stored by this app on this phone. Back up first.</p></div>
+    </div>
     <p class="hint" id="sVer" style="margin-top:14px"></p>
   </div>
 </dialog>
 
 <dialog id="scanDrawer" class="side">
-  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>📡 Find labels</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Find labels</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
-    <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn on">📡 Scan</button></div>
+    <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn on"><i data-ic="bt"></i>Scan</button></div>
     <div id="liveOff" class="warn" hidden></div>
     <ul id="devices"></ul>
-    <details class="sub" id="btCheck"><summary>🔧 Bluetooth check <span id="btSum"></span></summary>
+    <details class="sub" id="btCheck"><summary><i data-ic="wrench"></i>Bluetooth check <span id="btSum"></span></summary>
       <ul id="btList"></ul>
-      <div class="btnrow"><button id="btRun" class="btn">↻ Check again</button><button id="btLoc" class="btn">Test location</button><button id="btFlag" class="btn">📋 Copy flag address</button></div>
+      <div class="btnrow"><button id="btRun" class="btn"><i data-ic="refresh"></i>Check again</button><button id="btLoc" class="btn">Test location</button><button id="btFlag" class="btn"><i data-ic="copy"></i>Copy flag address</button></div>
       <p class="hint">Web pages can't open phone or Chrome settings, so follow the steps shown. "Test location" asks for location once, only to check; it isn't used or saved.</p>
     </details>
   </div>
 </dialog>
 <dialog id="projDrawer" class="side">
-  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu">←</button><h2>🏢 Projects</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Projects</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
-    <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn">＋ New</button></div>
+    <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn"><i data-ic="plus"></i>New</button></div>
     <div id="projTree"></div>
-    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn">＋ Floor</button><button id="projEdit" class="btn">✎ Edit</button><button id="projShare" class="btn">⤴ Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain">⤵ Import</label></div>
-    <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn">⤴ Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger">🗑 Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
-    <p class="hint">Tap a label to select it for sending. ✎ Edit shows rename (✎), move (⇄) and delete (🗑). Deleting only removes it from the project; the label isn't changed.</p>
+    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+    <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn"><i data-ic="share"></i>Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger"><i data-ic="trash"></i>Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
+    <p class="hint">Tap a label to select it for sending. Edit shows rename, move and delete. Deleting only removes it from the project; the label isn't changed.</p>
   </div>
 </dialog>
 
 <!-- ================= canvas editor ================= -->
 <dialog id="ed" class="full">
-  <div class="edtop"><button id="edCancel" class="icon" aria-label="Cancel">✕</button><b>Edit design</b><span class="sp"></span>
-    <button id="edUndo" class="icon" aria-label="Undo">↶</button><button id="edRedo" class="icon" aria-label="Redo">↷</button><button id="edDone" class="primary sm">Done</button></div>
+  <div class="edtop"><button id="edCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b>Edit design</b><span class="sp"></span>
+    <button id="edUndo" class="icon plain" aria-label="Undo"><i data-ic="undo"></i></button><button id="edRedo" class="icon plain" aria-label="Redo"><i data-ic="redo"></i></button><button id="edDone" class="primary sm">Done</button></div>
   <div class="stage" id="edStage"><canvas id="edCanvas"></canvas></div>
-  <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out">−</button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in">+</button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
+  <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out"><i data-ic="minus"></i></button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in"><i data-ic="plus"></i></button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
   <div class="panel" id="p-move">
     <p class="hint" style="margin-top:0">Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Drag empty space to scroll when zoomed in.</p>
-    <div class="btnrow" id="objActs" style="margin-top:6px"><button id="oFront" class="btn" title="To front">⤒ Front</button><button id="oUp" class="btn">↑ Up</button><button id="oDown" class="btn">↓ Down</button><button id="oBack" class="btn" title="To back">⤓ Back</button><button id="oDup" class="btn">⧉ Copy</button><button id="oDel" class="btn">🗑</button></div>
+    <div class="btnrow" id="objActs" style="margin-top:6px"><button id="oFront" class="btn" title="To front"><i data-ic="front"></i>Front</button><button id="oUp" class="btn" aria-label="Up one layer"><i data-ic="up"></i></button><button id="oDown" class="btn" aria-label="Down one layer"><i data-ic="dn"></i></button><button id="oBack" class="btn" title="To back"><i data-ic="backL"></i>Back</button><button id="oDup" class="btn"><i data-ic="copy"></i>Copy</button><button id="oDel" class="btn danger" aria-label="Delete"><i data-ic="trash"></i></button></div>
     <h4>Layers (top first)</h4><ul id="layerList"></ul>
   </div>
   <div class="panel" id="p-draw" hidden>
-    <div class="chips" data-name="dlayer" style="margin-bottom:6px"><button class="chip" data-v="bg">Draw on background</button><button class="chip" data-v="layer">Draw on a layer on top</button></div>
+    <div class="chips segm" data-name="dlayer" style="margin-bottom:6px"><button class="chip" data-v="bg">Draw on background</button><button class="chip" data-v="layer">Draw on a layer on top</button></div>
     <div class="chips" data-name="dtool"><button class="chip" data-v="pen">Pen</button><button class="chip" data-v="pixel">Pixel</button><button class="chip" data-v="line">Line</button><button class="chip" data-v="fill">Fill area</button><button class="chip" data-v="box">Box</button></div>
     <div class="row" style="margin-top:8px;justify-content:flex-start"><div class="chips colors" data-name="dcol"></div></div>
     <label class="field" id="f-size"><span>Size <b id="dSizeV">8</b> px</span><input id="dSize" type="range" min="1" max="60" value="8"></label>
@@ -289,18 +364,18 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <textarea id="tText" rows="2" dir="auto" placeholder="Type text, then tap the canvas to place it"></textarea>
     <div class="row" style="margin-top:6px;flex-wrap:wrap;justify-content:flex-start;gap:6px">
       <select id="tFont"></select>
-      <button id="tBold" class="btn" style="font-weight:900">B</button><button id="tItal" class="btn" style="font-style:italic;font-family:serif">I</button>
-      <div class="chips" data-name="talign"><button class="chip" data-v="right">⇥ Right</button><button class="chip" data-v="center">Center</button><button class="chip" data-v="left">⇤ Left</button></div>
+      <button id="tBold" class="btn" aria-label="Bold"><i data-ic="bold"></i></button><button id="tItal" class="btn" aria-label="Italic"><i data-ic="italic"></i></button>
+      <div class="chips segm" data-name="talign"><button class="chip" data-v="right" aria-label="Align right"><i data-ic="alignR"></i></button><button class="chip" data-v="center" aria-label="Center"><i data-ic="alignC"></i></button><button class="chip" data-v="left" aria-label="Align left"><i data-ic="alignL"></i></button></div>
     </div>
     <label class="field"><span>Size <b id="tSizeV">60</b></span><input id="tSize" type="range" min="8" max="300" value="60"></label>
     <div class="row" style="margin-top:6px;justify-content:flex-start;gap:12px"><div class="chips colors" data-name="tcol"></div><label class="tog"><input id="tBox" type="checkbox"> Box behind</label></div>
-    <div class="btnrow"><button id="tAdd" class="btn">＋ Add in center</button><button id="tDel" class="btn" hidden>🗑 Delete text</button></div>
+    <div class="btnrow"><button id="tAdd" class="btn"><i data-ic="plus"></i>Add in center</button><button id="tDel" class="btn danger" hidden><i data-ic="trash"></i>Delete text</button></div>
   </div>
   <div class="panel" id="p-image" hidden>
-    <div class="btnrow" style="margin-top:2px"><label class="file btn"><input id="iCam" type="file" accept="image/*" capture="environment">📷 Camera</label><label class="file btn"><input id="iGal" type="file" accept="image/*">🖼️ Gallery</label></div>
+    <div class="btnrow" style="margin-top:2px"><label class="file btn"><input id="iCam" type="file" accept="image/*" capture="environment"><i data-ic="camera"></i>Camera</label><label class="file btn"><input id="iGal" type="file" accept="image/*"><i data-ic="image"></i>Gallery</label></div>
     <div id="iSel" hidden>
       <label class="field"><span>Size <b id="iSizeV">100</b>%</span><input id="iSize" type="range" min="5" max="300" value="100"></label>
-      <div class="btnrow"><button id="iFit" class="btn">Fit canvas</button><button id="iEdit" class="btn">🎛 Edit image</button><button id="iClean" class="btn">✨ Clean</button><label class="tog"><input id="iTrans" type="checkbox"> White see-through</label><button id="iDel" class="btn">🗑 Delete</button></div>
+      <div class="btnrow"><button id="iFit" class="btn">Fit canvas</button><button id="iEdit" class="btn"><i data-ic="sliders"></i>Edit image</button><button id="iClean" class="btn"><i data-ic="clean"></i>Clean</button><label class="tog"><input id="iTrans" type="checkbox"> White see-through</label><button id="iDel" class="btn danger"><i data-ic="trash"></i>Delete</button></div>
     </div>
     <p class="hint" id="iHelp">Take a photo or pick one. You'll crop and adjust it, then it's placed on the canvas. Tap it later to move, resize or edit it again.</p>
   </div>
@@ -308,51 +383,50 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <div class="chips" id="sList"></div>
     <h4>Emoji → shape</h4>
     <div class="chips" id="eList"></div>
-    <div class="row" style="margin-top:6px"><input id="eText" type="text" placeholder="Or type / paste any emoji" style="flex:1"><button id="eAdd" class="btn">＋ Add</button></div>
+    <div class="row" style="margin-top:6px"><input id="eText" type="text" placeholder="Or type / paste any emoji" style="flex:1"><button id="eAdd" class="btn"><i data-ic="plus"></i>Add</button></div>
     <h4>Shapes</h4>
     <div id="sSel" hidden>
       <label class="field"><span>Size</span><input id="sSize" type="range" min="16" max="1000" value="200"></label>
-      <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="scol"></div><button id="sDel" class="btn">🗑 Delete</button></div>
+      <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="scol"></div><button id="sDel" class="btn danger"><i data-ic="trash"></i>Delete</button></div>
     </div>
     <p class="hint">Tap a shape or emoji to add it. Tap it on the canvas to move, resize or recolor it. Emoji keep their red parts; light parts become white with a black outline.</p>
   </div>
   <div class="panel" id="p-qr" hidden>
-    <div class="chips" id="qrNew"><button class="chip" data-v="url">🌐 Website</button><button class="chip" data-v="vcard">👤 Contact card</button><button class="chip" data-v="wifi">📶 Wi-Fi</button><button class="chip" data-v="tel">📞 Phone call</button><button class="chip" data-v="email">✉️ Email</button><button class="chip" data-v="text">📝 Text</button></div>
+    <div class="chips" id="qrNew"><button class="chip" data-v="url"><i data-ic="globe"></i>Website</button><button class="chip" data-v="vcard"><i data-ic="user"></i>Contact card</button><button class="chip" data-v="wifi"><i data-ic="wifi"></i>Wi-Fi</button><button class="chip" data-v="tel"><i data-ic="phone"></i>Phone call</button><button class="chip" data-v="email"><i data-ic="mail"></i>Email</button><button class="chip" data-v="text"><i data-ic="note"></i>Text</button></div>
     <div id="qSel" hidden>
-      <div id="qRow" class="row" style="margin-top:8px"><span class="hint" id="qInfo" style="margin:0"></span><button id="qEdit" class="btn on">✎ Edit QR</button></div>
+      <div id="qRow" class="row" style="margin-top:8px"><span class="hint" id="qInfo" style="margin:0"></span><button id="qEdit" class="btn on"><i data-ic="edit"></i>Edit QR</button></div>
       <label class="field"><span>Size</span><input id="qSize" type="range" min="40" max="1000" value="300"></label>
-      <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="qcol"></div><button id="qDel" class="btn">🗑 Delete</button></div>
+      <div class="row" style="margin-top:6px;justify-content:flex-start;gap:10px"><div class="chips colors" data-name="qcol"></div><button id="qDel" class="btn danger"><i data-ic="trash"></i>Delete</button></div>
     </div>
     <p class="hint">Tap a type to make a new QR code. A contact card can include a website. Tap a QR on the canvas to move, resize or edit it. Black on white scans best.</p>
   </div>
   <div class="panel" id="p-clean" hidden>
-    <button id="cClean" class="big">✨ Clean background</button>
+    <button id="cClean" class="big"><i data-ic="clean"></i>Clean background</button>
     <label class="field"><span>Remove specks up to <b id="cSpeckV">40</b> px</span><input id="cSpeck" type="range" min="5" max="400" step="5" value="40"></label>
     <p class="hint">Turns grainy grey and stray red or black dots in the drawing and photos into clean white, and smooths edges. Text and shapes stay as they are. Undo if something disappears.</p>
     <div class="btnrow"><button id="cErase" class="btn">Erase drawing</button><button id="cAll" class="btn">Clear everything</button></div>
   </div>
   <nav class="tabs" id="edTabs">
-    <button data-t="move">✋<span>Move</span></button><button data-t="draw">✏️<span>Draw</span></button><button data-t="text">🔤<span>Text</span></button>
-    <button data-t="image">🖼️<span>Image</span></button><button data-t="shapes">⭐<span>Shapes</span></button><button data-t="qr">▦<span>QR</span></button><button data-t="clean">✨<span>Clean</span></button>
+    <button data-t="move"><i data-ic="move"></i><span>Move</span></button><button data-t="draw"><i data-ic="pen"></i><span>Draw</span></button><button data-t="text"><i data-ic="type"></i><span>Text</span></button><button data-t="image"><i data-ic="image"></i><span>Image</span></button><button data-t="shapes"><i data-ic="shapes"></i><span>Shapes</span></button><button data-t="qr"><i data-ic="qr"></i><span>QR</span></button><button data-t="clean"><i data-ic="clean"></i><span>Clean</span></button>
   </nav>
 </dialog>
 
 <!-- ================= image preparation ================= -->
 <dialog id="prep" class="full">
-  <div class="edtop"><button id="pCancel" class="icon" aria-label="Cancel">✕</button><b id="pTitle">Prepare image</b><span class="sp"></span><button id="pDone" class="primary sm">Import</button></div>
-  <div class="seg chips" data-name="ptab"><button class="chip" data-v="crop">✂️ Crop &amp; straighten</button><button class="chip" data-v="colors">🎨 Colors</button></div>
+  <div class="edtop"><button id="pCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b id="pTitle">Prepare image</b><span class="sp"></span><button id="pDone" class="primary sm">Import</button></div>
+  <div class="seg chips segm" data-name="ptab"><button class="chip" data-v="crop"><i data-ic="crop"></i>Crop &amp; straighten</button><button class="chip" data-v="colors"><i data-ic="palette"></i>Colors</button></div>
   <div class="stage" id="pStage"><canvas id="pSrc"></canvas><canvas id="pOut"></canvas><div id="pBusy" hidden><span class="spin"></span>Updating…</div></div>
-  <div class="qrbar" id="pQrBar" hidden>▦ <span id="pQrText"></span><label class="tog"><input id="pQrOn" type="checkbox" checked> Make it sharp</label></div>
+  <div class="qrbar" id="pQrBar" hidden><i data-ic="qr"></i><span id="pQrText"></span><label class="tog"><input id="pQrOn" type="checkbox" checked> Make it sharp</label></div>
   <div class="panel" id="pp-crop">
     <p class="hint">Drag a <b>corner</b> to crop and fix perspective, a <b>square</b> to move an edge, inside the box to move it, and the red <b>⟳</b> to straighten (the photo turns live). With a locked ratio the box keeps its shape. The red edge is the top.</p>
     <div class="chips" data-name="pratio" style="margin-top:6px"><button class="chip" data-v="free">Free</button><button class="chip" data-v="orig">Original</button><button class="chip" data-v="1:1">1:1</button><button class="chip" data-v="4:3">4:3</button><button class="chip" data-v="3:4">3:4</button><button class="chip" data-v="16:9">16:9</button><button class="chip" data-v="label">Label screen</button></div>
-    <div class="btnrow"><button id="pRot" class="btn">⟳ 90°</button><button id="pWhole" class="btn">Whole image</button><button id="pReset" class="btn">Reset</button></div>
+    <div class="btnrow"><button id="pRot" class="btn"><i data-ic="rotate"></i>90°</button><button id="pWhole" class="btn">Whole image</button><button id="pReset" class="btn">Reset</button></div>
     <label class="field"><span>Straighten</span><input id="pAng" type="range" min="-45" max="45" step="0.25" value="0"></label>
     <label class="field"><span>Keystone ↕</span><input id="pVk" type="range" min="-35" max="35" step="0.5" value="0"></label>
     <label class="field"><span>Keystone ↔</span><input id="pHk" type="range" min="-35" max="35" step="0.5" value="0"></label>
   </div>
   <div class="panel" id="pp-colors" hidden>
-    <button id="pClean" class="big">✨ Clean background</button>
+    <button id="pClean" class="big"><i data-ic="clean"></i>Clean background</button>
     <div class="chips" data-name="pmode"><button class="chip" data-v="sharp">Sharp: text, logos, label photos</button><button class="chip" data-v="photo">Photo: shading dots</button></div>
     <div id="pSharp">
       <h4>Colors that aren't black or red become</h4>
@@ -372,13 +446,13 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </dialog>
 
 <dialog id="devPick" class="sheet">
-  <div class="row"><h2 id="dpTitle" style="margin:0">Add a label</h2><button id="dpClose" class="icon" aria-label="Close">✕</button></div>
-  <div class="row" style="margin-top:6px"><span class="hint" id="dpHint" style="margin:0"></span><button id="dpScan" class="btn on">📡 Scan</button></div>
+  <div class="row"><h2 id="dpTitle" style="margin:0">Add a label</h2><button id="dpClose" class="icon" aria-label="Close"><i data-ic="x"></i></button></div>
+  <div class="row" style="margin-top:6px"><span class="hint" id="dpHint" style="margin:0"></span><button id="dpScan" class="btn on"><i data-ic="bt"></i>Scan</button></div>
   <ul id="dpList"></ul>
 </dialog>
 <dialog id="qrDlg" class="sheet">
-  <div class="row"><h2 style="margin:0">QR code</h2><button class="icon" data-close aria-label="Close">✕</button></div>
-  <div class="chips" data-name="qrType" style="margin-top:8px"><button class="chip" data-v="url">🌐 Website</button><button class="chip" data-v="vcard">👤 Contact card (+ website)</button><button class="chip" data-v="wifi">📶 Wi-Fi</button><button class="chip" data-v="tel">📞 Phone call</button><button class="chip" data-v="email">✉️ Email</button><button class="chip" data-v="text">📝 Text</button></div>
+  <div class="row"><h2 style="margin:0">QR code</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <div class="chips" data-name="qrType" style="margin-top:8px"><button class="chip" data-v="url"><i data-ic="globe"></i>Website</button><button class="chip" data-v="vcard"><i data-ic="user"></i>Contact card (+ website)</button><button class="chip" data-v="wifi"><i data-ic="wifi"></i>Wi-Fi</button><button class="chip" data-v="tel"><i data-ic="phone"></i>Phone call</button><button class="chip" data-v="email"><i data-ic="mail"></i>Email</button><button class="chip" data-v="text"><i data-ic="note"></i>Text</button></div>
   <p class="hint" id="qrHint"></p>
   <div id="qrFields"></div>
   <label class="tog" id="qrCapRow" style="margin-top:10px"><input id="qrCap" type="checkbox"> Show a caption under the QR (name, address or network)</label>
@@ -392,7 +466,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </dialog>
 
 <dialog id="help" class="sheet">
-  <button class="icon sheetclose" data-close aria-label="Close">✕</button>
+  <button class="icon sheetclose" data-close aria-label="Close"><i data-ic="x"></i></button>
   <div id="helpEn">
   <h2>Help</h2>
   <h3>Quick start</h3>
@@ -524,7 +598,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 </dialog>
 
 <dialog id="news" class="sheet">
-  <button class="icon sheetclose" data-close aria-label="Close">✕</button>
+  <button class="icon sheetclose" data-close aria-label="Close"><i data-ic="x"></i></button>
   <h2>What's new</h2><div id="newsBody"><p class="hint">Loading…</p></div>
 </dialog>
 
@@ -644,14 +718,57 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.18.0";
+const VERSION = "0.19.0";
+// ---------- line icons (24×24, drawn with the text colour) ----------
+const ICONS = {
+  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 6l-6 6 6 6"/>', chev: '<path d="M9.5 6l6 6-6 6"/>', down: '<path d="M6 9.5l6 6 6-6"/>',
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.8v.2"/>',
+  bt: '<path d="M7 7l10 10-5 5V2l5 5L7 17"/>', building: '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/>',
+  bookmark: '<path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/>', sliders: '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>',
+  spark: '<path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 16v4M16.5 18h4"/>',
+  install: '<path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 20h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
+  send: '<path d="M4.5 12L20 4.5 15 20l-3.2-6.8z"/><path d="M11.8 13.2L20 4.5"/>', plus: '<path d="M12 5v14M5 12h14"/>', minus: '<path d="M5 12h14"/>',
+  undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>', redo: '<path d="M15 14l5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/>',
+  move: '<path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/>',
+  pen: '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>', type: '<path d="M5 6V4.5h14V6M12 4.5v15M9 19.5h6"/>',
+  image: '<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-9 8.5"/>',
+  shapes: '<circle cx="8" cy="8" r="4"/><rect x="12" y="12" width="8" height="8" rx="1"/>',
+  qr: '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM14 18v2M18 14h2"/>',
+  clean: '<path d="M5 19l9-9"/><path d="M14 4l1 2.5 2.5 1-2.5 1L14 11l-1-2.5-2.5-1 2.5-1zM18.5 12.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/>',
+  alignL: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>', alignC: '<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>', alignR: '<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',
+  bold: '<path d="M7 5h6a3.5 3.5 0 0 1 0 7H7zM7 12h7a3.5 3.5 0 0 1 0 7H7z"/>', italic: '<path d="M11 5h7M6 19h7M14.5 5l-5 14"/>',
+  wrench: '<path d="M14.5 6.5a4 4 0 0 0-5.2 5.2L4 17v3h3l5.3-5.3a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-.5-.5-2.5z"/>',
+  share: '<path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 13v6h14v-6"/>', import: '<path d="M12 3v12M7.5 10.5L12 15l4.5-4.5M5 13v6h14v-6"/>',
+  trash: '<path d="M4.5 7h15M10 7V4.5h4V7M6.5 7l1 13h9l1-13"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/>',
+  check: '<path d="M5 12.5l4.5 4.5L19 7.5"/>', select: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',
+  front: '<path d="M5 4h14M12 20V8M7.5 12.5L12 8l4.5 4.5"/>', backL: '<path d="M5 20h14M12 4v12M7.5 11.5L12 16l4.5-4.5"/>',
+  up: '<path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>', dn: '<path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/>',
+  layers: '<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>', door: '<path d="M6 20V4.5h12V20M4 20h16"/><circle cx="14.5" cy="12.5" r=".6"/>',
+  tag: '<path d="M3.5 12V4.5a1 1 0 0 1 1-1H12l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/>', swap: '<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.8 2.5 14.2 0 17M12 3.5c-2.5 2.8-2.5 14.2 0 17"/>',
+  user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.7 3.6-5.5 7-5.5s6.2 1.8 7 5.5"/>',
+  wifi: '<path d="M3.5 9a12 12 0 0 1 17 0M6.5 12.5a7.5 7.5 0 0 1 11 0M9.5 16a3.2 3.2 0 0 1 5 0"/><circle cx="12" cy="19" r=".6"/>',
+  phone: '<path d="M6 3.5h3l1.5 4.5-2 1.5a10 10 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5.5a2 2 0 0 1 2-2z"/>',
+  mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>', note: '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/>',
+  camera: '<path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>', crop: '<path d="M7 3v14h14M3 7h14v14"/>',
+  palette: '<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 1.8-1 1.3-2-.6-1.2.2-2.5 1.5-2.5H17a3.5 3.5 0 0 0 3.5-3.5c0-5-4-9-8.5-9z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7.5" r="1"/><circle cx="14.5" cy="7.5" r="1"/>',
+  rotate: '<path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/>', refresh: '<path d="M19 12a7 7 0 1 1-2.1-5M19 4v4h-4"/>', stop: '<rect x="7" y="7" width="10" height="10" rx="2"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  moon: '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>', phoneDev: '<rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/>',
+  ok: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>', bad: '<circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/>', unk: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .9-1 1.6M12 16.5v.2"/>', opt: '<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>',
+  pin: '<path d="M12 21s-6-5.4-6-10.5A6 6 0 0 1 18 10.5C18 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.2"/>', zoomFit: '<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',
+};
+const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n] || ""}</svg>`;
+function iconize(root = document) { root.querySelectorAll("i[data-ic]").forEach(i => { i.outerHTML = ic(i.dataset.ic, i.className); }); }
+iconize();
 // ---------- settings (⚙️ in the side menu) ----------
-const S_DEFAULTS = { defModel: "", lang: "auto", theme: "auto", scanSec: 30, minRssi: -200, onlyProj: false, confirm: "always", retry: true, look: "sharp", clean: "normal", font: "Heebo", tsize: 48 };
+const S_DEFAULTS = { defModel: "", lang: "auto", theme: "dark", scanSec: 30, minRssi: -200, onlyProj: false, confirm: "always", retry: true, look: "sharp", clean: "normal", font: "Heebo", tsize: 48 };
 const S = Object.assign({}, S_DEFAULTS, (() => { try { return JSON.parse(localStorage.getItem("settings")) || {}; } catch { return {}; } })());
 const saveS = () => { try { localStorage.setItem("settings", JSON.stringify(S)); } catch {} };
 const LANG = S.lang === "auto" ? (/^he|^iw/i.test(navigator.language || "") ? "he" : "en") : S.lang;
 if (LANG === "he") { document.documentElement.lang = "he"; document.documentElement.dir = "rtl"; }
-if (S.theme !== "auto") document.documentElement.dataset.theme = S.theme;
+if (!S.sv) { if (S.theme === "auto") S.theme = "dark"; S.sv = 2; saveS(); } // v0.19: dark studio look is the default
+document.documentElement.dataset.theme = S.theme;
 const $ = id => document.getElementById(id);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
@@ -1409,6 +1526,7 @@ function menuInfo() {
   $("mLabel").textContent = target ? (placeOf(target.name) || "…" + short(target.name).slice(-6)) : "";
   const p = curProj(); $("mProj").textContent = p ? p.name : "";
   $("mPresets").textContent = presets.length ? presets.length : "";
+  $("mSub").textContent = p ? p.name : "Design e-ink labels";
 }
 document.querySelectorAll("dialog.side").forEach(d => {
   d.addEventListener("click", e => { if (e.target === d) d.close(); });
@@ -1473,6 +1591,11 @@ function updateSummary() {
   const place = target && typeof placeOf === "function" ? placeOf(target.name) : null;
   $("labelSum").textContent = target ? `${place || "…" + short(target.name).slice(-6)} · ${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}` : `None · canvas ${MODELS[doc.model][0]}`;
   $("target").textContent = target ? (place || "…" + short(target.name).slice(-6)) : "None selected";
+  // home screen label row: name, details and live signal
+  const d = target && seen.get(target.name);
+  $("labelName").textContent = target ? (place || short(target.name)) : "No label selected";
+  $("labelSum").textContent = target ? [m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] + " " + (MODELS[m][3] === "BW" ? "B/W" : "B/W/R") : "size unknown", place ? "…" + short(target.name).slice(-6) : null].filter(Boolean).join(" · ") : `Tap to find a label · canvas ${MODELS[doc.model][0]}`;
+  $("labelSig").innerHTML = d && typeof sigHTML === "function" ? sigHTML(d) : "";
 }
 function bars(rssi) {
   const n = rssi == null ? 0 : rssi > -55 ? 4 : rssi > -65 ? 3 : rssi > -75 ? 2 : 1;
@@ -1487,18 +1610,18 @@ function renderDevices() {
   list.forEach((d, i) => {
     const li = document.createElement("li"), mac = macFromName(d.name), m = modelOf(d.name), place = typeof placeOf === "function" ? placeOf(d.name) : null;
     li.className = (target && target.name === d.name ? "on" : "") + (d.t && !fresh(d) ? " stale" : "");
-    li.innerHTML = `<span class="sigc">${sigHTML(d) || bars(null)}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}<div class="hint" style="margin:0"></div></div>`;
+    li.innerHTML = `<span class="sigc">${sigHTML(d) || bars(null)}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? '<span class="badge">closest</span>' : ""}<div class="hint" style="margin:2px 0 0"></div></div>`;
     li.querySelector("b").textContent = short(d.name);
-    li.querySelector(".hint").textContent = [place ? "📍 " + place : null, m ? modelText(m) : "size unknown", mac ? fmtMac(mac) : "address needed"].filter(Boolean).join(" · ");
+    li.querySelector(".hint").textContent = [place || null, m ? modelText(m) : "size unknown", mac ? fmtMac(mac) : "address needed"].filter(Boolean).join(" · ");
     if (saved().includes(d.name)) {
-      const x = document.createElement("button"); x.textContent = "✕"; x.className = "btn"; x.title = "Forget";
+      const x = document.createElement("button"); x.innerHTML = ic("x"); x.className = "tb"; x.title = "Forget"; x.setAttribute("aria-label", "Forget");
       x.onclick = ev => { ev.stopPropagation(); store.set("labels", saved().filter(n => n !== d.name)); if (d.rssi == null) seen.delete(d.name); if (target && target.name === d.name) target = null; renderDevices(); updateSummary(); };
       li.append(x);
-    }
+    } else li.insertAdjacentHTML("beforeend", ic("chev", "chev"));
     li.onclick = () => { selectLabel(d.name); setTimeout(() => $("scanDrawer").close(), 250); status(`Selected ${place || short(d.name)}. Tap Send to update it.`); };
     ul.append(li);
   });
-  if (hid) { const li = document.createElement("li"); li.className = "hidnote"; li.textContent = `${hid} more hidden by your scan settings (⚙️ Settings).`; li.onclick = () => openDrawer("settingsPanel"); ul.append(li); }
+  if (hid) { const li = document.createElement("li"); li.className = "hidnote"; li.textContent = `${hid} more hidden by your scan settings.`; li.onclick = () => openDrawer("settingsPanel"); ul.append(li); }
 }
 function selectLabel(name) {
   store.set("labels", [name, ...saved().filter(n => n !== name)].slice(0, 30));
@@ -1534,8 +1657,7 @@ async function btCheck() {
   rows.push(["Label free", "unk", "A label connected to another phone or to nRF Connect doesn't show up. Disconnect it there or close that app."]);
   rows.push(["Live scan (optional)", navigator.bluetooth && navigator.bluetooth.requestLEScan ? "ok" : "opt",
     navigator.bluetooth && navigator.bluetooth.requestLEScan ? "On: Scan shows a live list, closest first." : "Off: Scan uses Chrome's picker. Copy the flag address below, paste it into Chrome's address bar, set Enabled, relaunch."]);
-  const icon = { ok: "✅", bad: "❌", unk: "❔", opt: "➖" };
-  $("btList").innerHTML = rows.map(([t, s, d]) => `<li><span>${icon[s]}</span><div><b>${t}</b><div class="hint" style="margin:0">${d}</div></div></li>`).join("");
+  $("btList").innerHTML = rows.map(([t, s, d]) => `<li><span class="s-${s}">${ic(s)}</span><div><b>${t}</b><div class="hint" style="margin:0">${d}</div></div></li>`).join("");
   const bad = rows.filter(r => r[1] === "bad").length;
   $("btSum").textContent = bad ? `${bad} problem${bad > 1 ? "s" : ""} found` : "no problems detected";
 }
@@ -1551,10 +1673,10 @@ $("btLoc").onclick = () => {
       $("btLoc").textContent = "Test location"; btCheck();
     }, { timeout: 10000, maximumAge: 600000, enableHighAccuracy: false });
 };
-$("btFlag").onclick = async () => { try { await navigator.clipboard.writeText(FLAG); $("btFlag").textContent = "✓ Copied"; } catch { prompt("Copy this address:", FLAG); } setTimeout(() => $("btFlag").textContent = "📋 Copy flag address", 2000); };
+$("btFlag").onclick = async () => { try { await navigator.clipboard.writeText(FLAG); $("btFlag").innerHTML = ic("check") + "Copied"; } catch { prompt("Copy this address:", FLAG); } setTimeout(() => $("btFlag").innerHTML = ic("copy") + "Copy flag address", 2000); };
 $("btCheck").addEventListener("toggle", () => { if ($("btCheck").open) btCheck(); });
 if (navigator.permissions) navigator.permissions.query({ name: "geolocation" }).then(p => { if (p.state === "granted") $("btLoc").click(); }).catch(() => {});
-function nothingFound() { openDrawer("scanDrawer"); $("btCheck").open = true; btCheck(); status("No label found. See the Bluetooth check under 📡 Label."); }
+function nothingFound() { openDrawer("scanDrawer"); $("btCheck").open = true; btCheck(); status("No label found. See the Bluetooth check in Find labels."); }
 
 // ---------- on this label ----------
 function showLast() {
@@ -1632,7 +1754,7 @@ function renderPresets() {
   if (!presets.length) box.innerHTML = '<p class="hint">No presets yet.</p>';
   presets.forEach((p, i) => {
     const b = document.createElement("button"), on = pSel && pSel.has(i);
-    b.className = "chip preset" + (on ? " on" : ""); b.textContent = (pSel ? (on ? "☑ " : "☐ ") : "") + p.name;
+    b.className = "chip preset" + (on ? " on" : ""); b.innerHTML = (pSel ? ic(on ? "select" : "stop") : "") + esc(p.name);
     b.onclick = async () => {
       if (pSel) { pSel.has(i) ? pSel.delete(i) : pSel.add(i); renderPresets(); return; }
       const d = deserializeDoc(p.doc); if (d) { await useDoc(d); status(`Preset "${p.name}" loaded.`); }
@@ -1640,7 +1762,7 @@ function renderPresets() {
     box.append(b);
   });
   $("psNormal").hidden = !!pSel; $("psSelBar").hidden = !pSel;
-  if (pSel) { const n = pSel.size; $("psShare").textContent = `⤴ Share (${n})`; $("psDelete").textContent = `🗑 Delete (${n})`; $("psShare").disabled = $("psDelete").disabled = !n; $("psAll").textContent = n === presets.length ? "Select none" : "Select all"; }
+  if (pSel) { const n = pSel.size; $("psShare").innerHTML = ic("share") + `Share (${n})`; $("psDelete").innerHTML = ic("trash") + `Delete (${n})`; $("psShare").disabled = $("psDelete").disabled = !n; $("psAll").textContent = n === presets.length ? "Select none" : "Select all"; }
 }
 $("psSelect").onclick = () => { pSel = new Set(); renderPresets(); };
 $("psDone").onclick = () => { pSel = null; renderPresets(); };
@@ -1657,7 +1779,7 @@ const fileSafe = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 40) 
 async function sharePresets(list, title) {
   if (!list.length) { alert("There are no presets to share."); return; }
   shareJSON({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => ({ name: p.name, doc: p.doc })) }, title,
-    `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → ⭐ Presets → Import, and pick this file.`);
+    `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → Presets → Import, and pick this file.`);
 }
 // Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
 async function shareJSON(obj, title, text) {
@@ -1699,7 +1821,7 @@ $("save").onclick = () => {
 // ---------- sending ----------
 $("send").onclick = async () => {
   if (busy) return;
-  if (!target) { status("Pick a label first: tap 📡 Find labels, then Scan."); openDrawer("scanDrawer"); return; }
+  if (!target) { status("Pick a label first: tap the label row at the top, then Scan."); openDrawer("scanDrawer"); return; }
   const mac = macFromName(target.name);
   if (!mac) { $("labelMore").open = true; $("secLabel").scrollIntoView({ behavior: "smooth" }); status("Enter this label's address under Enter address manually (from nRF Connect)."); return; }
   if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser can't use Bluetooth."); return; }
@@ -1837,12 +1959,13 @@ function select(i) {
   if (o && ED.tab !== "move" && ED.tab !== "draw") { const t = { text: "text", img: "image", shape: "shapes", qr: "qr", paint: "move" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
   updatePanels(); edRender();
 }
-const objName = o => o.type === "text" ? "🔤 " + o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "🖼️ Image" : o.type === "qr" ? "▦ QR code" : o.type === "paint" ? "✏️ Drawing layer" : o.kind === "emoji" ? o.ch + " Emoji" : "⭐ " + SHAPES[o.kind];
+const objName = o => o.type === "text" ? o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "Image" : o.type === "qr" ? "QR code" : o.type === "paint" ? "Drawing layer" : o.kind === "emoji" ? o.ch + " Emoji" : SHAPES[o.kind];
+const objIcon = o => ({ text: "type", img: "image", qr: "qr", paint: "pen" })[o.type] || "shapes";
 function renderLayers() {
   const ul = $("layerList"); if (!ul) return;
   const objs = ED.doc.objects;
-  ul.innerHTML = objs.map((o, i) => `<li data-i="${i}" class="${i === ED.sel ? "on" : ""}"></li>`).reverse().join("") + `<li data-i="-1" class="bgrow">🖌️ Background drawing</li>`;
-  ul.querySelectorAll("li[data-i]").forEach(li => { const i = +li.dataset.i; if (i >= 0) li.textContent = objName(objs[i]); li.onclick = () => select(i); });
+  ul.innerHTML = objs.map((o, i) => `<li data-i="${i}" class="${i === ED.sel ? "on" : ""}"></li>`).reverse().join("") + `<li data-i="-1" class="bgrow">${ic("layers")}<span>Background drawing</span></li>`;
+  ul.querySelectorAll("li[data-i]").forEach(li => { const i = +li.dataset.i; if (i >= 0) { li.innerHTML = ic(objIcon(objs[i])) + "<span></span>"; li.lastChild.textContent = objName(objs[i]); } li.onclick = () => select(i); });
 }
 function moveLayer(to) {
   if (ED.sel < 0) return; const objs = ED.doc.objects, n = objs.length;
@@ -2217,7 +2340,7 @@ $("cSpeck").oninput = () => $("cSpeckV").textContent = $("cSpeck").value;
 $("cClean").onclick = () => {
   pushUndo(); cleanClasses(ED.doc.bg, W, H, +$("cSpeck").value);
   for (const o of ED.doc.objects) if (o.type === "img") cleanImgObj(o);
-  edRender(); $("edHint").textContent = "Cleaned. Undo (↶) if something you wanted disappeared.";
+  edRender(); $("edHint").textContent = "Cleaned. Undo if something you wanted disappeared.";
 };
 $("cErase").onclick = () => { pushUndo(); ED.doc.bg.fill(1); edRender(); };
 $("cAll").onclick = () => { if (!confirm("Clear the whole canvas?")) return; pushUndo(); ED.doc.bg.fill(1); ED.doc.objects = []; select(-1); };
@@ -2465,13 +2588,13 @@ function liveBanner() {
   b.hidden = false;
   b.innerHTML = liveErr
     ? `<b>Live scan didn't start:</b> ${esc(liveErr)}<br>Scan uses Chrome's own list instead, which this app can't sort or show signal for.`
-    : `<b>Signal strength and closest-first are off.</b> Chrome only gives them to web apps with one setting on:<ol style="margin:6px 0 4px;padding-left:20px"><li>Tap <b>📋 Copy</b>.</li><li>Paste it in Chrome's address bar and open it.</li><li>Set <b>Experimental Web Platform features</b> to <b>Enabled</b>.</li><li>Tap <b>Relaunch</b>, then open this app again.</li></ol><button class="btn" id="liveCopy">📋 Copy</button> <span class="hint">Until then, Scan opens Chrome's own list, which this app can't sort.</span>`;
+    : `<b>Signal strength and closest-first are off.</b> Chrome only gives them to web apps with one setting on:<ol style="margin:6px 0 4px;padding-left:20px"><li>Tap <b>Copy</b>.</li><li>Paste it in Chrome's address bar and open it.</li><li>Set <b>Experimental Web Platform features</b> to <b>Enabled</b>.</li><li>Tap <b>Relaunch</b>, then open this app again.</li></ol><button class="btn" id="liveCopy">${ic("copy")}Copy</button> <span class="hint">Until then, Scan opens Chrome's own list, which this app can't sort.</span>`;
   const c = $("liveCopy"); if (c) c.onclick = () => $("btFlag").click();
 }
 // refresh at most 4 times a second (labels advertise constantly, so waiting for a pause would never refresh)
 function liveUI() { if (LIVE.ui) return; LIVE.ui = setTimeout(() => { LIVE.ui = 0; renderDevices(); if (!projEdit) renderProjects(); if ($("devPick").open) renderPick(); }, 250); }
 function scanButtons() {
-  for (const id of ["scan", "dpScan"]) { const b = $(id); if (b) b.textContent = LIVE.on ? "■ Stop" : "📡 Scan"; }
+  for (const id of ["scan", "dpScan"]) { const b = $(id); if (b) b.innerHTML = LIVE.on ? ic("stop") + "Stop" : ic("bt") + "Scan"; }
   $("scanhint").textContent = LIVE.on ? "Live scan: closest first, updating…" : canLive() ? "Tap Scan next to the label." : "Tap Scan to open Chrome's list of labels.";
 }
 async function startLive(sec = 30) {
@@ -2539,24 +2662,24 @@ function renderProjects() {
   if (!p) { tree.innerHTML = '<p class="hint">Create a project to organise labels by floor and room or area.</p>'; return; }
   const E = projEdit, mine = target && macFromName(target.name);
   tree.innerHTML = p.floors.map(f => `
-    <div class="fl"><div class="trow"><b>🏢 ${esc(f.name)}</b><span class="hint">${f.rooms.length} room${f.rooms.length === 1 ? "" : "s"}</span><span class="sp"></span>
-      ${E ? `<button class="tb" data-a="renF" data-f="${f.id}">✎</button><button class="tb dn" data-a="delF" data-f="${f.id}">🗑</button>` : `<button class="tb" data-a="addR" data-f="${f.id}">＋ Room</button>`}</div>
+    <div class="fl"><div class="trow">${ic("layers")}<b>${esc(f.name)}</b><span class="hint">${f.rooms.length} room${f.rooms.length === 1 ? "" : "s"}</span><span class="sp"></span>
+      ${E ? `<button class="tb" data-a="renF" data-f="${f.id}" aria-label="Rename">${ic("edit")}</button><button class="tb dn" data-a="delF" data-f="${f.id}" aria-label="Delete">${ic("trash")}</button>` : `<button class="tb" data-a="addR" data-f="${f.id}">${ic("plus")}Room</button>`}</div>
       ${f.rooms.map(r => `
-      <div class="rm"><div class="trow"><span>🚪 ${esc(r.name)}</span><span class="sp"></span>
-        ${E ? `<button class="tb" data-a="renR" data-f="${f.id}" data-r="${r.id}">✎</button><button class="tb dn" data-a="delR" data-f="${f.id}" data-r="${r.id}">🗑</button>` : `<button class="tb" data-a="addD" data-f="${f.id}" data-r="${r.id}">＋ Label</button>`}</div>
+      <div class="rm"><div class="trow">${ic("door")}<span>${esc(r.name)}</span><span class="sp"></span>
+        ${E ? `<button class="tb" data-a="renR" data-f="${f.id}" data-r="${r.id}" aria-label="Rename">${ic("edit")}</button><button class="tb dn" data-a="delR" data-f="${f.id}" data-r="${r.id}" aria-label="Delete">${ic("trash")}</button>` : `<button class="tb" data-a="addD" data-f="${f.id}" data-r="${r.id}">${ic("plus")}Label</button>`}</div>
         ${r.devices.map(d => { const s = seen.get(d.name); return `
-        <div class="dv${d.mac === mine ? " on" : ""}" ${E ? "" : `data-a="pick" data-m="${d.mac}"`}><span>🏷️</span><div class="dvt"><b>${esc(d.nick || short(d.name))}</b><div class="hint">${esc(MODELS[d.model] ? MODELS[d.model][0] + " " + MODELS[d.model][1] + "×" + MODELS[d.model][2] : "size unknown")}${d.nick ? " · …" + esc(short(d.name).slice(-6)) : ""}</div></div>
-          ${E ? `<button class="tb" data-a="renD" data-m="${d.mac}">✎</button><button class="tb" data-a="movD" data-m="${d.mac}">⇄</button><button class="tb dn" data-a="delD" data-m="${d.mac}">🗑</button>` : `<span class="sig">${sigHTML(s)}</span>`}</div>`; }).join("")}
+        <div class="dv${d.mac === mine ? " on" : ""}" ${E ? "" : `data-a="pick" data-m="${d.mac}"`}>${ic("tag")}<div class="dvt"><b>${esc(d.nick || short(d.name))}</b><div class="hint">${esc(MODELS[d.model] ? MODELS[d.model][0] + " " + MODELS[d.model][1] + "×" + MODELS[d.model][2] : "size unknown")}${d.nick ? " · …" + esc(short(d.name).slice(-6)) : ""}</div></div>
+          ${E ? `<button class="tb" data-a="renD" data-m="${d.mac}" aria-label="Rename">${ic("edit")}</button><button class="tb" data-a="movD" data-m="${d.mac}" aria-label="Move">${ic("swap")}</button><button class="tb dn" data-a="delD" data-m="${d.mac}" aria-label="Delete">${ic("trash")}</button>` : `<span class="sig">${sigHTML(s)}</span>`}</div>`; }).join("")}
         ${!r.devices.length && !E ? '<p class="hint" style="margin:2px 0 6px 26px">No labels yet</p>' : ""}
       </div>`).join("")}
-    </div>`).join("") || '<p class="hint">No floors yet. Tap ＋ Floor.</p>';
+    </div>`).join("") || '<p class="hint">No floors yet. Tap Floor.</p>';
 }
 $("projSel").onchange = () => { activeProj = $("projSel").value; projEdit = false; saveProjects(); renderProjects(); updateSummary(); };
 $("projNew").onclick = () => {
   const name = ask("Project name (for example a building or customer)", "New project"); if (!name) return;
   const p = { id: uid(), name, floors: [{ id: uid(), name: tr("Ground floor"), rooms: [] }] };
   projects.push(p); activeProj = p.id; saveProjects(); renderProjects(); openDrawer("projDrawer");
-  status(`Project "${name}" created with one floor. Add rooms with ＋ Room.`);
+  status(`Project "${name}" created with one floor. Add rooms with Room.`);
 };
 $("projAddFloor").onclick = () => { const p = curProj(); if (!p) return; const n = ask("Floor or area name", `Floor ${p.floors.length}`); if (!n) return; p.floors.push({ id: uid(), name: n, rooms: [] }); saveProjects(); renderProjects(); };
 $("projEdit").onclick = () => { projEdit = true; renderProjects(); };
@@ -2601,7 +2724,7 @@ $("dpScan").onclick = () => scanAny(name => { renderPick(); assign(name); });
 $("dpClose").onclick = () => { $("devPick").close(); if (LIVE.on) stopLive(); };
 function assign(name) {
   const p = curProj(), mac = macFromName(name); if (!p || !pickTo) return;
-  if (!mac) { alert("This label's address isn't known. Enter it under 📡 Label → Enter address manually first."); return; }
+  if (!mac) { alert("This label's address isn't known. Enter it under Screen size and address → Enter address manually first."); return; }
   const h = findDev(p, mac);
   if (h && h.r === pickTo.r) { alert("This label is already in this room."); return; }
   if (h && !confirm(`${h.d.nick || short(name)} is in ${h.f.name} › ${h.r.name}. Move it to ${pickTo.r.name}?`)) return;
@@ -2637,7 +2760,7 @@ $("projImport").onchange = async e => {
   const file = e.target.files[0]; e.target.value = ""; if (!file) return;
   try {
     const j = JSON.parse(await file.text());
-    if (!j || j.app !== "label-studio" || !Array.isArray(j.projects)) throw new Error(j && j.presets ? "this is a presets file: import it under ⭐ Presets" : "this isn't a Label Studio projects file");
+    if (!j || j.app !== "label-studio" || !Array.isArray(j.projects)) throw new Error(j && j.presets ? "this is a presets file: import it under Presets" : "this isn't a Label Studio projects file");
     let added = 0, replaced = 0, same = 0, bad = 0;
     for (const raw of j.projects) {
       if (!validProj(raw)) { bad++; continue; }
@@ -2674,7 +2797,7 @@ $("sDefModel").onchange = () => {
   if (S.defModel && !target) { setModel(S.defModel); drawMain(); status(`Canvas set to ${modelText(S.defModel)}.`); }
 };
 onChip("sLang", v => { setS("lang", v); const l = v === "auto" ? (/^he|^iw/i.test(navigator.language || "") ? "he" : "en") : v; if (l !== LANG) { status("Switching language…"); setTimeout(() => location.reload(), 150); } });
-onChip("sTheme", v => { setS("theme", v); if (v === "auto") delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = v; });
+onChip("sTheme", v => { setS("theme", v); document.documentElement.dataset.theme = v; });
 onChip("sScanSec", v => setS("scanSec", +v));
 onChip("sMinRssi", v => { setS("minRssi", +v); renderDevices(); });
 onChip("sConfirm", v => setS("confirm", v));
@@ -2846,11 +2969,33 @@ const HE = {
   "Reset the app? This deletes all presets, projects, saved labels, settings and the current design on this phone.": "לאפס את האפליקציה? הפעולה מוחקת את כל התבניות, הפרויקטים, התוויות השמורות, ההגדרות והעיצוב הנוכחי בטלפון הזה.",
   "Are you sure? This can't be undone.": "בטוחים? אי אפשר לבטל את זה.",
 };
+// v0.19: buttons now show line icons, so the same words appear without their emoji
+Object.assign(HE, {
+  "No label selected": "לא נבחרה תווית", "Edit": "עריכה", "New": "חדש", "Send to label": "שליחה לתווית", "Save current": "שמירת הנוכחי", "Select": "בחירה",
+  "Design e-ink labels": "עיצוב תוויות דיו אלקטרוני", "On this label": "על התווית הזו", "Align right": "יישור לימין", "Align left": "יישור לשמאל", "Bold": "מודגש", "Italic": "נטוי",
+  "Up one layer": "שכבה אחת למעלה", "Down one layer": "שכבה אחת למטה", "Delete": "מחיקה", "Rename": "שינוי שם", "Front": "לחזית", "Back": "לאחור", "Copy": "שכפול", "Copied": "הועתק",
+  "Floor": "קומה", "Room": "חדר", "Stop": "עצירה", "Website": "אתר", "Contact card": "כרטיס ביקור", "Phone call": "שיחת טלפון", "Light": "בהיר", "Dark": "כהה",
+  "Image": "תמונה", "QR code": "קוד QR", "Drawing layer": "שכבת ציור", "Background drawing": "ציור רקע", "Emoji": "אימוג׳י", "Version": "גרסה",
+  "No label found. See the Bluetooth check in Find labels.": "לא נמצאה תווית. ראו בדיקת Bluetooth בחיפוש תוויות.",
+  "Pick a label first: tap the label row at the top, then Scan.": "בחרו תווית קודם: הקישו על שורת התווית למעלה ואז סריקה.",
+  "Cleaned. Undo if something you wanted disappeared.": "נוקה. בטלו אם משהו שרציתם נעלם.", "No floors yet. Tap Floor.": "אין עדיין קומות. הקישו קומה.",
+  "Tap a preset to load it. To share or delete, tap Select, pick presets, then choose. Others import the shared file with Import. Photos inside presets are included.": "הקישו על תבנית כדי לטעון אותה. לשיתוף או מחיקה, הקישו בחירה, בחרו תבניות ואז את הפעולה. אחרים מייבאים את הקובץ ששותף עם ייבוא. תמונות בתוך התבניות נכללות.",
+  "Tap a label to select it for sending. Edit shows rename, move and delete. Deleting only removes it from the project; the label isn't changed.": "הקישו על תווית כדי לבחור אותה לשליחה. עריכה מציגה שינוי שם, העברה ומחיקה. מחיקה רק מסירה מהפרויקט; התווית עצמה לא משתנה.",
+  "This label's address isn't known. Enter it under Screen size and address → Enter address manually first.": "כתובת התווית לא ידועה. הזינו אותה קודם תחת גודל מסך וכתובת ← הזנת כתובת ידנית.",
+  "this is a presets file: import it under Presets": "זה קובץ תבניות: ייבאו אותו בתבניות", "90°": "90°",
+});
+for (const [k, v] of Object.entries(HE)) {
+  const strip = t => t.replace(/^[^\p{L}\p{N}("'«]+/u, "").trim();
+  const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
+}
 const HE_RX = [
   [/^⭐ (Menorah|Star of David|Shabbat candles|Heart)$/, (m, a) => "⭐ " + HE[a]],
   [/^Selected (.+) in (.+)\. Tap Send to update it\.$/, "נבחרה $1 ב$2. הקישו שליחה כדי לעדכן."],
   [/^Selected (.+)\. Tap Send to update it\.$/, "נבחרה $1. הקישו שליחה כדי לעדכן."],
-  [/^(\d+) more hidden by your scan settings \(⚙️ Settings\)\.$/, "עוד $1 מוסתרות לפי הגדרות הסריקה (⚙️ הגדרות)."],
+  [/^(\d+) more hidden by your scan settings\.$/, "עוד $1 מוסתרות לפי הגדרות הסריקה."],
+  [/^Version (.+)$/, "גרסה $1"],
+  [/^Share \((\d+)\)$/, "שיתוף ($1)"], [/^Delete \((\d+)\)$/, "מחיקה ($1)"],
+  [/^Tap to find a label · canvas (.+)$/, "הקישו לחיפוש תווית · קנבס $1"],
   [/^Canvas changed to (.+)\. The design was resized to fit\.$/, "גודל הקנבס שונה ל-$1. העיצוב הותאם."],
   [/^Canvas set to (.+)\.$/, "גודל הקנבס הוגדר ל-$1."],
   [/^None · canvas (.+)$/, "לא נבחרה · קנבס $1"],
@@ -2869,7 +3014,7 @@ const HE_RX = [
   [/^Error: (.+)$/, "שגיאה: $1"],
   [/^(.+) · (\d+) labels?$/, (m, a, b) => `${a} · ${b === "1" ? "תווית אחת" : b + " תוויות"}`],
   [/^(\d+) rooms?$/, (m, a) => a === "1" ? "חדר אחד" : `${a} חדרים`],
-  [/^Project "(.+)" created with one floor\. Add rooms with ＋ Room\.$/, "הפרויקט \"$1\" נוצר עם קומה אחת. הוסיפו חדרים עם ＋ חדר."],
+  [/^Project "(.+)" created with one floor\. Add rooms with Room\.$/, "הפרויקט \"$1\" נוצר עם קומה אחת. הוסיפו חדרים עם חדר."],
   [/^Floor (\d+)$/, "קומה $1"], [/^Room (\d+)$/, "חדר $1"],
   [/^New room or area on (.+)$/, "חדר או אזור חדש ב$1"],
   [/^Delete project "(.+)" with all its floors, rooms and label assignments\? The labels themselves aren't changed\.$/, "למחוק את הפרויקט \"$1\" עם כל הקומות, החדרים ושיוכי התוויות? התוויות עצמן לא משתנות."],
@@ -2882,7 +3027,7 @@ const HE_RX = [
   [/^You already have project "(.+)"\. Replace it with the imported version\?\n\(Cancel keeps both\.\)$/, "כבר יש פרויקט \"$1\". להחליף אותו בגרסה המיובאת?\n(ביטול ישמור את שניהם.)"],
   [/^Label Studio project "(.+)": open Label Studio → 🏢 Projects → Import, and pick this file\.$/, "פרויקט Label Studio \"$1\": פתחו את Label Studio ← פרויקטים ← ייבוא ובחרו את הקובץ."],
   [/^Label Studio projects: open Label Studio → 🏢 Projects → Import, and pick this file\.$/, "פרויקטים של Label Studio: פתחו את Label Studio ← פרויקטים ← ייבוא ובחרו את הקובץ."],
-  [/^Label Studio presets?: open Label Studio → ⭐ Presets → Import, and pick this file\.$/, "תבניות Label Studio: פתחו את Label Studio ← תבניות ← ייבוא ובחרו את הקובץ."],
+  [/^Label Studio presets?: open Label Studio → Presets → Import, and pick this file\.$/, "תבניות Label Studio: פתחו את Label Studio ← תבניות ← ייבוא ובחרו את הקובץ."],
   [/^(.+) · (\d+)×\d+ squares, (\d+) px each(.*)$/, (m, a, n, px, rest) => `${tr(a)} · ${n}×${n} ריבועים, ${px} פיקסלים כל אחד${rest.includes("make it bigger") ? " – הגדילו כדי שטלפונים יוכלו לסרוק" : rest.includes("bit bigger") ? " – נסרק טוב יותר מעט גדול יותר" : ""}`],
   [/^(\d+)×\d+ squares\. On this label, at least (\d+) px wide \((\d+) px or more scans best\)\.$/, "$1×$1 ריבועים. בתווית הזו, רוחב של לפחות $2 פיקסלים ($3 ומעלה נסרק הכי טוב)."],
   [/^(.+) doesn't convert well on this phone \(the font doesn't draw it, or it turns into a blank shape\)\. Try another one\.$/, "$1 לא מומר טוב בטלפון הזה (הגופן לא מצייר אותו או שהוא הופך לצורה ריקה). נסו אחר."],

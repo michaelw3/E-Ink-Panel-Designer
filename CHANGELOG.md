@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0 (new feature) – 2026-12-18
+- New "dark studio" look: dark surfaces, Inter and Space Grotesk type, and clean line icons instead of emoji on every button, tab and menu item.
+- Home screen: one label row with signal strength (tap it to find labels), the design shown large, four tool tiles (Edit, Presets, Projects, New) and a full-width Send to label button.
+- Settings are grouped into cards with segmented controls and switches; the scan list, projects, presets and editor use the same style.
+- Dark is now the default. Settings → Theme → Light gives a light version of the same design; Phone setting follows the phone.
+
 ## 0.18.0 (new feature) – 2026-12-18
 - ☰ Side menu: Find labels, Projects, Presets, Settings, Help and What's new. Find labels, Projects, Presets and Settings open as side panels (← goes back to the menu; swipe toward the edge or tap outside to close).
 - ⚙️ Settings: default label size, language (English or Hebrew, right-to-left), theme (light, dark or phone setting), scan length, hide weak signals, only show labels in the current project, ask before replacing a screen (always or not for project labels), retry once if sending fails, starting look and clean-up for photos, default font and text size.
