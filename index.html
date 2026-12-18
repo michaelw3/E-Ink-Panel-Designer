@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.19.0</title>
+<title>Label Studio v0.19.1</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -174,7 +174,7 @@ dialog.sheet{width:min(560px,94vw);max-height:88dvh;border-radius:18px;padding:1
 dialog.sheet h2{margin:0 0 8px;font-size:19px;font-weight:600}dialog.sheet h3{font-size:14px;margin:16px 0 4px}
 dialog.sheet li{margin:4px 0;font-size:14px}dialog.sheet ul{padding-inline-start:20px;margin:4px 0}
 dialog.sheet p{font-size:14px;margin:6px 0}
-.sheetclose{position:sticky;top:0;float:right}[dir=rtl] .sheetclose{float:left}
+.sheetclose{float:right;margin:-4px -6px 6px 10px;width:38px;height:38px}[dir=rtl] .sheetclose{float:left;margin:-4px 10px 6px -6px}
 .stp{width:32px;height:32px;flex:none;border-radius:9px;background:var(--card2);border:1px solid var(--line);font-size:16px;font-weight:600;line-height:1;touch-action:manipulation;color:var(--fg)}
 #busy{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:99;display:grid;place-items:center}
 #busy>div{background:var(--card);border:1px solid var(--line);color:var(--fg);padding:16px 22px;border-radius:16px;display:flex;align-items:center;gap:12px;font-weight:500;box-shadow:0 10px 40px rgba(0,0,0,.4)}
@@ -207,12 +207,13 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 .qrbar{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:13px;background:var(--soft);border-top:1px solid var(--line)}
 .qrbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .colors .sw{margin:0 2px}
+svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-inline-end:3px;color:var(--acc)}
 </style>
 </head>
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.1</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -265,7 +266,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.19.0</div>
+  <div class="mfoot">Version 0.19.1</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -471,54 +472,54 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <h2>Help</h2>
   <h3>Quick start</h3>
   <ul>
-    <li>Tap <b>📡 Find labels</b>, then <b>Scan</b> next to the label and pick it. The screen size is set from the label.</li>
-    <li>Tap the design or <b>✏️ Edit design</b> to open the editor. Tap <b>Done</b> when finished.</li>
+    <li>Tap <b><i data-ic="bt" class="hi"></i>Find labels</b>, then <b>Scan</b> next to the label and pick it. The screen size is set from the label.</li>
+    <li>Tap the design or <b><i data-ic="edit" class="hi"></i>Edit</b> to open the editor. Tap <b>Done</b> when finished.</li>
     <li>Tap <b>Send</b>, choose the label in Chrome's list and confirm. Keep the phone close until it's done.</li>
   </ul>
-  <h3>The ☰ menu</h3>
-  <ul><li>☰ at the top opens a side menu: Find labels, Projects, Presets, Settings, Help and What's new. Close it by swiping it toward the edge or tapping outside.</li></ul>
+  <h3>The <i data-ic="menu" class="hi"></i>menu</h3>
+  <ul><li><i data-ic="menu" class="hi"></i>at the top opens a side menu: Find labels, Projects, Presets, Settings, Help and What's new. Close it by swiping it toward the edge or tapping outside.</li></ul>
   <h3>Settings</h3>
   <ul>
-    <li><b>⚙️ Settings</b>: default label size, language (English or Hebrew), theme, scan length and hiding weak signals, asking before sending and retrying, starting values for photos, default font and text size.</li>
-    <li><b>⤴ Back up everything</b> saves one file with all presets, projects and settings. <b>⤵ Restore</b> brings it back, also on another phone.</li>
+    <li><b><i data-ic="sliders" class="hi"></i>Settings</b>: default label size, language (English or Hebrew), theme, scan length and hiding weak signals, asking before sending and retrying, starting values for photos, default font and text size.</li>
+    <li><b><i data-ic="share" class="hi"></i>Back up everything</b> saves one file with all presets, projects and settings. <b><i data-ic="import" class="hi"></i>Restore</b> brings it back, also on another phone.</li>
   </ul>
   <h3>Editor tabs</h3>
   <ul>
-    <li><b>✋ Move</b>: select, move and resize items (blue corner square). The layer list shows every item: move it to the front or back, or one step up or down.</li>
-    <li><b>✏️ Draw</b>: on the background, or on a layer on top of text and images (movable in Move). Freehand pen, pixel pen on a grid (pick the pixel size), straight lines, fill an area, recolor or fill a box. White erases.</li>
-    <li><b>🔤 Text</b>: type, tap the canvas to place. Tap a text to edit it. Fonts, bold, italic, size, alignment, color, box.</li>
-    <li><b>🖼️ Image</b>: camera or gallery. Crop and straighten, pick colors, then Import. Tap an image to resize, clean or edit it again.</li>
-    <li><b>⭐ Shapes</b>: symbols, arrows, icons, Jewish holiday shapes, Bitbot, border and any emoji.</li>
-    <li><b>▦ QR</b> tab: website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption. Tap a QR and <b>✎ Edit QR</b> to change it. The size note tells you if it's big enough to scan.</li>
-    <li><b>✨ Clean</b>: one tap turns grainy grey and stray dots into clean white.</li>
+    <li><b><i data-ic="move" class="hi"></i>Move</b>: select, move and resize items (blue corner square). The layer list shows every item: move it to the front or back, or one step up or down.</li>
+    <li><b><i data-ic="pen" class="hi"></i>Draw</b>: on the background, or on a layer on top of text and images (movable in Move). Freehand pen, pixel pen on a grid (pick the pixel size), straight lines, fill an area, recolor or fill a box. White erases.</li>
+    <li><b><i data-ic="type" class="hi"></i>Text</b>: type, tap the canvas to place. Tap a text to edit it. Fonts, bold, italic, size, alignment, color, box.</li>
+    <li><b><i data-ic="image" class="hi"></i>Image</b>: camera or gallery. Crop and straighten, pick colors, then Import. Tap an image to resize, clean or edit it again.</li>
+    <li><b><i data-ic="shapes" class="hi"></i>Shapes</b>: symbols, arrows, icons, Jewish holiday shapes, Bitbot, border and any emoji.</li>
+    <li><b><i data-ic="qr" class="hi"></i>QR</b> tab: website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption. Tap a QR and <b><i data-ic="edit" class="hi"></i>Edit QR</b> to change it. The size note tells you if it's big enough to scan.</li>
+    <li><b><i data-ic="clean" class="hi"></i>Clean</b>: one tap turns grainy grey and stray dots into clean white.</li>
   </ul>
   <h3>Photos of a label</h3>
   <ul>
     <li>Shoot straight on, in even light, without glare. Put the four dots on the corners of the grey screen, not the white frame.</li>
     <li>QR codes in photos are found and redrawn perfectly sharp (the bar under the picture shows what they contain).</li>
-    <li>In <b>🎨 Colors</b>, tap <b>✨ Clean background</b>. If thin text disappears, lower <b>Remove specks</b> or raise <b>Dark → black</b>.</li>
+    <li>In <b><i data-ic="palette" class="hi"></i>Colors</b>, tap <b><i data-ic="clean" class="hi"></i>Clean background</b>. If thin text disappears, lower <b>Remove specks</b> or raise <b>Dark → black</b>.</li>
   </ul>
   <h3>Projects</h3>
   <ul>
-    <li><b>🏢 Projects → ＋ New</b> creates a project (a building, a customer). It starts with one floor; add more with <b>＋ Floor</b>.</li>
-    <li><b>＋ Room</b> adds a room or area to a floor. <b>＋ Label</b> adds a label to a room: stand next to it and pick the closest one, then give it a name like "Door".</li>
+    <li><b><i data-ic="building" class="hi"></i>Projects → <i data-ic="plus" class="hi"></i>New</b> creates a project (a building, a customer). It starts with one floor; add more with <b><i data-ic="plus" class="hi"></i>Floor</b>.</li>
+    <li><b><i data-ic="plus" class="hi"></i>Room</b> adds a room or area to a floor. <b><i data-ic="plus" class="hi"></i>Label</b> adds a label to a room: stand next to it and pick the closest one, then give it a name like "Door".</li>
     <li>Tap a label in the project to select it, then <b>Send</b>. The bottom bar shows its room and name.</li>
-    <li><b>✎ Edit</b> shows rename, move (⇄) and delete. <b>⤴ Share</b> sends the project to others, who use <b>⤵ Import</b>.</li>
+    <li><b><i data-ic="edit" class="hi"></i>Edit</b> shows rename, move (<i data-ic="swap" class="hi"></i>) and delete. <b><i data-ic="share" class="hi"></i>Share</b> sends the project to others, who use <b><i data-ic="import" class="hi"></i>Import</b>.</li>
   </ul>
   <h3>Closest label first</h3>
   <ul>
-    <li>With live scan on, Scan lists labels closest first with signal bars and dBm, and marks the <b>closest</b>. Chrome only gives web pages signal strength with live scan, so turn it on once with the steps shown in <b>📡 Find labels</b>.</li>
+    <li>With live scan on, Scan lists labels closest first with signal bars and dBm, and marks the <b>closest</b>. Chrome only gives web pages signal strength with live scan, so turn it on once with the steps shown in <b><i data-ic="bt" class="hi"></i>Find labels</b>.</li>
   </ul>
   <h3>Sharing presets</h3>
   <ul>
-    <li>In <b>⭐ Presets</b>, tap <b>☑ Select…</b>, pick one or more presets, then <b>⤴ Share</b> (WhatsApp, email or any app) or <b>🗑 Delete</b>.</li>
-    <li>To use a shared file: <b>⭐ Presets → ⤵ Import</b> and pick it. Designs are resized to your label automatically.</li>
+    <li>In <b><i data-ic="bookmark" class="hi"></i>Presets</b>, tap <b><i data-ic="select" class="hi"></i>Select</b>, pick one or more presets, then <b><i data-ic="share" class="hi"></i>Share</b> (WhatsApp, email or any app) or <b><i data-ic="trash" class="hi"></i>Delete</b>.</li>
+    <li>To use a shared file: <b><i data-ic="bookmark" class="hi"></i>Presets → <i data-ic="import" class="hi"></i>Import</b> and pick it. Designs are resized to your label automatically.</li>
   </ul>
   <h3>Install as an app</h3>
-  <ul><li>Tap <b>📲 Install</b> at the top when it shows, or in Chrome's ⋮ menu choose <b>Add to home screen</b> → <b>Install</b>. It opens full screen, works offline for designing, and updates itself.</li></ul>
+  <ul><li>Tap <b><i data-ic="install" class="hi"></i>Install</b> at the top when it shows, or in Chrome's ⋮ menu choose <b>Add to home screen</b> → <b>Install</b>. It opens full screen, works offline for designing, and updates itself.</li></ul>
   <h3>Label not found?</h3>
   <ul>
-    <li>Open <b>🔧 Bluetooth check</b> in <b>📡 Find labels</b>: it shows what works and what to fix.</li>
+    <li>Open <b><i data-ic="wrench" class="hi"></i>Bluetooth check</b> in <b><i data-ic="bt" class="hi"></i>Find labels</b>: it shows what works and what to fix.</li>
     <li><b>Location must be on</b> (quick settings). Most Android phones only find Bluetooth devices with Location on.</li>
     <li>Chrome needs <b>Nearby devices</b> and <b>Location</b>: Settings → Apps → Chrome → Permissions → allow both.</li>
     <li>Disconnect the label from other phones and close nRF Connect: a connected label doesn't show up.</li>
@@ -536,52 +537,52 @@ dialog.sheet p{font-size:14px;margin:6px 0}
   <h2>עזרה</h2>
   <h3>התחלה מהירה</h3>
   <ul>
-    <li>הקישו <b>📡 חיפוש תוויות</b>, ואז <b>סריקה</b> ליד התווית ובחרו אותה. גודל המסך נקבע לפי התווית.</li>
-    <li>הקישו על העיצוב או על <b>✏️ עריכת עיצוב</b> כדי לפתוח את העורך. בסיום הקישו <b>סיום</b>.</li>
+    <li>הקישו <b><i data-ic="bt" class="hi"></i>חיפוש תוויות</b>, ואז <b>סריקה</b> ליד התווית ובחרו אותה. גודל המסך נקבע לפי התווית.</li>
+    <li>הקישו על העיצוב או על <b><i data-ic="edit" class="hi"></i>עריכה</b> כדי לפתוח את העורך. בסיום הקישו <b>סיום</b>.</li>
     <li>הקישו <b>שליחה</b>, בחרו את התווית ברשימה של Chrome ואשרו. החזיקו את הטלפון קרוב עד הסוף.</li>
   </ul>
-  <h3>התפריט ☰</h3>
-  <ul><li>הכפתור ☰ למעלה פותח תפריט צד: חיפוש תוויות, פרויקטים, תבניות, הגדרות, עזרה ומה חדש. סוגרים בהחלקה לצד או בהקשה מחוץ לחלון.</li></ul>
+  <h3>התפריט <i data-ic="menu" class="hi"></i></h3>
+  <ul><li>הכפתור <i data-ic="menu" class="hi"></i>למעלה פותח תפריט צד: חיפוש תוויות, פרויקטים, תבניות, הגדרות, עזרה ומה חדש. סוגרים בהחלקה לצד או בהקשה מחוץ לחלון.</li></ul>
   <h3>לשוניות העורך</h3>
   <ul>
-    <li><b>✋ הזזה</b>: בחירה, הזזה ושינוי גודל (הריבוע הכחול בפינה). רשימת השכבות מציגה כל פריט: לחזית, לרקע, או צעד אחד למעלה או למטה.</li>
-    <li><b>✏️ ציור</b>: על הרקע, או בשכבה מעל טקסט ותמונות. עט חופשי, עט פיקסלים ברשת, קווים ישרים, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li>
-    <li><b>🔤 טקסט</b>: הקלידו והקישו על הקנבס כדי למקם. הקשה על טקסט עורכת אותו. גופנים, מודגש, נטוי, גודל, יישור, צבע ורקע.</li>
-    <li><b>🖼️ תמונה</b>: מצלמה או גלריה. חיתוך ויישור, בחירת צבעים ואז ייבוא. הקשה על תמונה משנה גודל, מנקה או עורכת שוב.</li>
-    <li><b>⭐ צורות</b>: סמלים, חצים, אייקונים, צורות לחגים, ביטבוט, מסגרת וכל אימוג׳י.</li>
-    <li><b>▦ QR</b>: אתר, כרטיס ביקור (אפשר עם אתר), Wi-Fi, שיחת טלפון, אימייל או טקסט, עם כיתוב לבחירה. הקישו על QR ואז <b>✎ עריכת QR</b> כדי לשנות. ההערה על הגודל אומרת אם אפשר לסרוק אותו.</li>
-    <li><b>✨ ניקוי</b>: הקשה אחת הופכת אפור מגורען ונקודות תועות ללבן נקי.</li>
+    <li><b><i data-ic="move" class="hi"></i>הזזה</b>: בחירה, הזזה ושינוי גודל (הריבוע הכחול בפינה). רשימת השכבות מציגה כל פריט: לחזית, לרקע, או צעד אחד למעלה או למטה.</li>
+    <li><b><i data-ic="pen" class="hi"></i>ציור</b>: על הרקע, או בשכבה מעל טקסט ותמונות. עט חופשי, עט פיקסלים ברשת, קווים ישרים, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li>
+    <li><b><i data-ic="type" class="hi"></i>טקסט</b>: הקלידו והקישו על הקנבס כדי למקם. הקשה על טקסט עורכת אותו. גופנים, מודגש, נטוי, גודל, יישור, צבע ורקע.</li>
+    <li><b><i data-ic="image" class="hi"></i>תמונה</b>: מצלמה או גלריה. חיתוך ויישור, בחירת צבעים ואז ייבוא. הקשה על תמונה משנה גודל, מנקה או עורכת שוב.</li>
+    <li><b><i data-ic="shapes" class="hi"></i>צורות</b>: סמלים, חצים, אייקונים, צורות לחגים, ביטבוט, מסגרת וכל אימוג׳י.</li>
+    <li><b><i data-ic="qr" class="hi"></i>QR</b>: אתר, כרטיס ביקור (אפשר עם אתר), Wi-Fi, שיחת טלפון, אימייל או טקסט, עם כיתוב לבחירה. הקישו על QR ואז <b><i data-ic="edit" class="hi"></i>עריכת QR</b> כדי לשנות. ההערה על הגודל אומרת אם אפשר לסרוק אותו.</li>
+    <li><b><i data-ic="clean" class="hi"></i>ניקוי</b>: הקשה אחת הופכת אפור מגורען ונקודות תועות ללבן נקי.</li>
   </ul>
   <h3>צילום של תווית</h3>
   <ul>
     <li>צלמו ישר מול התווית, בתאורה אחידה ובלי השתקפויות. שימו את ארבע הנקודות על פינות המסך האפור, לא על המסגרת הלבנה.</li>
     <li>קודי QR בצילום מזוהים ומצוירים מחדש חדים לגמרי (הפס מתחת לתמונה מראה מה הם מכילים).</li>
-    <li>ב<b>🎨 צבעים</b> הקישו <b>✨ ניקוי רקע</b>. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b> או העלו את <b>כהה ← שחור</b>.</li>
+    <li>ב<b><i data-ic="palette" class="hi"></i>צבעים</b> הקישו <b><i data-ic="clean" class="hi"></i>ניקוי רקע</b>. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b> או העלו את <b>כהה ← שחור</b>.</li>
   </ul>
   <h3>פרויקטים</h3>
   <ul>
-    <li><b>🏢 פרויקטים ← ＋ חדש</b> יוצר פרויקט (בניין, לקוח). הוא מתחיל עם קומה אחת; מוסיפים עוד עם <b>＋ קומה</b>.</li>
-    <li><b>＋ חדר</b> מוסיף חדר או אזור לקומה. <b>＋ תווית</b> מוסיפה תווית לחדר: עמדו לידה, בחרו את הקרובה ביותר ותנו לה שם כמו "דלת".</li>
+    <li><b><i data-ic="building" class="hi"></i>פרויקטים ← <i data-ic="plus" class="hi"></i>חדש</b> יוצר פרויקט (בניין, לקוח). הוא מתחיל עם קומה אחת; מוסיפים עוד עם <b><i data-ic="plus" class="hi"></i>קומה</b>.</li>
+    <li><b><i data-ic="plus" class="hi"></i>חדר</b> מוסיף חדר או אזור לקומה. <b><i data-ic="plus" class="hi"></i>תווית</b> מוסיפה תווית לחדר: עמדו לידה, בחרו את הקרובה ביותר ותנו לה שם כמו "דלת".</li>
     <li>הקישו על תווית בפרויקט כדי לבחור אותה, ואז <b>שליחה</b>. הסרגל התחתון מציג את החדר והשם.</li>
-    <li><b>✎ עריכה</b> מציגה שינוי שם, העברה (⇄) ומחיקה. <b>⤴ שיתוף</b> שולח את הפרויקט לאחרים, והם משתמשים ב<b>⤵ ייבוא</b>.</li>
+    <li><b><i data-ic="edit" class="hi"></i>עריכה</b> מציגה שינוי שם, העברה (<i data-ic="swap" class="hi"></i>) ומחיקה. <b><i data-ic="share" class="hi"></i>שיתוף</b> שולח את הפרויקט לאחרים, והם משתמשים ב<b><i data-ic="import" class="hi"></i>ייבוא</b>.</li>
   </ul>
   <h3>התווית הקרובה ראשונה</h3>
   <ul><li>כשסריקה חיה פועלת, הסריקה מציגה תוויות מהקרובה לרחוקה עם פסי אות ו-dBm ומסמנת את <b>הכי קרובה</b>. Chrome נותן לדפי אינטרנט עוצמת אות רק בסריקה חיה, לכן הפעילו אותה פעם אחת לפי ההוראות בחלון חיפוש התוויות.</li></ul>
   <h3>הגדרות</h3>
   <ul>
-    <li><b>⚙️ הגדרות</b>: גודל תווית ברירת מחדל, שפה, ערכת נושא, משך סריקה והסתרת אותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל טקסט.</li>
-    <li><b>⤴ גיבוי של הכול</b> שומר קובץ אחד עם כל התבניות, הפרויקטים וההגדרות. <b>⤵ שחזור</b> מחזיר אותו, גם בטלפון אחר.</li>
+    <li><b><i data-ic="sliders" class="hi"></i>הגדרות</b>: גודל תווית ברירת מחדל, שפה, ערכת נושא, משך סריקה והסתרת אותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל טקסט.</li>
+    <li><b><i data-ic="share" class="hi"></i>גיבוי של הכול</b> שומר קובץ אחד עם כל התבניות, הפרויקטים וההגדרות. <b><i data-ic="import" class="hi"></i>שחזור</b> מחזיר אותו, גם בטלפון אחר.</li>
   </ul>
   <h3>שיתוף תבניות</h3>
   <ul>
-    <li>ב<b>⭐ תבניות</b> הקישו <b>☑ בחירה…</b>, בחרו תבנית אחת או יותר ואז <b>⤴ שיתוף</b> (וואטסאפ, אימייל או כל אפליקציה) או <b>🗑 מחיקה</b>.</li>
-    <li>כדי להשתמש בקובץ ששותף: <b>⭐ תבניות ← ⤵ ייבוא</b> ובחרו אותו. העיצובים מותאמים לגודל התווית שלכם אוטומטית.</li>
+    <li>ב<b><i data-ic="bookmark" class="hi"></i>תבניות</b> הקישו <b><i data-ic="select" class="hi"></i>בחירה</b>, בחרו תבנית אחת או יותר ואז <b><i data-ic="share" class="hi"></i>שיתוף</b> (וואטסאפ, אימייל או כל אפליקציה) או <b><i data-ic="trash" class="hi"></i>מחיקה</b>.</li>
+    <li>כדי להשתמש בקובץ ששותף: <b><i data-ic="bookmark" class="hi"></i>תבניות ← <i data-ic="import" class="hi"></i>ייבוא</b> ובחרו אותו. העיצובים מותאמים לגודל התווית שלכם אוטומטית.</li>
   </ul>
   <h3>התקנה כאפליקציה</h3>
-  <ul><li>הקישו <b>📲 התקנה</b> כשהוא מופיע, או בתפריט ⋮ של Chrome בחרו <b>הוספה למסך הבית</b> ← <b>התקנה</b>. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד.</li></ul>
+  <ul><li>הקישו <b><i data-ic="install" class="hi"></i>התקנה</b> כשהוא מופיע, או בתפריט ⋮ של Chrome בחרו <b>הוספה למסך הבית</b> ← <b>התקנה</b>. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד.</li></ul>
   <h3>התווית לא נמצאת?</h3>
   <ul>
-    <li>פתחו <b>🔧 בדיקת Bluetooth</b> בחלון חיפוש התוויות: היא מראה מה עובד ומה צריך לתקן.</li>
+    <li>פתחו <b><i data-ic="wrench" class="hi"></i>בדיקת Bluetooth</b> בחלון חיפוש התוויות: היא מראה מה עובד ומה צריך לתקן.</li>
     <li><b>המיקום חייב להיות פועל</b> (הגדרות מהירות). רוב טלפוני האנדרואיד מוצאים מכשירי Bluetooth רק כשהמיקום פועל.</li>
     <li>ל-Chrome צריך הרשאות <b>מכשירים בקרבת מקום</b> ו<b>מיקום</b>: הגדרות ← אפליקציות ← Chrome ← הרשאות ← לאפשר את שתיהן.</li>
     <li>נתקו את התווית מטלפונים אחרים וסגרו את nRF Connect: תווית מחוברת לא מופיעה.</li>
@@ -718,7 +719,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.19.0";
+const VERSION = "0.19.1";
 // ---------- line icons (24×24, drawn with the text colour) ----------
 const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 6l-6 6 6 6"/>', chev: '<path d="M9.5 6l6 6-6 6"/>', down: '<path d="M6 9.5l6 6 6-6"/>',
@@ -1511,6 +1512,8 @@ function buildColorChips() {
 }
 function status(m) { const l = $("log"); if (l) l.textContent = m; }
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
+// tap outside a help or info sheet to close it
+document.querySelectorAll("dialog.sheet").forEach(d => d.addEventListener("click", e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }));
 // ---------- side menu and panels: swipe toward the edge or tap outside to close ----------
 const isRTL = () => document.documentElement.dir === "rtl";
 function openDrawer(id) {

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.19.1 (small tweak) – 2026-12-18
+- Help (English and Hebrew) shows the same line icons as the buttons instead of emoji.
+- The Help close button no longer covers text, and tapping outside Help or What's new closes it.
+
 ## 0.19.0 (new feature) – 2026-12-18
 - New "dark studio" look: dark surfaces, Inter and Space Grotesk type, and clean line icons instead of emoji on every button, tab and menu item.
 - Home screen: one label row with signal strength (tap it to find labels), the design shown large, four tool tiles (Edit, Presets, Projects, New) and a full-width Send to label button.
