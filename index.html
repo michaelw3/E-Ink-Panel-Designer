@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.19.1</title>
+<title>Label Studio v0.19.2</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -75,6 +75,7 @@ textarea{resize:vertical;min-height:64px}
 canvas{display:block}
 /* home */
 .lrow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:48px}
+.tile.sm{width:36px;height:36px;border-radius:10px;color:var(--mut)}
 .tile{width:44px;height:44px;border-radius:12px;background:var(--card2);color:var(--acc);display:grid;place-items:center;flex:none}
 .lt{flex:1;min-width:0;display:flex;flex-direction:column}.lt b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chev{color:var(--mut)}[dir=rtl] .chev,[dir=rtl] .back svg{transform:scaleX(-1)}
@@ -143,12 +144,16 @@ dialog.full[open]{display:flex;flex-direction:column}
 /* side menu and panels */
 dialog.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,94vw);max-width:94vw;height:100dvh;max-height:100dvh;border-radius:0;padding:0;border:0;border-inline-end:1px solid var(--line);display:none;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--fg)}
 [dir=rtl] dialog.side{inset:0 0 0 auto}
-dialog.side[open]{display:flex;animation:sin .22s cubic-bezier(.2,.8,.2,1)}
+dialog.side[open]{display:flex;animation:sin .26s cubic-bezier(.2,.8,.2,1)}
+dialog.side.drag{animation:none!important}
+dialog.side::backdrop{background:rgba(0,0,0,.55);opacity:var(--bdo,1);transition:opacity .24s;animation:bdin .26s ease-out}
+dialog.side.drag::backdrop{animation:none}
+@keyframes bdin{from{opacity:0}}
 [dir=rtl] dialog.side[open]{animation-name:sinr}
 dialog.side.menu{width:min(304px,84vw);background:var(--card)}
-@keyframes sin{from{transform:translateX(-40%);opacity:.2}to{transform:none;opacity:1}}
-@keyframes sinr{from{transform:translateX(40%);opacity:.2}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion:reduce){dialog.side[open]{animation:none}}
+@keyframes sin{from{transform:translateX(-100%)}to{transform:none}}
+@keyframes sinr{from{transform:translateX(100%)}to{transform:none}}
+@media (prefers-reduced-motion:reduce){dialog.side[open],dialog.side::backdrop{animation:none;transition:none}}
 .dhead{padding:8px 12px;min-height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .dhead h2{margin:0;font-size:18px;font-weight:600;flex:1}
 .dbody{padding:14px 16px 28px;overflow:auto;flex:1;touch-action:pan-y}
@@ -213,7 +218,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.1</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.2</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -266,7 +271,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.19.1</div>
+  <div class="mfoot">Version 0.19.2</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -719,7 +724,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.19.1";
+const VERSION = "0.19.2";
 // ---------- line icons (24×24, drawn with the text colour) ----------
 const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 6l-6 6 6 6"/>', chev: '<path d="M9.5 6l6 6-6 6"/>', down: '<path d="M6 9.5l6 6 6-6"/>',
@@ -1531,26 +1536,78 @@ function menuInfo() {
   $("mPresets").textContent = presets.length ? presets.length : "";
   $("mSub").textContent = p ? p.name : "Design e-ink labels";
 }
+// ---------- drawer motion: slide in and out, follow the finger, swipe from the screen edge to open the menu ----------
+const SIDE_MS = 240, EASE = "cubic-bezier(.2,.8,.2,1)";
+const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const offX = d => (isRTL() ? 1 : -1) * d.getBoundingClientRect().width; // fully hidden position
+function setX(d, x, animate) {
+  d.style.transition = animate && !reduceMotion() ? `transform ${SIDE_MS}ms ${EASE}` : "none";
+  d.style.transform = x ? `translateX(${x}px)` : "";
+  const w = Math.abs(offX(d)) || 1; d.style.setProperty("--bdo", String(Math.max(0, 1 - Math.abs(x) / w)));
+}
+function closeSide(d) {
+  if (!d || !d.open || d.dataset.closing) return;
+  if (reduceMotion()) { d.close(); return; }
+  d.dataset.closing = "1"; d.classList.add("drag");
+  setX(d, offX(d), true);
+  setTimeout(() => { d.close(); delete d.dataset.closing; d.classList.remove("drag"); d.style.transition = d.style.transform = ""; d.style.removeProperty("--bdo"); }, SIDE_MS);
+}
+// one gesture tracker for touch (phones) and mouse (desktop)
+function trackSwipe(el, { start, move, end }) {
+  let st = null;
+  const down = (x, y, t) => { st = start(x, y, t); if (st) Object.assign(st, { x0: x, y0: y, t0: Date.now(), on: false, dx: 0 }); };
+  const mv = (x, y, e) => {
+    if (!st) return;
+    const dx = (x - st.x0) * (isRTL() ? -1 : 1), dy = y - st.y0;
+    if (!st.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { st = null; return; } if (Math.abs(dx) < 10) return; st.on = true; }
+    if (e && e.cancelable) e.preventDefault();
+    st.dx = dx; move(st, dx);
+  };
+  const up = () => { if (!st) return; const s = st; st = null; if (s.on) end(s, s.dx, s.dx / Math.max(1, Date.now() - s.t0)); };
+  el.addEventListener("touchstart", e => { if (e.touches.length === 1) down(e.touches[0].clientX, e.touches[0].clientY, e.target); }, { passive: true });
+  el.addEventListener("touchmove", e => mv(e.touches[0].clientX, e.touches[0].clientY, e), { passive: false });
+  el.addEventListener("touchend", up); el.addEventListener("touchcancel", () => { if (st && st.on) up(); st = null; });
+  el.addEventListener("pointerdown", e => { if (e.pointerType === "mouse") down(e.clientX, e.clientY, e.target); });
+  el.addEventListener("pointermove", e => { if (e.pointerType === "mouse") mv(e.clientX, e.clientY, null); });
+  el.addEventListener("pointerup", e => { if (e.pointerType === "mouse") up(); });
+}
 document.querySelectorAll("dialog.side").forEach(d => {
-  d.addEventListener("click", e => { if (e.target === d) d.close(); });
-  let x0 = null, y0 = 0, on = false;
-  d.addEventListener("pointerdown", e => { if (e.target.closest("input,select,textarea,canvas")) return; x0 = e.clientX; y0 = e.clientY; on = false; });
-  d.addEventListener("pointermove", e => {
-    if (x0 == null) return;
-    const dx = (e.clientX - x0) * (isRTL() ? -1 : 1), dy = e.clientY - y0;
-    if (!on && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.5 && dx < 0) on = true;
-    if (on) d.style.transform = `translateX(${Math.min(0, dx) * (isRTL() ? -1 : 1)}px)`;
+  d.addEventListener("click", e => { if (e.target === d) closeSide(d); });
+  d.addEventListener("cancel", e => { e.preventDefault(); closeSide(d); }); // Android back / Escape
+  d.querySelectorAll("[data-close]").forEach(b => b.onclick = () => closeSide(d));
+  // drag the open panel toward its edge to close it
+  trackSwipe(d, {
+    start: (x, y, t) => (t.closest && t.closest("input,select,textarea,canvas")) || d.dataset.closing ? null : {},
+    move: (s, dx) => { d.classList.add("drag"); setX(d, Math.min(0, dx) * (isRTL() ? -1 : 1), false); },
+    end: (s, dx, v) => { if (dx < -Math.abs(offX(d)) * 0.3 || v < -0.5) closeSide(d); else { setX(d, 0, true); setTimeout(() => d.classList.remove("drag"), SIDE_MS); } },
   });
-  const end = e => { if (x0 == null) return; const dx = (e.clientX - x0) * (isRTL() ? -1 : 1); x0 = null; d.style.transform = ""; if (on && dx < -80) d.close(); on = false; };
-  d.addEventListener("pointerup", end); d.addEventListener("pointercancel", () => { x0 = null; d.style.transform = ""; on = false; });
   const back = d.querySelector("[data-back]"); if (back) back.onclick = () => openDrawer("menu");
+});
+// swipe in from the screen edge (left, or right in Hebrew) to pull the menu open
+trackSwipe(document, {
+  start: (x) => {
+    if (document.querySelector("dialog[open]")) return null;
+    const edge = isRTL() ? innerWidth - x : x;
+    return edge <= 28 ? {} : null;
+  },
+  move: (s, dx) => {
+    const m = $("menu");
+    if (!m.open) { menuInfo(); m.classList.add("drag"); m.showModal(); }
+    const w = Math.abs(offX(m));
+    setX(m, Math.min(0, dx - w) * (isRTL() ? -1 : 1), false);
+  },
+  end: (s, dx, v) => {
+    const m = $("menu"), w = Math.abs(offX(m));
+    if (dx > w * 0.35 || v > 0.5) { setX(m, 0, true); setTimeout(() => m.classList.remove("drag"), SIDE_MS); }
+    else closeSide(m);
+  },
 });
 $("btnMenu").onclick = () => openDrawer("menu");
 document.querySelectorAll("#menu [data-go]").forEach(b => b.onclick = () => {
   const go = b.dataset.go;
-  if (go === "help") { $("menu").close(); $("btnHelp").click(); }
-  else if (go === "news") { $("menu").close(); openNews(); }
-  else if (go === "install") { $("menu").close(); $("btnInstall").click(); }
+  if (go === "help") { closeSide($("menu")); $("btnHelp").click(); }
+  else if (go === "news") { closeSide($("menu")); openNews(); }
+  else if (go === "install") { closeSide($("menu")); $("btnInstall").click(); }
   else openDrawer(go);
 });
 $("openScan").onclick = () => openDrawer("scanDrawer");
@@ -1613,15 +1670,15 @@ function renderDevices() {
   list.forEach((d, i) => {
     const li = document.createElement("li"), mac = macFromName(d.name), m = modelOf(d.name), place = typeof placeOf === "function" ? placeOf(d.name) : null;
     li.className = (target && target.name === d.name ? "on" : "") + (d.t && !fresh(d) ? " stale" : "");
-    li.innerHTML = `<span class="sigc">${sigHTML(d) || bars(null)}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? '<span class="badge">closest</span>' : ""}<div class="hint" style="margin:2px 0 0"></div></div>`;
+    li.innerHTML = `<span class="sigc">${sigHTML(d) || `<span class="tile sm" title="No signal reading">${ic("bt")}</span>`}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? '<span class="badge">closest</span>' : ""}<div class="hint" style="margin:2px 0 0"></div></div>`;
     li.querySelector("b").textContent = short(d.name);
-    li.querySelector(".hint").textContent = [place || null, m ? modelText(m) : "size unknown", mac ? fmtMac(mac) : "address needed"].filter(Boolean).join(" · ");
+    li.querySelector(".hint").textContent = [place || null, m ? modelText(m) : "size unknown", mac ? fmtMac(mac) : "address needed"].filter(Boolean).map(t => "\u2068" + t + "\u2069").join(" · ");
     if (saved().includes(d.name)) {
       const x = document.createElement("button"); x.innerHTML = ic("x"); x.className = "tb"; x.title = "Forget"; x.setAttribute("aria-label", "Forget");
       x.onclick = ev => { ev.stopPropagation(); store.set("labels", saved().filter(n => n !== d.name)); if (d.rssi == null) seen.delete(d.name); if (target && target.name === d.name) target = null; renderDevices(); updateSummary(); };
       li.append(x);
     } else li.insertAdjacentHTML("beforeend", ic("chev", "chev"));
-    li.onclick = () => { selectLabel(d.name); setTimeout(() => $("scanDrawer").close(), 250); status(`Selected ${place || short(d.name)}. Tap Send to update it.`); };
+    li.onclick = () => { selectLabel(d.name); setTimeout(() => closeSide($("scanDrawer")), 250); status(`Selected ${place || short(d.name)}. Tap Send to update it.`); };
     ul.append(li);
   });
   if (hid) { const li = document.createElement("li"); li.className = "hidnote"; li.textContent = `${hid} more hidden by your scan settings.`; li.onclick = () => openDrawer("settingsPanel"); ul.append(li); }
@@ -2706,7 +2763,7 @@ $("projTree").onclick = e => {
   else if (a === "movD") { openMove(h); return; }
   else if (a === "pick") {
     if (!seen.has(h.d.name)) seen.set(h.d.name, { name: h.d.name, rssi: null });
-    selectLabel(h.d.name); status(`Selected ${h.d.nick || short(h.d.name)} in ${h.r.name}. Tap Send to update it.`); renderProjects(); setTimeout(() => $("projDrawer").close(), 250); return;
+    selectLabel(h.d.name); status(`Selected ${h.d.nick || short(h.d.name)} in ${h.r.name}. Tap Send to update it.`); renderProjects(); setTimeout(() => closeSide($("projDrawer")), 250); return;
   }
   saveProjects(); renderProjects();
 };
@@ -2718,7 +2775,7 @@ function renderPick() {
   $("dpHint").textContent = canLive() ? (LIVE.on ? "Live: closest first. Stand next to the label you want." : "Tap Scan to look for labels, closest first.") : "Tap Scan to pick a label in Chrome's list. For a live list with signal strength, turn on live scan in 🔧 Bluetooth check.";
   $("dpList").innerHTML = list.length ? list.map((d, i) => {
     const mac = macFromName(d.name), h = mac && findDev(p, mac), m = modelOf(d.name);
-    return `<li data-n="${esc(d.name)}" class="${fresh(d) ? "" : "stale"}">${sigHTML(d) || bars(null)}<div class="dvt"><b>${esc(short(d.name))}</b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}
+    return `<li data-n="${esc(d.name)}" class="${fresh(d) ? "" : "stale"}">${sigHTML(d) || `<span class="tile sm">${ic("bt")}</span>`}<div class="dvt"><b>${esc(short(d.name))}</b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}
       <div class="hint">${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}${h ? ` · in ${esc(h.f.name)} › ${esc(h.r.name)}` : ""}</div></div></li>`;
   }).join("") : '<p class="hint">No labels yet. Tap Scan.</p>';
 }

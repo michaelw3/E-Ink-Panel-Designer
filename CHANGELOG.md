@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.2 (small tweak) – 2026-12-18
+- Swipe in from the left edge (right edge in Hebrew) to pull the menu open; it follows your finger.
+- Menus and side panels slide out when closed (close button, swipe, tapping outside or the phone's Back button), not just in.
+- Labels without a signal reading show a Bluetooth icon instead of empty signal bars.
+- Sizes like 648×480 no longer flip next to Hebrew room names in the label list.
+
 ## 0.19.1 (small tweak) – 2026-12-18
 - Help (English and Hebrew) shows the same line icons as the buttons instead of emoji.
 - The Help close button no longer covers text, and tapping outside Help or What's new closes it.
