@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.19.3 (bug fix) – 2026-12-18
+- Swiping the menu open no longer makes it jump closed and slide in again; it stays where your finger leaves it and settles smoothly.
+
 ## 0.19.2 (small tweak) – 2026-12-18
 - Swipe in from the left edge (right edge in Hebrew) to pull the menu open; it follows your finger.
 - Menus and side panels slide out when closed (close button, swipe, tapping outside or the phone's Back button), not just in.

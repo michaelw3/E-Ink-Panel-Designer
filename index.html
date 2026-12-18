@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.19.2</title>
+<title>Label Studio v0.19.3</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -144,16 +144,16 @@ dialog.full[open]{display:flex;flex-direction:column}
 /* side menu and panels */
 dialog.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,94vw);max-width:94vw;height:100dvh;max-height:100dvh;border-radius:0;padding:0;border:0;border-inline-end:1px solid var(--line);display:none;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--fg)}
 [dir=rtl] dialog.side{inset:0 0 0 auto}
-dialog.side[open]{display:flex;animation:sin .26s cubic-bezier(.2,.8,.2,1)}
-dialog.side.drag{animation:none!important}
-dialog.side::backdrop{background:rgba(0,0,0,.55);opacity:var(--bdo,1);transition:opacity .24s;animation:bdin .26s ease-out}
-dialog.side.drag::backdrop{animation:none}
+dialog.side[open]{display:flex}
+dialog.side.in{animation:sin .26s cubic-bezier(.2,.8,.2,1)}
+dialog.side::backdrop{background:rgba(0,0,0,.55);opacity:var(--bdo,1);transition:opacity .24s}
+dialog.side.in::backdrop{animation:bdin .26s ease-out}
 @keyframes bdin{from{opacity:0}}
-[dir=rtl] dialog.side[open]{animation-name:sinr}
+[dir=rtl] dialog.side.in{animation-name:sinr}
 dialog.side.menu{width:min(304px,84vw);background:var(--card)}
 @keyframes sin{from{transform:translateX(-100%)}to{transform:none}}
 @keyframes sinr{from{transform:translateX(100%)}to{transform:none}}
-@media (prefers-reduced-motion:reduce){dialog.side[open],dialog.side::backdrop{animation:none;transition:none}}
+@media (prefers-reduced-motion:reduce){dialog.side.in,dialog.side.in::backdrop{animation:none}dialog.side::backdrop{transition:none}}
 .dhead{padding:8px 12px;min-height:60px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
 .dhead h2{margin:0;font-size:18px;font-weight:600;flex:1}
 .dbody{padding:14px 16px 28px;overflow:auto;flex:1;touch-action:pan-y}
@@ -218,7 +218,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.2</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.19.3</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -271,7 +271,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.19.2</div>
+  <div class="mfoot">Version 0.19.3</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -724,7 +724,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.19.2";
+const VERSION = "0.19.3";
 // ---------- line icons (24×24, drawn with the text colour) ----------
 const ICONS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>', back: '<path d="M15 6l-6 6 6 6"/>', chev: '<path d="M9.5 6l6 6-6 6"/>', down: '<path d="M6 9.5l6 6 6-6"/>',
@@ -1523,7 +1523,9 @@ document.querySelectorAll("dialog.sheet").forEach(d => d.addEventListener("click
 const isRTL = () => document.documentElement.dir === "rtl";
 function openDrawer(id) {
   document.querySelectorAll("dialog.side[open]").forEach(x => { if (x.id !== id) x.close(); });
-  const d = $(id); if (!d.open) d.showModal();
+  const d = $(id);
+  // the slide-in plays once per real open (a swipe that drags it in moves it by hand instead)
+  if (!d.open) { d.style.transform = ""; d.style.removeProperty("--bdo"); d.classList.add("in"); d.addEventListener("animationend", () => d.classList.remove("in"), { once: true }); d.showModal(); }
   if (id === "scanDrawer") { renderDevices(); liveBanner(); }
   if (id === "projDrawer") renderProjects();
   if (id === "presetsPanel") renderPresets();
@@ -1548,9 +1550,9 @@ function setX(d, x, animate) {
 function closeSide(d) {
   if (!d || !d.open || d.dataset.closing) return;
   if (reduceMotion()) { d.close(); return; }
-  d.dataset.closing = "1"; d.classList.add("drag");
+  d.dataset.closing = "1"; d.classList.remove("in");
   setX(d, offX(d), true);
-  setTimeout(() => { d.close(); delete d.dataset.closing; d.classList.remove("drag"); d.style.transition = d.style.transform = ""; d.style.removeProperty("--bdo"); }, SIDE_MS);
+  setTimeout(() => { d.close(); delete d.dataset.closing; d.style.transition = d.style.transform = ""; d.style.removeProperty("--bdo"); }, SIDE_MS);
 }
 // one gesture tracker for touch (phones) and mouse (desktop)
 function trackSwipe(el, { start, move, end }) {
@@ -1578,8 +1580,8 @@ document.querySelectorAll("dialog.side").forEach(d => {
   // drag the open panel toward its edge to close it
   trackSwipe(d, {
     start: (x, y, t) => (t.closest && t.closest("input,select,textarea,canvas")) || d.dataset.closing ? null : {},
-    move: (s, dx) => { d.classList.add("drag"); setX(d, Math.min(0, dx) * (isRTL() ? -1 : 1), false); },
-    end: (s, dx, v) => { if (dx < -Math.abs(offX(d)) * 0.3 || v < -0.5) closeSide(d); else { setX(d, 0, true); setTimeout(() => d.classList.remove("drag"), SIDE_MS); } },
+    move: (s, dx) => { d.classList.remove("in"); setX(d, Math.min(0, dx) * (isRTL() ? -1 : 1), false); },
+    end: (s, dx, v) => { if (dx < -Math.abs(offX(d)) * 0.3 || v < -0.5) closeSide(d); else setX(d, 0, true); },
   });
   const back = d.querySelector("[data-back]"); if (back) back.onclick = () => openDrawer("menu");
 });
@@ -1592,13 +1594,13 @@ trackSwipe(document, {
   },
   move: (s, dx) => {
     const m = $("menu");
-    if (!m.open) { menuInfo(); m.classList.add("drag"); m.showModal(); }
+    if (!m.open) { menuInfo(); m.classList.remove("in"); m.showModal(); }
     const w = Math.abs(offX(m));
     setX(m, Math.min(0, dx - w) * (isRTL() ? -1 : 1), false);
   },
   end: (s, dx, v) => {
     const m = $("menu"), w = Math.abs(offX(m));
-    if (dx > w * 0.35 || v > 0.5) { setX(m, 0, true); setTimeout(() => m.classList.remove("drag"), SIDE_MS); }
+    if (dx > w * 0.35 || v > 0.5) setX(m, 0, true);
     else closeSide(m);
   },
 });
