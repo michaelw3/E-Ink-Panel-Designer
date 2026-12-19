@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.25.0 (new feature) – 2026-12-19
+- Move tab: choose how to select – Tap, Box or Lasso. Drag a box or draw around part of the background drawing and it becomes one piece; if there's only items inside, they're ticked in the layer list for deleting.
+- Rotate a quarter turn and flip left-right or upside down, for shapes and pieces.
+- Shapes: Import a picture (it's prepared like a photo, then saved as your own shape, with white see-through) or a shapes file someone shared. Export shares your own shapes, or the selected ones in Edit.
+- All six shape tabs are shown at once in two rows, so none are hidden; the emoji box is always there.
+
 ## 0.24.0 (new feature) – 2026-12-19
 - Help is split into 15 short sections that open one at a time (English and Hebrew), and is updated for everything new: pieces, select several, shape tabs and your own shapes, projects, the Android app and settings.
 - New menu item Supported labels: every supported size with resolution, colors, model code and a link, marked Tested or Should work, and your current label highlighted. Four-color and NFC labels are listed as not supported yet.
