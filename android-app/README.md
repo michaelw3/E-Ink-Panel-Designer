@@ -22,6 +22,8 @@ npx cap sync android
 cd android && ./gradlew assembleDebug
 ```
 
+Icons: `res/` holds the app icons (the web app's icon with a Bluetooth badge), copied over the generated ones.
+
 Signing: the workflow signs with the keystore in the repository secrets `ANDROID_KEYSTORE_B64`,
 `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`. Keep the same keystore, or phones
 can't install updates over the old app.

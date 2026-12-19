@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.22.1 (small tweak) – 2026-12-19
+- Android app: its own icon (the Label Studio icon with a Bluetooth badge) instead of the default one, so it's easy to tell apart from the web app.
+- The web app installed from Chrome is now called "Label Web" on the home screen; the Android app is "Label Studio".
+- Hebrew: "No label selected" on the home screen is translated again.
+
 ## 0.22.0 (new feature) – 2026-12-19
 - Pick out parts of the background drawing: in the editor's Move tab, tap a line, logo or shape in the background and it becomes its own piece. Drag it, change its color, move it up or down between layers, copy or delete it, or put it back into the background. Undo works as usual.
 

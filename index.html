@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.22.0</title>
+<title>Label Studio v0.22.1</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -223,7 +223,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.22.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.22.1</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -290,7 +290,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.22.0</div>
+  <div class="mfoot">Version 0.22.1</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -751,7 +751,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.22.0";
+const VERSION = "0.22.1";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1689,7 +1689,7 @@ function updateSummary() {
   $("target").textContent = target ? (place || "…" + short(target.name).slice(-6)) : "None selected";
   // home screen label row: name, details and live signal
   const d = target && seen.get(target.name);
-  $("labelName").textContent = target ? (place || short(target.name)) : "No label selected";
+  $("labelName").textContent = target ? (place || short(target.name)) : tr("No label selected");
   const path = target && pathOf(target.name), lp = $("labelPath");
   lp.hidden = !path;
   lp.innerHTML = path ? path.map(t => `<span>${esc(t)}</span>`).join(`<i>${isRTL() ? "‹" : "›"}</i>`) : "";

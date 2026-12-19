@@ -40,6 +40,7 @@ jobs:
           npm run www
           npx cap add android
           npx capacitor-assets generate --android --iconBackgroundColor "#2563eb" --iconBackgroundColorDark "#2563eb" --splashBackgroundColor "#0e1014" --splashBackgroundColorDark "#0e1014"
+          cp -r res/* android/app/src/main/res/   # app icon with the Bluetooth badge (tells it apart from the web app)
           npm run version
           npx cap sync android
 

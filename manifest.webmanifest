@@ -1,6 +1,6 @@
 {
-  "name": "Label Studio",
-  "short_name": "Label Studio",
+  "name": "Label Studio (web)",
+  "short_name": "Label Web",
   "description": "Design and send pictures to easyTag e-ink shelf labels over Bluetooth",
   "start_url": "./",
   "scope": "./",
