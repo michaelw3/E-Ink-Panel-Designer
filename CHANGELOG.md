@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.25.2 (small tweak) – 2026-12-19
+- Help is now its own full page with topic tabs (Start, Editor, Shapes & QR, Projects, Labels, Android app, Settings, Problems) instead of a drawer.
+
 ## 0.25.1 (small tweak) – 2026-12-19
 - Help updated for box and lasso selection, rotate and flip, and shape import and export.
 
