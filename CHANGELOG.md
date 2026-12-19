@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.26.0 (new feature) – 2026-12-19
+- Shape tabs are back in one row that scrolls sideways; arrows and a fade at the edge show there are more tabs. Help tabs work the same way.
+- Draw a new shape opens its own page with an empty canvas: set the width and height, draw with pen, line, box, circle, fill or eraser in black, red or white, undo and redo, then save it to a category. In Edit, select one of your shapes and tap Draw to redraw it.
+- Your own shape categories: tap + in the tabs (or pick "+ New category…" when saving). In Edit you can rename or delete them; shared shape files keep their category.
+
 ## 0.25.3 (bug fix) – 2026-12-19
 - Supported labels: the link on each label (now called Specs) opens the maker's official Good Display product page with specifications and downloads. The old shop links redirected and could open a blank page.
 
