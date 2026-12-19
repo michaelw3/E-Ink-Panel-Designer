@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.26.0</title>
+<title>Label Studio v0.27.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -243,6 +243,12 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 .tabwrap .tsc.r::before{transform:rotate(-45deg)}.tabwrap .tsc.l::before{transform:rotate(135deg)}
 [dir=rtl] .tabwrap .tsc.r::before{transform:rotate(135deg)}[dir=rtl] .tabwrap .tsc.l::before{transform:rotate(-45deg)}
 .chip.addcat{border-style:dashed}
+.pwf{margin-top:12px}.pwf .row{gap:8px}.pwf .pwrooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.pwroom{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding-inline-start:4px}
+.pwroom input{border:0!important;background:none!important;min-height:38px!important;width:9ch;padding:6px!important}
+.pwroom button{border:0;background:none;color:var(--mut);width:34px;height:38px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pwroom.fixed{opacity:.75}.pwroom.fixed span{padding:8px 10px;font-size:14px}
+.pwf .tag{font-size:12px;color:var(--mut)}
 #sdStage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:10px;overflow:hidden;touch-action:none}
 #sdCanvas{image-rendering:pixelated;box-shadow:0 0 0 1px var(--line);background:repeating-conic-gradient(#d9d9d9 0 25%,#f4f4f4 0 50%) 0 0/16px 16px;touch-action:none}
 #shapeDraw .panel{flex:none}
@@ -261,7 +267,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.26.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.27.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -348,7 +354,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.26.0</div>
+  <div class="mfoot">Version 0.27.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -420,9 +426,32 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dbody">
     <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn"><i data-ic="plus"></i>New</button></div>
     <div id="projTree"></div>
-    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projBulk" class="btn"><i data-ic="layers"></i>Add several</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
     <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn"><i data-ic="share"></i>Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger"><i data-ic="trash"></i>Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
     <p class="hint">Tap a label to select it for sending. Edit shows rename, move and delete. Deleting only removes it from the project; the label isn't changed.</p>
+  </div>
+</dialog>
+
+<dialog id="projWiz" class="full">
+  <div class="edtop"><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button><b id="pwTitle">New project</b><span class="sp"></span><button id="pwOk" class="primary sm">Create</button></div>
+  <div class="dbody" style="background:var(--bg)">
+    <label class="qf" id="pwNameF"><span>Project name (for example a building or customer)</span><input id="pwName" type="text" dir="auto" placeholder="New project"></label>
+    <div class="card" style="margin-top:12px">
+      <h4 style="margin-top:0">Quick setup</h4>
+      <div class="row" style="justify-content:flex-start;gap:10px;flex-wrap:wrap">
+        <label class="qf" style="width:110px;margin:0"><span>Floors</span><input id="pwFloors" type="number" min="1" max="60" value="2" inputmode="numeric"></label>
+        <label class="qf" style="width:130px;margin:0"><span>Rooms per floor</span><input id="pwRooms" type="number" min="0" max="80" value="3" inputmode="numeric"></label>
+      </div>
+      <div class="row" style="justify-content:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px">
+        <label class="qf" style="flex:1;min-width:150px;margin:0"><span>First floor</span><select id="pwStart"><option value="0">Ground floor</option><option value="1">Floor 1</option><option value="-1">Basement (-1)</option></select></label>
+        <label class="qf" style="flex:1;min-width:150px;margin:0"><span>Room names</span><select id="pwPat"><option value="room">Room 1, Room 2…</option><option value="num">101, 102… (by floor)</option><option value="abc">A, B, C…</option></select></label>
+      </div>
+      <div class="btnrow" style="margin-top:10px"><button id="pwFill" class="btn"><i data-ic="spark"></i>Fill in the list</button></div>
+      <p class="hint" style="margin-bottom:0">Fills the list below. Then rename, add or delete any floor or room before you create it.</p>
+    </div>
+    <div id="pwList"></div>
+    <div class="btnrow"><button id="pwAddFloor" class="btn"><i data-ic="plus"></i>Floor</button></div>
+    <p class="hint" id="pwSum"></p>
   </div>
 </dialog>
 
@@ -590,13 +619,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>QR codes in photos are found and redrawn sharp.</li>
 <li>In <i data-ic="palette" class="hi"></i><b>Colors</b>, <i data-ic="clean" class="hi"></i><b>Clean background</b> gives clean white. If thin text disappears, lower <b>Remove specks</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>Shapes</span></summary><div class="hbody"><ul><li>Tabs: <b>Symbols, Holidays, Work, Sport, Emoji, My shapes</b>. Tap a tile to add it, then resize or recolor it.</li>
-<li><b>Your own shapes</b>: select anything on the canvas, then Move → <i data-ic="bookmark" class="hi"></i><b>Save as shape</b>, pick a name and category. <i data-ic="pen" class="hi"></i><b>Draw a new shape</b> opens an empty canvas of its own: set its size, draw with pen, line, box, circle, fill or eraser, then Save. In Edit, select one of your shapes and tap it to redraw it.</li>
+<li><b>Your own shapes</b>: select anything on the canvas, then Move → <i data-ic="bookmark" class="hi"></i><b>Save as shape</b>, pick a name and category. <i data-ic="pen" class="hi"></i><b>Draw a new shape</b> opens an empty canvas of its own: set its size, draw with pen, line, box, circle, fill or eraser, then Save. In Edit, select one of your shapes and tap Draw a new shape to redraw it.</li>
 <li>The tabs scroll sideways (arrows show there are more). Tap <b>+</b> to add your own category; in Edit you can rename or delete it (its shapes move to My shapes).</li>
 <li><i data-ic="edit" class="hi"></i><b>Edit</b> (next to the tabs): select shapes to rename, move to another category or delete. Settings → <b>Restore default shapes</b> brings back built-in ones.</li>
 <li><b>Import</b> a picture to make it a shape, or a shapes file someone shared. <b>Export</b> shares your own shapes.</li></ul></div></details>
 <details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="qr" class="hi"></i></span><span>QR codes</span></summary><div class="hbody"><ul><li>QR tab: website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption.</li>
 <li>Tap a QR, then <b>Edit QR</b> to change it. The note says if it's big enough to scan.</li></ul></div></details>
-<details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>Projects</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>New</b> creates a project with one floor; add floors and rooms.</li>
+<details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>Projects</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>New</b> opens the project wizard: give the number of floors and rooms per floor, pick how rooms are named (Room 1, 101 by floor, or A, B, C), tap <b>Fill in the list</b>, then rename, add or delete any floor or room and tap <b>Create</b>.</li>
+<li><i data-ic="layers" class="hi"></i><b>Add several</b> adds more floors and rooms to the open project the same way. Floor and single room buttons still work as before.</li>
 <li><b>＋ Label</b> in a room: stand next to the label and pick the closest one, then name it (like "Door").</li>
 <li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>Presets and sharing</span></summary><div class="hbody"><ul><li><b>Save current</b> keeps a design. Tap a preset to load it; it fits any label size.</li>
@@ -639,13 +669,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>קודי QR בצילום מזוהים ומצוירים מחדש חדים.</li>
 <li>ב<i data-ic="palette" class="hi"></i><b>צבעים</b>, <i data-ic="clean" class="hi"></i><b>ניקוי רקע</b> נותן לבן נקי. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>צורות</span></summary><div class="hbody"><ul><li>לשוניות: <b>סמלים, חגים, עבודה, ספורט, אימוג׳י, הצורות שלי</b>. הקישו על צורה כדי להוסיף, ואז שנו גודל או צבע.</li>
-<li><b>צורות משלכם</b>: בחרו כל פריט בקנבס ואז הזזה ← <i data-ic="bookmark" class="hi"></i><b>שמירה כצורה</b>, בחרו שם וקטגוריה. <i data-ic="pen" class="hi"></i><b>ציור צורה חדשה</b> פותח קנבס ריק משלו: קבעו גודל, ציירו בעט, קו, מלבן, עיגול, מילוי או מחק, ואז שמירה. בעריכה, בחרו צורה שלכם והקישו עליו כדי לצייר אותה מחדש.</li>
+<li><b>צורות משלכם</b>: בחרו כל פריט בקנבס ואז הזזה ← <i data-ic="bookmark" class="hi"></i><b>שמירה כצורה</b>, בחרו שם וקטגוריה. <i data-ic="pen" class="hi"></i><b>ציור צורה חדשה</b> פותח קנבס ריק משלו: קבעו גודל, ציירו בעט, קו, מלבן, עיגול, מילוי או מחק, ואז שמירה. בעריכה, בחרו צורה שלכם והקישו ציור צורה חדשה כדי לצייר אותה מחדש.</li>
 <li>הלשוניות נגללות הצידה (חיצים מראים שיש עוד). הקישו <b>+</b> כדי להוסיף קטגוריה משלכם; בעריכה אפשר לשנות לה שם או למחוק אותה (הצורות עוברות להצורות שלי).</li>
 <li><i data-ic="edit" class="hi"></i><b>עריכה</b> (ליד הלשוניות): בחרו צורות לשינוי שם, העברה לקטגוריה אחרת או מחיקה. הגדרות ← <b>שחזור צורות ברירת מחדל</b> מחזיר את המובנות.</li>
 <li><b>ייבוא</b> תמונה כדי להפוך אותה לצורה, או קובץ צורות ששיתפו איתכם. <b>ייצוא</b> משתף את הצורות שלכם.</li></ul></div></details>
 <details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="qr" class="hi"></i></span><span>קודי QR</span></summary><div class="hbody"><ul><li>לשונית QR: אתר, כרטיס ביקור (אפשר עם אתר), Wi-Fi, שיחת טלפון, אימייל או טקסט, עם כיתוב לבחירה.</li>
 <li>הקישו על QR ואז <b>עריכת QR</b> כדי לשנות. ההערה אומרת אם הוא גדול מספיק לסריקה.</li></ul></div></details>
-<details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>פרויקטים</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>חדש</b> יוצר פרויקט עם קומה אחת; מוסיפים קומות וחדרים.</li>
+<details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>פרויקטים</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>חדש</b> פותח את אשף הפרויקט: מספר קומות וחדרים בכל קומה, איך לקרוא לחדרים (חדר 1, 101 לפי קומה, או A, B, C), <b>מילוי הרשימה</b>, ואז אפשר לשנות שם, להוסיף או למחוק כל קומה או חדר ולהקיש <b>יצירה</b>.</li>
+<li><i data-ic="layers" class="hi"></i><b>הוספת כמה</b> מוסיף עוד קומות וחדרים לפרויקט הפתוח באותה דרך. הכפתורים להוספת קומה או חדר בודד עובדים כמו קודם.</li>
 <li><b>＋ תווית</b> בחדר: עמדו ליד התווית, בחרו את הקרובה ביותר ותנו לה שם (למשל "דלת").</li>
 <li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>תבניות ושיתוף</span></summary><div class="hbody"><ul><li><b>שמירת הנוכחי</b> שומר עיצוב. הקישו על תבנית כדי לטעון אותה; היא מתאימה לכל גודל תווית.</li>
@@ -799,7 +830,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.26.0";
+const VERSION = "0.27.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -3321,12 +3352,79 @@ function renderProjects() {
     </div>`).join("") || '<p class="hint">No floors yet. Tap Floor.</p>';
 }
 $("projSel").onchange = () => { activeProj = $("projSel").value; projEdit = false; saveProjects(); renderProjects(); updateSummary(); };
-$("projNew").onclick = () => {
-  const name = ask("Project name (for example a building or customer)", "New project"); if (!name) return;
-  const p = { id: uid(), name, floors: [{ id: uid(), name: tr("Ground floor"), rooms: [] }] };
-  projects.push(p); activeProj = p.id; saveProjects(); renderProjects(); openDrawer("projDrawer");
-  status(`Project "${name}" created with one floor. Add rooms with Room.`);
+// project wizard: name, many floors with many rooms at once (also adds to an existing project)
+const PW = { floors: [], mode: "new" };
+const floorName = n => n === 0 ? tr("Ground floor") : n < 0 ? `${tr("Basement")} ${n}` : `${tr("Floor")} ${n}`;
+const roomName = (pat, fl, i) => pat === "num" ? (fl < 0 ? "B" + (-fl * 100 + i + 1) : String(fl * 100 + i + 1).padStart(3, "0")) : pat === "abc" ? (i < 26 ? String.fromCharCode(65 + i) : "A" + (i - 25)) : `${tr("Room")} ${i + 1}`;
+function pwOpen(mode) {
+  PW.mode = mode; const p = curProj();
+  PW.floors = mode === "add" && p ? p.floors.map(f => ({ id: f.id, name: f.name, fixed: true, rooms: f.rooms.map(r => ({ name: r.name, fixed: true })) })) : [];
+  $("pwTitle").textContent = tr(mode === "add" ? "Add floors and rooms" : "New project");
+  $("pwOk").textContent = tr(mode === "add" ? "Add" : "Create");
+  $("pwNameF").hidden = mode === "add"; $("pwName").value = "";
+  if (mode === "new") pwFill(); else pwRender();
+  $("projWiz").showModal();
+}
+function pwFill() {
+  const nf = Math.max(1, Math.min(60, +$("pwFloors").value || 1)), nr = Math.max(0, Math.min(80, +$("pwRooms").value || 0)), st = +$("pwStart").value, pat = $("pwPat").value;
+  const keep = PW.floors.filter(f => f.fixed), have = new Set(keep.map(f => f.name));
+  const add = []; for (let k = 0; add.length < nf && k < nf + 60; k++) { const n = st + k; const nm = floorName(n); if (have.has(nm)) continue; add.push({ name: nm, rooms: Array.from({ length: nr }, (_, i) => ({ name: roomName(pat, n, i) })) }); }
+  PW.floors = [...keep, ...add]; pwRender();
+}
+function pwRender() {
+  const L = $("pwList"); L.innerHTML = "";
+  PW.floors.forEach((f, fi) => {
+    const c = document.createElement("div"); c.className = "card pwf";
+    c.innerHTML = `<div class="row">${f.fixed ? `<b data-notr style="flex:1">${esc(f.name)}</b><span class="tag">already in project</span>` : `<input type="text" dir="auto" data-notr value="${esc(f.name)}" aria-label="Floor name" style="flex:1"><button class="icon" data-delf aria-label="Delete floor">${ic("trash")}</button>`}</div>
+      <div class="pwrooms">${f.rooms.map((r, ri) => r.fixed ? `<span class="pwroom fixed"><span data-notr>${esc(r.name)}</span></span>` : `<span class="pwroom"><input type="text" dir="auto" data-notr value="${esc(r.name)}" data-ri="${ri}" aria-label="Room name"><button data-delr="${ri}" aria-label="Delete room">${ic("x")}</button></span>`).join("")}</div>
+      <div class="btnrow" style="margin-top:8px"><button class="btn" data-addr>${ic("plus")}${tr("Room")}</button>${f.rooms.length ? "" : `<span class="hint" style="margin:0;align-self:center">${tr("No rooms yet")}</span>`}</div>`;
+    const ni = c.querySelector(".row input"); if (ni) ni.oninput = () => { f.name = ni.value; pwSum(); };
+    c.querySelectorAll("input[data-ri]").forEach(inp => inp.oninput = () => { f.rooms[+inp.dataset.ri].name = inp.value; });
+    c.querySelectorAll("[data-delr]").forEach(b => b.onclick = () => { f.rooms.splice(+b.dataset.delr, 1); pwRender(); });
+    const df = c.querySelector("[data-delf]"); if (df) df.onclick = () => { PW.floors.splice(fi, 1); pwRender(); };
+    c.querySelector("[data-addr]").onclick = () => {
+      const own = f.rooms.length, pat = $("pwPat").value, m = f.name.match(/-?\d+/), fl = /ground|קרקע/i.test(f.name) ? 0 : m ? +m[0] : fi;
+      f.rooms.push({ name: roomName(pat, fl, own) }); pwRender();
+      const ins = L.children[fi].querySelectorAll("input[data-ri]"); if (ins.length) { ins[ins.length - 1].focus(); ins[ins.length - 1].select(); }
+    };
+    L.append(c);
+  });
+  pwSum();
+}
+function pwSum() {
+  const nf = PW.floors.filter(f => !f.fixed).length, nr = PW.floors.reduce((a, f) => a + f.rooms.filter(r => !r.fixed).length, 0);
+  $("pwSum").textContent = PW.mode === "add" ? `${nf} new floor${nf === 1 ? "" : "s"} and ${nr} new room${nr === 1 ? "" : "s"} will be added.` : `${nf} floor${nf === 1 ? "" : "s"}, ${nr} room${nr === 1 ? "" : "s"}.`;
+}
+$("pwFill").onclick = () => {
+  if (PW.floors.some(f => !f.fixed && (f.rooms.length || f.name)) && !confirm("Replace the list below with the quick setup?")) return;
+  pwFill();
 };
+$("pwAddFloor").onclick = () => {
+  const used = PW.floors.map(f => f.name); let n = +$("pwStart").value; while (used.includes(floorName(n))) n++;
+  PW.floors.push({ name: floorName(n), rooms: [] }); pwRender();
+  const ins = $("pwList").lastElementChild.querySelector(".row input"); if (ins) { ins.focus(); ins.select(); }
+};
+$("pwOk").onclick = () => {
+  const clean = PW.floors.map(f => ({ ...f, name: (f.name || "").trim(), rooms: f.rooms.map(r => ({ ...r, name: (r.name || "").trim() })).filter(r => r.name) })).filter(f => f.name);
+  if (PW.mode === "add") {
+    const p = curProj(); if (!p) return; let nf = 0, nr = 0;
+    for (const f of clean) {
+      let pf = f.fixed ? p.floors.find(x => x.id === f.id) : null;
+      if (!pf) { pf = { id: uid(), name: f.name, rooms: [] }; p.floors.push(pf); nf++; }
+      for (const r of f.rooms) if (!r.fixed) { pf.rooms.push({ id: uid(), name: r.name, devices: [] }); nr++; }
+    }
+    saveProjects(); renderProjects(); $("projWiz").close(); status(`Added ${nf} floor${nf === 1 ? "" : "s"} and ${nr} room${nr === 1 ? "" : "s"}.`); return;
+  }
+  const name = $("pwName").value.trim() || tr("New project");
+  if (!clean.length) clean.push({ name: tr("Ground floor"), rooms: [] });
+  const p = { id: uid(), name, floors: clean.map(f => ({ id: uid(), name: f.name, rooms: f.rooms.map(r => ({ id: uid(), name: r.name, devices: [] })) })) };
+  projects.push(p); activeProj = p.id; saveProjects(); renderProjects(); $("projWiz").close();
+  if (!$("projDrawer").open) openDrawer("projDrawer");
+  const nr = p.floors.reduce((a, f) => a + f.rooms.length, 0);
+  status(`Project "${name}" created with ${p.floors.length} floor${p.floors.length === 1 ? "" : "s"} and ${nr} room${nr === 1 ? "" : "s"}. Tap + in a room to add its labels.`);
+};
+$("projNew").onclick = () => pwOpen("new");
+$("projBulk").onclick = () => { if (!curProj()) { pwOpen("new"); return; } pwOpen("add"); };
 $("projAddFloor").onclick = () => { const p = curProj(); if (!p) return; const n = ask("Floor or area name", `Floor ${p.floors.length}`); if (!n) return; p.floors.push({ id: uid(), name: n, rooms: [] }); saveProjects(); renderProjects(); };
 $("projEdit").onclick = () => { projEdit = true; renderProjects(); };
 $("projEditDone").onclick = () => { projEdit = false; renderProjects(); };
@@ -3638,7 +3736,11 @@ Object.assign(HE, {
   "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
-  "Start": "התחלה", "Brush size": "גודל מברשת", "Draw a shape": "ציור צורה", "Canvas": "קנבס", "Clear": "ניקוי", "Circle": "עיגול", "Eraser": "מחק", "Width": "רוחב", "Height": "גובה",
+  "Start": "התחלה", "Add several": "הוספת כמה", "Quick setup": "הגדרה מהירה", "Floors": "קומות", "Rooms per floor": "חדרים בכל קומה", "First floor": "קומה ראשונה",
+  "Floor 1": "קומה 1", "Basement (-1)": "מרתף (-1)", "Room names": "שמות חדרים", "Room 1, Room 2…": "חדר 1, חדר 2…", "101, 102… (by floor)": "101, 102… (לפי קומה)", "A, B, C…": "A, B, C…",
+  "Fill in the list": "מילוי הרשימה", "Fills the list below. Then rename, add or delete any floor or room before you create it.": "ממלא את הרשימה למטה. אחר כך אפשר לשנות שם, להוסיף או למחוק כל קומה או חדר לפני היצירה.",
+  "Create": "יצירה", "Add": "הוספה", "Add floors and rooms": "הוספת קומות וחדרים", "Basement": "מרתף", "Floor": "קומה", "Room": "חדר", "No rooms yet": "עדיין אין חדרים",
+  "already in project": "כבר בפרויקט", "Floor name": "שם הקומה", "Room name": "שם החדר", "Delete floor": "מחיקת קומה", "Delete room": "מחיקת חדר", "Replace the list below with the quick setup?": "להחליף את הרשימה למטה בהגדרה המהירה?", "Brush size": "גודל מברשת", "Draw a shape": "ציור צורה", "Canvas": "קנבס", "Clear": "ניקוי", "Circle": "עיגול", "Eraser": "מחק", "Width": "רוחב", "Height": "גובה",
   "The checkered parts stay see-through on the label. Changing the canvas size keeps your drawing in the middle.": "החלקים המשובצים נשארים שקופים בתווית. שינוי גודל הקנבס משאיר את הציור באמצע.",
   "The canvas is empty. Draw something first.": "הקנבס ריק. ציירו משהו קודם.", "New category": "קטגוריה חדשה", "New category name": "שם הקטגוריה החדשה", "+ New category…": "+ קטגוריה חדשה…",
   "Rename category": "שינוי שם הקטגוריה", "Delete category": "מחיקת הקטגוריה", "Category name": "שם הקטגוריה", "More tabs": "עוד לשוניות",
@@ -3680,6 +3782,10 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^(\d+) new floors? and (\d+) new rooms? will be added\.$/, "יתווספו $1 קומות חדשות ו-$2 חדרים חדשים."],
+  [/^(\d+) floors?, (\d+) rooms?\.$/, "$1 קומות, $2 חדרים."],
+  [/^Added (\d+) floors? and (\d+) rooms?\.$/, "נוספו $1 קומות ו-$2 חדרים."],
+  [/^Project "(.+)" created with (\d+) floors? and (\d+) rooms?\. Tap \+ in a room to add its labels\.$/s, "הפרויקט \"$1\" נוצר עם $2 קומות ו-$3 חדרים. הקישו + בחדר כדי להוסיף את התוויות שלו."],
   [/^Delete the category "(.+)"\? Its shapes move to My shapes\.$/s, "למחוק את הקטגוריה \"$1\"? הצורות שבה יעברו להצורות שלי."],
   [/^⭐ (Menorah|Star of David|Shabbat candles|Heart)$/, (m, a) => "⭐ " + HE[a]],
   [/^Selected (.+) in (.+)\. Tap Send to update it\.$/, "נבחרה $1 ב$2. הקישו שליחה כדי לעדכן."],

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.27.0 (new feature) – 2026-12-19
+- Project wizard: New now opens a page where you set the number of floors and rooms per floor, the first floor (ground, 1 or basement) and how rooms are named (Room 1…, 101 by floor, or A, B, C). Fill in the list, then rename, add or delete any floor or room before creating the project.
+- Add several: adds more floors and rooms to the open project the same way. Adding or deleting one floor or room works as before.
+
 ## 0.26.0 (new feature) – 2026-12-19
 - Shape tabs are back in one row that scrolls sideways; arrows and a fade at the edge show there are more tabs. Help tabs work the same way.
 - Draw a new shape opens its own page with an empty canvas: set the width and height, draw with pen, line, box, circle, fill or eraser in black, red or white, undo and redo, then save it to a category. In Edit, select one of your shapes and tap Draw to redraw it.
