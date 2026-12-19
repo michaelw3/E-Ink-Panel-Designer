@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.21.1</title>
+<title>Label Studio v0.22.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -223,7 +223,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.21.1</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.22.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -290,7 +290,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.21.1</div>
+  <div class="mfoot">Version 0.22.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -371,8 +371,12 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="stage" id="edStage"><canvas id="edCanvas"></canvas></div>
   <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out"><i data-ic="minus"></i></button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in"><i data-ic="plus"></i></button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
   <div class="panel" id="p-move">
-    <p class="hint" style="margin-top:0">Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Drag empty space to scroll when zoomed in.</p>
+    <p class="hint" style="margin-top:0">Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Tap any part of the background drawing, like a line or a logo, to pick it out as its own piece.</p>
     <div class="btnrow" id="objActs" style="margin-top:6px"><button id="oFront" class="btn" title="To front"><i data-ic="front"></i>Front</button><button id="oUp" class="btn" aria-label="Up one layer"><i data-ic="up"></i></button><button id="oDown" class="btn" aria-label="Down one layer"><i data-ic="dn"></i></button><button id="oBack" class="btn" title="To back"><i data-ic="backL"></i>Back</button><button id="oDup" class="btn"><i data-ic="copy"></i>Copy</button><button id="oDel" class="btn danger" aria-label="Delete"><i data-ic="trash"></i></button></div>
+    <div id="pcSel" hidden>
+      <h4>Color</h4>
+      <div class="row" style="justify-content:flex-start;gap:10px;flex-wrap:wrap"><div class="chips colors" data-name="pcol"></div><button id="pcMerge" class="btn"><i data-ic="layers"></i>Put back into background</button></div>
+    </div>
     <h4>Layers (top first)</h4><ul id="layerList"></ul>
   </div>
   <div class="panel" id="p-draw" hidden>
@@ -747,7 +751,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.21.1";
+const VERSION = "0.22.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2070,7 +2074,7 @@ function select(i) {
   if (o && ED.tab !== "move" && ED.tab !== "draw") { const t = { text: "text", img: "image", shape: "shapes", qr: "qr", paint: "move" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
   updatePanels(); edRender();
 }
-const objName = o => o.type === "text" ? o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "Image" : o.type === "qr" ? "QR code" : o.type === "paint" ? "Drawing layer" : o.kind === "emoji" ? o.ch + " Emoji" : SHAPES[o.kind];
+const objName = o => o.type === "text" ? o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "Image" : o.type === "qr" ? "QR code" : o.type === "paint" ? (o.piece ? "Piece" : "Drawing layer") : o.kind === "emoji" ? o.ch + " Emoji" : SHAPES[o.kind];
 const objIcon = o => ({ text: "type", img: "image", qr: "qr", paint: "pen" })[o.type] || "shapes";
 function renderLayers() {
   const ul = $("layerList"); if (!ul) return;
@@ -2095,6 +2099,8 @@ function updatePanels() {
   $("iSel").hidden = !(o && o.type === "img");
   if (o && o.type === "img") { const pct = Math.round(o.dw / o.bw * 100); $("iSize").value = pct; $("iSizeV").textContent = pct; $("iTrans").checked = !!o.trans; $("iEdit").hidden = !o.prep; }
   $("sSel").hidden = !(o && o.type === "shape");
+  $("pcSel").hidden = !(o && o.type === "paint");
+  if (o && o.type === "paint") { const c = o.cls.find(v => v !== 255); if (c !== undefined) setVal("pcol", c); }
   $("qSel").hidden = !(o && o.type === "qr");
   if (o && o.type === "qr") { $("qInfo").textContent = qrSummary(o); $("qSize").max = Math.min(W, H); $("qSize").value = Math.round(o.size); setVal("qcol", o.color); }
   if (o && o.type === "shape") { $("sSize").max = Math.max(W, H) * 1.5; $("sSize").value = Math.round(o.size); setVal("scol", o.color); $("sSize").disabled = o.kind === "frame"; }
@@ -2134,6 +2140,10 @@ ecv.onpointerdown = e => {
   const hit = hitObj(p);
   if (hit >= 0) { select(hit); const h = sel(); ED.drag = { mode: "move", dx: p[0] - h.x, dy: p[1] - h.y }; return; }
   if (ED.tab === "text" && ED.sel < 0 && $("tText").value.trim()) { addText(p[0], p[1]); return; }
+  if (ED.tab === "move") { // a tap on the background drawing picks that part out as its own piece
+    const k = pickPiece(p);
+    if (k >= 0) { select(k); const h = sel(); ED.drag = { mode: "move", dx: p[0] - h.x, dy: p[1] - h.y }; return; }
+  }
   select(-1);
   ED.drag = { mode: "pan", x: e.clientX, y: e.clientY, l: stage.scrollLeft, t: stage.scrollTop };
 };
@@ -2444,6 +2454,41 @@ $("qrOk").onclick = () => {
   $("qrDlg").close(); select(ED.doc.objects.length - (cap ? 2 : 1));
 };
 onChip("scol", v => editSel(o => o.color = +v));
+
+// ---------- pieces: parts of the background drawing turned into their own layer ----------
+// Everything of one color that touches (small gaps of up to 2 pixels are bridged) becomes one piece.
+function pickPiece(p) {
+  const bg = ED.doc.bg, X = Math.round(p[0]), Y = Math.round(p[1]);
+  let sx = -1, sy = -1, best = 1e9;
+  for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) {
+    const x = X + dx, y = Y + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
+    const v = bg[y * W + x]; if ((v === 0 || v === 2) && dx * dx + dy * dy < best) { best = dx * dx + dy * dy; sx = x; sy = y; }
+  }
+  if (sx < 0) return -1;
+  const col = bg[sy * W + sx], seen = new Uint8Array(W * H), q = new Int32Array(W * H); let qh = 0, qt = 0;
+  q[qt++] = sy * W + sx; seen[sy * W + sx] = 1;
+  while (qh < qt) {
+    const i = q[qh++], x = i % W, y = (i / W) | 0;
+    for (let dy = -2; dy <= 2; dy++) { const yy = y + dy; if (yy < 0 || yy >= H) continue;
+      for (let dx = -2; dx <= 2; dx++) { const xx = x + dx; if (xx < 0 || xx >= W) continue;
+        const j = yy * W + xx; if (!seen[j] && bg[j] === col) { seen[j] = 1; q[qt++] = j; } } }
+  }
+  if (qt < 4) return -1;
+  if (qt > W * H * 0.6) { $("edHint").textContent = tr("That part covers most of the label, so it stays in the background."); return -1; }
+  pushUndo();
+  const cls = new Uint8Array(W * H).fill(255);
+  for (let n = 0; n < qt; n++) { cls[q[n]] = col; bg[q[n]] = 1; }
+  ED.doc.objects.unshift({ type: "paint", piece: true, cls, x: W / 2, y: H / 2 }); // just above the background, so nothing covers it differently
+  $("edHint").textContent = tr("Picked out as a piece: drag it, change its color, or move it up or down.");
+  return 0;
+}
+onChip("pcol", v => editSel(o => { if (o.type === "paint") for (let i = 0; i < o.cls.length; i++) if (o.cls[i] !== 255) o.cls[i] = +v; }));
+$("pcMerge").onclick = () => {
+  const o = sel(); if (!o || o.type !== "paint") return; pushUndo();
+  const ox = Math.round(o.x - W / 2), oy = Math.round(o.y - H / 2), bg = ED.doc.bg;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const v = o.cls[y * W + x]; if (v === 255) continue; const X = x + ox, Y = y + oy; if (X >= 0 && Y >= 0 && X < W && Y < H) bg[Y * W + X] = v; }
+  ED.doc.objects.splice(ED.sel, 1); select(-1);
+};
 $("sDel").onclick = deleteSel;
 
 // ---------- clean ----------
@@ -3104,6 +3149,9 @@ Object.assign(HE, {
   "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
+  "Piece": "חלק", "Put back into background": "החזרה לרקע", "That part covers most of the label, so it stays in the background.": "החלק הזה מכסה את רוב התווית, ולכן הוא נשאר ברקע.",
+  "Picked out as a piece: drag it, change its color, or move it up or down.": "נבחר כחלק נפרד: גררו אותו, שנו צבע או העבירו אותו למעלה או למטה.",
+  "Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Tap any part of the background drawing, like a line or a logo, to pick it out as its own piece.": "הקישו על פריט בקנבס או ברשימה. גררו להזזה, גררו את הריבוע הכחול בפינה לשינוי גודל. הקישו על חלק כלשהו בציור הרקע, כמו קו או לוגו, כדי להפוך אותו לחלק נפרד.",
   "Experimental": "ניסיוני", "Back up now": "גיבוי עכשיו", "Download": "הורדה", "Get latest version": "קבלת הגרסה האחרונה", "Update": "עדכון",
   "The Android app shows real signal strength and finds the closest label without any Chrome setting. It's still experimental: for now, a new version can't install over an older one.": "אפליקציית האנדרואיד מציגה עוצמת אות אמיתית ומוצאת את התווית הקרובה בלי שום הגדרה ב-Chrome. היא עדיין ניסיונית: כרגע גרסה חדשה לא מותקנת מעל גרסה ישנה.",
   "Before installing a new version:": "לפני התקנת גרסה חדשה:", "In the app you have now, open": "באפליקציה שמותקנת עכשיו, פתחו", "Settings → Back up everything": "הגדרות ← גיבוי של הכול",

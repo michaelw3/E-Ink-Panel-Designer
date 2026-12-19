@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.22.0 (new feature) – 2026-12-19
+- Pick out parts of the background drawing: in the editor's Move tab, tap a line, logo or shape in the background and it becomes its own piece. Drag it, change its color, move it up or down between layers, copy or delete it, or put it back into the background. Undo works as usual.
+
 ## 0.21.1 (bug fix) – 2026-12-19
 - Editor: the canvas no longer jumps when you select something or switch tools. It sits right under the top bar, and the tool panel below has a fixed height that scrolls inside. The same for the photo editor.
 
