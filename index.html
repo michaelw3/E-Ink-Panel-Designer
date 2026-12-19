@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.23.0</title>
+<title>Label Studio v0.24.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -217,6 +217,19 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 .qrbar{display:flex;align-items:center;gap:10px;padding:8px 14px;font-size:13px;background:var(--soft);border-top:1px solid var(--line)}
 .qrbar span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .colors .sw{margin:0 2px}
+details.hsec{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+details.hsec>summary{list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;font-weight:600;font-size:15px;cursor:pointer}
+details.hsec>summary::-webkit-details-marker{display:none}
+details.hsec>summary .mi{color:var(--acc);display:grid}
+details.hsec>summary::after{content:"";width:8px;height:8px;border-right:1.8px solid var(--mut);border-bottom:1.8px solid var(--mut);transform:rotate(45deg);margin-inline-start:auto;transition:transform .2s}
+details.hsec[open]>summary::after{transform:rotate(225deg)}
+.hbody{padding:0 16px 12px;font-size:14px}.hbody ul,.hbody ol{padding-inline-start:20px;margin:2px 0}.hbody li{margin:6px 0}.hbody p{margin:6px 0}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.pcard .prow{display:flex;align-items:center;gap:10px}.pcard .psz{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px;font-weight:600;min-width:62px}
+.pcard .pdet{flex:1;min-width:0;font-size:13px;color:var(--mut)}.pcard .pdet b{color:var(--fg);font-size:14px}
+.pcard a{color:var(--acc);font-size:13px;text-decoration:none;white-space:nowrap}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}.dots i{width:10px;height:10px;border-radius:50%;border:1px solid var(--line)}
+.plh{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:18px 2px 8px}
 .catrow{display:flex;align-items:center;gap:8px;margin-top:8px}
 .chips.cats{flex:1;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.chips.cats::-webkit-scrollbar{display:none}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-top:10px}
@@ -234,7 +247,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.23.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.24.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -302,13 +315,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li><button data-go="projDrawer"><span class="mi"><i data-ic="building"></i></span>Projects<span class="ms" id="mProj"></span></button></li>
     <li><button data-go="presetsPanel"><span class="mi"><i data-ic="bookmark"></i></span>Presets<span class="ms" id="mPresets"></span></button></li>
     </ul><div class="msep"></div><ul class="mlist"><li><button data-go="settingsPanel"><span class="mi"><i data-ic="sliders"></i></span>Settings</button></li>
+    <li><button data-go="panelsDlg"><span class="mi"><i data-ic="tag"></i></span>Supported labels</button></li>
     <li><button data-go="help"><span class="mi"><i data-ic="help"></i></span>Help</button></li>
     <li><button data-go="news"><span class="mi"><i data-ic="spark"></i></span>What's new</button></li>
     <li id="mApkRow"><button data-go="apk"><span class="mi"><i data-ic="phoneDev"></i></span>Android app<span class="ms">APK</span></button></li>
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.23.0</div>
+  <div class="mfoot">Version 0.24.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -518,140 +532,110 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="btnrow"><button class="btn" data-close>Cancel</button><button id="mvOk" class="btn on">Move</button></div>
 </dialog>
 
-<dialog id="help" class="sheet">
-  <button class="icon sheetclose" data-close aria-label="Close"><i data-ic="x"></i></button>
+<dialog id="help" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Help</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <div class="dbody">
   <div id="helpEn">
-  <h2>Help</h2>
-  <h3>Quick start</h3>
-  <ul>
-    <li>Tap <b><i data-ic="bt" class="hi"></i>Find labels</b>, then <b>Scan</b> next to the label and pick it. The screen size is set from the label.</li>
-    <li>Tap the design or <b><i data-ic="edit" class="hi"></i>Edit</b> to open the editor. Tap <b>Done</b> when finished.</li>
-    <li>Tap <b>Send</b>, choose the label in Chrome's list and confirm. Keep the phone close until it's done.</li>
-  </ul>
-  <h3>The <i data-ic="menu" class="hi"></i>menu</h3>
-  <ul><li><i data-ic="menu" class="hi"></i>at the top opens a side menu: Find labels, Projects, Presets, Settings, Help and What's new. Close it by swiping it toward the edge or tapping outside.</li></ul>
-  <h3>Settings</h3>
-  <ul>
-    <li><b><i data-ic="sliders" class="hi"></i>Settings</b>: default label size, language (English or Hebrew), theme, scan length and hiding weak signals, asking before sending and retrying, starting values for photos, default font and text size.</li>
-    <li><b><i data-ic="share" class="hi"></i>Back up everything</b> saves one file with all presets, projects and settings. <b><i data-ic="import" class="hi"></i>Restore</b> brings it back, also on another phone.</li>
-  </ul>
-  <h3>Editor tabs</h3>
-  <ul>
-    <li><b><i data-ic="move" class="hi"></i>Move</b>: select, move and resize items (blue corner square). The layer list shows every item: move it to the front or back, or one step up or down.</li>
-    <li><b><i data-ic="pen" class="hi"></i>Draw</b>: on the background, or on a layer on top of text and images (movable in Move). Freehand pen, pixel pen on a grid (pick the pixel size), straight lines, fill an area, recolor or fill a box. White erases.</li>
-    <li><b><i data-ic="type" class="hi"></i>Text</b>: type, tap the canvas to place. Tap a text to edit it. Fonts, bold, italic, size, alignment, color, box.</li>
-    <li><b><i data-ic="image" class="hi"></i>Image</b>: camera or gallery. Crop and straighten, pick colors, then Import. Tap an image to resize, clean or edit it again.</li>
-    <li><b><i data-ic="shapes" class="hi"></i>Shapes</b>: symbols, arrows, icons, Jewish holiday shapes, Bitbot, border and any emoji.</li>
-    <li><b><i data-ic="qr" class="hi"></i>QR</b> tab: website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption. Tap a QR and <b><i data-ic="edit" class="hi"></i>Edit QR</b> to change it. The size note tells you if it's big enough to scan.</li>
-    <li><b><i data-ic="clean" class="hi"></i>Clean</b>: one tap turns grainy grey and stray dots into clean white.</li>
-  </ul>
-  <h3>Photos of a label</h3>
-  <ul>
-    <li>Shoot straight on, in even light, without glare. Put the four dots on the corners of the grey screen, not the white frame.</li>
-    <li>QR codes in photos are found and redrawn perfectly sharp (the bar under the picture shows what they contain).</li>
-    <li>In <b><i data-ic="palette" class="hi"></i>Colors</b>, tap <b><i data-ic="clean" class="hi"></i>Clean background</b>. If thin text disappears, lower <b>Remove specks</b> or raise <b>Dark → black</b>.</li>
-  </ul>
-  <h3>Projects</h3>
-  <ul>
-    <li><b><i data-ic="building" class="hi"></i>Projects → <i data-ic="plus" class="hi"></i>New</b> creates a project (a building, a customer). It starts with one floor; add more with <b><i data-ic="plus" class="hi"></i>Floor</b>.</li>
-    <li><b><i data-ic="plus" class="hi"></i>Room</b> adds a room or area to a floor. <b><i data-ic="plus" class="hi"></i>Label</b> adds a label to a room: stand next to it and pick the closest one, then give it a name like "Door".</li>
-    <li>Tap a label in the project to select it, then <b>Send</b>. The bottom bar shows its room and name.</li>
-    <li><b><i data-ic="edit" class="hi"></i>Edit</b> shows rename, move (<i data-ic="swap" class="hi"></i>) and delete. <b><i data-ic="share" class="hi"></i>Share</b> sends the project to others, who use <b><i data-ic="import" class="hi"></i>Import</b>.</li>
-  </ul>
-  <h3>Closest label first</h3>
-  <ul>
-    <li>With live scan on, Scan lists labels closest first with signal bars and dBm, and marks the <b>closest</b>. Chrome only gives web pages signal strength with live scan, so turn it on once with the steps shown in <b><i data-ic="bt" class="hi"></i>Find labels</b>.</li>
-  </ul>
-  <h3>Sharing presets</h3>
-  <ul>
-    <li>In <b><i data-ic="bookmark" class="hi"></i>Presets</b>, tap <b><i data-ic="select" class="hi"></i>Select</b>, pick one or more presets, then <b><i data-ic="share" class="hi"></i>Share</b> (WhatsApp, email or any app) or <b><i data-ic="trash" class="hi"></i>Delete</b>.</li>
-    <li>To use a shared file: <b><i data-ic="bookmark" class="hi"></i>Presets → <i data-ic="import" class="hi"></i>Import</b> and pick it. Designs are resized to your label automatically.</li>
-  </ul>
-  <h3>Android app</h3>
-  <ul><li>Menu → <b>Android app</b> downloads Label Studio as an Android app (APK). It shows real signal strength and sorts labels closest first without any Chrome setting, and sends to a label without Chrome's list. Open the downloaded file and allow installing from this source when Android asks. Presets and projects move over with Settings → Back up everything / Restore.</li></ul>
-  <h3>Install as an app</h3>
-  <ul><li>Tap <b><i data-ic="install" class="hi"></i>Install</b> at the top when it shows, or in Chrome's ⋮ menu choose <b>Add to home screen</b> → <b>Install</b>. It opens full screen, works offline for designing, and updates itself.</li></ul>
-  <h3>Label not found?</h3>
-  <ul>
-    <li>Open <b><i data-ic="wrench" class="hi"></i>Bluetooth check</b> in <b><i data-ic="bt" class="hi"></i>Find labels</b>: it shows what works and what to fix.</li>
-    <li><b>Location must be on</b> (quick settings). Most Android phones only find Bluetooth devices with Location on.</li>
-    <li>Chrome needs <b>Nearby devices</b> and <b>Location</b>: Settings → Apps → Chrome → Permissions → allow both.</li>
-    <li>Disconnect the label from other phones and close nRF Connect: a connected label doesn't show up.</li>
-    <li>Stand within 1–2 m and wait 10–15 seconds. Still nothing? Turn Bluetooth off and on, restart Chrome, and turn off battery saver for a moment.</li>
-    <li>Web pages can't open phone or Chrome settings themselves, so these steps are done by hand.</li>
-  </ul>
-  <h3>If something doesn't work</h3>
-  <ul>
-    <li>Use Chrome on Android (Samsung Internet and Brave block Bluetooth).</li>
-    <li>Old version showing? Add <b>?v=</b> plus any number to the address to skip the cache.</li>
-    <li>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</li>
-  </ul>
+<details class="hsec"><summary><span class="mi"><i data-ic="spark" class="hi"></i></span><span>Getting started</span></summary><div class="hbody"><ol><li>Tap the label row at the top of the home screen (or Menu → <i data-ic="bt" class="hi"></i><b>Find labels</b>), then <b>Scan</b>, and tap your label. Its screen size is set for you.</li>
+<li>Tap the design or <i data-ic="edit" class="hi"></i><b>Edit</b> to open the editor. Tap <b>Done</b> when finished.</li>
+<li>Tap <b>Send to label</b> and keep the phone close until it says Done.</li></ol>
+<p>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</p></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="menu" class="hi"></i></span><span>Home screen and menu</span></summary><div class="hbody"><ul><li>The label row shows the selected label, its signal and where it is: <b>project › floor › room</b>.</li>
+<li>Below the design: <b>Edit</b>, <b>Presets</b>, <b>Projects</b> and <b>New</b>.</li>
+<li><i data-ic="menu" class="hi"></i> opens the side menu. You can also swipe in from the left edge (right edge in Hebrew). Swipe it back or tap outside to close.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="move" class="hi"></i></span><span>Editor: move, layers, pieces</span></summary><div class="hbody"><ul><li><b>Move</b> tab: tap an item to select it, drag to move, drag the blue corner square to resize. The selected item's buttons are at the top: Front, Up, Down, Back, Copy, Save as shape, Delete.</li>
+<li>Tap a part of the background drawing (a line, a logo) to pick it out as its own <b>piece</b>: then move it, recolor it or put it back into the background.</li>
+<li><i data-ic="select" class="hi"></i><b>Select several</b>: tick items in the layer list, then Delete them, or <b>Clear all</b>.</li>
+<li>Undo and redo are at the top. Pinch-free zoom with − and +.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Draw on the background, or on a layer above text and pictures.</li>
+<li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White erases.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>Editor: text</span></summary><div class="hbody"><ul><li>Type, then tap the canvas to place it, or <b>Add in center</b>. Tap existing text to edit it.</li>
+<li>Font, bold, italic, size, alignment, color and a box behind it.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>Pictures and photos</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>Camera</b> or <i data-ic="image" class="hi"></i><b>Gallery</b> (HEIC works). Crop and straighten, then pick colors and import.</li>
+<li>For a photo of a label: shoot straight on, even light, no reflections, and put the four corners on the grey screen.</li>
+<li>QR codes in photos are found and redrawn sharp.</li>
+<li>In <i data-ic="palette" class="hi"></i><b>Colors</b>, <i data-ic="clean" class="hi"></i><b>Clean background</b> gives clean white. If thin text disappears, lower <b>Remove specks</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>Shapes</span></summary><div class="hbody"><ul><li>Tabs: <b>Symbols, Holidays, Work, Sport, Emoji, My shapes</b>. Tap a tile to add it, then resize or recolor it.</li>
+<li><b>Your own shapes</b>: select anything on the canvas, then Move → <i data-ic="bookmark" class="hi"></i><b>Save as shape</b>, pick a name and category. <i data-ic="pen" class="hi"></i><b>Draw a new shape</b> starts a drawing layer for it.</li>
+<li><i data-ic="edit" class="hi"></i><b>Edit</b> (next to the tabs): select shapes to rename, move to another category or delete. Settings → <b>Restore default shapes</b> brings back built-in ones.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="qr" class="hi"></i></span><span>QR codes</span></summary><div class="hbody"><ul><li>QR tab: website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption.</li>
+<li>Tap a QR, then <b>Edit QR</b> to change it. The note says if it's big enough to scan.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>Projects</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>New</b> creates a project with one floor; add floors and rooms.</li>
+<li><b>＋ Label</b> in a room: stand next to the label and pick the closest one, then name it (like "Door").</li>
+<li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>Presets and sharing</span></summary><div class="hbody"><ul><li><b>Save current</b> keeps a design. Tap a preset to load it; it fits any label size.</li>
+<li><i data-ic="select" class="hi"></i><b>Select</b>, pick presets, then <i data-ic="share" class="hi"></i><b>Share</b> (WhatsApp, email…) or <i data-ic="trash" class="hi"></i><b>Delete</b>. Others load the file with <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>Finding labels and signal</span></summary><div class="hbody"><ul><li>With live scan, labels are listed closest first with signal bars and dBm.</li>
+<li>In Chrome, live scan needs one setting: in Find labels, tap <b>Copy</b>, paste it in the address bar, set <b>Experimental Web Platform features</b> to Enabled, relaunch. The Android app doesn't need it.</li>
+<li>Without it, Scan opens Chrome's own list, which the app can't sort.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
+<li>It's <b>experimental</b>: before installing a newer version, back up in the app (Settings → Back up everything), uninstall the old one, install, then Restore.</li>
+<li>In the app, the menu item is <b>Get latest version</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>Settings and backup</span></summary><div class="hbody"><ul><li>Default label size, language (English or Hebrew), theme, scan length and weak signals, asking before sending and retrying, photo starting values, default font and size, restore default shapes.</li>
+<li><i data-ic="share" class="hi"></i><b>Back up everything</b> saves one file with presets, projects, your shapes and settings. <i data-ic="import" class="hi"></i><b>Restore</b> brings it back, also on another phone.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>Install the web app</span></summary><div class="hbody"><p>Tap <b>Install</b> when it shows, or Chrome ⋮ → <b>Add to home screen</b> → Install. It opens full screen, works offline for designing and updates itself. On the home screen it's called <b>Label Web</b>.</p></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="wrench" class="hi"></i></span><span>Label not found? Problems?</span></summary><div class="hbody"><ul><li>Open <i data-ic="wrench" class="hi"></i><b>Bluetooth check</b> in Find labels: it shows what works and what to fix.</li>
+<li><b>Location must be on</b>, and Chrome needs <b>Nearby devices</b> and <b>Location</b> permission (Settings → Apps → Chrome → Permissions).</li>
+<li>Disconnect the label from other phones and close nRF Connect.</li>
+<li>Stand 1–2 m away and wait 10–15 s. Still nothing: Bluetooth off and on, restart Chrome, pause battery saver.</li>
+<li>Use Chrome on Android (Samsung Internet and Brave block Bluetooth). Old version showing? Close the app and open it again.</li></ul></div></details>
   </div>
-<div id="helpHe" dir="rtl" hidden>
-  <h2>עזרה</h2>
-  <h3>התחלה מהירה</h3>
-  <ul>
-    <li>הקישו <b><i data-ic="bt" class="hi"></i>חיפוש תוויות</b>, ואז <b>סריקה</b> ליד התווית ובחרו אותה. גודל המסך נקבע לפי התווית.</li>
-    <li>הקישו על העיצוב או על <b><i data-ic="edit" class="hi"></i>עריכה</b> כדי לפתוח את העורך. בסיום הקישו <b>סיום</b>.</li>
-    <li>הקישו <b>שליחה</b>, בחרו את התווית ברשימה של Chrome ואשרו. החזיקו את הטלפון קרוב עד הסוף.</li>
-  </ul>
-  <h3>התפריט <i data-ic="menu" class="hi"></i></h3>
-  <ul><li>הכפתור <i data-ic="menu" class="hi"></i>למעלה פותח תפריט צד: חיפוש תוויות, פרויקטים, תבניות, הגדרות, עזרה ומה חדש. סוגרים בהחלקה לצד או בהקשה מחוץ לחלון.</li></ul>
-  <h3>לשוניות העורך</h3>
-  <ul>
-    <li><b><i data-ic="move" class="hi"></i>הזזה</b>: בחירה, הזזה ושינוי גודל (הריבוע הכחול בפינה). רשימת השכבות מציגה כל פריט: לחזית, לרקע, או צעד אחד למעלה או למטה.</li>
-    <li><b><i data-ic="pen" class="hi"></i>ציור</b>: על הרקע, או בשכבה מעל טקסט ותמונות. עט חופשי, עט פיקסלים ברשת, קווים ישרים, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li>
-    <li><b><i data-ic="type" class="hi"></i>טקסט</b>: הקלידו והקישו על הקנבס כדי למקם. הקשה על טקסט עורכת אותו. גופנים, מודגש, נטוי, גודל, יישור, צבע ורקע.</li>
-    <li><b><i data-ic="image" class="hi"></i>תמונה</b>: מצלמה או גלריה. חיתוך ויישור, בחירת צבעים ואז ייבוא. הקשה על תמונה משנה גודל, מנקה או עורכת שוב.</li>
-    <li><b><i data-ic="shapes" class="hi"></i>צורות</b>: סמלים, חצים, אייקונים, צורות לחגים, ביטבוט, מסגרת וכל אימוג׳י.</li>
-    <li><b><i data-ic="qr" class="hi"></i>QR</b>: אתר, כרטיס ביקור (אפשר עם אתר), Wi-Fi, שיחת טלפון, אימייל או טקסט, עם כיתוב לבחירה. הקישו על QR ואז <b><i data-ic="edit" class="hi"></i>עריכת QR</b> כדי לשנות. ההערה על הגודל אומרת אם אפשר לסרוק אותו.</li>
-    <li><b><i data-ic="clean" class="hi"></i>ניקוי</b>: הקשה אחת הופכת אפור מגורען ונקודות תועות ללבן נקי.</li>
-  </ul>
-  <h3>צילום של תווית</h3>
-  <ul>
-    <li>צלמו ישר מול התווית, בתאורה אחידה ובלי השתקפויות. שימו את ארבע הנקודות על פינות המסך האפור, לא על המסגרת הלבנה.</li>
-    <li>קודי QR בצילום מזוהים ומצוירים מחדש חדים לגמרי (הפס מתחת לתמונה מראה מה הם מכילים).</li>
-    <li>ב<b><i data-ic="palette" class="hi"></i>צבעים</b> הקישו <b><i data-ic="clean" class="hi"></i>ניקוי רקע</b>. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b> או העלו את <b>כהה ← שחור</b>.</li>
-  </ul>
-  <h3>פרויקטים</h3>
-  <ul>
-    <li><b><i data-ic="building" class="hi"></i>פרויקטים ← <i data-ic="plus" class="hi"></i>חדש</b> יוצר פרויקט (בניין, לקוח). הוא מתחיל עם קומה אחת; מוסיפים עוד עם <b><i data-ic="plus" class="hi"></i>קומה</b>.</li>
-    <li><b><i data-ic="plus" class="hi"></i>חדר</b> מוסיף חדר או אזור לקומה. <b><i data-ic="plus" class="hi"></i>תווית</b> מוסיפה תווית לחדר: עמדו לידה, בחרו את הקרובה ביותר ותנו לה שם כמו "דלת".</li>
-    <li>הקישו על תווית בפרויקט כדי לבחור אותה, ואז <b>שליחה</b>. הסרגל התחתון מציג את החדר והשם.</li>
-    <li><b><i data-ic="edit" class="hi"></i>עריכה</b> מציגה שינוי שם, העברה (<i data-ic="swap" class="hi"></i>) ומחיקה. <b><i data-ic="share" class="hi"></i>שיתוף</b> שולח את הפרויקט לאחרים, והם משתמשים ב<b><i data-ic="import" class="hi"></i>ייבוא</b>.</li>
-  </ul>
-  <h3>התווית הקרובה ראשונה</h3>
-  <ul><li>כשסריקה חיה פועלת, הסריקה מציגה תוויות מהקרובה לרחוקה עם פסי אות ו-dBm ומסמנת את <b>הכי קרובה</b>. Chrome נותן לדפי אינטרנט עוצמת אות רק בסריקה חיה, לכן הפעילו אותה פעם אחת לפי ההוראות בחלון חיפוש התוויות.</li></ul>
-  <h3>הגדרות</h3>
-  <ul>
-    <li><b><i data-ic="sliders" class="hi"></i>הגדרות</b>: גודל תווית ברירת מחדל, שפה, ערכת נושא, משך סריקה והסתרת אותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל טקסט.</li>
-    <li><b><i data-ic="share" class="hi"></i>גיבוי של הכול</b> שומר קובץ אחד עם כל התבניות, הפרויקטים וההגדרות. <b><i data-ic="import" class="hi"></i>שחזור</b> מחזיר אותו, גם בטלפון אחר.</li>
-  </ul>
-  <h3>שיתוף תבניות</h3>
-  <ul>
-    <li>ב<b><i data-ic="bookmark" class="hi"></i>תבניות</b> הקישו <b><i data-ic="select" class="hi"></i>בחירה</b>, בחרו תבנית אחת או יותר ואז <b><i data-ic="share" class="hi"></i>שיתוף</b> (וואטסאפ, אימייל או כל אפליקציה) או <b><i data-ic="trash" class="hi"></i>מחיקה</b>.</li>
-    <li>כדי להשתמש בקובץ ששותף: <b><i data-ic="bookmark" class="hi"></i>תבניות ← <i data-ic="import" class="hi"></i>ייבוא</b> ובחרו אותו. העיצובים מותאמים לגודל התווית שלכם אוטומטית.</li>
-  </ul>
-  <h3>אפליקציית אנדרואיד</h3>
-  <ul><li>תפריט ← <b>אפליקציית אנדרואיד</b> מוריד את Label Studio כאפליקציית אנדרואיד (APK). היא מציגה עוצמת אות אמיתית וממיינת תוויות מהקרובה ביותר בלי שום הגדרה ב-Chrome, ושולחת לתווית בלי הרשימה של Chrome. פתחו את הקובץ שהורד ואשרו התקנה מהמקור הזה כשאנדרואיד שואל. תבניות ופרויקטים עוברים עם הגדרות ← גיבוי של הכול / שחזור.</li></ul>
-  <h3>התקנה כאפליקציה</h3>
-  <ul><li>הקישו <b><i data-ic="install" class="hi"></i>התקנה</b> כשהוא מופיע, או בתפריט ⋮ של Chrome בחרו <b>הוספה למסך הבית</b> ← <b>התקנה</b>. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד.</li></ul>
-  <h3>התווית לא נמצאת?</h3>
-  <ul>
-    <li>פתחו <b><i data-ic="wrench" class="hi"></i>בדיקת Bluetooth</b> בחלון חיפוש התוויות: היא מראה מה עובד ומה צריך לתקן.</li>
-    <li><b>המיקום חייב להיות פועל</b> (הגדרות מהירות). רוב טלפוני האנדרואיד מוצאים מכשירי Bluetooth רק כשהמיקום פועל.</li>
-    <li>ל-Chrome צריך הרשאות <b>מכשירים בקרבת מקום</b> ו<b>מיקום</b>: הגדרות ← אפליקציות ← Chrome ← הרשאות ← לאפשר את שתיהן.</li>
-    <li>נתקו את התווית מטלפונים אחרים וסגרו את nRF Connect: תווית מחוברת לא מופיעה.</li>
-    <li>עמדו במרחק מטר או שניים וחכו 10–15 שניות. עדיין כלום? כבו והדליקו את ה-Bluetooth, הפעילו מחדש את Chrome וכבו זמנית את חיסכון הסוללה.</li>
-  </ul>
-  <h3>אם משהו לא עובד</h3>
-  <ul>
-    <li>השתמשו ב-Chrome באנדרואיד (Samsung Internet ו-Brave חוסמים Bluetooth).</li>
-    <li>מופיעה גרסה ישנה? הוסיפו לכתובת <b>?v=</b> ומספר כלשהו כדי לעקוף את המטמון.</li>
-    <li>תוויות לא יכולות לשלוח את המסך שלהן בחזרה. "על התווית הזו" מציג את העיצוב האחרון שנשלח מהטלפון הזה.</li>
-    <li>רשימת "מה חדש" נשארת באנגלית.</li>
-  </ul>
-</div>
+  <div id="helpHe" dir="rtl" hidden>
+<details class="hsec"><summary><span class="mi"><i data-ic="spark" class="hi"></i></span><span>התחלה מהירה</span></summary><div class="hbody"><ol><li>הקישו על שורת התווית בראש מסך הבית (או תפריט ← <i data-ic="bt" class="hi"></i><b>חיפוש תוויות</b>), ואז <b>סריקה</b>, ובחרו את התווית. גודל המסך נקבע אוטומטית.</li>
+<li>הקישו על העיצוב או על <i data-ic="edit" class="hi"></i><b>עריכה</b> כדי לפתוח את העורך. בסיום הקישו <b>סיום</b>.</li>
+<li>הקישו <b>שליחה לתווית</b> והחזיקו את הטלפון קרוב עד שמופיע "בוצע".</li></ol>
+<p>תוויות לא יכולות לשלוח את המסך שלהן בחזרה. "על התווית הזו" מציג את העיצוב האחרון שנשלח מהטלפון הזה.</p></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="menu" class="hi"></i></span><span>מסך הבית והתפריט</span></summary><div class="hbody"><ul><li>שורת התווית מציגה את התווית שנבחרה, את עוצמת האות ואת המיקום: <b>פרויקט › קומה › חדר</b>.</li>
+<li>מתחת לעיצוב: <b>עריכה</b>, <b>תבניות</b>, <b>פרויקטים</b> ו<b>חדש</b>.</li>
+<li><i data-ic="menu" class="hi"></i> פותח את תפריט הצד. אפשר גם להחליק פנימה מהקצה הימני. מחליקים חזרה או מקישים בחוץ כדי לסגור.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="move" class="hi"></i></span><span>עורך: הזזה, שכבות, חלקים</span></summary><div class="hbody"><ul><li>לשונית <b>הזזה</b>: הקישו על פריט לבחירה, גררו להזזה, גררו את הריבוע הכחול בפינה לשינוי גודל. הכפתורים של הפריט הנבחר נמצאים למעלה: לחזית, למעלה, למטה, לאחור, שכפול, שמירה כצורה, מחיקה.</li>
+<li>הקישו על חלק מציור הרקע (קו, לוגו) כדי להפוך אותו ל<b>חלק</b> נפרד: אחר כך אפשר להזיז אותו, לשנות צבע או להחזיר לרקע.</li>
+<li><i data-ic="select" class="hi"></i><b>בחירה מרובה</b>: סמנו פריטים ברשימת השכבות ומחקו אותם, או <b>ניקוי הכול</b>.</li>
+<li>ביטול וביצוע מחדש נמצאים למעלה. זום עם − ו-+.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>ציור על הרקע, או בשכבה מעל טקסט ותמונות.</li>
+<li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>עורך: טקסט</span></summary><div class="hbody"><ul><li>הקלידו ואז הקישו על הקנבס כדי למקם, או <b>הוספה במרכז</b>. הקשה על טקסט קיים עורכת אותו.</li>
+<li>גופן, מודגש, נטוי, גודל, יישור, צבע ורקע מלבני.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>תמונות וצילומים</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>מצלמה</b> או <i data-ic="image" class="hi"></i><b>גלריה</b> (גם HEIC). חיתוך ויישור, בחירת צבעים ואז ייבוא.</li>
+<li>לצילום של תווית: צלמו ישר מול התווית, בתאורה אחידה ובלי השתקפויות, ושימו את ארבע הפינות על המסך האפור.</li>
+<li>קודי QR בצילום מזוהים ומצוירים מחדש חדים.</li>
+<li>ב<i data-ic="palette" class="hi"></i><b>צבעים</b>, <i data-ic="clean" class="hi"></i><b>ניקוי רקע</b> נותן לבן נקי. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>צורות</span></summary><div class="hbody"><ul><li>לשוניות: <b>סמלים, חגים, עבודה, ספורט, אימוג׳י, הצורות שלי</b>. הקישו על צורה כדי להוסיף, ואז שנו גודל או צבע.</li>
+<li><b>צורות משלכם</b>: בחרו כל פריט בקנבס ואז הזזה ← <i data-ic="bookmark" class="hi"></i><b>שמירה כצורה</b>, בחרו שם וקטגוריה. <i data-ic="pen" class="hi"></i><b>ציור צורה חדשה</b> פותח שכבת ציור בשבילה.</li>
+<li><i data-ic="edit" class="hi"></i><b>עריכה</b> (ליד הלשוניות): בחרו צורות לשינוי שם, העברה לקטגוריה אחרת או מחיקה. הגדרות ← <b>שחזור צורות ברירת מחדל</b> מחזיר את המובנות.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="qr" class="hi"></i></span><span>קודי QR</span></summary><div class="hbody"><ul><li>לשונית QR: אתר, כרטיס ביקור (אפשר עם אתר), Wi-Fi, שיחת טלפון, אימייל או טקסט, עם כיתוב לבחירה.</li>
+<li>הקישו על QR ואז <b>עריכת QR</b> כדי לשנות. ההערה אומרת אם הוא גדול מספיק לסריקה.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>פרויקטים</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>חדש</b> יוצר פרויקט עם קומה אחת; מוסיפים קומות וחדרים.</li>
+<li><b>＋ תווית</b> בחדר: עמדו ליד התווית, בחרו את הקרובה ביותר ותנו לה שם (למשל "דלת").</li>
+<li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>תבניות ושיתוף</span></summary><div class="hbody"><ul><li><b>שמירת הנוכחי</b> שומר עיצוב. הקישו על תבנית כדי לטעון אותה; היא מתאימה לכל גודל תווית.</li>
+<li><i data-ic="select" class="hi"></i><b>בחירה</b>, סמנו תבניות ואז <i data-ic="share" class="hi"></i><b>שיתוף</b> (וואטסאפ, אימייל…) או <i data-ic="trash" class="hi"></i><b>מחיקה</b>. אחרים טוענים את הקובץ עם <i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>חיפוש תוויות ועוצמת אות</span></summary><div class="hbody"><ul><li>בסריקה חיה התוויות מוצגות מהקרובה לרחוקה, עם פסי אות ו-dBm.</li>
+<li>ב-Chrome סריקה חיה צריכה הגדרה אחת: בחיפוש תוויות הקישו <b>העתקה</b>, הדביקו בשורת הכתובת, העבירו את <b>Experimental Web Platform features</b> ל-Enabled והפעילו מחדש. אפליקציית האנדרואיד לא צריכה את זה.</li>
+<li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
+<li>היא <b>ניסיונית</b>: לפני התקנת גרסה חדשה, גבו באפליקציה (הגדרות ← גיבוי של הכול), הסירו את הישנה, התקינו ושחזרו.</li>
+<li>באפליקציה, פריט התפריט נקרא <b>קבלת הגרסה האחרונה</b>.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>הגדרות וגיבוי</span></summary><div class="hbody"><ul><li>גודל תווית ברירת מחדל, שפה (עברית או אנגלית), ערכת נושא, משך סריקה ואותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל ברירת מחדל, שחזור צורות ברירת מחדל.</li>
+<li><i data-ic="share" class="hi"></i><b>גיבוי של הכול</b> שומר קובץ אחד עם תבניות, פרויקטים, הצורות שלכם וההגדרות. <i data-ic="import" class="hi"></i><b>שחזור</b> מחזיר אותו, גם בטלפון אחר.</li></ul></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>התקנת אפליקציית הרשת</span></summary><div class="hbody"><p>הקישו <b>התקנה</b> כשהיא מופיעה, או ב-Chrome ⋮ ← <b>הוספה למסך הבית</b> ← התקנה. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד. במסך הבית היא נקראת <b>Label Web</b>.</p></div></details>
+<details class="hsec"><summary><span class="mi"><i data-ic="wrench" class="hi"></i></span><span>התווית לא נמצאת? בעיות?</span></summary><div class="hbody"><ul><li>פתחו <i data-ic="wrench" class="hi"></i><b>בדיקת Bluetooth</b> בחיפוש תוויות: היא מראה מה עובד ומה לתקן.</li>
+<li><b>המיקום חייב להיות פועל</b>, ול-Chrome צריך הרשאות <b>מכשירים בקרבת מקום</b> ו<b>מיקום</b> (הגדרות ← אפליקציות ← Chrome ← הרשאות).</li>
+<li>נתקו את התווית מטלפונים אחרים וסגרו את nRF Connect.</li>
+<li>עמדו במרחק מטר או שניים וחכו 10–15 שניות. עדיין כלום: כבו והדליקו Bluetooth, הפעילו מחדש את Chrome, השהו את חיסכון הסוללה.</li>
+<li>השתמשו ב-Chrome באנדרואיד (Samsung Internet ו-Brave חוסמים Bluetooth). מופיעה גרסה ישנה? סגרו את האפליקציה ופתחו שוב.</li></ul></div></details>
+  </div>
+  </div>
+</dialog>
+<dialog id="panelsDlg" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Supported labels</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <div class="dbody">
+    <p class="hint" style="margin-top:0">easyTag Bluetooth labels (Good Display ET series, "B" phone-app versions). The first two characters of a label's address give its model, and the app picks the right size by itself.</p>
+    <div id="panelList"></div>
+    <h3 class="plh">Not supported yet</h3>
+    <div class="pcard"><b>Four-color labels (with yellow)</b><p class="hint">They exist for most sizes, but send pictures differently. With one in hand and a Bluetooth capture from nRF Connect, support could be added.</p></div>
+    <div class="pcard"><b>Battery-free NFC labels</b><p class="hint">Updated by holding the phone against them. Chrome doesn't let web pages do that; it would need the Android app.</p></div>
+  </div>
 </dialog>
 
 <dialog id="news" class="sheet">
@@ -775,7 +759,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.23.0";
+const VERSION = "0.24.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1677,6 +1661,7 @@ function openDrawer(id) {
   if (id === "projDrawer") renderProjects();
   if (id === "presetsPanel") renderPresets();
   if (id === "menu") menuInfo();
+  if (id === "panelsDlg") renderPanels();
   if (id === "settingsPanel" && typeof settingsUI === "function") settingsUI();
 }
 function menuInfo() {
@@ -1754,7 +1739,7 @@ trackSwipe(document, {
 $("btnMenu").onclick = () => openDrawer("menu");
 document.querySelectorAll("#menu [data-go]").forEach(b => b.onclick = () => {
   const go = b.dataset.go;
-  if (go === "help") { closeSide($("menu")); $("btnHelp").click(); }
+  if (go === "help") openDrawer("help");
   else if (go === "news") { closeSide($("menu")); openNews(); }
   else if (go === "install") { closeSide($("menu")); $("btnInstall").click(); }
   else if (go === "apk") { closeSide($("menu")); $("apkDlg").showModal(); }
@@ -2092,7 +2077,20 @@ $("send").onclick = async () => {
 };
 
 // ---------- help and what's new ----------
-$("btnHelp").onclick = () => $("help").showModal();
+$("btnHelp").onclick = () => openDrawer("help");
+// help: one section open at a time
+document.querySelectorAll("details.hsec").forEach(d => d.addEventListener("toggle", () => { if (d.open) d.parentElement.querySelectorAll("details.hsec[open]").forEach(x => { if (x !== d) x.open = false; }); }));
+// supported labels, from the models table
+const PANEL_LINKS = { "33": ["ET0154", "https://buyepaper.com/products/et0154"], "36": ["ET0213", "https://buyepaper.com/products/et0213"], "39": ["ET0213", "https://buyepaper.com/products/et0213"],
+  "3A": ["ET0266", "https://buyepaper.com/products/et0266"], "3D": ["ET0290", "https://en.buyepaper.com/products/et0290"], "FF": ["ET0290", "https://en.buyepaper.com/products/et0290"],
+  "55": ["3.5\"", "https://www.good-display.com/product/689.html"], "40": ["ET0420", "https://buyepaper.com/products/et0420"], "43": ["ET0420", "https://buyepaper.com/products/et0420"],
+  "4F": ["ET0580", "https://buy-lcd.com/products/et0580"], "64": ["ET1020", "https://buyepaper.com/products/et1020"] };
+function renderPanels() {
+  $("panelList").innerHTML = Object.entries(MODELS).sort((a, b) => parseFloat(a[1][0]) - parseFloat(b[1][0]) || a[1][1] - b[1][1]).map(([k, [sz, w, h, c]]) => {
+    const l = PANEL_LINKS[k], cur = target && modelOf(target.name) === k;
+    return `<div class="pcard"${cur ? ' style="border-color:var(--acc)"' : ""}><div class="prow"><span class="psz">${sz.split(" ")[0]}</span><div class="pdet"><b>${w}×${h}</b> · <span class="dots"><i style="background:#000"></i><i style="background:#fff"></i>${c === "BWR" ? '<i style="background:#d0021b"></i>' : ""}</span> ${c === "BWR" ? "black/white/red" : "black/white"}<br>Code ${k}${l ? ` · ${l[0]}` : ""} · ${k === "4F" ? '<span class="badge" style="margin:0">Tested</span>' : "Should work"}${cur ? " · Your label" : ""}</div>${l ? `<a href="${l[1]}" target="_blank" rel="noopener">Details</a>` : ""}</div></div>`;
+  }).join("");
+}
 const openNews = async () => {
   $("news").showModal();
   try {
@@ -3385,6 +3383,10 @@ Object.assign(HE, {
   "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
+  "Supported labels": "תוויות נתמכות", "Not supported yet": "עדיין לא נתמך", "Tested": "נבדק", "Should work": "אמור לעבוד", "Your label": "התווית שלכם", "Details": "פרטים",
+  "easyTag Bluetooth labels (Good Display ET series, \"B\" phone-app versions). The first two characters of a label's address give its model, and the app picks the right size by itself.": "תוויות Bluetooth של easyTag (סדרת ET של Good Display, גרסאות \"B\" לאפליקציית טלפון). שני התווים הראשונים בכתובת התווית מציינים את הדגם, והאפליקציה בוחרת את הגודל לבד.",
+  "Four-color labels (with yellow)": "תוויות ארבעה צבעים (עם צהוב)", "They exist for most sizes, but send pictures differently. With one in hand and a Bluetooth capture from nRF Connect, support could be added.": "הן קיימות ברוב הגדלים אבל מקבלות תמונות בצורה אחרת. עם תווית כזו ביד והקלטת Bluetooth מ-nRF Connect אפשר להוסיף תמיכה.",
+  "Battery-free NFC labels": "תוויות NFC ללא סוללה", "Updated by holding the phone against them. Chrome doesn't let web pages do that; it would need the Android app.": "מתעדכנות בהצמדת הטלפון אליהן. Chrome לא מאפשר לדפי אינטרנט לעשות זאת; זה ידרוש את אפליקציית האנדרואיד.",
   "Symbols": "סמלים", "Holidays": "חגים", "Work": "עבודה", "Sport": "ספורט", "My shapes": "הצורות שלי", "Rename": "שינוי שם", "Move to…": "העברה אל…",
   "Draw a new shape": "ציור צורה חדשה", "Save as shape": "שמירה כצורה", "Name": "שם", "Category": "קטגוריה", "Save": "שמירה", "My shape": "הצורה שלי", "Shape name": "שם הצורה",
   "Select several": "בחירה מרובה", "Clear all": "ניקוי הכול", "Restore default shapes": "שחזור צורות ברירת מחדל", "Default shapes restored.": "צורות ברירת המחדל שוחזרו.",
@@ -3416,6 +3418,7 @@ const HE_RX = [
   [/^Selected (.+)\. Tap Send to update it\.$/, "נבחרה $1. הקישו שליחה כדי לעדכן."],
   [/^(\d+) more hidden by your scan settings\.$/, "עוד $1 מוסתרות לפי הגדרות הסריקה."],
   [/^Version (.+)$/, "גרסה $1"],
+  [/^Code (\w+)(.*)$/, (m, a, b) => `קוד ${a}${b.replace("Should work", "אמור לעבוד").replace("Your label", "התווית שלכם")}`],
   [/^Delete \((\d+)\)$/, "מחיקה ($1)"],
   [/^Delete (\d+) shapes?\? Your own shapes can't be brought back\.$/, "למחוק $1 צורות? את הצורות שלכם אי אפשר להחזיר."],
   [/^Delete (\d+) shapes?\? Settings → Restore default shapes brings them back\.$/, "למחוק $1 צורות? הגדרות ← שחזור צורות ברירת מחדל מחזיר אותן."],

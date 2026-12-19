@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.24.0 (new feature) – 2026-12-19
+- Help is split into 15 short sections that open one at a time (English and Hebrew), and is updated for everything new: pieces, select several, shape tabs and your own shapes, projects, the Android app and settings.
+- New menu item Supported labels: every supported size with resolution, colors, model code and a link, marked Tested or Should work, and your current label highlighted. Four-color and NFC labels are listed as not supported yet.
+
 ## 0.23.0 (new feature) – 2026-12-19
 - Shapes are sorted into tabs: Symbols, Holidays, Work, Sport, Emoji and My shapes, shown as picture tiles.
 - 15 new holiday drawings, including non-Jewish holidays: Christmas tree, bell, gift, snowflake, crescent and star, lantern, diya lamp, Easter egg, pumpkin, balloons, fireworks, shamrock, birthday cake, pomegranate and shofar, plus many holiday emoji.
