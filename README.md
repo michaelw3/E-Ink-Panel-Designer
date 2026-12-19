@@ -41,4 +41,4 @@ The easyTag Bluetooth protocol is ported from [eigger/hass-ble-esl](https://gith
 
 Label Studio is also an Android app with built-in Bluetooth (real signal strength, closest label first, no Chrome device list):
 [download LabelStudio.apk](https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk).
-It's built from the same `index.html` by GitHub Actions; see [android-app/README.md](android-app/README.md).
+It's built from the same `index.html` by GitHub Actions, only when started by hand (Actions → Android app → Run workflow), so the APK can be a few web versions behind; see [android-app/README.md](android-app/README.md).

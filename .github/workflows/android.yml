@@ -2,10 +2,9 @@ name: Android app
 
 # Builds Label Studio as an Android APK from the same index.html as the web app,
 # and attaches it to the latest GitHub release as LabelStudio.apk.
+# Runs only when started by hand (Actions tab -> Android app -> Run workflow),
+# not on every push, to save GitHub Actions minutes.
 on:
-  push:
-    branches: [main]
-    paths: ["index.html", "android-app/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 
 permissions:
@@ -67,11 +66,6 @@ jobs:
             cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/LabelStudio.apk"
             echo "SIGNED=debug" >> "$GITHUB_ENV"
           fi
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LabelStudio-${{ env.APP_VERSION }}
-          path: LabelStudio.apk
 
       - name: Release
         uses: softprops/action-gh-release@v2
