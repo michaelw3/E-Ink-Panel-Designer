@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.23.0 (new feature) – 2026-12-19
+- Shapes are sorted into tabs: Symbols, Holidays, Work, Sport, Emoji and My shapes, shown as picture tiles.
+- 15 new holiday drawings, including non-Jewish holidays: Christmas tree, bell, gift, snowflake, crescent and star, lantern, diya lamp, Easter egg, pumpkin, balloons, fireworks, shamrock, birthday cake, pomegranate and shofar, plus many holiday emoji.
+- Save your own shapes: select anything on the canvas (a drawing, a piece, text, a picture) and tap Move → Save as shape, choose a name and category. Draw a new shape starts a drawing layer for it.
+- Edit shapes: rename, move to another category or delete several at once. Settings → Restore default shapes brings back built-in ones (your own stay).
+- Editor: the selected item's controls are at the top of each tool panel, so Delete is right under the canvas. Move → Select several to delete many items at once, or Clear all.
+- Android app icon: the Label Studio icon with a small Android head in the corner.
+
 ## 0.22.1 (small tweak) – 2026-12-19
 - Android app: its own icon (the Label Studio icon with a Bluetooth badge) instead of the default one, so it's easy to tell apart from the web app.
 - The web app installed from Chrome is now called "Label Web" on the home screen; the Android app is "Label Studio".

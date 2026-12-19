@@ -32,3 +32,8 @@ HEIC photos are converted with heic2any (https://github.com/alexcorvi/heic2any, 
 ---
 
 QR codes are read with jsQR (https://github.com/cozmo/jsQR, Apache License 2.0) and drawn with qrcode-generator (https://github.com/kazuhikoarase/qrcode-generator, MIT License). Both are loaded from cdn.jsdelivr.net only when needed.
+
+
+## Android robot
+
+The small Android head in the Android app's icon is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License (https://creativecommons.org/licenses/by/3.0/).
