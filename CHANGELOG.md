@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.28.0 (new feature) – 2026-12-19
+- Project wizard: the list now updates as you change floors, rooms per floor, first floor or room names. Once you edit the list yourself, your changes are kept; "Start the list over from these settings" rebuilds it.
+- Custom room names: choose Custom… and type a pattern, where # is the room number and @ the floor number (for example "Office @-#" gives Office 1-1, Office 1-2…), and the number to start at.
+- The number boxes in the wizard now match the app's dark style.
+
 ## 0.27.0 (new feature) – 2026-12-19
 - Project wizard: New now opens a page where you set the number of floors and rooms per floor, the first floor (ground, 1 or basement) and how rooms are named (Room 1…, 101 by floor, or A, B, C). Fill in the list, then rename, add or delete any floor or room before creating the project.
 - Add several: adds more floors and rooms to the open project the same way. Adding or deleting one floor or room works as before.
