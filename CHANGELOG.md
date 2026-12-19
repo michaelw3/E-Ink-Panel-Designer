@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.21.1 (bug fix) – 2026-12-19
+- Editor: the canvas no longer jumps when you select something or switch tools. It sits right under the top bar, and the tool panel below has a fixed height that scrolls inside. The same for the photo editor.
+
 ## 0.21.0 (new feature) – 2026-12-19
 - The label row on the home screen shows where the label is: project › floor › room, above its name.
 - Android app download is marked experimental: every download first explains to back up, uninstall the old app and restore after installing (with a Back up now button). In the app, the menu item is Get latest version.
