@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.25.1 (small tweak) – 2026-12-19
+- Help updated for box and lasso selection, rotate and flip, and shape import and export.
+
 ## 0.25.0 (new feature) – 2026-12-19
 - Move tab: choose how to select – Tap, Box or Lasso. Drag a box or draw around part of the background drawing and it becomes one piece; if there's only items inside, they're ticked in the layer list for deleting.
 - Rotate a quarter turn and flip left-right or upside down, for shapes and pieces.

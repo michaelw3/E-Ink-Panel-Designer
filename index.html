@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.25.0</title>
+<title>Label Studio v0.25.1</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -247,7 +247,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.25.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.25.1</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -322,7 +322,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.25.0</div>
+  <div class="mfoot">Version 0.25.1</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -550,7 +550,9 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec"><summary><span class="mi"><i data-ic="move" class="hi"></i></span><span>Editor: move, layers, pieces</span></summary><div class="hbody"><ul><li><b>Move</b> tab: tap an item to select it, drag to move, drag the blue corner square to resize. The selected item's buttons are at the top: Front, Up, Down, Back, Copy, Save as shape, Delete.</li>
 <li>Tap a part of the background drawing (a line, a logo) to pick it out as its own <b>piece</b>: then move it, recolor it or put it back into the background.</li>
 <li><i data-ic="select" class="hi"></i><b>Select several</b>: tick items in the layer list, then Delete them, or <b>Clear all</b>.</li>
-<li>Undo and redo are at the top. Pinch-free zoom with − and +.</li></ul></div></details>
+<li><b>Select: Tap, Box or Lasso</b>. With Box or Lasso, drag around part of the background drawing to make it one piece.</li>
+<li>Shapes and pieces can be rotated a quarter turn and flipped.</li>
+<li>Undo and redo are at the top. Zoom with − and +.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Draw on the background, or on a layer above text and pictures.</li>
 <li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White erases.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>Editor: text</span></summary><div class="hbody"><ul><li>Type, then tap the canvas to place it, or <b>Add in center</b>. Tap existing text to edit it.</li>
@@ -561,7 +563,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>In <i data-ic="palette" class="hi"></i><b>Colors</b>, <i data-ic="clean" class="hi"></i><b>Clean background</b> gives clean white. If thin text disappears, lower <b>Remove specks</b>.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>Shapes</span></summary><div class="hbody"><ul><li>Tabs: <b>Symbols, Holidays, Work, Sport, Emoji, My shapes</b>. Tap a tile to add it, then resize or recolor it.</li>
 <li><b>Your own shapes</b>: select anything on the canvas, then Move → <i data-ic="bookmark" class="hi"></i><b>Save as shape</b>, pick a name and category. <i data-ic="pen" class="hi"></i><b>Draw a new shape</b> starts a drawing layer for it.</li>
-<li><i data-ic="edit" class="hi"></i><b>Edit</b> (next to the tabs): select shapes to rename, move to another category or delete. Settings → <b>Restore default shapes</b> brings back built-in ones.</li></ul></div></details>
+<li><i data-ic="edit" class="hi"></i><b>Edit</b> (next to the tabs): select shapes to rename, move to another category or delete. Settings → <b>Restore default shapes</b> brings back built-in ones.</li>
+<li><b>Import</b> a picture to make it a shape, or a shapes file someone shared. <b>Export</b> shares your own shapes.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="qr" class="hi"></i></span><span>QR codes</span></summary><div class="hbody"><ul><li>QR tab: website, contact card (can include a website), Wi-Fi, phone call, email or text, with an optional caption.</li>
 <li>Tap a QR, then <b>Edit QR</b> to change it. The note says if it's big enough to scan.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>Projects</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>New</b> creates a project with one floor; add floors and rooms.</li>
@@ -595,6 +598,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec"><summary><span class="mi"><i data-ic="move" class="hi"></i></span><span>עורך: הזזה, שכבות, חלקים</span></summary><div class="hbody"><ul><li>לשונית <b>הזזה</b>: הקישו על פריט לבחירה, גררו להזזה, גררו את הריבוע הכחול בפינה לשינוי גודל. הכפתורים של הפריט הנבחר נמצאים למעלה: לחזית, למעלה, למטה, לאחור, שכפול, שמירה כצורה, מחיקה.</li>
 <li>הקישו על חלק מציור הרקע (קו, לוגו) כדי להפוך אותו ל<b>חלק</b> נפרד: אחר כך אפשר להזיז אותו, לשנות צבע או להחזיר לרקע.</li>
 <li><i data-ic="select" class="hi"></i><b>בחירה מרובה</b>: סמנו פריטים ברשימת השכבות ומחקו אותם, או <b>ניקוי הכול</b>.</li>
+<li><b>בחירה: הקשה, מלבן או לאסו</b>. עם מלבן או לאסו, גררו מסביב לחלק מציור הרקע כדי להפוך אותו לחלק אחד.</li>
+<li>אפשר לסובב צורות וחלקים ברבע סיבוב ולהפוך אותם.</li>
 <li>ביטול וביצוע מחדש נמצאים למעלה. זום עם − ו-+.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>ציור על הרקע, או בשכבה מעל טקסט ותמונות.</li>
 <li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li></ul></div></details>
@@ -606,7 +611,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>ב<i data-ic="palette" class="hi"></i><b>צבעים</b>, <i data-ic="clean" class="hi"></i><b>ניקוי רקע</b> נותן לבן נקי. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b>.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>צורות</span></summary><div class="hbody"><ul><li>לשוניות: <b>סמלים, חגים, עבודה, ספורט, אימוג׳י, הצורות שלי</b>. הקישו על צורה כדי להוסיף, ואז שנו גודל או צבע.</li>
 <li><b>צורות משלכם</b>: בחרו כל פריט בקנבס ואז הזזה ← <i data-ic="bookmark" class="hi"></i><b>שמירה כצורה</b>, בחרו שם וקטגוריה. <i data-ic="pen" class="hi"></i><b>ציור צורה חדשה</b> פותח שכבת ציור בשבילה.</li>
-<li><i data-ic="edit" class="hi"></i><b>עריכה</b> (ליד הלשוניות): בחרו צורות לשינוי שם, העברה לקטגוריה אחרת או מחיקה. הגדרות ← <b>שחזור צורות ברירת מחדל</b> מחזיר את המובנות.</li></ul></div></details>
+<li><i data-ic="edit" class="hi"></i><b>עריכה</b> (ליד הלשוניות): בחרו צורות לשינוי שם, העברה לקטגוריה אחרת או מחיקה. הגדרות ← <b>שחזור צורות ברירת מחדל</b> מחזיר את המובנות.</li>
+<li><b>ייבוא</b> תמונה כדי להפוך אותה לצורה, או קובץ צורות ששיתפו איתכם. <b>ייצוא</b> משתף את הצורות שלכם.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="qr" class="hi"></i></span><span>קודי QR</span></summary><div class="hbody"><ul><li>לשונית QR: אתר, כרטיס ביקור (אפשר עם אתר), Wi-Fi, שיחת טלפון, אימייל או טקסט, עם כיתוב לבחירה.</li>
 <li>הקישו על QR ואז <b>עריכת QR</b> כדי לשנות. ההערה אומרת אם הוא גדול מספיק לסריקה.</li></ul></div></details>
 <details class="hsec"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>פרויקטים</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>חדש</b> יוצר פרויקט עם קומה אחת; מוסיפים קומות וחדרים.</li>
@@ -763,7 +769,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.25.0";
+const VERSION = "0.25.1";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
