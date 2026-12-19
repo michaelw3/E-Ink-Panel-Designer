@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.25.2</title>
+<title>Label Studio v0.25.3</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -250,7 +250,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.25.2</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.25.3</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -325,7 +325,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.25.2</div>
+  <div class="mfoot">Version 0.25.3</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -773,7 +773,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.25.2";
+const VERSION = "0.25.3";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2114,14 +2114,14 @@ $("btnHelp").onclick = () => openHelp();
 // help: one section open at a time
 
 // supported labels, from the models table
-const PANEL_LINKS = { "33": ["ET0154", "https://buyepaper.com/products/et0154"], "36": ["ET0213", "https://buyepaper.com/products/et0213"], "39": ["ET0213", "https://buyepaper.com/products/et0213"],
-  "3A": ["ET0266", "https://buyepaper.com/products/et0266"], "3D": ["ET0290", "https://en.buyepaper.com/products/et0290"], "FF": ["ET0290", "https://en.buyepaper.com/products/et0290"],
-  "55": ["3.5\"", "https://www.good-display.com/product/689.html"], "40": ["ET0420", "https://buyepaper.com/products/et0420"], "43": ["ET0420", "https://buyepaper.com/products/et0420"],
-  "4F": ["ET0580", "https://buy-lcd.com/products/et0580"], "64": ["ET1020", "https://buyepaper.com/products/et1020"] };
+const PANEL_LINKS = { "33": ["ET0154", "https://www.good-display.com/product/585.html"], "36": ["ET0213", "https://www.good-display.com/product/587.html"], "39": ["ET0213", "https://www.good-display.com/product/587.html"],
+  "3A": ["ET0266", "https://www.good-display.com/product/684.html"], "3D": ["ET0290", "https://www.good-display.com/product/589.html"], "FF": ["ET0290", "https://www.good-display.com/product/589.html"],
+  "55": ["ET0350", "https://www.good-display.com/product/689.html"], "40": ["ET0420", "https://www.good-display.com/product/590.html"], "43": ["ET0420", "https://www.good-display.com/product/590.html"],
+  "4F": ["ET0580", "https://www.good-display.com/product/685.html"], "64": ["ET1020", "https://www.good-display.com/product/591.html"] };
 function renderPanels() {
   $("panelList").innerHTML = Object.entries(MODELS).sort((a, b) => parseFloat(a[1][0]) - parseFloat(b[1][0]) || a[1][1] - b[1][1]).map(([k, [sz, w, h, c]]) => {
     const l = PANEL_LINKS[k], cur = target && modelOf(target.name) === k;
-    return `<div class="pcard"${cur ? ' style="border-color:var(--acc)"' : ""}><div class="prow"><span class="psz">${sz.split(" ")[0]}</span><div class="pdet"><b>${w}×${h}</b> · <span class="dots"><i style="background:#000"></i><i style="background:#fff"></i>${c === "BWR" ? '<i style="background:#d0021b"></i>' : ""}</span> ${c === "BWR" ? "black/white/red" : "black/white"}<br>Code ${k}${l ? ` · ${l[0]}` : ""} · ${k === "4F" ? '<span class="badge" style="margin:0">Tested</span>' : "Should work"}${cur ? " · Your label" : ""}</div>${l ? `<a href="${l[1]}" target="_blank" rel="noopener">Details</a>` : ""}</div></div>`;
+    return `<div class="pcard"${cur ? ' style="border-color:var(--acc)"' : ""}><div class="prow"><span class="psz">${sz.split(" ")[0]}</span><div class="pdet"><b>${w}×${h}</b> · <span class="dots"><i style="background:#000"></i><i style="background:#fff"></i>${c === "BWR" ? '<i style="background:#d0021b"></i>' : ""}</span> ${c === "BWR" ? "black/white/red" : "black/white"}<br>Code ${k}${l ? ` · ${l[0]}` : ""} · ${k === "4F" ? '<span class="badge" style="margin:0">Tested</span>' : "Should work"}${cur ? " · Your label" : ""}</div>${l ? `<a href="${l[1]}" target="_blank" rel="noopener">Specs</a>` : ""}</div></div>`;
   }).join("");
 }
 const openNews = async () => {
@@ -3484,7 +3484,7 @@ Object.assign(HE, {
   "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
-  "Start": "התחלה", "Editor": "עורך", "Shapes & QR": "צורות ו-QR", "Problems": "בעיות",
+  "Start": "התחלה", "Specs": "מפרט", "Editor": "עורך", "Shapes & QR": "צורות ו-QR", "Problems": "בעיות",
   "Export": "ייצוא", "Import a picture to turn it into a shape, or a shapes file someone shared. Export shares your own shapes (in Edit: the selected ones).": "ייבאו תמונה כדי להפוך אותה לצורה, או קובץ צורות ששיתפו איתכם. ייצוא משתף את הצורות שלכם (בעריכה: את הנבחרות).",
   "That file isn't a picture or a Label Studio shapes file.": "הקובץ הזה אינו תמונה או קובץ צורות של Label Studio.", "You have no shapes of your own yet.": "אין לכם עדיין צורות משלכם.",
   "That's a presets, projects or backup file. Import it from Presets, Projects or Settings instead.": "זה קובץ תבניות, פרויקטים או גיבוי. ייבאו אותו מתבניות, פרויקטים או הגדרות.",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.25.3 (bug fix) – 2026-12-19
+- Supported labels: the link on each label (now called Specs) opens the maker's official Good Display product page with specifications and downloads. The old shop links redirected and could open a blank page.
+
 ## 0.25.2 (small tweak) – 2026-12-19
 - Help is now its own full page with topic tabs (Start, Editor, Shapes & QR, Projects, Labels, Android app, Settings, Problems) instead of a drawer.
 
