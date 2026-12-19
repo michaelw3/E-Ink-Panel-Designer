@@ -8,18 +8,18 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.20.0</title>
+<title>Label Studio v0.21.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
-:root{--bg:#0e1014;--card:#171a21;--card2:#1f232c;--fg:#e8eaf0;--mut:#9aa1ad;--line:#2a2f3a;--acc:#8fb0ff;--onacc:#0b1530;--soft:rgba(143,176,255,.14);--stage:#0a0c10;--ok:#4ade80;--bad:#ff6b6b;--red:#d0021b;color-scheme:dark}
+:root{--sat:max(env(safe-area-inset-top,0px),var(--safe-area-inset-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--safe-area-inset-bottom,0px));--bg:#0e1014;--card:#171a21;--card2:#1f232c;--fg:#e8eaf0;--mut:#9aa1ad;--line:#2a2f3a;--acc:#8fb0ff;--onacc:#0b1530;--soft:rgba(143,176,255,.14);--stage:#0a0c10;--ok:#4ade80;--bad:#ff6b6b;--red:#d0021b;color-scheme:dark}
 :root[data-theme=light]{--bg:#f3f4f7;--card:#fff;--card2:#eef0f4;--fg:#15171c;--mut:#5d6470;--line:#dde0e6;--acc:#3d63dd;--onacc:#fff;--soft:rgba(61,99,221,.1);--stage:#e4e6eb;--ok:#15803d;--bad:#c62828;color-scheme:light}
 @media(prefers-color-scheme:light){:root[data-theme=auto]{--bg:#f3f4f7;--card:#fff;--card2:#eef0f4;--fg:#15171c;--mut:#5d6470;--line:#dde0e6;--acc:#3d63dd;--onacc:#fff;--soft:rgba(61,99,221,.1);--stage:#e4e6eb;--ok:#15803d;--bad:#c62828;color-scheme:light}}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,Heebo,system-ui,sans-serif;padding:8px 14px 96px}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,Heebo,system-ui,sans-serif;padding:calc(8px + var(--sat)) 14px calc(96px + var(--sab))}
 h1,h2,.dhead h2,.edtop b{font-family:"Space Grotesk",Inter,Heebo,sans-serif;letter-spacing:-.01em}
 button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
 svg.ic{width:20px;height:20px;flex:none;display:block}
@@ -78,6 +78,8 @@ canvas{display:block}
 .tile.sm{width:36px;height:36px;border-radius:10px;color:var(--mut)}
 .tile{width:44px;height:44px;border-radius:12px;background:var(--card2);color:var(--acc);display:grid;place-items:center;flex:none}
 .lt{flex:1;min-width:0;display:flex;flex-direction:column}.lt b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lpath{font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.lpath i{font-style:normal;opacity:.6}
 .chev{color:var(--mut)}[dir=rtl] .chev,[dir=rtl] .back svg{transform:scaleX(-1)}
 #labelMore{margin-top:10px}
 .stagecard{padding:0;overflow:hidden}
@@ -95,7 +97,7 @@ progress{display:block;width:calc(100% - 32px);margin:0 16px 14px;height:6px;bor
 progress::-webkit-progress-bar{background:var(--line);border-radius:3px}progress::-webkit-progress-value{background:var(--acc);border-radius:3px}
 #lastimg{width:100%;border-radius:8px;border:1px solid var(--line);margin-top:8px;background:#fff}
 .warn{background:color-mix(in srgb,var(--bad) 12%,var(--card));border:1px solid color-mix(in srgb,var(--bad) 40%,transparent);border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px}
-.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 14px calc(14px + env(safe-area-inset-bottom));z-index:5}
+.bar{position:fixed;left:0;right:0;bottom:0;background:linear-gradient(transparent,var(--bg) 30%);padding:18px 14px calc(14px + var(--sab));z-index:5}
 .bar>div{max-width:612px;margin:auto}
 .bar .primary{width:100%}
 .file{cursor:pointer}.file input{display:none}
@@ -121,7 +123,7 @@ details.sub>*:not(summary){margin-top:6px}
 /* dialogs */
 dialog{border:0;padding:0;background:var(--card);color:var(--fg)}
 dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog.full{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;background:var(--bg)}
+dialog.full{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding-top:var(--sat);background:var(--bg)}
 dialog.full[open]{display:flex;flex-direction:column}
 .edtop{display:flex;align-items:center;gap:6px;padding:8px 12px;min-height:60px}
 .edtop b{font-size:17px;font-weight:600;padding-inline-start:4px}.edtop .sp{flex:1}
@@ -133,7 +135,7 @@ dialog.full[open]{display:flex;flex-direction:column}
 .zoombar .icon svg.ic{width:16px;height:16px}
 .panel{padding:12px 16px 10px;max-height:38dvh;overflow:auto;background:var(--card);border-top:1px solid var(--line)}
 .panel h4{margin:12px 0 6px;font-size:11px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
-.tabs{display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom)}
+.tabs{display:flex;background:var(--card);border-top:1px solid var(--line);padding:0 4px var(--sab)}
 .tabs button{flex:1;position:relative;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);min-height:56px}
 .tabs button svg.ic{width:21px;height:21px}
 .tabs button span{font-size:10.5px;font-weight:500}
@@ -142,7 +144,7 @@ dialog.full[open]{display:flex;flex-direction:column}
 .seg{display:flex;gap:4px;padding:8px 12px}.seg button{flex:1;justify-content:center}
 .big{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:12px;background:var(--acc);color:var(--onacc);font-weight:600;font-size:15px;margin:2px 0 6px}
 /* side menu and panels */
-dialog.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,94vw);max-width:94vw;height:100dvh;max-height:100dvh;border-radius:0;padding:0;border:0;border-inline-end:1px solid var(--line);display:none;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--fg)}
+dialog.side{position:fixed;inset:0 auto 0 0;margin:0;width:min(440px,94vw);max-width:94vw;height:100dvh;max-height:100dvh;border-radius:0;padding:var(--sat) 0 var(--sab);border:0;border-inline-end:1px solid var(--line);display:none;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--fg)}
 [dir=rtl] dialog.side{inset:0 0 0 auto}
 dialog.side[open]{display:flex}
 dialog.side.in{animation:sin .26s cubic-bezier(.2,.8,.2,1)}
@@ -175,7 +177,7 @@ dialog.side.menu{width:min(304px,84vw);background:var(--card)}
 .set .srow:last-child{border-bottom:0}
 .set .slab{font-weight:500;font-size:14px;margin-bottom:8px}
 .set select{width:100%}
-dialog.sheet{width:min(560px,94vw);max-height:88dvh;border-radius:18px;padding:16px 18px;overflow:auto;border:1px solid var(--line)}
+dialog.sheet{width:min(560px,94vw);max-height:calc(88dvh - var(--sat) - var(--sab));border-radius:18px;padding:16px 18px;overflow:auto;border:1px solid var(--line)}
 dialog.sheet h2{margin:0 0 8px;font-size:19px;font-weight:600}dialog.sheet h3{font-size:14px;margin:16px 0 4px}
 dialog.sheet li{margin:4px 0;font-size:14px}dialog.sheet ul{padding-inline-start:20px;margin:4px 0}
 dialog.sheet p{font-size:14px;margin:6px 0}
@@ -218,14 +220,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.20.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.21.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
 
 <section class="card" id="secLabel">
-  <button id="openScan" class="lrow" aria-label="Find labels"><span class="tile"><i data-ic="bt"></i></span><span class="lt"><b id="labelName">No label selected</b><span class="sum-val" id="labelSum" dir="auto">None selected</span></span><span id="labelSig" class="sigc"></span><i data-ic="chev" class="chev"></i></button>
+  <button id="openScan" class="lrow" aria-label="Find labels"><span class="tile"><i data-ic="bt"></i></span><span class="lt"><span class="lpath" id="labelPath" data-notr hidden></span><b id="labelName" data-notr>No label selected</b><span class="sum-val" id="labelSum" dir="auto">None selected</span></span><span id="labelSig" class="sigc"></span><i data-ic="chev" class="chev"></i></button>
   <span id="projSum" hidden></span>
   <details class="sub" id="labelMore"><summary>Screen size and address</summary>
     <label class="field"><span>Screen size</span><select id="modelSel"></select></label>
@@ -258,6 +260,19 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <button id="send" class="primary"><i data-ic="send"></i>Send to label</button>
 </div></div>
 
+<dialog id="apkDlg" class="sheet">
+  <button class="icon sheetclose" data-close aria-label="Close"><i data-ic="x"></i></button>
+  <h2>Android app <span class="badge" style="vertical-align:3px">Experimental</span></h2>
+  <p>The Android app shows real signal strength and finds the closest label without any Chrome setting. It's still experimental: for now, a new version can't install over an older one.</p>
+  <p><b>Before installing a new version:</b></p>
+  <ol style="padding-inline-start:20px;margin:4px 0;font-size:14px">
+    <li>In the app you have now, open <b>Settings → Back up everything</b> and save the file.</li>
+    <li>Uninstall the old Label Studio app.</li>
+    <li>Install the new one, then <b>Settings → Restore</b> the backup.</li>
+  </ol>
+  <p class="hint">Installing it the first time? Just download it. Android will ask you to allow installing from this source.</p>
+  <div class="btnrow" style="margin-top:14px"><button id="apkBackup" class="btn"><i data-ic="share"></i>Back up now</button><span style="flex:1"></span><button id="apkGo" class="primary sm"><i data-ic="install"></i>Download</button></div>
+</dialog>
 <!-- ================= side panels ================= -->
 <dialog id="menu" class="side menu">
   <div class="mhead"><span class="logo"><i data-ic="layers"></i></span><div style="flex:1"><b>Label Studio</b><small id="mSub">Design e-ink labels</small></div><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -272,7 +287,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.20.0</div>
+  <div class="mfoot">Version 0.21.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -729,7 +744,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.20.0";
+const VERSION = "0.21.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1618,9 +1633,12 @@ document.querySelectorAll("#menu [data-go]").forEach(b => b.onclick = () => {
   if (go === "help") { closeSide($("menu")); $("btnHelp").click(); }
   else if (go === "news") { closeSide($("menu")); openNews(); }
   else if (go === "install") { closeSide($("menu")); $("btnInstall").click(); }
-  else if (go === "apk") { closeSide($("menu")); location.href = APK_URL; }
+  else if (go === "apk") { closeSide($("menu")); $("apkDlg").showModal(); }
   else openDrawer(go);
 });
+// Android app download: always explain the back up → uninstall → reinstall steps first (experimental)
+$("apkBackup").onclick = () => $("sExport").click();
+$("apkGo").onclick = () => { $("apkDlg").close(); location.href = APK_URL; };
 $("openScan").onclick = () => openDrawer("scanDrawer");
 $("openProj").onclick = () => openDrawer("projDrawer");
 $("openPresets").onclick = () => openDrawer("presetsPanel");
@@ -1665,6 +1683,9 @@ function updateSummary() {
   // home screen label row: name, details and live signal
   const d = target && seen.get(target.name);
   $("labelName").textContent = target ? (place || short(target.name)) : "No label selected";
+  const path = target && pathOf(target.name), lp = $("labelPath");
+  lp.hidden = !path;
+  lp.innerHTML = path ? path.map(t => `<span>${esc(t)}</span>`).join(`<i>${isRTL() ? "‹" : "›"}</i>`) : "";
   $("labelSum").textContent = target ? [m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] + " " + (MODELS[m][3] === "BW" ? "B/W" : "B/W/R") : "size unknown", place ? "…" + short(target.name).slice(-6) : null].filter(Boolean).join(" · ") : `Tap to find a label · canvas ${MODELS[doc.model][0]}`;
   $("labelSig").innerHTML = d && typeof sigHTML === "function" ? sigHTML(d) : "";
 }
@@ -2735,6 +2756,12 @@ const curProj = () => projects.find(p => p.id === activeProj) || null;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 function saveProjects() { if (!store.set("projects", projects)) alert("Couldn't save: phone storage is full."); store.set("activeProject", activeProj); }
 function findDev(p, mac) { if (p) for (const f of p.floors) for (const r of f.rooms) for (const d of r.devices) if (d.mac === mac) return { f, r, d }; return null; }
+// "Project › Floor › Room" for a label: the current project first, then any other project
+function pathOf(name) {
+  const mac = macFromName(name); if (!mac) return null;
+  for (const p of [curProj(), ...projects.filter(q => q !== curProj())]) { const h = findDev(p, mac); if (h) return [p.name, h.f.name, h.r.name]; }
+  return null;
+}
 function placeOf(name) { const mac = macFromName(name), h = mac && findDev(curProj(), mac); return h ? `${h.r.name}${h.d.nick ? " · " + h.d.nick : ""}` : null; }
 const ask = (q, v = "") => { const a = prompt(q, v); return a === null ? null : a.trim(); };
 
@@ -3074,6 +3101,11 @@ Object.assign(HE, {
   "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
+  "Experimental": "ניסיוני", "Back up now": "גיבוי עכשיו", "Download": "הורדה", "Get latest version": "קבלת הגרסה האחרונה", "Update": "עדכון",
+  "The Android app shows real signal strength and finds the closest label without any Chrome setting. It's still experimental: for now, a new version can't install over an older one.": "אפליקציית האנדרואיד מציגה עוצמת אות אמיתית ומוצאת את התווית הקרובה בלי שום הגדרה ב-Chrome. היא עדיין ניסיונית: כרגע גרסה חדשה לא מותקנת מעל גרסה ישנה.",
+  "Before installing a new version:": "לפני התקנת גרסה חדשה:", "In the app you have now, open": "באפליקציה שמותקנת עכשיו, פתחו", "Settings → Back up everything": "הגדרות ← גיבוי של הכול",
+  "and save the file.": "ושמרו את הקובץ.", "Uninstall the old Label Studio app.": "הסירו את אפליקציית Label Studio הישנה.", "Install the new one, then": "התקינו את החדשה ואז", "Settings → Restore": "הגדרות ← שחזור", "the backup.": "את הגיבוי.",
+  "Installing it the first time? Just download it. Android will ask you to allow installing from this source.": "מתקינים בפעם הראשונה? פשוט הורידו. אנדרואיד יבקש לאשר התקנה מהמקור הזה.",
 });
 for (const [k, v] of Object.entries(HE)) {
   const strip = t => t.replace(/^[^\p{L}\p{N}("'«]+/u, "").trim();
@@ -3170,7 +3202,10 @@ if (LANG === "he") {
 // ================= start-up =================
 (async () => {
   if (!navigator.bluetooth) $("nobt").hidden = false;
-  if (NATIVE) { $("mApkRow").hidden = true; $("btnInstall").hidden = true; }
+  if (NATIVE) { // in the app: the same item checks for a newer version
+    $("btnInstall").hidden = true;
+    const r = $("mApkRow"); r.querySelector(".ms").textContent = "Update"; r.querySelector("button").lastChild.previousSibling.textContent = "Get latest version";
+  }
   setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));
   const t = store.get("target", null);

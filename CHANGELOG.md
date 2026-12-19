@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0 (new feature) – 2026-12-19
+- The label row on the home screen shows where the label is: project › floor › room, above its name.
+- Android app download is marked experimental: every download first explains to back up, uninstall the old app and restore after installing (with a Back up now button). In the app, the menu item is Get latest version.
+- Android app: the layout no longer goes under the status bar and navigation bar (also on edge-to-edge phones in the browser).
+
 ## 0.20.0 (new feature) – 2026-12-18
 - Label Studio for Android: the same app as an installable APK (Menu → Android app). It has Bluetooth built in, so it always shows real signal strength, sorts labels closest first, and sends straight to the label without Chrome's device list. Sharing presets, projects and backups uses the phone's share sheet.
 - The web app keeps working as before; both are built from the same code. A new APK is built on GitHub for every update.
