@@ -34,6 +34,21 @@ HEIC photos are converted with heic2any (https://github.com/alexcorvi/heic2any, 
 QR codes are read with jsQR (https://github.com/cozmo/jsQR, Apache License 2.0) and drawn with qrcode-generator (https://github.com/kazuhikoarase/qrcode-generator, MIT License). Both are loaded from cdn.jsdelivr.net only when needed.
 
 
+---
+
+The app's fonts are Inter (https://github.com/rsms/inter) and Space Grotesk (https://github.com/floriankarsten/space-grotesk), both under the SIL Open Font License 1.1 (https://openfontlicense.org), loaded from Google Fonts.
+
+## Android app only
+
+The Android app is built with:
+
+- Capacitor (https://github.com/ionic-team/capacitor), MIT License, Copyright (c) 2017-present Drifty Co.
+- @capacitor/filesystem and @capacitor/share (https://github.com/ionic-team/capacitor-plugins), MIT License, Copyright (c) 2020-present Ionic
+- @capacitor-community/bluetooth-le (https://github.com/capacitor-community/bluetooth-le), MIT License, Copyright (c) 2020 Patrick Wespi
+- AndroidX libraries (https://developer.android.com/jetpack/androidx), Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
+
+The same list is shown in the app under Menu → Open-source licenses.
+
 ## Android robot
 
 The small Android head in the Android app's icon is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License (https://creativecommons.org/licenses/by/3.0/).

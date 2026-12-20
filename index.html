@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.28.0</title>
+<title>Label Studio v0.29.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -243,6 +243,8 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 .tabwrap .tsc.r::before{transform:rotate(-45deg)}.tabwrap .tsc.l::before{transform:rotate(135deg)}
 [dir=rtl] .tabwrap .tsc.r::before{transform:rotate(135deg)}[dir=rtl] .tabwrap .tsc.l::before{transform:rotate(-45deg)}
 .chip.addcat{border-style:dashed}
+.lic{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.lic .hint{margin:0}.lic a{font-size:13px;word-break:break-all}
+.lictext{white-space:pre-wrap;font-size:12px;line-height:1.45;color:var(--mut);margin:8px 0 0;font-family:inherit}
 .pwf{margin-top:12px}.pwf .row{gap:8px}.pwf .pwrooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pwroom{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;background:var(--bg);padding-inline-start:4px}
 .pwroom input{border:0!important;background:none!important;min-height:38px!important;width:9ch;padding:6px!important}
@@ -267,7 +269,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.28.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.29.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -348,13 +350,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li><button data-go="presetsPanel"><span class="mi"><i data-ic="bookmark"></i></span>Presets<span class="ms" id="mPresets"></span></button></li>
     </ul><div class="msep"></div><ul class="mlist"><li><button data-go="settingsPanel"><span class="mi"><i data-ic="sliders"></i></span>Settings</button></li>
     <li><button data-go="panelsDlg"><span class="mi"><i data-ic="tag"></i></span>Supported labels</button></li>
+    <li><button data-go="licDlg"><span class="mi"><i data-ic="code"></i></span>Open-source licenses</button></li>
     <li><button data-go="help"><span class="mi"><i data-ic="help"></i></span>Help</button></li>
     <li><button data-go="news"><span class="mi"><i data-ic="spark"></i></span>What's new</button></li>
     <li id="mApkRow"><button data-go="apk"><span class="mi"><i data-ic="phoneDev"></i></span>Android app<span class="ms">APK</span></button></li>
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.28.0</div>
+  <div class="mfoot">Version 0.29.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -703,6 +706,36 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   </div>
   </div>
 </dialog>
+<dialog id="licDlg" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Open-source licenses</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <div class="dbody">
+    <p class="hint" style="margin-top:0">Label Studio is open source under the MIT License. Copyright (c) 2026 Michael Werner. Source: <a href="https://github.com/michaelw3/E-Ink-Panel-Designer" target="_blank" rel="noopener">github.com/michaelw3/E-Ink-Panel-Designer</a></p>
+    <p class="hint">It uses these open-source parts. Thank you to their authors.</p>
+    <div id="licList">
+      <div class="lic" data-notr><b>hass-ble-esl</b><span class="hint">MIT License · Copyright (c) 2025 eigger</span><span class="hint lf" >easyTag Bluetooth protocol (ported)</span><a href="https://github.com/eigger/hass-ble-esl" target="_blank" rel="noopener">github.com/eigger/hass-ble-esl</a></div>
+      <div class="lic" data-notr><b>heic2any</b><span class="hint">MIT License · Copyright (c) 2019 Alex Corvi</span><span class="hint lf" >Opening iPhone HEIC photos</span><a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></div>
+      <div class="lic" data-notr><b>qrcode-generator</b><span class="hint">MIT License · Copyright (c) 2009 Kazuhiko Arase</span><span class="hint lf" >Drawing QR codes</span><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">github.com/kazuhikoarase/qrcode-generator</a></div>
+      <div class="lic" data-notr><b>jsQR</b><span class="hint">Apache License 2.0 · Copyright Cosmo Wolfe</span><span class="hint lf" >Reading QR codes from photos</span><a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></div>
+      <div class="lic" data-notr><b>Inter</b><span class="hint">SIL Open Font License 1.1 · Copyright The Inter Project Authors</span><span class="hint lf" >Text font</span><a href="https://github.com/rsms/inter" target="_blank" rel="noopener">github.com/rsms/inter</a></div>
+      <div class="lic" data-notr><b>Space Grotesk</b><span class="hint">SIL Open Font License 1.1 · Copyright The Space Grotesk Project Authors</span><span class="hint lf" >Heading font</span><a href="https://github.com/floriankarsten/space-grotesk" target="_blank" rel="noopener">github.com/floriankarsten/space-grotesk</a></div>
+      <div class="lic" data-notr data-apponly><b>Capacitor</b><span class="hint">MIT License · Copyright (c) 2017-present Drifty Co.</span><span class="hint lf" >Runs the app on Android</span><a href="https://github.com/ionic-team/capacitor" target="_blank" rel="noopener">github.com/ionic-team/capacitor</a></div>
+      <div class="lic" data-notr data-apponly><b>@capacitor/filesystem, @capacitor/share</b><span class="hint">MIT License · Copyright (c) 2020-present Ionic</span><span class="hint lf" >Saving and sharing files on Android</span><a href="https://github.com/ionic-team/capacitor-plugins" target="_blank" rel="noopener">github.com/ionic-team/capacitor-plugins</a></div>
+      <div class="lic" data-notr data-apponly><b>@capacitor-community/bluetooth-le</b><span class="hint">MIT License · Copyright (c) 2020 Patrick Wespi</span><span class="hint lf" >Bluetooth on Android</span><a href="https://github.com/capacitor-community/bluetooth-le" target="_blank" rel="noopener">github.com/capacitor-community/bluetooth-le</a></div>
+      <div class="lic" data-notr data-apponly><b>AndroidX libraries</b><span class="hint">Apache License 2.0 · Copyright The Android Open Source Project</span><span class="hint lf" >Android support libraries</span><a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/jetpack/androidx</a></div>
+      <div class="lic" data-notr data-apponly><b>Android robot</b><span class="hint">Creative Commons Attribution 3.0 · Created and shared by Google</span><span class="hint lf" >Small Android head in the app icon</span><a href="https://developer.android.com/distribute/marketing-tools/brand-guidelines#android_robot" target="_blank" rel="noopener">developer.android.com/distribute/marketing-tools/brand-guidelines#android_robot</a></div>
+    </div>
+    <p class="hint" id="licAppNote">The Android app also includes the parts marked for Android: Capacitor, its plugins, AndroidX and the Android robot.</p>
+    <details class="hsec"><summary>MIT License</summary><pre class="lictext" data-notr>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre></details>
+    <details class="hsec"><summary>Apache License 2.0</summary><p class="hint" data-notr>Licensed under the Apache License, Version 2.0. You may obtain a copy of the License at <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">apache.org/licenses/LICENSE-2.0</a>. Unless required by applicable law or agreed to in writing, software distributed under the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.</p></details>
+    <details class="hsec"><summary>SIL Open Font License 1.1</summary><p class="hint" data-notr>The fonts are used under the SIL Open Font License 1.1: <a href="https://openfontlicense.org" target="_blank" rel="noopener">openfontlicense.org</a>.</p></details>
+    <details class="hsec"><summary>Creative Commons Attribution 3.0</summary><p class="hint" data-notr>The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License: <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">creativecommons.org/licenses/by/3.0</a>.</p></details>
+    <p class="hint"><a href="https://michaelw3.github.io/E-Ink-Panel-Designer/privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+  </div>
+</dialog>
 <dialog id="panelsDlg" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Supported labels</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
@@ -835,7 +868,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.28.0";
+const VERSION = "0.29.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -864,6 +897,7 @@ const ICONS = {
   front: '<path d="M5 4h14M12 20V8M7.5 12.5L12 8l4.5 4.5"/>', backL: '<path d="M5 20h14M12 4v12M7.5 11.5L12 16l4.5-4.5"/>',
   up: '<path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>', dn: '<path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/>',
   layers: '<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>', door: '<path d="M6 20V4.5h12V20M4 20h16"/><circle cx="14.5" cy="12.5" r=".6"/>',
+  code: '<path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.5 4.5l-3 15"/>',
   tag: '<path d="M3.5 12V4.5a1 1 0 0 1 1-1H12l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/>', swap: '<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.8 2.5 14.2 0 17M12 3.5c-2.5 2.8-2.5 14.2 0 17"/>',
   user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.7 3.6-5.5 7-5.5s6.2 1.8 7 5.5"/>',
@@ -3756,7 +3790,10 @@ Object.assign(HE, {
   "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
-  "Start": "התחלה", "Custom…": "מותאם אישית…", "Name pattern": "תבנית שם", "Start at": "להתחיל מ-", "Office @-#": "משרד @-#", "Office #": "משרד #",
+  "Start": "התחלה", "Open-source licenses": "רישיונות קוד פתוח", "Privacy policy": "מדיניות פרטיות",
+  "Label Studio is open source under the MIT License. Copyright (c) 2026 Michael Werner. Source:": "Label Studio הוא קוד פתוח ברישיון MIT. זכויות יוצרים (c) 2026 Michael Werner. קוד מקור:",
+  "It uses these open-source parts. Thank you to their authors.": "הוא משתמש ברכיבי הקוד הפתוח האלה. תודה ליוצרים שלהם.",
+  "The Android app also includes the parts marked for Android: Capacitor, its plugins, AndroidX and the Android robot.": "אפליקציית האנדרואיד כוללת גם את רכיבי האנדרואיד: Capacitor, התוספים שלו, AndroidX ודמות האנדרואיד.", "Custom…": "מותאם אישית…", "Name pattern": "תבנית שם", "Start at": "להתחיל מ-", "Office @-#": "משרד @-#", "Office #": "משרד #",
   "# is the room number, @ is the floor number. For example \"Office @-#\" gives Office 1-1, Office 1-2…": "# הוא מספר החדר, @ הוא מספר הקומה. לדוגמה \"משרד @-#\" נותן משרד 1-1, משרד 1-2…",
   "The list below follows these settings. You can then rename, add or delete any floor or room before you create it.": "הרשימה למטה מתעדכנת לפי ההגדרות. אחר כך אפשר לשנות שם, להוסיף או למחוק כל קומה או חדר לפני היצירה.",
   "Start the list over from these settings": "להתחיל את הרשימה מחדש לפי ההגדרות", "Replace the list below with the quick setup? Your changes to the list will be lost.": "להחליף את הרשימה בהגדרה המהירה? השינויים שעשיתם ברשימה יאבדו.", "Add several": "הוספת כמה", "Quick setup": "הגדרה מהירה", "Floors": "קומות", "Rooms per floor": "חדרים בכל קומה", "First floor": "קומה ראשונה",

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.0 (new feature) – 2026-12-20
+- Menu → Open-source licenses: lists the open-source parts the app uses, with their licenses and links, and the app's own MIT License.
+- The project is now under the MIT License (LICENSE file), with a privacy policy page (privacy.html) for the app stores.
+- Android builds with the signing key now also make an app bundle (LabelStudio.aab) for the Google Play Store.
+
 ## 0.28.0 (new feature) – 2026-12-19
 - Project wizard: the list now updates as you change floors, rooms per floor, first floor or room names. Once you edit the list yourself, your changes are kept; "Start the list over from these settings" rebuilds it.
 - Custom room names: choose Custom… and type a pattern, where # is the room number and @ the floor number (for example "Office @-#" gives Office 1-1, Office 1-2…), and the number to start at.
