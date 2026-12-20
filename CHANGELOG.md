@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.30.0 (new feature) – 2026-12-20
+- Saving a preset now opens a small window for the name and where it belongs: all projects, one project or one floor. It works the same in the web app and the Android app, and the editor has a Save as preset button too.
+- Presets: Show picks which presets you see (everything, shared, a project or a floor).
+- Select presets, then Move or copy them to another project or floor.
+- Sharing a project includes its presets, and importing the project brings them back. Imported preset files go to the place shown under Show. Deleting a project or floor keeps its presets (they move up to shared or the project).
+
 ## 0.29.0 (new feature) – 2026-12-20
 - Menu → Open-source licenses: lists the open-source parts the app uses, with their licenses and links, and the app's own MIT License.
 - The project is now under the MIT License (LICENSE file), with a privacy policy page (privacy.html) for the app stores.

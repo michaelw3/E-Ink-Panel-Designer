@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.29.0</title>
+<title>Label Studio v0.30.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -243,6 +243,7 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 .tabwrap .tsc.r::before{transform:rotate(-45deg)}.tabwrap .tsc.l::before{transform:rotate(135deg)}
 [dir=rtl] .tabwrap .tsc.r::before{transform:rotate(135deg)}[dir=rtl] .tabwrap .tsc.l::before{transform:rotate(-45deg)}
 .chip.addcat{border-style:dashed}
+.chip.preset small{opacity:.6;font-size:11px;margin-inline-start:6px}
 .lic{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.lic .hint{margin:0}.lic a{font-size:13px;word-break:break-all}
 .lictext{white-space:pre-wrap;font-size:12px;line-height:1.45;color:var(--mut);margin:8px 0 0;font-family:inherit}
 .pwf{margin-top:12px}.pwf .row{gap:8px}.pwf .pwrooms{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -269,7 +270,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.29.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.30.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -357,13 +358,13 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.29.0</div>
+  <div class="mfoot">Version 0.30.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
-  <div class="dbody"><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
-    <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on"><i data-ic="share"></i>Share</button><span style="flex:1"></span><button id="psDelete" class="btn danger"><i data-ic="trash"></i>Delete</button><button id="psDone" class="btn">Done</button></div>
-    <p class="hint">Tap a preset to load it. To share or delete, tap Select, pick presets, then choose. Others import the shared file with Import. Photos inside presets are included.</p></div>
+  <div class="dbody"><label class="qf" style="margin:0 0 10px"><span>Show</span><select id="psScope"></select></label><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+    <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on"><i data-ic="share"></i>Share</button><button id="psMove" class="btn"><i data-ic="move"></i>Move or copy</button><span style="flex:1"></span><button id="psDelete" class="btn danger"><i data-ic="trash"></i>Delete</button><button id="psDone" class="btn">Done</button></div>
+    <p class="hint">Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. To share, delete, move or copy to another project or floor, tap Select, pick presets, then choose. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.</p></div>
 </dialog>
 <dialog id="settingsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Settings</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -466,7 +467,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <!-- ================= canvas editor ================= -->
 <dialog id="ed" class="full">
   <div class="edtop"><button id="edCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b>Edit design</b><span class="sp"></span>
-    <button id="edUndo" class="icon plain" aria-label="Undo"><i data-ic="undo"></i></button><button id="edRedo" class="icon plain" aria-label="Redo"><i data-ic="redo"></i></button><button id="edDone" class="primary sm">Done</button></div>
+    <button id="edUndo" class="icon plain" aria-label="Undo"><i data-ic="undo"></i></button><button id="edRedo" class="icon plain" aria-label="Redo"><i data-ic="redo"></i></button><button id="edPreset" class="icon plain" aria-label="Save as preset"><i data-ic="bookmark"></i></button><button id="edDone" class="primary sm">Done</button></div>
   <div class="stage" id="edStage"><canvas id="edCanvas"></canvas></div>
   <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out"><i data-ic="minus"></i></button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in"><i data-ic="plus"></i></button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
   <div class="panel" id="p-move">
@@ -594,6 +595,17 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <p class="hint" id="qrInfo"></p>
   <div class="btnrow"><button class="btn" data-close>Cancel</button><span style="flex:1"></span><button id="qrOk" class="btn on">Add QR</button></div>
 </dialog>
+<dialog id="psSaveDlg" class="sheet">
+  <h2>Save as preset</h2>
+  <label class="qf"><span>Name</span><input id="psName" type="text" dir="auto" maxlength="60"></label>
+  <label class="qf"><span>Save for</span><select id="psFor"></select></label>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" data-close>Cancel</button><button id="psOk" class="btn on">Save</button></div>
+</dialog>
+<dialog id="psMoveDlg" class="sheet">
+  <h2 id="psMvTitle">Move or copy presets</h2>
+  <label class="qf"><span>To</span><select id="psMvTo"></select></label>
+  <div class="btnrow" style="margin-top:12px"><button class="btn" data-close>Cancel</button><button id="psCopyOk" class="btn">Copy</button><button id="psMoveOk" class="btn on">Move</button></div>
+</dialog>
 <dialog id="moveDlg" class="sheet">
   <h2 id="mvTitle">Move to</h2>
   <select id="mvSel" style="width:100%;margin:8px 0"></select>
@@ -638,6 +650,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>＋ Label</b> in a room: stand next to the label and pick the closest one, then name it (like "Door").</li>
 <li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>Presets and sharing</span></summary><div class="hbody"><ul><li><b>Save current</b> keeps a design. Tap a preset to load it; it fits any label size.</li>
+<li><b>Save current</b>, or the <i data-ic="bookmark" class="hi"></i> button in the editor, asks for a name and where the preset belongs: all projects, one project or one floor. <b>Show</b> at the top picks which presets you see.</li>
+<li>To use a preset on another floor or project, <b>Select</b> it and tap <i data-ic="move" class="hi"></i><b>Move or copy</b>. Sharing a project includes its presets; importing presets puts them in the place shown under Show.</li>
 <li><i data-ic="select" class="hi"></i><b>Select</b>, pick presets, then <i data-ic="share" class="hi"></i><b>Share</b> (WhatsApp, email…) or <i data-ic="trash" class="hi"></i><b>Delete</b>. Others load the file with <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>Finding labels and signal</span></summary><div class="hbody"><ul><li>With live scan, labels are listed closest first with signal bars and dBm.</li>
 <li>In Chrome, live scan needs one setting: in Find labels, tap <b>Copy</b>, paste it in the address bar, set <b>Experimental Web Platform features</b> to Enabled, relaunch. The Android app doesn't need it.</li>
@@ -688,6 +702,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>＋ תווית</b> בחדר: עמדו ליד התווית, בחרו את הקרובה ביותר ותנו לה שם (למשל "דלת").</li>
 <li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>תבניות ושיתוף</span></summary><div class="hbody"><ul><li><b>שמירת הנוכחי</b> שומר עיצוב. הקישו על תבנית כדי לטעון אותה; היא מתאימה לכל גודל תווית.</li>
+<li><b>שמירת הנוכחי</b>, או כפתור <i data-ic="bookmark" class="hi"></i> בעורך, מבקש שם ולאן התבנית שייכת: כל הפרויקטים, פרויקט אחד או קומה אחת. <b>הצג</b> למעלה בוחר אילו תבניות רואים.</li>
+<li>כדי להשתמש בתבנית בקומה או בפרויקט אחר, <b>בחרו</b> אותה והקישו <i data-ic="move" class="hi"></i><b>העברה או העתקה</b>. שיתוף פרויקט כולל את התבניות שלו; ייבוא תבניות מכניס אותן למקום שמוצג תחת הצג.</li>
 <li><i data-ic="select" class="hi"></i><b>בחירה</b>, סמנו תבניות ואז <i data-ic="share" class="hi"></i><b>שיתוף</b> (וואטסאפ, אימייל…) או <i data-ic="trash" class="hi"></i><b>מחיקה</b>. אחרים טוענים את הקובץ עם <i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>חיפוש תוויות ועוצמת אות</span></summary><div class="hbody"><ul><li>בסריקה חיה התוויות מוצגות מהקרובה לרחוקה, עם פסי אות ו-dBm.</li>
 <li>ב-Chrome סריקה חיה צריכה הגדרה אחת: בחיפוש תוויות הקישו <b>העתקה</b>, הדביקו בשורת הכתובת, העבירו את <b>Experimental Web Platform features</b> ל-Enabled והפעילו מחדש. אפליקציית האנדרואיד לא צריכה את זה.</li>
@@ -868,7 +884,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.29.0";
+const VERSION = "0.30.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2081,15 +2097,41 @@ async function loadPresets() {
   }
   renderPresets();
 }
-// Tap a preset to load it. Select mode picks several to share or delete (no small icons next to each other)
-let pSel = null;
+// Presets can belong to all projects (no scope), one project {p} or one floor {p, f}
+let pSel = null, psView = "*";
+const scKey = s => !s ? "" : s.f ? `${s.p}|${s.f}` : s.p;
+const scFrom = k => !k ? null : k.includes("|") ? { p: k.split("|")[0], f: k.split("|")[1] } : { p: k };
+function scName(s) {
+  if (!s) return tr("All projects");
+  const p = projects.find(q => q.id === s.p); if (!p) return tr("All projects");
+  const f = s.f && p.floors.find(x => x.id === s.f); return f ? `${p.name} › ${f.name}` : p.name;
+}
+function scValid(s) { if (!s) return null; const p = projects.find(q => q.id === s.p); if (!p) return null; return s.f && !p.floors.some(f => f.id === s.f) ? { p: s.p } : s; }
+function scOptions(withAll) {
+  const o = withAll ? [`<option value="*">${esc(tr("Everything"))}</option>`] : [];
+  o.push(`<option value="">${esc(tr("All projects (shared)"))}</option>`);
+  for (const p of projects) { o.push(`<option value="${p.id}" data-notr>${esc(p.name)}</option>`); for (const f of p.floors) o.push(`<option value="${p.id}|${f.id}" data-notr>\u00a0\u00a0\u00a0${esc(p.name)} › ${esc(f.name)}</option>`); }
+  return o.join("");
+}
+// where the user is now: the selected label's floor, else the open project
+function scHere() {
+  const p = curProj(); if (!p) return null;
+  const mac = target && macFromName(target.name), h = mac && findDev(p, mac);
+  return h ? { p: p.id, f: h.f.id } : { p: p.id };
+}
+const psInView = q => psView === "*" || scKey(scValid(q.scope)) === psView;
 function renderPresets() {
+  const sel = $("psScope"); sel.innerHTML = scOptions(true);
+  if (psView !== "*" && !sel.querySelector(`option[value="${psView}"]`)) psView = "*";
+  sel.value = psView;
   const box = $("presets"); box.innerHTML = "";
   $("presetCount").textContent = presets.length ? presets.length : "";
-  if (!presets.length) box.innerHTML = '<p class="hint">No presets yet.</p>';
-  presets.forEach((p, i) => {
-    const b = document.createElement("button"), on = pSel && pSel.has(i);
-    b.className = "chip preset" + (on ? " on" : ""); b.innerHTML = (pSel ? ic(on ? "select" : "stop") : "") + esc(p.name);
+  const shown = presets.map((p, i) => [p, i]).filter(([p]) => psInView(p));
+  if (!shown.length) box.innerHTML = `<p class="hint">${tr(presets.length ? "No presets here yet." : "No presets yet.")}</p>`;
+  shown.forEach(([p, i]) => {
+    const b = document.createElement("button"), on = pSel && pSel.has(i), sc = scValid(p.scope);
+    b.className = "chip preset" + (on ? " on" : ""); b.setAttribute("data-notr", "");
+    b.innerHTML = (pSel ? ic(on ? "select" : "stop") : "") + esc(p.name) + (psView === "*" && sc ? `<small>${esc(scName(sc))}</small>` : "");
     b.onclick = async () => {
       if (pSel) { pSel.has(i) ? pSel.delete(i) : pSel.add(i); renderPresets(); return; }
       const d = deserializeDoc(p.doc); if (d) { await useDoc(d); status(`Preset "${p.name}" loaded.`); }
@@ -2097,11 +2139,19 @@ function renderPresets() {
     box.append(b);
   });
   $("psNormal").hidden = !!pSel; $("psSelBar").hidden = !pSel;
-  if (pSel) { const n = pSel.size; $("psShare").innerHTML = ic("share") + `Share (${n})`; $("psDelete").innerHTML = ic("trash") + `Delete (${n})`; $("psShare").disabled = $("psDelete").disabled = !n; $("psAll").textContent = n === presets.length ? "Select none" : "Select all"; }
+  if (pSel) {
+    const n = pSel.size, all = shown.length && shown.every(([, i]) => pSel.has(i));
+    $("psShare").innerHTML = ic("share") + `${tr("Share")} (${n})`; $("psDelete").innerHTML = ic("trash") + `${tr("Delete")} (${n})`;
+    $("psShare").disabled = $("psDelete").disabled = $("psMove").disabled = !n; $("psAll").textContent = tr(all ? "Select none" : "Select all");
+  }
 }
+$("psScope").onchange = () => { psView = $("psScope").value; if (pSel) pSel = new Set(); renderPresets(); };
 $("psSelect").onclick = () => { pSel = new Set(); renderPresets(); };
 $("psDone").onclick = () => { pSel = null; renderPresets(); };
-$("psAll").onclick = () => { pSel = pSel.size === presets.length ? new Set() : new Set(presets.map((_, i) => i)); renderPresets(); };
+$("psAll").onclick = () => {
+  const ids = presets.map((p, i) => [p, i]).filter(([p]) => psInView(p)).map(([, i]) => i);
+  pSel = ids.every(i => pSel.has(i)) ? new Set() : new Set(ids); renderPresets();
+};
 $("psShare").onclick = () => { const list = [...pSel].sort((a, b) => a - b).map(i => presets[i]); sharePresets(list, list.length === 1 ? list[0].name : list.length === presets.length ? "all presets" : list.length + " presets"); };
 $("psDelete").onclick = () => {
   const n = pSel.size; if (!n) return;
@@ -2109,11 +2159,56 @@ $("psDelete").onclick = () => {
   if (!confirm(`Delete ${n === 1 ? `"${names[0]}"` : n + " presets"}? This can't be undone.`)) return;
   presets = presets.filter((_, i) => !pSel.has(i)); store.set("presets2", presets); pSel = new Set(); renderPresets(); status(`Deleted ${n} preset${n > 1 ? "s" : ""}.`);
 };
+// move or copy the selected presets to another project or floor
+$("psMove").onclick = () => {
+  if (!pSel || !pSel.size) return;
+  $("psMvTo").innerHTML = scOptions(false); $("psMvTo").value = psView !== "*" ? psView : "";
+  $("psMvTitle").textContent = pSel.size === 1 ? `${tr("Move or copy")} "${presets[[...pSel][0]].name}"` : `${tr("Move or copy")} ${pSel.size} ${tr("presets")}`;
+  $("psMoveDlg").showModal();
+};
+function psMoveCopy(copy) {
+  const to = scFrom($("psMvTo").value), idx = [...pSel].sort((a, b) => a - b); let n = 0;
+  if (copy) for (const i of idx) { presets.push({ name: presets[i].name, doc: presets[i].doc, ...(to ? { scope: to } : {}) }); n++; }
+  else for (const i of idx) { if (to) presets[i].scope = to; else delete presets[i].scope; n++; }
+  if (!store.set("presets2", presets)) { alert("Couldn't save: phone storage is full. Delete a preset that has photos."); return; }
+  $("psMoveDlg").close(); pSel = null; psView = scKey(to); renderPresets();
+  status(`${copy ? "Copied" : "Moved"} ${n} preset${n === 1 ? "" : "s"} to ${scName(to)}.`);
+}
+$("psMoveOk").onclick = () => psMoveCopy(false); $("psCopyOk").onclick = () => psMoveCopy(true);
+// saving: a small dialog with the name and where it belongs (works the same in the web app and the Android app)
+let psSaveDoc = null;
+function openSavePreset(d) {
+  psSaveDoc = d; const firstText = d.objects.find(o => o.type === "text");
+  $("psName").value = firstText ? firstText.t.split("\n")[0].slice(0, 60) : tr("My design");
+  $("psFor").innerHTML = scOptions(false);
+  const here = psView !== "*" ? psView : scKey(scHere()); $("psFor").value = $("psFor").querySelector(`option[value="${here}"]`) ? here : "";
+  $("psSaveDlg").showModal(); setTimeout(() => { $("psName").focus(); $("psName").select(); }, 50);
+}
+$("psOk").onclick = () => {
+  const name = $("psName").value.trim().slice(0, 60); if (!name) { $("psName").focus(); return; }
+  const scope = scFrom($("psFor").value), p = { name, doc: serializeDoc(psSaveDoc), ...(scope ? { scope } : {}) };
+  presets.push(p);
+  if (!store.set("presets2", presets)) { presets.pop(); alert("Couldn't save: phone storage is full. Delete a preset that has photos."); return; }
+  $("psSaveDlg").close(); renderPresets(); status(`Preset "${name}" saved for ${scName(scope)}.`);
+};
+$("psName").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); $("psOk").click(); } });
+// presets that belong to a project, for sharing it; and taking them in again on import
+function presetsOfProject(p) { return presets.filter(q => q.scope && q.scope.p === p.id).map(q => ({ name: q.name, doc: q.doc, scope: q.scope })); }
+function addProjectPresets(list, fromId, toId) {
+  let n = 0;
+  for (const q of list || []) {
+    if (!q || typeof q.name !== "string" || !q.doc || q.doc.v !== 2 || !deserializeDoc(q.doc)) continue;
+    const scope = { p: toId, ...(q.scope && q.scope.f ? { f: String(q.scope.f) } : {}) }, key = JSON.stringify(q.doc);
+    if (presets.some(x => x.name === q.name && scKey(x.scope) === scKey(scope) && JSON.stringify(x.doc) === key)) continue;
+    presets.push({ name: q.name.slice(0, 60), doc: q.doc, scope }); n++;
+  }
+  if (n) store.set("presets2", presets); return n;
+}
 // ---------- sharing presets: a .json file with the designs (pictures included) ----------
 const fileSafe = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 40) || "presets";
 async function sharePresets(list, title) {
   if (!list.length) { alert("There are no presets to share."); return; }
-  shareJSON({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => ({ name: p.name, doc: p.doc })) }, title,
+  shareJSON({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => { const s = scValid(p.scope), pr = s && projects.find(q => q.id === s.p), fl = s && s.f && pr.floors.find(f => f.id === s.f); return { name: p.name, doc: p.doc, ...(s ? { scope: s, project: pr.name, ...(fl ? { floor: fl.name } : {}) } : {}) }; }) }, title,
     `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → Presets → Import, and pick this file.`);
 }
 // Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
@@ -2139,23 +2234,20 @@ $("pImport").onchange = async e => {
     for (const p of list) {
       if (!p || typeof p.name !== "string" || !p.doc || p.doc.v !== 2 || !deserializeDoc(p.doc)) { skipped++; continue; }
       const key = JSON.stringify(p.doc);
-      if (presets.some(q => q.name === p.name && JSON.stringify(q.doc) === key)) { same++; continue; }
+      // where it goes: the place shown under Show; else its own project/floor if that exists here (by id, then by name); else shared
+      let scope = psView !== "*" ? scFrom(psView) : scValid(p.scope && { p: String(p.scope.p), ...(p.scope.f ? { f: String(p.scope.f) } : {}) });
+      if (psView === "*" && !scope && p.project) { const pr = projects.find(q => q.name === p.project); if (pr) { const fl = p.floor && pr.floors.find(f => f.name === p.floor); scope = fl ? { p: pr.id, f: fl.id } : { p: pr.id }; } }
+      if (presets.some(q => q.name === p.name && scKey(scValid(q.scope)) === scKey(scope) && JSON.stringify(q.doc) === key)) { same++; continue; }
       let name = p.name.slice(0, 60), n = 2;
-      while (presets.some(q => q.name === name)) name = `${p.name.slice(0, 55)} (${n++})`;
-      presets.push({ name, doc: p.doc }); added++;
+      while (presets.some(q => q.name === name && scKey(scValid(q.scope)) === scKey(scope))) name = `${p.name.slice(0, 55)} (${n++})`;
+      presets.push({ name, doc: p.doc, ...(scope ? { scope } : {}) }); added++;
     }
     if (!store.set("presets2", presets)) { presets.splice(presets.length - added, added); throw new Error("phone storage is full. Delete some presets with photos and try again"); }
     renderPresets(); openDrawer("presetsPanel");
     status(`Imported ${added} preset${added === 1 ? "" : "s"}${same ? `, ${same} you already had` : ""}${skipped ? `, skipped ${skipped} that couldn't be read` : ""}.${added ? " Tap one to use it." : ""}`);
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
-$("save").onclick = () => {
-  const firstText = doc.objects.find(o => o.type === "text");
-  const name = prompt("Preset name", firstText ? firstText.t.split("\n")[0] : "My design"); if (!name) return;
-  presets.push({ name, doc: serializeDoc(doc) });
-  if (!store.set("presets2", presets)) { presets.pop(); alert("Couldn't save: phone storage is full. Delete a preset that has photos."); }
-  renderPresets();
-};
+$("save").onclick = () => openSavePreset(doc);
 
 // ---------- sending ----------
 $("send").onclick = async () => {
@@ -2281,6 +2373,7 @@ window.addEventListener("resize", () => { if ($("ed").open) { sizeCanvas(); edRe
 function pushUndo() { ED.undo.push(cloneDoc(ED.doc)); if (ED.undo.length > 30) ED.undo.shift(); ED.redo = []; ED.pending = false; }
 $("edUndo").onclick = () => { const p = ED.undo.pop(); if (!p) return; ED.redo.push(cloneDoc(ED.doc)); ED.doc = p; select(-1); };
 $("edRedo").onclick = () => { const p = ED.redo.pop(); if (!p) return; ED.undo.push(cloneDoc(ED.doc)); ED.doc = p; select(-1); };
+$("edPreset").onclick = () => openSavePreset(ED.doc);
 $("edDone").onclick = () => { doc = ED.doc; saveDoc(); drawMain(); $("ed").close(); status("Design updated. Tap Send to put it on the label."); };
 $("edCancel").onclick = () => { if (!ED.undo.length || confirm("Discard your changes?")) $("ed").close(); };
 
@@ -3485,6 +3578,7 @@ $("projEditDone").onclick = () => { projEdit = false; renderProjects(); };
 $("projRename").onclick = () => { const p = curProj(); const n = p && ask("Project name", p.name); if (!n) return; p.name = n; saveProjects(); renderProjects(); };
 $("projDelete").onclick = () => {
   const p = curProj(); if (!p || !confirm(`Delete project "${p.name}" with all its floors, rooms and label assignments? The labels themselves aren't changed.`)) return;
+  let moved = 0; for (const q of presets) if (q.scope && q.scope.p === p.id) { delete q.scope; moved++; } if (moved) store.set("presets2", presets);
   projects = projects.filter(q => q !== p); activeProj = projects[0] ? projects[0].id : null; projEdit = false; saveProjects(); renderProjects(); updateSummary();
 };
 $("projTree").onclick = e => {
@@ -3493,7 +3587,7 @@ $("projTree").onclick = e => {
   if (a === "addR") { const n = ask(`New room or area on ${f.name}`, `Room ${f.rooms.length + 1}`); if (!n) return; f.rooms.push({ id: uid(), name: n, devices: [] }); }
   else if (a === "addD") { openPick(f, r); return; }
   else if (a === "renF") { const n = ask("Floor name", f.name); if (!n) return; f.name = n; }
-  else if (a === "delF") { const c = f.rooms.reduce((m, x) => m + x.devices.length, 0); if (!confirm(`Delete "${f.name}"${f.rooms.length ? ` with ${f.rooms.length} room(s)` : ""}${c ? ` and ${c} label assignment(s)` : ""}?`)) return; p.floors = p.floors.filter(x => x !== f); }
+  else if (a === "delF") { const c = f.rooms.reduce((m, x) => m + x.devices.length, 0); if (!confirm(`Delete "${f.name}"${f.rooms.length ? ` with ${f.rooms.length} room(s)` : ""}${c ? ` and ${c} label assignment(s)` : ""}?`)) return; p.floors = p.floors.filter(x => x !== f); let mv = 0; for (const q of presets) if (q.scope && q.scope.f === f.id) { q.scope = { p: p.id }; mv++; } if (mv) store.set("presets2", presets); }
   else if (a === "renR") { const n = ask("Room or area name", r.name); if (!n) return; r.name = n; }
   else if (a === "delR") { if (!confirm(`Delete "${r.name}"${r.devices.length ? ` and its ${r.devices.length} label assignment(s)` : ""}?`)) return; f.rooms = f.rooms.filter(x => x !== r); }
   else if (a === "renD") { const n = ask("Name for this label (for example Door or Meeting room)", h.d.nick || ""); if (n === null) return; h.d.nick = n; }
@@ -3547,8 +3641,8 @@ $("mvOk").onclick = () => {
   $("moveDlg").close();
 };
 // ---------- sharing projects ----------
-$("projShare").onclick = () => { const p = curProj(); if (p) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects: [p] }, p.name, `Label Studio project "${p.name}": open Label Studio → 🏢 Projects → Import, and pick this file.`); };
-$("projShareAll").onclick = () => { if (projects.length) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects }, "all projects", "Label Studio projects: open Label Studio → 🏢 Projects → Import, and pick this file."); };
+$("projShare").onclick = () => { const p = curProj(); if (p) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects: [{ ...p, presets: presetsOfProject(p) }] }, p.name, `Label Studio project "${p.name}": open Label Studio → 🏢 Projects → Import, and pick this file.`); };
+$("projShareAll").onclick = () => { if (projects.length) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects: projects.map(p => ({ ...p, presets: presetsOfProject(p) })) }, "all projects", "Label Studio projects: open Label Studio → 🏢 Projects → Import, and pick this file."); };
 const validProj = p => p && typeof p.name === "string" && Array.isArray(p.floors) && p.floors.every(f => f && typeof f.name === "string" && Array.isArray(f.rooms) && f.rooms.every(r => r && typeof r.name === "string" && Array.isArray(r.devices) && r.devices.every(d => d && typeof d.mac === "string" && typeof d.name === "string")));
 function cleanProj(p) { // fresh, safe copy with string fields only
   return { id: String(p.id || uid()), name: p.name.slice(0, 80), floors: p.floors.map(f => ({ id: String(f.id || uid()), name: f.name.slice(0, 60), rooms: f.rooms.map(r => ({ id: String(r.id || uid()), name: r.name.slice(0, 60),
@@ -3559,18 +3653,19 @@ $("projImport").onchange = async e => {
   try {
     const j = JSON.parse(await file.text());
     if (!j || j.app !== "label-studio" || !Array.isArray(j.projects)) throw new Error(j && j.presets ? "this is a presets file: import it under Presets" : "this isn't a Label Studio projects file");
-    let added = 0, replaced = 0, same = 0, bad = 0;
+    let added = 0, replaced = 0, same = 0, bad = 0, pres = 0;
     for (const raw of j.projects) {
       if (!validProj(raw)) { bad++; continue; }
       const p = cleanProj(raw), old = projects.find(q => q.id === p.id);
-      if (old && JSON.stringify(old) === JSON.stringify(p)) { same++; continue; }
+      if (old && JSON.stringify(old) === JSON.stringify(p)) { same++; pres += addProjectPresets(raw.presets, raw.id, p.id); continue; }
       if (old && confirm(`You already have project "${old.name}". Replace it with the imported version?\n(Cancel keeps both.)`)) { projects[projects.indexOf(old)] = p; replaced++; }
       else { if (old) { p.id = uid(); p.name += " (imported)"; } projects.push(p); added++; }
-      activeProj = p.id;
+      activeProj = p.id; pres += addProjectPresets(raw.presets, raw.id, p.id);
       for (const f of p.floors) for (const r of f.rooms) for (const d of r.devices) if (!saved().includes(d.name)) store.set("labels", [...saved(), d.name].slice(-50));
     }
     saveProjects(); renderProjects(); openDrawer("projDrawer");
-    status(`Projects: ${added} added${replaced ? `, ${replaced} replaced` : ""}${same ? `, ${same} already up to date` : ""}${bad ? `, ${bad} couldn't be read` : ""}.`);
+    if (pres) renderPresets();
+    status(`Projects: ${added} added${replaced ? `, ${replaced} replaced` : ""}${same ? `, ${same} already up to date` : ""}${bad ? `, ${bad} couldn't be read` : ""}.${pres ? ` ${pres} preset${pres === 1 ? "" : "s"} came with ${pres === 1 ? "it" : "them"}.` : ""}`);
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
 
@@ -3790,7 +3885,9 @@ Object.assign(HE, {
   "Bluetooth seems off, or the app wasn't allowed to use it. Turn Bluetooth on, and allow Nearby devices for Label Studio in the phone's app settings.": "נראה ש-Bluetooth כבוי או שהאפליקציה לא קיבלה הרשאה. הפעילו Bluetooth ואשרו מכשירים בקרבת מקום ל-Label Studio בהגדרות האפליקציות.",
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
-  "Start": "התחלה", "Open-source licenses": "רישיונות קוד פתוח", "Privacy policy": "מדיניות פרטיות",
+  "Start": "התחלה", "Show": "הצג", "Everything": "הכול", "All projects": "כל הפרויקטים", "All projects (shared)": "כל הפרויקטים (משותף)", "No presets here yet.": "עדיין אין כאן תבניות.",
+  "Save as preset": "שמירה כתבנית", "Save for": "שמירה עבור", "Move or copy": "העברה או העתקה", "Move or copy presets": "העברה או העתקה של תבניות", "To": "אל", "Copy": "העתקה", "presets": "תבניות", "My design": "העיצוב שלי",
+  "Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. To share, delete, move or copy to another project or floor, tap Select, pick presets, then choose. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.": "הקישו על תבנית כדי לטעון אותה. תבנית יכולה להיות לכל הפרויקטים, לפרויקט אחד או לקומה אחת; בחרו מה להציג תחת הצג. כדי לשתף, למחוק, להעביר או להעתיק לפרויקט או קומה אחרים, הקישו בחירה, בחרו תבניות ואז את הפעולה. תבניות מיובאות נכנסות למקום שמוצג תחת הצג. תמונות בתוך התבניות נכללות, ותבניות של פרויקט עוברות איתו כשמשתפים את הפרויקט.", "Open-source licenses": "רישיונות קוד פתוח", "Privacy policy": "מדיניות פרטיות",
   "Label Studio is open source under the MIT License. Copyright (c) 2026 Michael Werner. Source:": "Label Studio הוא קוד פתוח ברישיון MIT. זכויות יוצרים (c) 2026 Michael Werner. קוד מקור:",
   "It uses these open-source parts. Thank you to their authors.": "הוא משתמש ברכיבי הקוד הפתוח האלה. תודה ליוצרים שלהם.",
   "The Android app also includes the parts marked for Android: Capacitor, its plugins, AndroidX and the Android robot.": "אפליקציית האנדרואיד כוללת גם את רכיבי האנדרואיד: Capacitor, התוספים שלו, AndroidX ודמות האנדרואיד.", "Custom…": "מותאם אישית…", "Name pattern": "תבנית שם", "Start at": "להתחיל מ-", "Office @-#": "משרד @-#", "Office #": "משרד #",
@@ -3842,6 +3939,8 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^Preset "(.+)" saved for (.+)\.$/s, "התבנית \"$1\" נשמרה עבור $2."],
+  [/^(Moved|Copied) (\d+) presets? to (.+)\.$/s, (m, a, n, w) => `${a === "Moved" ? "הועברו" : "הועתקו"} ${n} תבניות אל ${w}.`],
   [/^(\d+) new floors? and (\d+) new rooms? will be added\.$/, "יתווספו $1 קומות חדשות ו-$2 חדרים חדשים."],
   [/^(\d+) floors?, (\d+) rooms?\.$/, "$1 קומות, $2 חדרים."],
   [/^Added (\d+) floors? and (\d+) rooms?\.$/, "נוספו $1 קומות ו-$2 חדרים."],
