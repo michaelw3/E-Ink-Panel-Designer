@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.31.0 (new feature) – 2026-12-21
+- Presets: a visible Share / export button. It offers sending as a message or to another app, saving as a file (web), or copying to another project.
+- The Show list now lists projects only (no floors or rooms) and opens on the current project. A project view shows that project's presets, including its floors, plus the shared ones.
+- Share, move, copy and delete from Select work the same as before.
+
 ## 0.30.0 (new feature) – 2026-12-20
 - Saving a preset now opens a small window for the name and where it belongs: all projects, one project or one floor. It works the same in the web app and the Android app, and the editor has a Save as preset button too.
 - Presets: Show picks which presets you see (everything, shared, a project or a floor).

@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.30.0</title>
+<title>Label Studio v0.31.0</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap">
 <style>
@@ -270,7 +270,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.30.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.31.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -358,13 +358,13 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.30.0</div>
+  <div class="mfoot">Version 0.31.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
-  <div class="dbody"><label class="qf" style="margin:0 0 10px"><span>Show</span><select id="psScope"></select></label><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+  <div class="dbody"><label class="qf" style="margin:0 0 10px"><span>Show</span><select id="psScope"></select></label><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><button id="psExport" class="btn"><i data-ic="share"></i>Share / export</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
     <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on"><i data-ic="share"></i>Share</button><button id="psMove" class="btn"><i data-ic="move"></i>Move or copy</button><span style="flex:1"></span><button id="psDelete" class="btn danger"><i data-ic="trash"></i>Delete</button><button id="psDone" class="btn">Done</button></div>
-    <p class="hint">Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. To share, delete, move or copy to another project or floor, tap Select, pick presets, then choose. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.</p></div>
+    <p class="hint">Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. Share / export sends the presets of the project shown (as a message, to another app, or as a file). To pick only some, or to delete, move or copy them to another project, tap Select. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.</p></div>
 </dialog>
 <dialog id="settingsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Settings</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -600,6 +600,15 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <label class="qf"><span>Name</span><input id="psName" type="text" dir="auto" maxlength="60"></label>
   <label class="qf"><span>Save for</span><select id="psFor"></select></label>
   <div class="btnrow" style="margin-top:12px"><button class="btn" data-close>Cancel</button><button id="psOk" class="btn on">Save</button></div>
+</dialog>
+<dialog id="psShareDlg" class="sheet">
+  <h2 id="psShTitle">Share presets</h2>
+  <div class="btnrow" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:10px">
+    <button id="psShSend" class="btn on"><i data-ic="share"></i>Send as message or to an app</button>
+    <button id="psShFile" class="btn"><i data-ic="import"></i>Save as a file</button>
+    <button id="psShProj" class="btn"><i data-ic="move"></i>Copy to another project…</button>
+    <button class="btn" data-close>Cancel</button>
+  </div>
 </dialog>
 <dialog id="psMoveDlg" class="sheet">
   <h2 id="psMvTitle">Move or copy presets</h2>
@@ -884,7 +893,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.30.0";
+const VERSION = "0.31.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1797,7 +1806,7 @@ function openDrawer(id) {
   if (!d.open) { d.style.transform = ""; d.style.removeProperty("--bdo"); d.classList.add("in"); d.addEventListener("animationend", () => d.classList.remove("in"), { once: true }); d.showModal(); }
   if (id === "scanDrawer") { renderDevices(); liveBanner(); }
   if (id === "projDrawer") renderProjects();
-  if (id === "presetsPanel") renderPresets();
+  if (id === "presetsPanel") { const cp = curProj(); psView = cp ? cp.id : "*"; pSel = null; renderPresets(); }
   if (id === "menu") menuInfo();
   if (id === "panelsDlg") renderPanels();
   if (id === "settingsPanel" && typeof settingsUI === "function") settingsUI();
@@ -2107,10 +2116,10 @@ function scName(s) {
   const f = s.f && p.floors.find(x => x.id === s.f); return f ? `${p.name} › ${f.name}` : p.name;
 }
 function scValid(s) { if (!s) return null; const p = projects.find(q => q.id === s.p); if (!p) return null; return s.f && !p.floors.some(f => f.id === s.f) ? { p: s.p } : s; }
-function scOptions(withAll) {
+function scOptions(withAll, floors = true) {
   const o = withAll ? [`<option value="*">${esc(tr("Everything"))}</option>`] : [];
   o.push(`<option value="">${esc(tr("All projects (shared)"))}</option>`);
-  for (const p of projects) { o.push(`<option value="${p.id}" data-notr>${esc(p.name)}</option>`); for (const f of p.floors) o.push(`<option value="${p.id}|${f.id}" data-notr>\u00a0\u00a0\u00a0${esc(p.name)} › ${esc(f.name)}</option>`); }
+  for (const p of projects) { o.push(`<option value="${p.id}" data-notr>${esc(p.name)}</option>`); if (floors) for (const f of p.floors) o.push(`<option value="${p.id}|${f.id}" data-notr>\u00a0\u00a0\u00a0${esc(p.name)} › ${esc(f.name)}</option>`); }
   return o.join("");
 }
 // where the user is now: the selected label's floor, else the open project
@@ -2119,10 +2128,11 @@ function scHere() {
   const mac = target && macFromName(target.name), h = mac && findDev(p, mac);
   return h ? { p: p.id, f: h.f.id } : { p: p.id };
 }
-const psInView = q => psView === "*" || scKey(scValid(q.scope)) === psView;
+// a project view shows that project's presets (floors included) and the shared ones; "All projects (shared)" shows only the shared ones
+const psInView = q => { if (psView === "*") return true; const sc = scValid(q.scope); return psView === "" ? !sc : !sc || sc.p === psView; };
 function renderPresets() {
-  const sel = $("psScope"); sel.innerHTML = scOptions(true);
-  if (psView !== "*" && !sel.querySelector(`option[value="${psView}"]`)) psView = "*";
+  const sel = $("psScope"); sel.innerHTML = scOptions(true, false);
+  if (!sel.querySelector(`option[value="${psView}"]`)) psView = "*";
   sel.value = psView;
   const box = $("presets"); box.innerHTML = "";
   $("presetCount").textContent = presets.length ? presets.length : "";
@@ -2131,7 +2141,7 @@ function renderPresets() {
   shown.forEach(([p, i]) => {
     const b = document.createElement("button"), on = pSel && pSel.has(i), sc = scValid(p.scope);
     b.className = "chip preset" + (on ? " on" : ""); b.setAttribute("data-notr", "");
-    b.innerHTML = (pSel ? ic(on ? "select" : "stop") : "") + esc(p.name) + (psView === "*" && sc ? `<small>${esc(scName(sc))}</small>` : "");
+    b.innerHTML = (pSel ? ic(on ? "select" : "stop") : "") + esc(p.name) + (psView === "*" && sc ? `<small>${esc(scName(sc))}</small>` : psView !== "*" && psView !== "" && sc && sc.f ? `<small>${esc(scName(sc).split(" › ")[1] || "")}</small>` : "");
     b.onclick = async () => {
       if (pSel) { pSel.has(i) ? pSel.delete(i) : pSel.add(i); renderPresets(); return; }
       const d = deserializeDoc(p.doc); if (d) { await useDoc(d); status(`Preset "${p.name}" loaded.`); }
@@ -2152,7 +2162,23 @@ $("psAll").onclick = () => {
   const ids = presets.map((p, i) => [p, i]).filter(([p]) => psInView(p)).map(([, i]) => i);
   pSel = ids.every(i => pSel.has(i)) ? new Set() : new Set(ids); renderPresets();
 };
-$("psShare").onclick = () => { const list = [...pSel].sort((a, b) => a - b).map(i => presets[i]); sharePresets(list, list.length === 1 ? list[0].name : list.length === presets.length ? "all presets" : list.length + " presets"); };
+// Share: one small dialog with the ways to send (works for the selected presets, or for everything shown when nothing is being selected)
+let psShareIdx = [];
+function openShareDlg(idx) {
+  if (!idx.length) { alert("There are no presets to share."); return; }
+  psShareIdx = idx; const one = idx.length === 1;
+  $("psShTitle").textContent = one ? `${tr("Share")} "${presets[idx[0]].name}"` : `${tr("Share")} ${idx.length} ${tr("presets")}`;
+  $("psShFile").hidden = !!window.LS_shareFile;
+  $("psShareDlg").showModal();
+}
+const psShareList = () => psShareIdx.map(i => presets[i]).filter(Boolean);
+const psShareTitle = () => { const l = psShareList(); return l.length === 1 ? l[0].name : l.length === presets.length ? "all presets" : l.length + " presets"; };
+$("psShare").onclick = () => openShareDlg([...pSel].sort((a, b) => a - b));
+// Share / export sends the presets that belong to what is shown (a project's own presets, not the shared ones that show everywhere)
+$("psExport").onclick = () => openShareDlg(presets.map((p, i) => [p, i]).filter(([p]) => { if (psView === "*") return true; const sc = scValid(p.scope); return psView === "" ? !sc : !!sc && sc.p === psView; }).map(([, i]) => i));
+$("psShSend").onclick = () => { $("psShareDlg").close(); sharePresets(psShareList(), psShareTitle()); };
+$("psShFile").onclick = () => { $("psShareDlg").close(); sharePresets(psShareList(), psShareTitle(), true); };
+$("psShProj").onclick = () => { $("psShareDlg").close(); pSel = new Set(psShareIdx); renderPresets(); $("psMove").click(); };
 $("psDelete").onclick = () => {
   const n = pSel.size; if (!n) return;
   const names = [...pSel].map(i => presets[i].name);
@@ -2162,7 +2188,7 @@ $("psDelete").onclick = () => {
 // move or copy the selected presets to another project or floor
 $("psMove").onclick = () => {
   if (!pSel || !pSel.size) return;
-  $("psMvTo").innerHTML = scOptions(false); $("psMvTo").value = psView !== "*" ? psView : "";
+  $("psMvTo").innerHTML = scOptions(false, false); $("psMvTo").value = psView !== "*" ? psView : "";
   $("psMvTitle").textContent = pSel.size === 1 ? `${tr("Move or copy")} "${presets[[...pSel][0]].name}"` : `${tr("Move or copy")} ${pSel.size} ${tr("presets")}`;
   $("psMoveDlg").showModal();
 };
@@ -2180,7 +2206,7 @@ let psSaveDoc = null;
 function openSavePreset(d) {
   psSaveDoc = d; const firstText = d.objects.find(o => o.type === "text");
   $("psName").value = firstText ? firstText.t.split("\n")[0].slice(0, 60) : tr("My design");
-  $("psFor").innerHTML = scOptions(false);
+  $("psFor").innerHTML = scOptions(false, true);
   const here = psView !== "*" ? psView : scKey(scHere()); $("psFor").value = $("psFor").querySelector(`option[value="${here}"]`) ? here : "";
   $("psSaveDlg").showModal(); setTimeout(() => { $("psName").focus(); $("psName").select(); }, 50);
 }
@@ -2206,10 +2232,15 @@ function addProjectPresets(list, fromId, toId) {
 }
 // ---------- sharing presets: a .json file with the designs (pictures included) ----------
 const fileSafe = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 40) || "presets";
-async function sharePresets(list, title) {
+async function sharePresets(list, title, asFile) {
   if (!list.length) { alert("There are no presets to share."); return; }
-  shareJSON({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => { const s = scValid(p.scope), pr = s && projects.find(q => q.id === s.p), fl = s && s.f && pr.floors.find(f => f.id === s.f); return { name: p.name, doc: p.doc, ...(s ? { scope: s, project: pr.name, ...(fl ? { floor: fl.name } : {}) } : {}) }; }) }, title,
+  (asFile ? saveJSON : shareJSON)({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => { const s = scValid(p.scope), pr = s && projects.find(q => q.id === s.p), fl = s && s.f && pr.floors.find(f => f.id === s.f); return { name: p.name, doc: p.doc, ...(s ? { scope: s, project: pr.name, ...(fl ? { floor: fl.name } : {}) } : {}) }; }) }, title,
     `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → Presets → Import, and pick this file.`);
+}
+function saveJSON(obj, title) {
+  const name = `Label Studio - ${fileSafe(title)}.json`, a = document.createElement("a");
+  a.href = URL.createObjectURL(new File([JSON.stringify(obj)], name, { type: "application/json" })); a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000); status(`Saved ${name} to your downloads.`);
 }
 // Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
 async function shareJSON(obj, title, text) {
@@ -3886,7 +3917,7 @@ Object.assign(HE, {
   "Permissions": "הרשאות", "If nothing is found: Settings → Apps → Label Studio → Permissions → allow Nearby devices and Location.": "אם לא נמצא כלום: הגדרות ← אפליקציות ← Label Studio ← הרשאות ← לאפשר מכשירים בקרבת מקום ומיקום.",
   "Label not found nearby.": "התווית לא נמצאה בסביבה.",
   "Start": "התחלה", "Show": "הצג", "Everything": "הכול", "All projects": "כל הפרויקטים", "All projects (shared)": "כל הפרויקטים (משותף)", "No presets here yet.": "עדיין אין כאן תבניות.",
-  "Save as preset": "שמירה כתבנית", "Save for": "שמירה עבור", "Move or copy": "העברה או העתקה", "Move or copy presets": "העברה או העתקה של תבניות", "To": "אל", "Copy": "העתקה", "presets": "תבניות", "My design": "העיצוב שלי",
+  "Share / export": "שיתוף / ייצוא", "Share presets": "שיתוף תבניות", "Send as message or to an app": "שליחה כהודעה או לאפליקציה", "Save as a file": "שמירה כקובץ", "Copy to another project…": "העתקה לפרויקט אחר…", "Share": "שיתוף", "Save as preset": "שמירה כתבנית", "Save for": "שמירה עבור", "Move or copy": "העברה או העתקה", "Move or copy presets": "העברה או העתקה של תבניות", "To": "אל", "Copy": "העתקה", "presets": "תבניות", "My design": "העיצוב שלי",
   "Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. To share, delete, move or copy to another project or floor, tap Select, pick presets, then choose. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.": "הקישו על תבנית כדי לטעון אותה. תבנית יכולה להיות לכל הפרויקטים, לפרויקט אחד או לקומה אחת; בחרו מה להציג תחת הצג. כדי לשתף, למחוק, להעביר או להעתיק לפרויקט או קומה אחרים, הקישו בחירה, בחרו תבניות ואז את הפעולה. תבניות מיובאות נכנסות למקום שמוצג תחת הצג. תמונות בתוך התבניות נכללות, ותבניות של פרויקט עוברות איתו כשמשתפים את הפרויקט.", "Open-source licenses": "רישיונות קוד פתוח", "Privacy policy": "מדיניות פרטיות",
   "Label Studio is open source under the MIT License. Copyright (c) 2026 Michael Werner. Source:": "Label Studio הוא קוד פתוח ברישיון MIT. זכויות יוצרים (c) 2026 Michael Werner. קוד מקור:",
   "It uses these open-source parts. Thank you to their authors.": "הוא משתמש ברכיבי הקוד הפתוח האלה. תודה ליוצרים שלהם.",
