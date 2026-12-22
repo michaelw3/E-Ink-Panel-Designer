@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.35.0 (new feature) – 2026-12-22
+- The path above the label (project, floor, room) is now a quick switcher. Tap the room to go to another room on that floor, the floor to pick another floor and room, or the project to pick everything.
+- The path has its own line above the label, and the name below it no longer repeats the room.
+- Fixed: the top bar could slide under the phone's status bar when scrolling. It now stays in place.
+
 ## 0.34.0 (new feature) – 2026-12-22
 - Android app: Menu → Check for updates. It says when you already have the latest version. If there is a new one, it shows what's new, downloads it and opens Android's install screen. Your data stays.
 - The Android app is no longer marked experimental: new versions install over the old one.

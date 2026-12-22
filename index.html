@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.34.0</title>
+<title>Label Studio v0.35.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -18,11 +18,11 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;background:var(--bg)}
-body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,Heebo,system-ui,sans-serif;padding:calc(8px + var(--sat)) 14px calc(96px + var(--sab))}
+body{margin:0 auto;max-width:640px;background:var(--bg);color:var(--fg);font:15px/1.45 Inter,Heebo,system-ui,sans-serif;padding:0 14px calc(96px + var(--sab))}
 h1,h2,.dhead h2,.edtop b{font-family:"Space Grotesk",Inter,Heebo,sans-serif;letter-spacing:-.01em}
 button{font:inherit;border:0;cursor:pointer;color:inherit;background:none;-webkit-tap-highlight-color:transparent}
 svg.ic{width:20px;height:20px;flex:none;display:block}
-.top{display:flex;align-items:center;gap:10px;margin:2px 0 12px;min-height:56px}
+.top{display:flex;align-items:center;gap:10px;margin:0 -14px 4px;padding:calc(6px + var(--sat)) 14px 6px;position:sticky;top:0;z-index:4;background:var(--bg)}
 .top .ttl{flex:1;min-width:0}.top h1{font-size:19px;font-weight:600;margin:0;display:inline}.ver{color:var(--mut);font-size:11.5px;margin-inline-start:6px}
 .icon{width:44px;height:44px;border-radius:12px;background:var(--card);border:1px solid var(--line);display:inline-grid;place-items:center;flex:none;color:var(--fg)}
 .icon:active{background:var(--card2)}
@@ -77,8 +77,10 @@ canvas{display:block}
 .tile.sm{width:36px;height:36px;border-radius:10px;color:var(--mut)}
 .tile{width:44px;height:44px;border-radius:12px;background:var(--card2);color:var(--acc);display:grid;place-items:center;flex:none}
 .lt{flex:1;min-width:0;display:flex;flex-direction:column}.lt b{font-size:15px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.lpath{font-size:11.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px}
-.lpath i{font-style:normal;opacity:.6}
+.crumbs{display:flex;align-items:center;gap:2px;margin:-4px -6px 10px;padding-bottom:8px;border-bottom:1px solid var(--line);font-size:13px}.crumbs>i{font-style:normal;color:var(--mut);opacity:.6;flex:none}
+.crumb{display:flex;align-items:center;gap:3px;min-width:44px;min-height:40px;padding:0 8px;border-radius:10px;color:var(--fg);font-weight:500;flex:0 1 auto}.crumb:active{background:var(--card2)}.crumb span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.crumb svg.ic{width:13px;height:13px;color:var(--mut);transform:rotate(90deg)}
+.parow{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:54px;padding:6px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;background:var(--bg)}.parow>svg{color:var(--mut)}.parow.on{border-color:var(--acc)}.parow.on>svg{color:var(--acc)}.pat{flex:1;min-width:0}.pat b{display:block;font-weight:600;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}:root:not([dir=rtl]) .pat b{text-align:left}[dir=rtl] .pat b{text-align:right}.pat .hint{margin:0}
+.pahead{display:flex;align-items:center;gap:8px}.pahead h2{flex:1;margin:0!important}#paList{max-height:56dvh;overflow:auto;margin-top:4px}
 .chev{color:var(--mut)}[dir=rtl] .chev,[dir=rtl] .back svg{transform:scaleX(-1)}
 #labelMore{margin-top:10px}
 .stagecard{padding:0;overflow:hidden}
@@ -280,14 +282,15 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.34.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.35.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
 
 <section class="card" id="secLabel">
-  <button id="openScan" class="lrow" aria-label="Find labels"><span class="tile"><i data-ic="bt"></i></span><span class="lt"><span class="lpath" id="labelPath" data-notr hidden></span><b id="labelName" data-notr>No label selected</b><span class="sum-val" id="labelSum" dir="auto">None selected</span></span><span id="labelSig" class="sigc"></span><i data-ic="chev" class="chev"></i></button>
+  <div id="labelPath" class="crumbs" role="group" aria-label="Project, floor and room" hidden></div>
+  <button id="openScan" class="lrow" aria-label="Find labels"><span class="tile"><i data-ic="bt"></i></span><span class="lt"><b id="labelName" data-notr>No label selected</b><span class="sum-val" id="labelSum" dir="auto">None selected</span></span><span id="labelSig" class="sigc"></span><i data-ic="chev" class="chev"></i></button>
   <span id="projSum" hidden></span>
   <details class="sub" id="labelMore"><summary>Screen size and address</summary>
     <label class="field"><span>Screen size</span><select id="modelSel"></select></label>
@@ -373,7 +376,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.34.0</div>
+  <div class="mfoot">Version 0.35.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -650,6 +653,12 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <label class="qf"><span>To</span><select id="psMvTo"></select></label>
   <div class="btnrow" style="margin-top:12px"><button class="btn" data-close>Cancel</button><button id="psCopyOk" class="btn">Copy</button><button id="psMoveOk" class="btn on">Move</button></div>
 </dialog>
+<dialog id="pathDlg" class="sheet">
+  <div class="pahead"><button id="paBack" class="icon back" aria-label="Back"><i data-ic="back"></i></button><h2 id="paTitle">Choose a room</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <p class="hint" id="paWhere" data-notr hidden></p>
+  <div id="paList"></div>
+  <div class="btnrow"><button id="paAdd" class="btn on" hidden><i data-ic="plus"></i>Add a label</button></div>
+</dialog>
 <dialog id="moveDlg" class="sheet">
   <h2 id="mvTitle">Move to</h2>
   <select id="mvSel" style="width:100%;margin:8px 0"></select>
@@ -692,7 +701,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>Projects</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>New</b> opens the project wizard: give the number of floors and rooms per floor, pick how rooms are named (Room 1, 101 by floor, A, B, C, or your own pattern like "Office @-#", where # is the room and @ the floor number). The list updates as you change these; then rename, add or delete any floor or room and tap <b>Create</b>.</li>
 <li><i data-ic="layers" class="hi"></i><b>Add several</b> adds more floors and rooms to the open project the same way. Floor and single room buttons still work as before.</li>
 <li><b>＋ Label</b> in a room: stand next to the label and pick the closest one, then name it (like "Door").</li>
-<li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
+<li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li><li>The path above the label shows its project, floor and room. Tap the room to switch to another room on that floor, the floor to pick another floor and room, or the project to pick project, floor and room. This only changes which label you work on; nothing is moved.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>Presets and sharing</span></summary><div class="hbody"><ul><li><b>Save current</b> keeps a design. Tap a preset to load it; it fits any label size.</li>
 <li><b>Save current</b>, or the <i data-ic="bookmark" class="hi"></i> button in the editor, asks for a name and where the preset belongs: all projects, one project or one floor. <b>Show</b> at the top picks which presets you see.</li>
 <li>To use a preset on another floor or project, <b>Select</b> it and tap <i data-ic="move" class="hi"></i><b>Move or copy</b>. Sharing a project includes its presets; importing presets puts them in the place shown under Show.</li>
@@ -746,7 +755,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>פרויקטים</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>חדש</b> פותח את אשף הפרויקט: מספר קומות וחדרים בכל קומה, איך לקרוא לחדרים (חדר 1, 101 לפי קומה, A, B, C, או תבנית משלכם כמו "משרד @-#", כאשר # הוא החדר ו-@ הקומה). הרשימה מתעדכנת תוך כדי; ואז אפשר לשנות שם, להוסיף או למחוק כל קומה או חדר ולהקיש <b>יצירה</b>.</li>
 <li><i data-ic="layers" class="hi"></i><b>הוספת כמה</b> מוסיף עוד קומות וחדרים לפרויקט הפתוח באותה דרך. הכפתורים להוספת קומה או חדר בודד עובדים כמו קודם.</li>
 <li><b>＋ תווית</b> בחדר: עמדו ליד התווית, בחרו את הקרובה ביותר ותנו לה שם (למשל "דלת").</li>
-<li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
+<li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li><li>הנתיב מעל התווית מציג את הפרויקט, הקומה והחדר שלה. הקישו על החדר כדי לעבור לחדר אחר באותה קומה, על הקומה כדי לבחור קומה וחדר, או על הפרויקט כדי לבחור פרויקט, קומה וחדר. זה רק מחליף את התווית שעליה עובדים; שום דבר לא זז.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>תבניות ושיתוף</span></summary><div class="hbody"><ul><li><b>שמירת הנוכחי</b> שומר עיצוב. הקישו על תבנית כדי לטעון אותה; היא מתאימה לכל גודל תווית.</li>
 <li><b>שמירת הנוכחי</b>, או כפתור <i data-ic="bookmark" class="hi"></i> בעורך, מבקש שם ולאן התבנית שייכת: כל הפרויקטים, פרויקט אחד או קומה אחת. <b>הצג</b> למעלה בוחר אילו תבניות רואים.</li>
 <li>כדי להשתמש בתבנית בקומה או בפרויקט אחר, <b>בחרו</b> אותה והקישו <i data-ic="move" class="hi"></i><b>העברה או העתקה</b>. שיתוף פרויקט כולל את התבניות שלו; ייבוא תבניות מכניס אותן למקום שמוצג תחת הצג.</li>
@@ -933,7 +942,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.34.0";
+const VERSION = "0.35.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2008,11 +2017,10 @@ function updateSummary() {
   $("target").textContent = target ? (place || "…" + short(target.name).slice(-6)) : "None selected";
   // home screen label row: name, details and live signal
   const d = target && seen.get(target.name);
-  $("labelName").textContent = target ? (place || short(target.name)) : tr("No label selected");
-  const path = target && pathOf(target.name), lp = $("labelPath");
-  lp.hidden = !path;
-  lp.innerHTML = path ? path.map(t => `<span>${esc(t)}</span>`).join(`<i>${isRTL() ? "‹" : "›"}</i>`) : "";
-  $("labelSum").textContent = target ? [m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] + " " + (MODELS[m][3] === "BW" ? "B/W" : "B/W/R") : "size unknown", place ? "…" + short(target.name).slice(-6) : null].filter(Boolean).join(" · ") : `Tap to find a label · canvas ${MODELS[doc.model][0]}`;
+  const ph = target && pathFind(target.name);
+  $("labelName").textContent = target ? ((ph && ph.d.nick) || short(target.name)) : tr("No label selected");
+  renderPath();
+  $("labelSum").textContent = target ? [m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] + " " + (MODELS[m][3] === "BW" ? "B/W" : "B/W/R") : "size unknown", ph && ph.d.nick ? "…" + short(target.name).slice(-6) : null].filter(Boolean).join(" · ") : `Tap to find a label · canvas ${MODELS[doc.model][0]}`;
   $("labelSig").innerHTML = d && typeof sigHTML === "function" ? sigHTML(d) : "";
 }
 function bars(rssi) {
@@ -4084,6 +4092,57 @@ $("projImport").onchange = async e => {
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
 
+// ================= the path above the label (project › floor › room): tap a part to switch quickly =================
+function pathFind(name) { // like pathOf, with the objects themselves
+  const mac = name && macFromName(name); if (!mac) return null;
+  for (const p of [curProj(), ...projects.filter(q => q !== curProj())]) { const h = p && findDev(p, mac); if (h) return { p, f: h.f, r: h.r, d: h.d }; }
+  return null;
+}
+function renderPath() {
+  const h = target && pathFind(target.name), lp = $("labelPath"); lp.hidden = !h && !projects.length;
+  const b = (k, t, l, own) => `<button type="button" class="crumb" data-k="${k}" aria-label="${esc(l)}"><span${own ? " data-notr" : ""}>${esc(t)}</span>${ic("chev")}</button>`, s = `<i data-notr>›</i>`;
+  lp.innerHTML = h ? [b("p", h.p.name, `${tr("Change project")}: ${h.p.name}`, 1), b("f", h.f.name, `${tr("Change floor")}: ${h.f.name}`, 1), b("r", h.r.name, `${tr("Change room")}: ${h.r.name}`, 1)].join(s) : projects.length ? b(projects.length > 1 ? "p" : "f", "Choose a room", tr("Choose a room")) : "";
+}
+$("labelPath").onclick = e => { const b = e.target.closest("[data-k]"); if (b) openPath(b.dataset.k); };
+let PA = null; // { step: p | f | r | d, first: the step it opened on, p, f, r }
+function openPath(step) {
+  const h = target && pathFind(target.name), p = h ? h.p : curProj() || projects[0];
+  PA = { step, first: step, p, f: h && h.f, r: h && h.r, cur: h }; renderPathDlg(); if (!$("pathDlg").open) $("pathDlg").showModal();
+}
+const nLabels = n => n === 0 ? "No labels" : n === 1 ? "1 label" : `${n} labels`;
+function renderPathDlg() {
+  const { step, p, f, r, cur } = PA, cnt = rs => rs.reduce((n, x) => n + x.devices.length, 0);
+  $("paTitle").textContent = { p: "Choose a project", f: "Choose a floor", r: "Choose a room", d: "Choose a label" }[step];
+  $("paBack").hidden = step === PA.first;
+  const where = step === "p" ? [] : step === "f" ? [p.name] : step === "r" ? [p.name, f.name] : [p.name, f.name, r.name];
+  $("paWhere").textContent = where.join(" › "); $("paWhere").hidden = !where.length;
+  const rows = step === "p" ? projects.map(x => [x.id, x.name, nLabels(cnt(x.floors.flatMap(y => y.rooms))), cur && x === cur.p, "building"])
+    : step === "f" ? p.floors.map(x => [x.id, x.name, nLabels(cnt(x.rooms)), cur && x === cur.f, "layers"])
+    : step === "r" ? f.rooms.map(x => [x.id, x.name, nLabels(x.devices.length), cur && x === cur.r, "door"])
+    : r.devices.map(x => [x.mac, x.nick || short(x.name), x.nick ? "…" + short(x.name).slice(-6) : "", cur && x === cur.d, "tag"]);
+  $("paList").innerHTML = rows.map(([id, n, s, on, i]) => `<button type="button" class="parow${on ? " on" : ""}" data-id="${esc(id)}"${on ? ' aria-current="true"' : ""}>${ic(i)}<span class="pat"><b data-notr dir="auto">${esc(n)}</b><span class="hint">${esc(s)}</span></span>${on ? ic("check") : ""}</button>`).join("")
+    || `<p class="hint">${{ f: "This project has no floors yet.", r: "This floor has no rooms yet.", d: "This room has no labels yet." }[step] || ""}</p>`;
+  $("paAdd").hidden = !!rows.length; $("paAdd").lastChild.textContent = step === "d" ? "Add a label" : "Open Projects"; $("paList").scrollTop = 0;
+}
+$("paList").onclick = e => {
+  const b = e.target.closest("[data-id]"); if (!b) return; const id = b.dataset.id;
+  if (PA.step === "p") { PA.p = projects.find(x => x.id === id); PA.step = "f"; }
+  else if (PA.step === "f") { PA.f = PA.p.floors.find(x => x.id === id); PA.step = "r"; }
+  else if (PA.step === "r") { PA.r = PA.f.rooms.find(x => x.id === id); if (PA.r.devices.length === 1) return pathGo(PA.r.devices[0]); PA.step = "d"; }
+  else return pathGo(PA.r.devices.find(x => x.mac === id));
+  renderPathDlg();
+};
+$("paBack").onclick = () => { PA.step = { d: "r", r: "f", f: "p" }[PA.step]; renderPathDlg(); };
+$("paAdd").onclick = () => {
+  activeProj = PA.p.id; projEdit = false; saveProjects(); renderProjects(); $("pathDlg").close();
+  if (PA.step === "d") openPick(PA.f, PA.r); else openDrawer("projDrawer");
+};
+function pathGo(d) { // switch to this label; nothing is moved between rooms
+  $("pathDlg").close(); if (activeProj !== PA.p.id) { activeProj = PA.p.id; projEdit = false; saveProjects(); }
+  if (!seen.has(d.name)) seen.set(d.name, { name: d.name, rssi: null });
+  selectLabel(d.name); status(`Selected ${d.nick || short(d.name)} in ${PA.r.name}. Tap Send to update it.`);
+}
+
 // ================= ⚙️ settings panel, backup and reset =================
 const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib"].includes(k) || k.startsWith("last:");
 let sBuilt = false;
@@ -4186,6 +4245,22 @@ const HE = {
   "Download it, open the file and allow installing from this source when Android asks. After that, the app updates itself from its menu:": "הורידו, פתחו את הקובץ ואשרו התקנה ממקור זה כשאנדרואיד שואל. אחרי זה האפליקציה מתעדכנת מהתפריט שלה:",
   "Your designs in this web app don't move by themselves. Use Settings → Back up everything here, then Restore in the Android app.": "העיצובים שבאפליקציית הרשת לא עוברים לבד. השתמשו כאן בהגדרות ← גיבוי של הכול, ואז בשחזור באפליקציית האנדרואיד.",
   "Do you have an app version older than 0.30.0? Back it up and uninstall it first. Newer versions update without that.": "יש לכם גרסה ישנה מ-0.30.0? גבו והסירו אותה קודם. גרסאות חדשות יותר מתעדכנות בלי זה.",
+  "Choose a room": "בחירת חדר",
+  "Choose a floor": "בחירת קומה",
+  "Choose a project": "בחירת פרויקט",
+  "Choose a label": "בחירת תווית",
+  "Change project": "החלפת פרויקט",
+  "Change floor": "החלפת קומה",
+  "Change room": "החלפת חדר",
+  "Project, floor and room": "פרויקט, קומה וחדר",
+  "No labels": "אין תוויות",
+  "1 label": "תווית אחת",
+  "This project has no floors yet.": "בפרויקט הזה עדיין אין קומות.",
+  "This floor has no rooms yet.": "בקומה הזו עדיין אין חדרים.",
+  "This room has no labels yet.": "בחדר הזה עדיין אין תוויות.",
+  "Add a label": "הוספת תווית",
+  "Open Projects": "פתיחת הפרויקטים",
+  "Back": "חזרה",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4388,6 +4463,7 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^(\d+) labels$/, "$1 תוויות"],
   [/^Delete the font "(.+)"\?(?: (\d+) of your designs use it and will show another font\.)?$/s, (m, a, n) => `למחוק את הגופן "${a}"?${n ? ` ${n} מהעיצובים שלכם משתמשים בו ויוצגו בגופן אחר.` : ""}`],
   [/^Preset "(.+)" saved for (.+)\.$/s, "התבנית \"$1\" נשמרה עבור $2."],
   [/^(Moved|Copied) (\d+) presets? to (.+)\.$/s, (m, a, n, w) => `${a === "Moved" ? "הועברו" : "הועתקו"} ${n} תבניות אל ${w}.`],
