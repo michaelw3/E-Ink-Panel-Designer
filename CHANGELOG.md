@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.37.0 (new feature) – 2026-12-22
+- Every label now keeps its own design. Switching room or label shows that label's design instead of the one you were editing.
+- Save a design for a label without sending it. A line under the canvas shows if it was sent, saved but not sent, or not saved. Projects and the room list show it too.
+- Switching labels with unsaved changes asks if you want to save them first.
+- A label with nothing saved opens empty, with a button to use the previous design.
+- Backups include the saved and the last sent design of every label. These are now kept in larger storage, so designs with photos no longer fail to be remembered without a warning.
+- Automatic update checks: choose every time you open the app, every 6 hours, daily or weekly.
+
 ## 0.36.0 (new feature) – 2026-12-22
 - Android app: Settings → Check for updates automatically (off at first). Once a day it looks for a new version and shows a notice on the home screen. You can update, be reminded in 3 days, or skip that version. Nothing downloads without your OK.
 - The menu shows New next to Check for updates when a newer version is known.

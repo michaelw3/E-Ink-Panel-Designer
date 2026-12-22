@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.36.0</title>
+<title>Label Studio v0.37.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -278,12 +278,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 .fgonerow{display:flex;gap:10px;align-items:center;width:100%;text-align:start;padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}.fgonerow svg{color:var(--bad)}.fontbtn.fgone{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
 .fmiss{border-top:1px solid var(--line);padding:12px 0}.fmiss .hint{display:block;margin:2px 0 0}.fmiss .btnrow{margin-top:8px}
 .updbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:12px;font-size:14px}[dir=rtl] .updbar{padding:6px 14px 6px 6px}.updbar span{flex:1;min-width:0}.updbar .icon{background:none;border:0;color:var(--mut)}
+.labstate{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px;min-height:56px}.ltx{flex:1;min-width:0;display:flex;flex-direction:column}.ltx small{color:var(--mut);font-size:12px}.ltx small:empty{display:none}
+.ldot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}[data-s=sent] .ldot{background:var(--ok)}[data-s=draft] .ldot{background:var(--acc)}[data-s=new] .ldot,[data-s=changed] .ldot{background:none;border:2px solid var(--bad)}[data-s=empty] .ldot{background:none;border:2px solid var(--mut)}.lmk.dr{color:var(--acc)}
 </style>
 </head>
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.36.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.37.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -303,6 +305,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <section class="card stagecard" aria-label="Design">
   <div class="viewwrap"><canvas id="view" title="Tap to edit"></canvas><span class="hint" id="canvasInfo"></span></div>
+  <div id="labState" class="labstate" hidden><span class="ldot"></span><span class="ltx"><span id="labTxt" role="status"></span><small id="labWhen" data-notr></small></span><button id="labPrev" class="btn" hidden>Use previous design</button><button id="labSave" class="btn on" hidden><i data-ic="check"></i>Save</button></div>
   <div class="tools">
     <button id="edit" class="tool"><i data-ic="edit"></i>Edit</button>
     <button id="openPresets" class="tool"><i data-ic="bookmark"></i>Presets<span class="cnt" id="presetCount"></span></button>
@@ -379,7 +382,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.36.0</div>
+  <div class="mfoot">Version 0.37.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -426,11 +429,12 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     </div>
     <div id="sUpdSec" hidden><h3 style="margin-top:20px">Updates</h3>
     <div class="grp">
-    <div class="srow"><label class="tog"><input id="sAutoUpd" type="checkbox"> Check for updates automatically</label><p class="hint">Once a day when you open the app. If there is a new version, a notice appears on the home screen. Nothing is downloaded until you say so.</p></div>
+    <div class="srow"><label class="tog"><input id="sAutoUpd" type="checkbox"> Check for updates automatically</label><p class="hint">The app checks when you open it. If there is a new version, a notice appears on the home screen. Nothing is downloaded until you say so.</p></div>
+    <div class="srow" id="sUpdEveryRow" hidden><div class="slab">How often</div><div class="chips segm" data-name="sUpdEvery"><button class="chip" data-v="0">Every time</button><button class="chip" data-v="6">6 hours</button><button class="chip" data-v="24">Day</button><button class="chip" data-v="168">Week</button></div></div>
     </div></div>
     <h3>Backup</h3>
     <div class="grp">
-    <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on"><i data-ic="share"></i>Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Restore</label></div><p class="hint">One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.</p></div>
+    <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on"><i data-ic="share"></i>Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Restore</label></div><p class="hint">One file with your presets, projects, labels, the design saved or sent for each label, settings and current design. Restore it on another phone or after a reset.</p></div>
     <div class="srow"><button id="sReset" class="btn danger"><i data-ic="refresh"></i>Reset app</button><p class="hint">Deletes everything stored by this app on this phone. Back up first.</p></div>
     </div>
     <p class="hint" id="sVer" style="margin-top:14px"></p>
@@ -674,6 +678,12 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <p class="hint">You need internet and a free GitHub account. The form is public, so leave out private details. If more is needed, you'll get an answer there.</p>
   <div class="btnrow" style="margin-top:14px"><button class="btn" data-close>Close</button><span style="flex:1"></span><button id="nlGo" class="btn on"><i data-ic="globe"></i>Continue</button></div>
 </dialog>
+<dialog id="leaveDlg" class="sheet">
+  <h2>Save this design first?</h2>
+  <p><b id="lvName" data-notr></b></p>
+  <p>The design for this label has changes that aren't saved. Saving keeps them for this label; it doesn't send anything.</p>
+  <div class="btnrow" style="margin-top:14px"><button class="btn" data-close>Stay here</button><span style="flex:1"></span><button id="lvDrop" class="btn">Don't save</button><button id="lvSave" class="btn on">Save</button></div>
+</dialog>
 <dialog id="moveDlg" class="sheet">
   <h2 id="mvTitle">Move to</h2>
   <select id="mvSel" style="width:100%;margin:8px 0"></select>
@@ -716,7 +726,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>Projects</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>New</b> opens the project wizard: give the number of floors and rooms per floor, pick how rooms are named (Room 1, 101 by floor, A, B, C, or your own pattern like "Office @-#", where # is the room and @ the floor number). The list updates as you change these; then rename, add or delete any floor or room and tap <b>Create</b>.</li>
 <li><i data-ic="layers" class="hi"></i><b>Add several</b> adds more floors and rooms to the open project the same way. Floor and single room buttons still work as before.</li>
 <li><b>＋ Label</b> in a room: stand next to the label and pick the closest one, then name it (like "Door").</li>
-<li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li><li>The path above the label shows its project, floor and room. Tap the room to switch to another room on that floor, the floor to pick another floor and room, or the project to pick project, floor and room. This only changes which label you work on; nothing is moved.</li></ul></div></details>
+<li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li><li>The path above the label shows its project, floor and room. Tap the room to switch to another room on that floor, the floor to pick another floor and room, or the project to pick project, floor and room. This only changes which label you work on; nothing is moved.</li><li>Each label keeps its own design. The line under the canvas says if it was sent, saved but not sent, or not saved. <b>Save</b> keeps it for that label without sending. When you switch labels with unsaved changes, the app asks first.</li><li>A label with nothing saved opens empty. <b>Use previous design</b> puts the last design there, so you can send the same one to several labels.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>Presets and sharing</span></summary><div class="hbody"><ul><li><b>Save current</b> keeps a design. Tap a preset to load it; it fits any label size.</li>
 <li><b>Save current</b>, or the <i data-ic="bookmark" class="hi"></i> button in the editor, asks for a name and where the preset belongs: all projects, one project or one floor. <b>Show</b> at the top picks which presets you see.</li>
 <li>To use a preset on another floor or project, <b>Select</b> it and tap <i data-ic="move" class="hi"></i><b>Move or copy</b>. Sharing a project includes its presets; importing presets puts them in the place shown under Show.</li>
@@ -726,7 +736,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>Without it, Scan opens Chrome's own list, which the app can't sort.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
 <li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay. The first time, the app opens an Android setting where you allow it to install updates.</li>
-<li>Settings → <b>Check for updates automatically</b> is off at first. When it is on, the app looks once a day and shows a notice. You can update, be reminded in 3 days, or skip that version.</li>
+<li>Settings → <b>Check for updates automatically</b> is off at first. When it is on, you choose how often the app looks: every time you open it, every 6 hours, daily or weekly. It shows a notice when there is a new version. You can update, be reminded in 3 days, or skip that version.</li>
 <li>Back up now and then anyway (Settings → Back up everything): uninstalling the app or clearing its data deletes everything.</li>
 <li>From a version older than 0.30.0, back up, uninstall it, install the new one, then Restore.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>Settings and backup</span></summary><div class="hbody"><ul><li>Default label size, language (English or Hebrew), theme, scan length and weak signals, asking before sending and retrying, photo starting values, default font and size, restore default shapes.</li>
@@ -771,7 +781,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="building" class="hi"></i></span><span>פרויקטים</span></summary><div class="hbody"><ul><li><i data-ic="plus" class="hi"></i><b>חדש</b> פותח את אשף הפרויקט: מספר קומות וחדרים בכל קומה, איך לקרוא לחדרים (חדר 1, 101 לפי קומה, A, B, C, או תבנית משלכם כמו "משרד @-#", כאשר # הוא החדר ו-@ הקומה). הרשימה מתעדכנת תוך כדי; ואז אפשר לשנות שם, להוסיף או למחוק כל קומה או חדר ולהקיש <b>יצירה</b>.</li>
 <li><i data-ic="layers" class="hi"></i><b>הוספת כמה</b> מוסיף עוד קומות וחדרים לפרויקט הפתוח באותה דרך. הכפתורים להוספת קומה או חדר בודד עובדים כמו קודם.</li>
 <li><b>＋ תווית</b> בחדר: עמדו ליד התווית, בחרו את הקרובה ביותר ותנו לה שם (למשל "דלת").</li>
-<li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li><li>הנתיב מעל התווית מציג את הפרויקט, הקומה והחדר שלה. הקישו על החדר כדי לעבור לחדר אחר באותה קומה, על הקומה כדי לבחור קומה וחדר, או על הפרויקט כדי לבחור פרויקט, קומה וחדר. זה רק מחליף את התווית שעליה עובדים; שום דבר לא זז.</li></ul></div></details>
+<li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li><li>הנתיב מעל התווית מציג את הפרויקט, הקומה והחדר שלה. הקישו על החדר כדי לעבור לחדר אחר באותה קומה, על הקומה כדי לבחור קומה וחדר, או על הפרויקט כדי לבחור פרויקט, קומה וחדר. זה רק מחליף את התווית שעליה עובדים; שום דבר לא זז.</li><li>לכל תווית יש עיצוב משלה. השורה מתחת לקנבס מראה אם הוא נשלח, נשמר ולא נשלח, או לא נשמר. <b>שמירה</b> שומרת אותו לתווית בלי לשלוח. כשעוברים לתווית אחרת עם שינויים שלא נשמרו, האפליקציה שואלת קודם.</li><li>תווית שלא נשמר לה כלום נפתחת ריקה. <b>שימוש בעיצוב הקודם</b> מביא לשם את העיצוב האחרון, כדי לשלוח אותו לכמה תוויות.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>תבניות ושיתוף</span></summary><div class="hbody"><ul><li><b>שמירת הנוכחי</b> שומר עיצוב. הקישו על תבנית כדי לטעון אותה; היא מתאימה לכל גודל תווית.</li>
 <li><b>שמירת הנוכחי</b>, או כפתור <i data-ic="bookmark" class="hi"></i> בעורך, מבקש שם ולאן התבנית שייכת: כל הפרויקטים, פרויקט אחד או קומה אחת. <b>הצג</b> למעלה בוחר אילו תבניות רואים.</li>
 <li>כדי להשתמש בתבנית בקומה או בפרויקט אחר, <b>בחרו</b> אותה והקישו <i data-ic="move" class="hi"></i><b>העברה או העתקה</b>. שיתוף פרויקט כולל את התבניות שלו; ייבוא תבניות מכניס אותן למקום שמוצג תחת הצג.</li>
@@ -781,7 +791,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
 <li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים. בפעם הראשונה האפליקציה פותחת הגדרה של אנדרואיד שבה מאשרים לה להתקין עדכונים.</li>
-<li>הגדרות ← <b>בדיקת עדכונים אוטומטית</b> כבויה בהתחלה. כשהיא פעילה, האפליקציה בודקת פעם ביום ומציגה הודעה. אפשר לעדכן, לקבל תזכורת בעוד 3 ימים או לדלג על הגרסה.</li>
+<li>הגדרות ← <b>בדיקת עדכונים אוטומטית</b> כבויה בהתחלה. כשהיא פעילה, בוחרים כל כמה זמן לבדוק: בכל פתיחה, כל 6 שעות, פעם ביום או פעם בשבוע. כשיש גרסה חדשה מופיעה הודעה. אפשר לעדכן, לקבל תזכורת בעוד 3 ימים או לדלג על הגרסה.</li>
 <li>כדאי לגבות מדי פעם בכל זאת (הגדרות ← גיבוי של הכול): הסרת האפליקציה או מחיקת הנתונים שלה מוחקת הכול.</li>
 <li>מגרסה ישנה מ-0.30.0: גבו, הסירו אותה, התקינו את החדשה ושחזרו.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>הגדרות וגיבוי</span></summary><div class="hbody"><ul><li>גודל תווית ברירת מחדל, שפה (עברית או אנגלית), ערכת נושא, משך סריקה ואותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל ברירת מחדל, שחזור צורות ברירת מחדל.</li>
@@ -960,7 +970,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.36.0";
+const VERSION = "0.37.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1010,7 +1020,7 @@ const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="no
 function iconize(root = document) { root.querySelectorAll("i[data-ic]").forEach(i => { i.outerHTML = ic(i.dataset.ic, i.className); }); }
 iconize();
 // ---------- settings (⚙️ in the side menu) ----------
-const S_DEFAULTS = { defModel: "", lang: "auto", theme: "dark", scanSec: 30, minRssi: -200, onlyProj: false, confirm: "always", retry: true, look: "sharp", clean: "normal", font: "Heebo", tsize: 48, autoUpd: false };
+const S_DEFAULTS = { defModel: "", lang: "auto", theme: "dark", scanSec: 30, minRssi: -200, onlyProj: false, confirm: "always", retry: true, look: "sharp", clean: "normal", font: "Heebo", tsize: 48, autoUpd: false, updEvery: 24 };
 const S = Object.assign({}, S_DEFAULTS, (() => { try { return JSON.parse(localStorage.getItem("settings")) || {}; } catch { return {}; } })());
 const saveS = () => { try { localStorage.setItem("settings", JSON.stringify(S)); } catch {} };
 const LANG = S.lang === "auto" ? (/^he|^iw/i.test(navigator.language || "") ? "he" : "en") : S.lang;
@@ -2003,7 +2013,7 @@ const short = name => name.replace(/^easyTag/i, "");
 function saveDoc() { if (!store.set("doc", serializeDoc(doc))) status("Couldn't save the design: phone storage is full. Delete a preset."); }
 function drawMain() {
   paint($("view"), renderDoc(doc), doc.w, doc.h);
-  $("canvasInfo").textContent = modelText(doc.model);
+  $("canvasInfo").textContent = modelText(doc.model); renderLabState();
 }
 function setModel(model, quiet) {
   if (!MODELS[model]) return;
@@ -2062,19 +2072,19 @@ function renderDevices() {
       x.onclick = ev => { ev.stopPropagation(); store.set("labels", saved().filter(n => n !== d.name)); if (d.rssi == null) seen.delete(d.name); if (target && target.name === d.name) target = null; renderDevices(); updateSummary(); };
       li.append(x);
     } else li.insertAdjacentHTML("beforeend", ic("chev", "chev"));
-    li.onclick = () => { selectLabel(d.name); setTimeout(() => closeSide($("scanDrawer")), 250); status(`Selected ${place || short(d.name)}. Tap Send to update it.`); };
+    li.onclick = async () => { if (!await selectLabel(d.name)) return; setTimeout(() => closeSide($("scanDrawer")), 250); status(`Selected ${place || short(d.name)}. Tap Send to update it.`); };
     ul.append(li);
   });
   if (hid) { const li = document.createElement("li"); li.className = "hidnote"; li.textContent = `${hid} more hidden by your scan settings.`; li.onclick = () => openDrawer("settingsPanel"); ul.append(li); }
 }
-function selectLabel(name) {
+function applyTarget(name) { // makes it the current label; selectLabel (n_labels.js) also switches the design
   store.set("labels", [name, ...saved().filter(n => n !== name)].slice(0, 30));
   const d = seen.get(name);
   target = { name, device: d && d.picked ? d.device : null };
   const tail = (name.match(/[0-9A-F]+$/i) || [""])[0].toUpperCase();
   if (tail.length < 12 && !macFromName(name)) { $("addr").value = fmtMac(("4F" + tail.padStart(10, "0")).slice(-12)); $("addr").closest("details").open = true; $("labelMore").open = true; }
   const m = modelOf(name);
-  if (m) setModel(m); else status("This label's screen size isn't known. Pick it under Screen size.");
+  if (m) setModel(m, true); else status("This label's screen size isn't known. Pick it under Screen size.");
   store.set("target", name);
   renderDevices(); updateSummary(); showLast(); if (typeof renderProjects === "function") renderProjects();
 }
@@ -2136,19 +2146,14 @@ function nothingFound() { openDrawer("scanDrawer"); $("btCheck").open = true; bt
 
 // ---------- on this label ----------
 function showLast() {
-  const mac = target && macFromName(target.name), last = mac && store.get("last:" + mac, null);
-  $("secLast").hidden = !last;
+  const last = labOf(curMac()).sent; $("secLast").hidden = !last;
   if (last) { $("lastimg").src = last.img; $("lasttime").textContent = new Date(last.t).toLocaleString(); $("lastsrc").textContent = last.photo ? "copied from a photo" : "last sent from this phone"; }
+  renderLabState();
 }
 $("lastedit").onclick = async () => {
-  const last = store.get("last:" + macFromName(target.name), null); if (!last) return;
-  let d = last.doc ? deserializeDoc(last.doc) : last.s ? await migrateOld(last.s, doc.model) : null;
-  if (!d) { // only a picture is known
-    const c = document.createElement("canvas"); c.width = doc.w; c.height = doc.h;
-    c.getContext("2d").drawImage(await loadImg(last.img), 0, 0, doc.w, doc.h);
-    d = newDoc(doc.model); d.bg = quantize(c.getContext("2d").getImageData(0, 0, doc.w, doc.h).data, doc.w, doc.h, false, COLORS === "BWR" ? 3 : 2);
-  }
-  await useDoc(d); status("Loaded. Tap Edit design to change it.");
+  const last = labOf(curMac()).sent; if (!last) return;
+  if (isDirty(labState()) && !confirm("Replace the unsaved design on the canvas with the one that was sent?")) return;
+  await useDoc(await sentToDoc(last)); if (!last.doc) { last.shown = docSig(serializeDoc(doc)); labPut(curMac(), { sent: last }); } renderLabState(); status("Loaded. Tap Edit design to change it.");
 };
 async function useDoc(d) {
   if (d.model !== doc.model) d = convertDoc(d, doc.model);
@@ -2365,7 +2370,7 @@ $("send").onclick = async () => {
     device = target.device || await navigator.bluetooth.requestDevice({ filters: [{ name: target.name }], optionalServices: [SERVICE] });
     const inProj = S.confirm === "project" && placeOf(target.name);
     if (!inProj && !confirm(`Replace the screen of ${short(device.name || target.name)}?`)) { status("Cancelled."); return; }
-    const codes = renderDoc(doc), frames = imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
+    const sentDoc = serializeDoc(doc), sentImg = $("view").toDataURL(), codes = renderDoc(doc), frames = imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
     let reply = null;
     for (let attempt = 0; ; attempt++) {
       try {
@@ -2384,7 +2389,8 @@ $("send").onclick = async () => {
     for (let t = 0; t < 200 && !reply; t++) await sleep(100);
     if (reply) { const p = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0)); status(`Done. Battery ${(p[2] / 10).toFixed(1)} V, ${(p[3] << 24 >> 24)} °C.`); }
     else status("No reply from the label. Check the screen.");
-    if (!store.set("last:" + mac, { img: $("view").toDataURL(), doc: serializeDoc(doc), t: Date.now() })) store.set("last:" + mac, { img: $("view").toDataURL(), t: Date.now() });
+    if (!await labPut(mac, { sent: { img: sentImg, doc: sentDoc, t: Date.now(), ok: !!reply }, draft: null })) alert("The label was updated, but the design couldn't be kept on this phone: its storage is full.");
+    PREV = null; renderProjects();
     showLast();
   } catch (e) { if (e.name === "NotFoundError") { if (!device) nothingFound(); } else status("Error: " + e.message); }
   finally { if (device && device.gatt.connected) device.gatt.disconnect(); busy = false; $("send").disabled = false; prog.hidden = true; }
@@ -2810,7 +2816,7 @@ function resumeUpdate() {
   if (t && Date.now() - t < 600000 && window.LS_update && !window.LS_update.store) checkUpdate();
 }
 
-// ---------- automatic check (off unless turned on in Settings): once a day, while the app is open ----------
+// ---------- automatic check (off unless turned on in Settings): as often as chosen there, when the app is opened ----------
 const canUpdate = () => !!(window.LS_update && !window.LS_update.store), DAY = 864e5;
 function updState(x) { const s = store.get("updState", {}) || {}; if (x) store.set("updState", Object.assign(s, x)); return s; } // { last, found, later: time, skip: version }
 function renderUpBar() {
@@ -2820,10 +2826,10 @@ function renderUpBar() {
 }
 async function autoUpdate() {
   if (!canUpdate()) return; renderUpBar();
-  const s = updState(); if (!S.autoUpd || navigator.onLine === false || $("upDlg").open || (UP && (UP.busy || UP.path)) || Date.now() - (s.last || 0) < DAY * 0.9) return;
+  const s = updState(); if (!S.autoUpd || navigator.onLine === false || $("upDlg").open || (UP && (UP.busy || UP.path)) || Date.now() - (s.last || 0) < (S.updEvery ? S.updEvery * 36e5 * 0.95 : 6e5)) return;
   try { await findUpdate(); } catch {} // tries again the next time the app is opened
 }
-function setAuto(on) { setS("autoUpd", on); $("sAutoUpd").checked = $("upAuto").checked = on; if (on) { updState({ later: 0, skip: "" }); autoUpdate(); } renderUpBar(); if (UP && !$("upNow").hidden) upShow("new"); }
+function setAuto(on) { setS("autoUpd", on); $("sAutoUpd").checked = $("upAuto").checked = on; $("sUpdEveryRow").hidden = !on; if (on) { updState({ later: 0, skip: "" }); autoUpdate(); } renderUpBar(); if (UP && !$("upNow").hidden) upShow("new"); }
 $("sAutoUpd").onchange = () => setAuto($("sAutoUpd").checked);
 $("upAuto").onchange = () => setAuto($("upAuto").checked);
 $("updBarGo").onclick = () => checkUpdate();
@@ -3960,7 +3966,7 @@ function renderProjects() {
       <div class="rm"><div class="trow">${ic("door")}<span>${esc(r.name)}</span><span class="sp"></span>
         ${E ? `<button class="tb" data-a="renR" data-f="${f.id}" data-r="${r.id}" aria-label="Rename">${ic("edit")}</button><button class="tb dn" data-a="delR" data-f="${f.id}" data-r="${r.id}" aria-label="Delete">${ic("trash")}</button>` : `<button class="tb" data-a="addD" data-f="${f.id}" data-r="${r.id}">${ic("plus")}Label</button>`}</div>
         ${r.devices.map(d => { const s = seen.get(d.name); return `
-        <div class="dv${d.mac === mine ? " on" : ""}" ${E ? "" : `data-a="pick" data-m="${d.mac}"`}>${ic("tag")}<div class="dvt"><b>${esc(d.nick || short(d.name))}</b><div class="hint">${esc(MODELS[d.model] ? MODELS[d.model][0] + " " + MODELS[d.model][1] + "×" + MODELS[d.model][2] : "size unknown")}${d.nick ? " · …" + esc(short(d.name).slice(-6)) : ""}</div></div>
+        <div class="dv${d.mac === mine ? " on" : ""}" ${E ? "" : `data-a="pick" data-m="${d.mac}"`}>${ic("tag")}<div class="dvt"><b>${esc(d.nick || short(d.name))}</b><div class="hint">${esc(MODELS[d.model] ? MODELS[d.model][0] + " " + MODELS[d.model][1] + "×" + MODELS[d.model][2] : "size unknown")}${d.nick ? " · …" + esc(short(d.name).slice(-6)) : ""}${labMark(d.mac) ? ` · <span class="lmk${labOf(d.mac).draft ? " dr" : ""}">${labMark(d.mac)}</span>` : ""}</div></div>
           ${E ? `<button class="tb" data-a="renD" data-m="${d.mac}" aria-label="Rename">${ic("edit")}</button><button class="tb" data-a="movD" data-m="${d.mac}" aria-label="Move">${ic("swap")}</button><button class="tb dn" data-a="delD" data-m="${d.mac}" aria-label="Delete">${ic("trash")}</button>` : `<span class="sig">${sigHTML(s)}</span>`}</div>`; }).join("")}
         ${!r.devices.length && !E ? '<p class="hint" style="margin:2px 0 6px 26px">No labels yet</p>' : ""}
       </div>`).join("")}
@@ -4064,7 +4070,7 @@ $("projDelete").onclick = () => {
   let moved = 0; for (const q of presets) if (q.scope && q.scope.p === p.id) { delete q.scope; moved++; } if (moved) store.set("presets2", presets);
   projects = projects.filter(q => q !== p); activeProj = projects[0] ? projects[0].id : null; projEdit = false; saveProjects(); renderProjects(); updateSummary();
 };
-$("projTree").onclick = e => {
+$("projTree").onclick = async e => {
   const b = e.target.closest("[data-a]"); if (!b) return;
   const p = curProj(), a = b.dataset.a, f = p.floors.find(x => x.id === b.dataset.f), r = f && f.rooms.find(x => x.id === b.dataset.r), h = b.dataset.m && findDev(p, b.dataset.m);
   if (a === "addR") { const n = ask(`New room or area on ${f.name}`, `Room ${f.rooms.length + 1}`); if (!n) return; f.rooms.push({ id: uid(), name: n, devices: [] }); }
@@ -4078,7 +4084,7 @@ $("projTree").onclick = e => {
   else if (a === "movD") { openMove(h); return; }
   else if (a === "pick") {
     if (!seen.has(h.d.name)) seen.set(h.d.name, { name: h.d.name, rssi: null });
-    selectLabel(h.d.name); status(`Selected ${h.d.nick || short(h.d.name)} in ${h.r.name}. Tap Send to update it.`); renderProjects(); setTimeout(() => closeSide($("projDrawer")), 250); return;
+    if (!await selectLabel(h.d.name)) return; status(`Selected ${h.d.nick || short(h.d.name)} in ${h.r.name}. Tap Send to update it.`); renderProjects(); setTimeout(() => closeSide($("projDrawer")), 250); return;
   }
   saveProjects(); renderProjects();
 };
@@ -4183,9 +4189,9 @@ function renderPathDlg() {
   $("paWhere").textContent = where.join(" › "); $("paWhere").hidden = !where.length;
   const rows = step === "p" ? projects.map(x => [x.id, x.name, nLabels(cnt(x.floors.flatMap(y => y.rooms))), cur && x === cur.p, "building"])
     : step === "f" ? p.floors.map(x => [x.id, x.name, nLabels(cnt(x.rooms)), cur && x === cur.f, "layers"])
-    : step === "r" ? f.rooms.map(x => [x.id, x.name, nLabels(x.devices.length), cur && x === cur.r, "door"])
-    : r.devices.map(x => [x.mac, x.nick || short(x.name), x.nick ? "…" + short(x.name).slice(-6) : "", cur && x === cur.d, "tag"]);
-  $("paList").innerHTML = rows.map(([id, n, s, on, i]) => `<button type="button" class="parow${on ? " on" : ""}" data-id="${esc(id)}"${on ? ' aria-current="true"' : ""}>${ic(i)}<span class="pat"><b data-notr dir="auto">${esc(n)}</b><span class="hint">${esc(s)}</span></span>${on ? ic("check") : ""}</button>`).join("")
+    : step === "r" ? f.rooms.map(x => [x.id, x.name, [nLabels(x.devices.length), x.devices.length === 1 ? labMark(x.devices[0].mac) : x.devices.some(y => labOf(y.mac).draft) ? "Some not sent yet" : ""], cur && x === cur.r, "door"])
+    : r.devices.map(x => [x.mac, x.nick || short(x.name), [x.nick ? "…" + short(x.name).slice(-6) : "", labMark(x.mac)], cur && x === cur.d, "tag"]);
+  $("paList").innerHTML = rows.map(([id, n, s, on, i]) => `<button type="button" class="parow${on ? " on" : ""}" data-id="${esc(id)}"${on ? ' aria-current="true"' : ""}>${ic(i)}<span class="pat"><b data-notr dir="auto">${esc(n)}</b><span class="hint">${[].concat(s).filter(Boolean).map(t => `<span>${esc(t)}</span>`).join(" · ")}</span></span>${on ? ic("check") : ""}</button>`).join("")
     || `<p class="hint">${{ f: "This project has no floors yet.", r: "This floor has no rooms yet.", d: "This room has no labels yet." }[step] || ""}</p>`;
   $("paAdd").hidden = !!rows.length; $("paAdd").lastChild.textContent = step === "d" ? "Add a label" : "Open Projects"; $("paList").scrollTop = 0;
 }
@@ -4202,14 +4208,104 @@ $("paAdd").onclick = () => {
   activeProj = PA.p.id; projEdit = false; saveProjects(); renderProjects(); $("pathDlg").close();
   if (PA.step === "d") openPick(PA.f, PA.r); else openDrawer("projDrawer");
 };
-function pathGo(d) { // switch to this label; nothing is moved between rooms
-  $("pathDlg").close(); if (activeProj !== PA.p.id) { activeProj = PA.p.id; projEdit = false; saveProjects(); }
-  if (!seen.has(d.name)) seen.set(d.name, { name: d.name, rssi: null });
-  selectLabel(d.name); status(`Selected ${d.nick || short(d.name)} in ${PA.r.name}. Tap Send to update it.`);
+async function pathGo(d) { // switch to this label; nothing is moved between rooms
+  $("pathDlg").close(); if (!seen.has(d.name)) seen.set(d.name, { name: d.name, rssi: null });
+  if (!await selectLabel(d.name)) return;
+  if (activeProj !== PA.p.id) { activeProj = PA.p.id; projEdit = false; saveProjects(); renderProjects(); updateSummary(); }
+  status(`Selected ${d.nick || short(d.name)} in ${PA.r.name}. Tap Send to update it.`);
 }
 
+// ================= each label's own design: sent, saved (not sent) or unsaved =================
+// Kept in IndexedDB (photos would fill localStorage) and in memory. mac -> { mac, sent: { doc, img, t, ok }, draft: { doc, t } }
+const LAB = new Map();
+const labDb = () => new Promise((ok, bad) => { const r = indexedDB.open("label-studio-labels", 1); r.onupgradeneeded = () => r.result.createObjectStore("labels", { keyPath: "mac" }); r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); });
+async function labRun(fn) {
+  const db = await labDb();
+  try { return await new Promise((ok, bad) => { const t = db.transaction("labels", "readwrite"), rq = fn(t.objectStore("labels")); t.oncomplete = () => ok(rq && rq.result); t.onerror = t.onabort = () => bad(t.error || new Error("storage")); }); }
+  finally { db.close(); }
+}
+async function labPut(mac, x) { // merge and keep; false when the phone couldn't store it
+  const r = Object.assign({ mac }, LAB.get(mac), x); for (const k of ["sent", "draft"]) if (!r[k]) delete r[k];
+  LAB.set(mac, r); try { await labRun(s => s.put(r)); return true; } catch { return false; }
+}
+async function loadLabs() {
+  try { for (const r of await labRun(s => s.getAll()) || []) LAB.set(r.mac, r); } catch {}
+  for (const k of Object.keys(localStorage).filter(k => k.startsWith("last:"))) { // before v0.37 the last sent design lived in localStorage
+    const mac = k.slice(5), v = store.get(k, null);
+    if (v && (!LAB.has(mac) || !LAB.get(mac).sent) && !await labPut(mac, { sent: v })) continue; localStorage.removeItem(k);
+  }
+}
+const labBackup = () => { const o = {}; for (const [mac, r] of LAB) { if (r.sent) o["last:" + mac] = JSON.stringify(r.sent); if (r.draft) o["draft:" + mac] = JSON.stringify(r.draft); } return o; };
+async function labRestore(data) { // replaces everything; returns false if some couldn't be stored
+  await labRun(s => s.clear()).catch(() => {}); LAB.clear(); let ok = true; const m = {};
+  for (const [k, v] of Object.entries(data)) { const x = k.match(/^(last|draft):([0-9A-F]{12})$/); if (x && typeof v === "string") try { (m[x[2]] ||= {})[x[1] === "last" ? "sent" : "draft"] = JSON.parse(v); } catch {} }
+  for (const [mac, r] of Object.entries(m)) ok = await labPut(mac, r) && ok; return ok;
+}
+const curMac = () => target && macFromName(target.name), labOf = mac => (mac && LAB.get(mac)) || {};
+const docSig = d => JSON.stringify(d), sigs = new WeakMap();
+const keptSig = s => { if (!s || !s.doc) return null; if (!sigs.has(s.doc)) sigs.set(s.doc, docSig(s.doc)); return sigs.get(s.doc); };
+const isBlank = d => !d.objects.length && d.bg.every(v => v === 1);
+let PREV = null; // the design shown before switching, when the new label has none or it wasn't saved
+function labState() { // none (no label) | empty | new (never saved) | changed | draft | sent
+  const mac = curMac(); if (!mac || !doc) return "none";
+  const r = labOf(mac), k = r.draft || r.sent; if (!k) return isBlank(doc) ? "empty" : "new";
+  if (!k.doc) return k.shown && docSig(serializeDoc(doc)) === k.shown ? "sent" : "changed"; // only a picture was kept
+  return docSig(serializeDoc(doc)) === keptSig(k) ? (r.draft ? "draft" : "sent") : "changed";
+}
+const isDirty = s => s === "new" || s === "changed";
+const whenTxt = t => new Date(t).toLocaleString([], { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
+let labT = 0;
+const renderLabState = () => { clearTimeout(labT); labT = setTimeout(drawLabState, 60); };
+function drawLabState() {
+  const s = labState(), r = labOf(curMac()); $("labState").hidden = s === "none"; $("labState").dataset.s = s; if (s === "none") return;
+  $("labTxt").textContent = { empty: "Nothing saved for this label yet", new: "Not saved, not sent", changed: r.sent && !r.draft ? "Changed since it was sent, not saved" : "Changes not saved", draft: r.sent ? "Saved. The label still shows the earlier design" : "Saved, not sent yet",
+    sent: r.sent && r.sent.ok === false ? "Sent, but the label didn't confirm" : "Sent" }[s];
+  $("labWhen").textContent = s === "draft" ? whenTxt(r.draft.t) : s === "sent" ? whenTxt(r.sent.t) : "";
+  $("labSave").hidden = !isDirty(s); $("labPrev").hidden = !(PREV && PREV.mac !== curMac() && !isDirty(s));
+}
+async function saveLabel() { // keep the design for the current label without sending
+  const mac = curMac(); if (!mac) return false; const d = serializeDoc(doc), r = labOf(mac), same = r.sent && docSig(d) === keptSig(r.sent);
+  const ok = await labPut(mac, { draft: same ? null : { doc: d, t: Date.now() } }); PREV = null; drawLabState(); if (typeof renderProjects === "function") renderProjects();
+  if (!ok) alert("Couldn't save the design: the phone's storage is full."); return ok;
+}
+$("labSave").onclick = async () => { if (await saveLabel()) status("Saved for this label. Tap Send to put it on the screen."); };
+$("labPrev").onclick = async () => { const p = PREV; PREV = null; if (p) { await useDoc(deserializeDoc(p.doc)); status("The previous design is on the canvas. Save it or send it to this label."); } };
+// before leaving a label with unsaved changes: save | drop | null (stay)
+let lvDone = null;
+const askLeave = () => new Promise(ok => { lvDone = ok; const h = pathFind(target.name); $("lvName").textContent = h ? `${h.r.name} · ${h.d.nick || short(target.name)}` : short(target.name); $("leaveDlg").showModal(); });
+$("leaveDlg").onclose = () => { const f = lvDone; lvDone = null; if (f) f(null); };
+const lvPick = v => { const f = lvDone; lvDone = null; $("leaveDlg").close(); if (f) f(v); };
+$("lvSave").onclick = () => lvPick("save"); $("lvDrop").onclick = () => lvPick("drop");
+async function sentToDoc(last) { // a kept sent design as a document; older records may only have the picture
+  let d = last.doc ? deserializeDoc(last.doc) : last.s ? await migrateOld(last.s, doc.model) : null;
+  if (!d) {
+    const c = document.createElement("canvas"); c.width = doc.w; c.height = doc.h; c.getContext("2d").drawImage(await loadImg(last.img), 0, 0, doc.w, doc.h);
+    d = newDoc(doc.model); d.bg = quantize(c.getContext("2d").getImageData(0, 0, doc.w, doc.h).data, doc.w, doc.h, false, COLORS === "BWR" ? 3 : 2);
+  }
+  return d;
+}
+let switching = false;
+async function selectLabel(name) { // true when the label was selected; false when the user chose to stay
+  if (switching) return false; if (busy) { status("Wait until sending is finished, then switch."); return false; }
+  if (target && target.name === name) { applyTarget(name); return true; }
+  switching = true;
+  try {
+    const from = curMac(), st = labState(), before = serializeDoc(doc), had = !!target; let dropped = false;
+    if (isDirty(st)) { const a = await askLeave(); if (!a) return false; if (a === "save") { if (!await saveLabel()) return false; } else dropped = true; }
+    applyTarget(name);
+    const mac = curMac(), r = labOf(mac), k = r.draft || r.sent, wasBlank = isBlank(deserializeDoc(before)); PREV = null;
+    if (!mac) { renderLabState(); return true; }
+    if (k) {
+      await useDoc(await sentToDoc(k)); if (!k.doc) { k.shown = docSig(serializeDoc(doc)); labPut(mac, { sent: k }); } // so it still counts as unchanged after a restart
+      if (dropped || (!had && !wasBlank && docSig(before) !== docSig(serializeDoc(doc)))) PREV = { mac: from, doc: before };
+    } else if (had) { await useDoc(newDoc(doc.model)); if (!wasBlank) PREV = { mac: from, doc: before }; } // an empty canvas, not the other label's design
+    renderLabState(); return true;
+  } finally { switching = false; }
+}
+const labMark = mac => { const r = labOf(mac); return r.draft ? "Saved, not sent yet" : r.sent ? "Sent" : ""; };
+
 // ================= ⚙️ settings panel, backup and reset =================
-const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib"].includes(k) || k.startsWith("last:");
+const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib"].includes(k) || /^(last|draft):/.test(k);
 let sBuilt = false;
 function settingsUI() {
   if (!sBuilt) {
@@ -4219,7 +4315,7 @@ function settingsUI() {
   $("sDefModel").value = S.defModel; setFontBtn("sFont", S.font); $("sTSize").value = S.tsize; syncNums();
   setVal("sLang", S.lang); setVal("sTheme", S.theme); setVal("sScanSec", String(S.scanSec)); setVal("sMinRssi", String(S.minRssi));
   setVal("sConfirm", S.confirm); setVal("sLook", S.look); setVal("sClean", S.clean);
-  $("sOnlyProj").checked = S.onlyProj; $("sRetry").checked = S.retry; $("sAutoUpd").checked = S.autoUpd;
+  $("sOnlyProj").checked = S.onlyProj; $("sRetry").checked = S.retry; $("sAutoUpd").checked = S.autoUpd; setVal("sUpdEvery", String(S.updEvery)); $("sUpdEveryRow").hidden = !S.autoUpd;
   $("sVer").textContent = `Label Studio v${VERSION}`;
 }
 const setS = (k, v) => { S[k] = v; saveS(); };
@@ -4233,6 +4329,7 @@ onChip("sScanSec", v => setS("scanSec", +v));
 onChip("sMinRssi", v => { setS("minRssi", +v); renderDevices(); });
 onChip("sConfirm", v => setS("confirm", v));
 onChip("sLook", v => setS("look", v));
+onChip("sUpdEvery", v => { setS("updEvery", +v); autoUpdate(); });
 onChip("sClean", v => setS("clean", v));
 $("sOnlyProj").onchange = () => { setS("onlyProj", $("sOnlyProj").checked); renderDevices(); };
 $("sRetry").onchange = () => setS("retry", $("sRetry").checked);
@@ -4248,6 +4345,7 @@ $("sShapesReset").onclick = () => {
 $("sExport").onclick = () => {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (APP_KEYS(k)) data[k] = localStorage.getItem(k); }
+  Object.assign(data, labBackup()); // what was sent to, or saved for, each label
   const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
   exportDlg({ title: tr("Back up everything"), name: "Backup " + stamp, text: `Label Studio backup: ${presets.length} presets, ${projects.length} projects. Restore it in ⚙️ Settings → Restore.`,
     obj: () => ({ app: "label-studio", kind: "backup", v: 1, version: VERSION, exported: d.toISOString(), data }) });
@@ -4261,8 +4359,9 @@ $("sImport").onchange = async e => {
   const keys = Object.keys(j.data).filter(APP_KEYS);
   if (!confirm(`Replace everything in this app with the backup from ${j.exported ? new Date(j.exported).toLocaleString() : "the file"}? What's here now will be lost.`)) return;
   for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (APP_KEYS(k)) localStorage.removeItem(k); }
-  try { for (const k of keys) if (typeof j.data[k] === "string") localStorage.setItem(k, j.data[k]); }
+  try { for (const k of keys) if (typeof j.data[k] === "string" && !/^(last|draft):/.test(k)) localStorage.setItem(k, j.data[k]); }
   catch { alert("The phone's storage is full; part of the backup couldn't be restored."); }
+  if (!await labRestore(j.data)) alert("The phone's storage is full; part of the backup couldn't be restored.");
   if (Array.isArray(j.fontFiles)) { for (const x of myFamilies()) await removeFont(x).catch(() => {}); await addFontFiles(j.fontFiles); } // backups from before v0.33 have no fonts: keep the ones here
   try { sessionStorage.setItem("fontCheck", "1"); } catch {}
   location.reload();
@@ -4271,6 +4370,7 @@ $("sReset").onclick = async () => {
   if (!confirm("Reset the app? This deletes all presets, projects, saved labels, imported fonts, settings and the current design on this phone.")) return;
   if (!confirm("Are you sure? This can't be undone.")) return;
   for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (APP_KEYS(k)) localStorage.removeItem(k); }
+  await labRun(s => s.clear()).catch(() => {});
   for (const x of myFamilies()) await removeFont(x).catch(() => {});
   location.reload();
 };
@@ -4347,9 +4447,34 @@ const HE = {
   "Check for updates automatically": "בדיקת עדכונים אוטומטית",
   "Skip this version": "דילוג על הגרסה",
   "Remind me in 3 days": "תזכורת בעוד 3 ימים",
-  "Once a day when you open the app. If there is a new version, a notice appears on the home screen. Nothing is downloaded until you say so.": "פעם ביום כשפותחים את האפליקציה. אם יש גרסה חדשה, תופיע הודעה במסך הבית. שום דבר לא יורד בלי אישור שלכם.",
+  "The app checks when you open it. If there is a new version, a notice appears on the home screen. Nothing is downloaded until you say so.": "האפליקציה בודקת כשפותחים אותה. אם יש גרסה חדשה, תופיע הודעה במסך הבית. שום דבר לא יורד בלי אישור שלכם.",
   "You'll be reminded in 3 days. You can also update from the menu at any time.": "נזכיר בעוד 3 ימים. אפשר גם לעדכן מהתפריט בכל זמן.",
   "No more reminders for this version. You can still update from the menu.": "לא יהיו עוד תזכורות לגרסה הזו. עדיין אפשר לעדכן מהתפריט.",
+  "Nothing saved for this label yet": "עדיין לא נשמר כלום לתווית הזו",
+  "Not saved, not sent": "לא נשמר ולא נשלח",
+  "Changed since it was sent, not saved": "השתנה מאז השליחה, לא נשמר",
+  "Changes not saved": "השינויים לא נשמרו",
+  "Saved. The label still shows the earlier design": "נשמר. על התווית עדיין מוצג העיצוב הקודם",
+  "Saved, not sent yet": "נשמר, עוד לא נשלח",
+  "Sent, but the label didn't confirm": "נשלח, אבל התווית לא אישרה",
+  "Sent": "נשלח",
+  "Some not sent yet": "חלק עוד לא נשלחו",
+  "Use previous design": "שימוש בעיצוב הקודם",
+  "Couldn't save the design: the phone's storage is full.": "לא הצלחנו לשמור את העיצוב: האחסון בטלפון מלא.",
+  "Saved for this label. Tap Send to put it on the screen.": "נשמר לתווית הזו. הקישו שליחה כדי להציג אותו על המסך.",
+  "The previous design is on the canvas. Save it or send it to this label.": "העיצוב הקודם על הקנבס. שמרו אותו או שלחו אותו לתווית הזו.",
+  "Replace the unsaved design on the canvas with the one that was sent?": "להחליף את העיצוב שלא נשמר בעיצוב שנשלח?",
+  "The label was updated, but the design couldn't be kept on this phone: its storage is full.": "התווית עודכנה, אבל העיצוב לא נשמר בטלפון: האחסון מלא.",
+  "Save this design first?": "לשמור קודם את העיצוב?",
+  "The design for this label has changes that aren't saved. Saving keeps them for this label; it doesn't send anything.": "בעיצוב של התווית הזו יש שינויים שלא נשמרו. שמירה שומרת אותם לתווית הזו; שום דבר לא נשלח.",
+  "Stay here": "להישאר כאן",
+  "Don't save": "בלי לשמור",
+  "How often": "כל כמה זמן",
+  "Every time": "בכל פתיחה",
+  "6 hours": "6 שעות",
+  "Day": "יום",
+  "Week": "שבוע",
+  "Wait until sending is finished, then switch.": "חכו שהשליחה תסתיים ואז החליפו תווית.",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4375,7 +4500,7 @@ const HE = {
   "Photos and pictures": "צילומים ותמונות", "Sharp (text, logos)": "חד (טקסט, לוגו)", "Photo (shades)": "צילום (גוונים)", "Background clean-up": "ניקוי רקע",
   "Off": "כבוי", "Normal": "רגיל", "Strong": "חזק", "Starting values for new photos. You can still change them for each picture.": "ערכי התחלה לצילומים חדשים. אפשר עדיין לשנות לכל תמונה.",
   "Text": "טקסט", "Default font": "גופן ברירת מחדל", "Default size": "גודל ברירת מחדל", "Backup": "גיבוי", "⤴ Back up everything": "⤴ גיבוי של הכול", "⤵ Restore": "⤵ שחזור",
-  "One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.": "קובץ אחד עם התבניות, הפרויקטים, התוויות, ההגדרות והעיצוב הנוכחי. אפשר לשחזר אותו בטלפון אחר או אחרי איפוס.",
+  "One file with your presets, projects, labels, the design saved or sent for each label, settings and current design. Restore it on another phone or after a reset.": "קובץ אחד עם התבניות, הפרויקטים, התוויות, העיצוב שנשמר או נשלח לכל תווית, ההגדרות והעיצוב הנוכחי. אפשר לשחזר אותו בטלפון אחר או אחרי איפוס.",
   "⟲ Reset app": "⟲ איפוס האפליקציה", "Deletes everything stored by this app on this phone. Back up first.": "מוחק את כל מה שהאפליקציה שמרה בטלפון הזה. גבו קודם.",
   "Tap Scan next to the label.": "הקישו סריקה ליד התווית.", "📡 Scan": "📡 סריקה", "■ Stop": "■ עצירה", "🔧 Bluetooth check": "🔧 בדיקת Bluetooth", "↻ Check again": "↻ בדיקה חוזרת",
   "Test location": "בדיקת מיקום", "📋 Copy flag address": "📋 העתקת כתובת ההגדרה", "📋 Copy": "📋 העתקה", "✓ Copied": "✓ הועתק", "Testing…": "בודק…",
@@ -4673,6 +4798,7 @@ if (LANG === "he") {
   if (doc.model !== model) doc = convertDoc(doc, model);
   if (doc.objects.some(o => o.type === "qr")) await loadLib("qrgen").catch(() => {});
   $("modelSel").value = model; buildColorChips(); enhanceRanges();
+  await loadLabs();
   renderProjects(); scanButtons(); renderDevices(); updateSummary(); showLast(); drawMain();
   await loadPresets(); await loadMyFonts();
   await docFonts(doc); drawMain();
