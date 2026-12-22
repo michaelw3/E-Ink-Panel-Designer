@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.40.2</title>
+<title>Label Studio v0.41.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -231,6 +231,7 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
 .btn.wide{width:100%;justify-content:center;margin-top:10px}.nfcpic{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0 12px;color:var(--mut)}.nfcpic .ic{width:52px;height:52px}.nfcpic .ic:nth-child(2){width:34px;height:34px;color:var(--acc);animation:nfcp 1.4s ease-in-out infinite}.nfcmsg{text-align:center;min-height:3em;margin:0}.nfcmsg.warnt{font-weight:600}
 @keyframes nfcp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.nfcpic .ic{animation:none!important}}
+.ttl{flex-wrap:wrap;row-gap:0}.ttl h1{white-space:nowrap}.ver{white-space:nowrap}.ver .bld{border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-inline-start:3px;font-size:11px}
 .pcard .prow{display:flex;align-items:center;gap:10px}.pcard .psz{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px;font-weight:600;min-width:62px}
 .pcard .pdet{flex:1;min-width:0;font-size:13px;color:var(--mut)}.pcard .pdet b{color:var(--fg);font-size:14px}
 .pcard a{color:var(--acc);font-size:13px;text-decoration:none;white-space:nowrap}
@@ -281,7 +282,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 .fmiss{border-top:1px solid var(--line);padding:12px 0}.fmiss .hint{display:block;margin:2px 0 0}.fmiss .btnrow{margin-top:8px}
 .updbar{display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--onacc);border-radius:14px;padding:8px 6px 8px 14px;margin-bottom:12px;font-size:14px;font-weight:600}[dir=rtl] .updbar{padding:8px 14px 8px 6px}.updbar[hidden]{display:none}.updbar>.ic{flex:none}.updbar span{flex:1;min-width:0}.updbar .btn{background:var(--onacc);color:var(--acc);border-color:transparent;font-weight:600}.updbar .icon{background:none;border:0;color:inherit}
 .mlist .ms.new{background:var(--soft);color:var(--acc);border:1.5px solid var(--acc);font-weight:700;font-size:12.5px;padding:2px 10px}#btnMenu{position:relative}#btnMenu.dot::after{content:"";position:absolute;top:-4px;inset-inline-end:-4px;width:13px;height:13px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
-.labstate{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px;min-height:56px}.ltx{flex:1;min-width:0;display:flex;flex-direction:column}.ltx small{color:var(--mut);font-size:12px}.ltx small:empty{display:none}
+#labBack{flex:1 1 100%;justify-content:center}#backImg{display:block;width:100%;max-height:46vh;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}.labstate{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px;min-height:56px}.ltx{flex:1;min-width:0;display:flex;flex-direction:column}.ltx small{color:var(--mut);font-size:12px}.ltx small:empty{display:none}
 .ldot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}[data-s=sent] .ldot{background:var(--ok)}[data-s=draft] .ldot{background:var(--acc)}[data-s=new] .ldot,[data-s=changed] .ldot{background:none;border:2px solid var(--bad)}[data-s=empty] .ldot{background:none;border:2px solid var(--mut)}.lmk.dr{color:var(--acc)}
 .mkh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:600;margin:22px 2px 2px}.mks{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:500}.tagp{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--acc);font-size:12px}.tagp svg.ic{width:14px;height:14px}.mkt{margin:0 2px 10px}
 </style>
@@ -289,7 +290,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.40.2</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.41.0 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -309,7 +310,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <section class="card stagecard" aria-label="Design">
   <div class="viewwrap"><canvas id="view" title="Tap to edit"></canvas><span class="hint" id="canvasInfo"></span></div>
-  <div id="labState" class="labstate" hidden><span class="ldot"></span><span class="ltx"><span id="labTxt" role="status"></span><small id="labWhen" data-notr></small></span><button id="labPrev" class="btn" hidden>Use previous design</button><button id="labSave" class="btn on" hidden><i data-ic="check"></i>Save</button></div>
+  <div id="labState" class="labstate" hidden><span class="ldot"></span><span class="ltx"><span id="labTxt" role="status"></span><small id="labWhen" data-notr></small></span><button id="labPrev" class="btn" hidden>Use previous design</button><button id="labSave" class="btn on" hidden><i data-ic="check"></i>Save</button><button id="labBack" class="btn" hidden><i data-ic="undo"></i>Restore last sent</button></div>
   <div class="tools">
     <button id="edit" class="tool"><i data-ic="edit"></i>Edit</button>
     <button id="openPresets" class="tool"><i data-ic="bookmark"></i>Presets<span class="cnt" id="presetCount"></span></button>
@@ -321,7 +322,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <details class="card" id="secLast" hidden>
   <summary><i data-ic="tag"></i>On this label <span class="sum-val" id="lastsrc"></span></summary>
-  <div class="body"><img id="lastimg" alt=""><div class="row" style="margin-top:6px"><span class="hint" id="lasttime" style="margin:0"></span><button id="lastedit" class="btn">Edit this</button></div></div>
+  <div class="body"><img id="lastimg" alt=""><div class="row" style="margin-top:6px"><span class="hint" id="lasttime" style="margin:0"></span><button id="lastedit" class="btn" hidden><i data-ic="undo"></i>Restore last sent</button></div></div>
 </details>
 
 
@@ -386,7 +387,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.40.2</div>
+  <div class="mfoot"><span>Version 0.41.0</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -698,6 +699,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <p class="hint">This kind of label doesn't tell its size. The size is usually printed on the back or in the shop's listing. You can change it later under Screen size and address.</p>
   <div id="szList" style="max-height:56dvh;overflow:auto"></div>
 </dialog>
+<dialog id="backDlg" class="sheet">
+  <h2>Restore last sent</h2>
+  <p class="hint" style="margin:0"><span>Sent:</span> <span id="backWhen" data-notr></span></p>
+  <img id="backImg" alt="The design that was last sent">
+  <p id="backWarn" hidden>The label didn't confirm this one, so it may still show an older design.</p>
+  <p style="margin:0">This replaces what is on the canvas and removes the changes saved for this label. You can undo it until you change something or close the app.</p>
+  <div class="btnrow"><button id="backYes" class="btn on"><i data-ic="undo"></i>Restore</button><button id="backNo" class="btn">Cancel</button></div>
+</dialog>
 <dialog id="nfcDlg" class="sheet">
   <h2 id="nfcTitle">Send to label</h2>
   <div class="nfcpic" aria-hidden="true"><i data-ic="phoneDev"></i><i data-ic="nfc"></i><i data-ic="tag"></i></div>
@@ -719,7 +728,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="spark" class="hi"></i></span><span>Getting started</span></summary><div class="hbody"><ol><li>Tap the label row at the top of the home screen (or Menu → <i data-ic="bt" class="hi"></i><b>Find labels</b>), then <b>Scan</b>, and tap your label. Its screen size is set for you.</li>
 <li>Tap the design or <i data-ic="edit" class="hi"></i><b>Edit</b> to open the editor. Tap <b>Done</b> when finished.</li>
 <li>Tap <b>Send to label</b> and keep the phone close until it says Done.</li></ol>
-<p>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</p></div></details>
+<p>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</p><p>Did someone spoil the design? <b>Restore last sent</b> under the design brings back what was last sent to this label, even if the changes were saved. The screen itself changes only when you tap Send.</p></div></details>
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="menu" class="hi"></i></span><span>Home screen and menu</span></summary><div class="hbody"><ul><li>The label row shows the selected label, its signal and where it is: <b>project › floor › room</b>.</li>
 <li>Below the design: <b>Edit</b>, <b>Presets</b>, <b>Projects</b> and <b>New</b>.</li>
 <li><i data-ic="menu" class="hi"></i> opens the side menu. You can also swipe in from the left edge (right edge in Hebrew). Swipe it back or tap outside to close.</li></ul></div></details>
@@ -774,7 +783,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="spark" class="hi"></i></span><span>התחלה מהירה</span></summary><div class="hbody"><ol><li>הקישו על שורת התווית בראש מסך הבית (או תפריט ← <i data-ic="bt" class="hi"></i><b>חיפוש תוויות</b>), ואז <b>סריקה</b>, ובחרו את התווית. גודל המסך נקבע אוטומטית.</li>
 <li>הקישו על העיצוב או על <i data-ic="edit" class="hi"></i><b>עריכה</b> כדי לפתוח את העורך. בסיום הקישו <b>סיום</b>.</li>
 <li>הקישו <b>שליחה לתווית</b> והחזיקו את הטלפון קרוב עד שמופיע "בוצע".</li></ol>
-<p>תוויות לא יכולות לשלוח את המסך שלהן בחזרה. "על התווית הזו" מציג את העיצוב האחרון שנשלח מהטלפון הזה.</p></div></details>
+<p>תוויות לא יכולות לשלוח את המסך שלהן בחזרה. "על התווית הזו" מציג את העיצוב האחרון שנשלח מהטלפון הזה.</p><p>מישהו קלקל את העיצוב? <b>שחזור הנשלח האחרון</b> מתחת לעיצוב מחזיר את מה שנשלח לתווית לאחרונה, גם אם השינויים נשמרו. המסך עצמו משתנה רק כשלוחצים על שליחה.</p></div></details>
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="menu" class="hi"></i></span><span>מסך הבית והתפריט</span></summary><div class="hbody"><ul><li>שורת התווית מציגה את התווית שנבחרה, את עוצמת האות ואת המיקום: <b>פרויקט › קומה › חדר</b>.</li>
 <li>מתחת לעיצוב: <b>עריכה</b>, <b>תבניות</b>, <b>פרויקטים</b> ו<b>חדש</b>.</li>
 <li><i data-ic="menu" class="hi"></i> פותח את תפריט הצד. אפשר גם להחליק פנימה מהקצה הימני. מחליקים חזרה או מקישים בחוץ כדי לסגור.</li></ul></div></details>
@@ -993,7 +1002,8 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.40.2";
+const VERSION = "0.41.0";
+const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2186,11 +2196,6 @@ function showLast() {
   if (last) { $("lastimg").src = last.img; $("lasttime").textContent = new Date(last.t).toLocaleString(); $("lastsrc").textContent = last.photo ? "copied from a photo" : "last sent from this phone"; }
   renderLabState();
 }
-$("lastedit").onclick = async () => {
-  const last = labOf(curMac()).sent; if (!last) return;
-  if (isDirty(labState()) && !confirm("Replace the unsaved design on the canvas with the one that was sent?")) return;
-  await useDoc(await sentToDoc(last)); if (!last.doc) { last.shown = docSig(serializeDoc(doc)); labPut(curMac(), { sent: last }); } renderLabState(); status("Loaded. Tap Edit design to change it.");
-};
 async function useDoc(d) {
   if (d.model !== doc.model) d = convertDoc(d, doc.model);
   doc = d; saveDoc(); drawMain(); await docFonts(doc); drawMain();
@@ -4483,7 +4488,9 @@ function drawLabState() {
   $("labTxt").textContent = { empty: "Nothing saved for this label yet", new: "Not saved, not sent", changed: r.sent && !r.draft ? "Changed since it was sent, not saved" : "Changes not saved", draft: r.sent ? "Saved. The label still shows the earlier design" : "Saved, not sent yet",
     sent: r.sent && r.sent.ok === false ? "Sent, but the label didn't confirm" : "Sent" }[s];
   $("labWhen").textContent = s === "draft" ? whenTxt(r.draft.t) : s === "sent" ? whenTxt(r.sent.t) : "";
-  $("labSave").hidden = !isDirty(s); $("labPrev").hidden = !(PREV && PREV.mac !== curMac() && !isDirty(s));
+  const un = REVERT && REVERT.mac === curMac() && s === "sent";
+  $("labSave").hidden = !isDirty(s); $("labPrev").hidden = !(un || PREV && PREV.mac !== curMac() && !isDirty(s)); $("labPrev").textContent = un ? "Undo restore" : "Use previous design";
+  $("labBack").hidden = $("lastedit").hidden = !r.sent || s === "sent";
 }
 async function saveLabel() { // keep the design for the current label without sending
   const mac = curMac(); if (!mac) return false; const d = serializeDoc(doc), r = labOf(mac), same = r.sent && docSig(d) === keptSig(r.sent);
@@ -4491,7 +4498,21 @@ async function saveLabel() { // keep the design for the current label without se
   if (!ok) alert("Couldn't save the design: the phone's storage is full."); return ok;
 }
 $("labSave").onclick = async () => { if (await saveLabel()) status("Saved for this label. Tap Send to put it on the screen."); };
-$("labPrev").onclick = async () => { const p = PREV; PREV = null; if (p) { await useDoc(deserializeDoc(p.doc)); status("The previous design is on the canvas. Save it or send it to this label."); } };
+// back to the design that was last sent; drops the saved changes, but keeps them for one undo
+let REVERT = null;
+$("labBack").onclick = $("lastedit").onclick = () => { const last = labOf(curMac()).sent; if (!last || busy) return; $("backImg").src = last.img; $("backWhen").textContent = whenTxt(last.t); $("backWarn").hidden = last.ok !== false; $("backDlg").showModal(); };
+$("backNo").onclick = () => $("backDlg").close();
+$("backYes").onclick = async () => {
+  $("backDlg").close(); const mac = curMac(), r = labOf(mac), last = r.sent; if (!last || busy) return;
+  const was = { mac, doc: serializeDoc(doc), draft: r.draft || null };
+  try { await useDoc(await sentToDoc(last)); } catch { alert("Couldn't open the design that was sent."); return; }
+  if (!last.doc) last.shown = docSig(serializeDoc(doc));
+  PREV = null; REVERT = was; await labPut(mac, { sent: last, draft: null }); drawLabState(); renderProjects(); status("Restored the design that was last sent. The label itself didn't change.");
+};
+async function undoRestore() {
+  const u = REVERT; REVERT = null; await useDoc(deserializeDoc(u.doc)); if (u.draft) await labPut(u.mac, { draft: u.draft }); drawLabState(); renderProjects(); status("Your changes are back on the canvas.");
+}
+$("labPrev").onclick = async () => { if (REVERT && REVERT.mac === curMac() && labState() === "sent") return undoRestore(); const p = PREV; PREV = null; if (p) { await useDoc(deserializeDoc(p.doc)); status("The previous design is on the canvas. Save it or send it to this label."); } };
 // before leaving a label with unsaved changes: save | drop | null (stay)
 let lvDone = null;
 const askLeave = () => new Promise(ok => { lvDone = ok; const h = pathFind(target.name); $("lvName").textContent = h ? `${h.r.name} · ${h.d.nick || short(target.name)}` : short(target.name); $("leaveDlg").showModal(); });
@@ -4539,7 +4560,7 @@ function settingsUI() {
   setVal("sLang", S.lang); setVal("sTheme", S.theme); setVal("sScanSec", String(S.scanSec)); setVal("sMinRssi", String(S.minRssi));
   setVal("sConfirm", S.confirm); setVal("sLook", S.look); setVal("sClean", S.clean);
   $("sOnlyProj").checked = S.onlyProj; $("sRetry").checked = S.retry; $("sAutoUpd").checked = S.autoUpd; setVal("sUpdEvery", String(S.updEvery)); $("sUpdEveryRow").hidden = !S.autoUpd;
-  $("sVer").textContent = `Label Studio v${VERSION}`;
+  $("sVer").textContent = `Label Studio v${VERSION} · ${BUILD}`;
 }
 const setS = (k, v) => { S[k] = v; saveS(); };
 $("sDefModel").onchange = () => {
@@ -4682,6 +4703,11 @@ const HE = {
   "Sent, but the label didn't confirm": "נשלח, אבל התווית לא אישרה",
   "Sent": "נשלח",
   "Some not sent yet": "חלק עוד לא נשלחו",
+  "Restore last sent": "שחזור הנשלח האחרון", "Undo restore": "ביטול השחזור", "Sent:": "נשלח:", "Restore": "שחזור", "The design that was last sent": "העיצוב שנשלח לאחרונה",
+  "The label didn't confirm this one, so it may still show an older design.": "התווית לא אישרה את העיצוב הזה, ולכן ייתכן שהיא עדיין מציגה עיצוב ישן יותר.",
+  "This replaces what is on the canvas and removes the changes saved for this label. You can undo it until you change something or close the app.": "הפעולה מחליפה את מה שעל הקנבס ומוחקת את השינויים שנשמרו לתווית הזו. אפשר לבטל עד לשינוי הבא או עד סגירת האפליקציה.",
+  "Restored the design that was last sent. The label itself didn't change.": "העיצוב שנשלח לאחרונה שוחזר. התווית עצמה לא השתנתה.",
+  "Your changes are back on the canvas.": "השינויים שלכם חזרו לקנבס.", "Couldn't open the design that was sent.": "לא ניתן לפתוח את העיצוב שנשלח.",
   "Use previous design": "שימוש בעיצוב הקודם",
   "Couldn't save the design: the phone's storage is full.": "לא הצלחנו לשמור את העיצוב: האחסון בטלפון מלא.",
   "Saved for this label. Tap Send to put it on the screen.": "נשמר לתווית הזו. הקישו שליחה כדי להציג אותו על המסך.",
@@ -5041,6 +5067,7 @@ if (LANG === "he") {
   $("helpEn").hidden = true; $("helpHe").hidden = false;
 }
 
+document.querySelectorAll(".bld").forEach(e => { e.textContent = BUILD; });
 // ================= start-up =================
 (async () => {
   if (!navigator.bluetooth) $("nobt").hidden = false;

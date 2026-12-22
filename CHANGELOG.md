@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.41.0 (new feature) – 2026-12-22
+- Restore last sent: when a label's design was changed, even if the changes were saved, one button brings back the design that was last sent. You see it first, and you can undo.
+- The version number now says which app you are using: APK, Web or Play.
+
 ## 0.40.2 (small tweak) – 2026-12-22
 - Wipe background: makes the background white again without touching layers, text or pictures. In Draw on background, in Clean (was "Erase drawing") and in the layer list.
 - The layer list shows whether the background is plain white or has a drawing on it.
