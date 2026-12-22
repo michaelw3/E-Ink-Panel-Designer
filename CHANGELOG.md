@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.39.3 (small tweak) – 2026-12-22
+- Android app: a new version is easier to notice. The notice on the home screen is solid blue, the menu button gets a blue dot, and "New" in the menu is blue.
+
 ## 0.39.2 (small tweak) – 2026-12-22
 - Android app: under Settings → How often, you see when the app last checked for updates and what it found.
 - "Every time" now really checks each time the app starts.
