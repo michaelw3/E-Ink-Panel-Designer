@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.39.2 (small tweak) – 2026-12-22
+- Android app: under Settings → How often, you see when the app last checked for updates and what it found.
+- "Every time" now really checks each time the app starts.
+
 ## 0.39.1 (small tweak) – 2026-12-22
 - Scan and Scan NFC are now the same size, side by side.
 
