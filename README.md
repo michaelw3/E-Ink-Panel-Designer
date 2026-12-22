@@ -7,7 +7,7 @@
 <h1 align="center">Label Studio</h1>
 
 <p align="center">
-  Design pictures and send them to easyTag Bluetooth e-ink shelf labels, straight from your phone.<br>
+  Design pictures and send them to easyTag and WOLINK Bluetooth e-ink shelf labels, straight from your phone.<br>
   Web app and Android app · works offline · English and Hebrew · MIT licensed
 </p>
 
@@ -33,7 +33,7 @@
 - **Works offline** once loaded. Everything stays on your device: no account, no server, no tracking.
 - **Hebrew** interface with right-to-left layout.
 
-Tested on the 5.8" black/white/red label (ET0580 / ETR0580-4FB). The other easyTag sizes are supported by the protocol but untested; see **Supported labels** in the app.
+Tested on the 5.8" black/white/red label (ET0580 / ETR0580-4FB). The other easyTag sizes and the four-color WOLINK labels (black/white/red/yellow) are supported by the protocol but untested; see **Supported labels** in the app.
 
 ## Get it
 
@@ -73,4 +73,4 @@ The full guide is in the app under Menu → **Help**, with a tab for each topic.
 
 MIT License, Copyright (c) 2026 Michael Werner. See [LICENSE](LICENSE).
 
-The easyTag Bluetooth protocol is ported from [eigger/hass-ble-esl](https://github.com/eigger/hass-ble-esl) (MIT). All open-source parts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in the app under Menu → **Open-source licenses**.
+The easyTag and WOLINK Bluetooth protocols are ported from [eigger/hass-ble-esl](https://github.com/eigger/hass-ble-esl) (MIT). All open-source parts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in the app under Menu → **Open-source licenses**.

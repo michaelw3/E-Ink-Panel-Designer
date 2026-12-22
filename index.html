@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.37.0</title>
+<title>Label Studio v0.38.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -280,12 +280,13 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 .updbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:12px;font-size:14px}[dir=rtl] .updbar{padding:6px 14px 6px 6px}.updbar span{flex:1;min-width:0}.updbar .icon{background:none;border:0;color:var(--mut)}
 .labstate{display:flex;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px;min-height:56px}.ltx{flex:1;min-width:0;display:flex;flex-direction:column}.ltx small{color:var(--mut);font-size:12px}.ltx small:empty{display:none}
 .ldot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}[data-s=sent] .ldot{background:var(--ok)}[data-s=draft] .ldot{background:var(--acc)}[data-s=new] .ldot,[data-s=changed] .ldot{background:none;border:2px solid var(--bad)}[data-s=empty] .ldot{background:none;border:2px solid var(--mut)}.lmk.dr{color:var(--acc)}
+.mkh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:600;margin:22px 2px 2px}.mks{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:500}.tagp{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--acc);font-size:12px}.tagp svg.ic{width:14px;height:14px}.mkt{margin:0 2px 10px}
 </style>
 </head>
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.37.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.38.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -382,7 +383,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.37.0</div>
+  <div class="mfoot">Version 0.38.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -624,7 +625,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <div id="pPhoto" hidden>
       <label class="field"><span>Brightness</span><input id="pBri" type="range" min="-100" max="100" value="0"></label>
       <label class="field"><span>Contrast</span><input id="pCon" type="range" min="50" max="250" value="100"></label>
-      <div class="btnrow"><label class="tog"><input id="pUseRed" type="checkbox" checked> Use red</label><label class="tog"><input id="pDither" type="checkbox" checked> Shading dots</label><label class="tog"><input id="pInv2" type="checkbox"> Swap black/white</label></div>
+      <div class="btnrow"><label class="tog"><input id="pUseRed" type="checkbox" checked> <span id="pUseRedT">Use red</span></label><label class="tog"><input id="pDither" type="checkbox" checked> Shading dots</label><label class="tog"><input id="pInv2" type="checkbox"> Swap black/white</label></div>
     </div>
   </div>
 </dialog>
@@ -684,6 +685,11 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <p>The design for this label has changes that aren't saved. Saving keeps them for this label; it doesn't send anything.</p>
   <div class="btnrow" style="margin-top:14px"><button class="btn" data-close>Stay here</button><span style="flex:1"></span><button id="lvDrop" class="btn">Don't save</button><button id="lvSave" class="btn on">Save</button></div>
 </dialog>
+<dialog id="sizeDlg" class="sheet">
+  <div class="pahead"><h2>Which size is this label?</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <p class="hint">This kind of label doesn't tell its size. The size is usually printed on the back or in the shop's listing. You can change it later under Screen size and address.</p>
+  <div id="szList" style="max-height:56dvh;overflow:auto"></div>
+</dialog>
 <dialog id="moveDlg" class="sheet">
   <h2 id="mvTitle">Move to</h2>
   <select id="mvSel" style="width:100%;margin:8px 0"></select>
@@ -733,7 +739,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="select" class="hi"></i><b>Select</b>, pick presets, then <i data-ic="share" class="hi"></i><b>Share</b> (WhatsApp, email…) or <i data-ic="trash" class="hi"></i><b>Delete</b>. Others load the file with <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>Finding labels and signal</span></summary><div class="hbody"><ul><li>With live scan, labels are listed closest first with signal bars and dBm.</li>
 <li>In Chrome, live scan needs one setting: in Find labels, tap <b>Copy</b>, paste it in the address bar, set <b>Experimental Web Platform features</b> to Enabled, relaunch. The Android app doesn't need it.</li>
-<li>Without it, Scan opens Chrome's own list, which the app can't sort.</li></ul></div></details>
+<li>Without it, Scan opens Chrome's own list, which the app can't sort.</li><li>Four-color labels (black, white, red, yellow) of the WOLINK kind work too: the editor then also offers yellow. These labels don't tell their size, so the app asks once. See Menu → Supported labels, sorted by maker, Bluetooth and NFC.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
 <li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay. The first time, the app opens an Android setting where you allow it to install updates.</li>
 <li>Settings → <b>Check for updates automatically</b> is off at first. When it is on, you choose how often the app looks: every time you open it, every 6 hours, daily or weekly. It shows a notice when there is a new version. You can update, be reminded in 3 days, or skip that version.</li>
@@ -788,7 +794,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="select" class="hi"></i><b>בחירה</b>, סמנו תבניות ואז <i data-ic="share" class="hi"></i><b>שיתוף</b> (וואטסאפ, אימייל…) או <i data-ic="trash" class="hi"></i><b>מחיקה</b>. אחרים טוענים את הקובץ עם <i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>חיפוש תוויות ועוצמת אות</span></summary><div class="hbody"><ul><li>בסריקה חיה התוויות מוצגות מהקרובה לרחוקה, עם פסי אות ו-dBm.</li>
 <li>ב-Chrome סריקה חיה צריכה הגדרה אחת: בחיפוש תוויות הקישו <b>העתקה</b>, הדביקו בשורת הכתובת, העבירו את <b>Experimental Web Platform features</b> ל-Enabled והפעילו מחדש. אפליקציית האנדרואיד לא צריכה את זה.</li>
-<li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li></ul></div></details>
+<li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li><li>גם תוויות בארבעה צבעים (שחור, לבן, אדום, צהוב) מסוג WOLINK עובדות, ואז יש בעורך גם צהוב. התוויות האלה לא מוסרות את הגודל שלהן, ולכן האפליקציה שואלת פעם אחת. ראו תפריט ← תוויות נתמכות, לפי יצרן, Bluetooth ו-NFC.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
 <li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים. בפעם הראשונה האפליקציה פותחת הגדרה של אנדרואיד שבה מאשרים לה להתקין עדכונים.</li>
 <li>הגדרות ← <b>בדיקת עדכונים אוטומטית</b> כבויה בהתחלה. כשהיא פעילה, בוחרים כל כמה זמן לבדוק: בכל פתיחה, כל 6 שעות, פעם ביום או פעם בשבוע. כשיש גרסה חדשה מופיעה הודעה. אפשר לעדכן, לקבל תזכורת בעוד 3 ימים או לדלג על הגרסה.</li>
@@ -812,7 +818,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <p class="hint" style="margin-top:0">Label Studio is open source under the MIT License. Copyright (c) 2026 Michael Werner. Source: <a href="https://github.com/michaelw3/E-Ink-Panel-Designer" target="_blank" rel="noopener">github.com/michaelw3/E-Ink-Panel-Designer</a></p>
     <p class="hint">It uses these open-source parts. Thank you to their authors.</p>
     <div id="licList">
-      <div class="lic" data-notr><b>hass-ble-esl</b><span class="hint">MIT License · Copyright (c) 2025 eigger</span><span class="hint lf" >easyTag Bluetooth protocol (ported)</span><a href="https://github.com/eigger/hass-ble-esl" target="_blank" rel="noopener">github.com/eigger/hass-ble-esl</a></div>
+      <div class="lic" data-notr><b>hass-ble-esl</b><span class="hint">MIT License · Copyright (c) 2025 eigger</span><span class="hint lf" >easyTag and WOLINK Bluetooth protocols (ported)</span><a href="https://github.com/eigger/hass-ble-esl" target="_blank" rel="noopener">github.com/eigger/hass-ble-esl</a></div>
       <div class="lic" data-notr><b>heic2any</b><span class="hint">MIT License · Copyright (c) 2019 Alex Corvi</span><span class="hint lf" >Opening iPhone HEIC photos</span><a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></div>
       <div class="lic" data-notr><b>libheif, libde265</b><span class="hint">GNU LGPL 3.0 · Copyright (c) Struktur AG and contributors</span><span class="hint lf">Inside heic2any</span><a href="libs/LICENSES.txt" target="_blank" rel="noopener">libs/LICENSES.txt</a></div>
       <div class="lic" data-notr><b>qrcode-generator</b><span class="hint">MIT License · Copyright (c) 2009 Kazuhiko Arase</span><span class="hint lf" >Drawing QR codes</span><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">github.com/kazuhikoarase/qrcode-generator</a></div>
@@ -840,12 +846,12 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <dialog id="panelsDlg" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Supported labels</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
-    <p class="hint" style="margin-top:0">easyTag Bluetooth labels (Good Display ET series, "B" phone-app versions). The first two characters of a label's address give its model, and the app picks the right size by itself.</p>
+    <div class="chips segm" data-name="phow"><button class="chip on" data-v="all">All</button><button class="chip" data-v="ble"><i data-ic="bt"></i><span data-notr>Bluetooth</span></button><button class="chip" data-v="nfc"><i data-ic="wifi"></i><span data-notr>NFC</span></button></div>
     <div id="panelList"></div>
-    <h3 class="plh">These don't work with Label Studio</h3>
-    <p class="hint" style="margin:0 2px 10px">Listed so you can tell before you buy or try one.</p>
-    <div class="pcard"><b>Four-color labels (with yellow)</b><p class="hint">They look the same as the labels above but need a different picture format, and we haven't found public documentation for it. The app can't send to them.</p><button class="btn" data-nl="four" style="margin-top:10px">I have one of these</button></div>
-    <div class="pcard"><b>Battery-free NFC labels</b><p class="hint">They have no Bluetooth. You update them by holding the phone against them, with the maker's own app. Label Studio only sends over Bluetooth, on the web and in the Android app.</p><button class="btn" data-nl="nfc" style="margin-top:10px">I have one of these</button></div>
+    <div id="noLabels"><h3 class="mkh">Doesn't work</h3>
+    <div class="pcard"><b>Four-color easyTag labels</b><p class="hint">easyTag labels with yellow need a picture format we haven't found documentation for. WOLINK four-color labels are the ones to get.</p><button class="btn" data-nl="four" style="margin-top:10px">I have one of these</button></div>
+    <div class="pcard"><b>Labels that need a gateway</b><p class="hint">Some shops sell the same sizes in a version that only works with a base station (often called 2.4 GHz or GW). A phone can't send to those. Look for BLE or "phone app" in the product name.</p></div></div>
+    <button class="btn" data-nl="other" style="margin-top:6px">I have another kind of label</button>
   </div>
 </dialog>
 
@@ -865,7 +871,7 @@ const KEY_TABLE =
   "0015bab2cdefb7ae0fcb099b599cc44d391645dde4b89b6e50f53dc046ec25ac" +
   "b8b26356ec4473bd3f36e6495d756703a4bb835139f0b161423b5f286c4e97d6" +
   "0015bab2cdefb7ae0fcb099b599ac44d391645dde4b89b6e50f53dc046ec25ac";
-const PALETTE = [[0,0,0],[250,250,250],[230,0,0]];
+const PALETTE = [[0,0,0],[250,250,250],[230,0,0],[242,200,0]];
 
 const u16 = n => [n >> 8 & 255, n & 255];
 const u32 = n => [...u16(n >>> 16), ...u16(n & 65535)];
@@ -970,7 +976,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.37.0";
+const VERSION = "0.38.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1042,8 +1048,16 @@ const MODELS = {
   "3A": ['2.66"', 296, 152, "BWR"], "3D": ['2.9"', 296, 128, "BWR"], "FF": ['2.9" Gen1', 296, 128, "BWR"],
   "55": ['3.5"', 384, 184, "BWR"], "40": ['4.2"', 400, 300, "BWR"], "43": ['4.2"', 400, 300, "BWR"],
   "4F": ['5.8"', 648, 480, "BWR"], "44": ['7.5"', 800, 480, "BWR"], "64": ['10.2"', 960, 640, "BWR"],
+  // WOLINK: size, width, height, colors, family, how the picture is turned for the screen (ok: tested on real labels by the hass-ble-esl project)
+  wl154: ['1.54"', 200, 200, "BWRY", "wl", { rot: 270, ok: 1 }], wl213: ['2.13"', 250, 122, "BWRY", "wl", { rot: 270 }], wl266: ['2.66"', 296, 152, "BWRY", "wl", { rot: 270, mx: true, ok: 1 }],
+  wl290: ['2.9"', 296, 128, "BWRY", "wl", { rot: 270, mx: true, ok: 1 }], wl290r: ['2.9"', 296, 128, "BWR", "wl", { rot: 270, ok: 1 }], wl350: ['3.5"', 384, 184, "BWRY", "wl", { rot: 270, ok: 1 }],
+  wl370: ['3.7"', 416, 240, "BWRY", "wl", { rot: 270, my: true, ok: 1 }], wl420: ['4.2"', 400, 300, "BWRY", "wl", { ok: 1 }], wl583: ['5.8"', 648, 480, "BWRY", "wl", {}], wl750: ['7.5"', 800, 480, "BWRY", "wl", {}],
 };
-const modelText = m => { const d = MODELS[m]; return d ? `${d[0]} · ${d[1]}×${d[2]} · ${d[3] === "BWR" ? "black/white/red" : "black/white"}` : "unknown model"; };
+const COLOR_TEXT = { BW: "black/white", BWR: "black/white/red", BWRY: "black/white/red/yellow" }, COLOR_SHORT = { BW: "B/W", BWR: "B/W/R", BWRY: "B/W/R/Y" };
+const sizeColors = k => `${MODELS[k][1]}×${MODELS[k][2]} ${COLOR_SHORT[MODELS[k][3]]}`;
+const nCol = () => COLORS.length; // how many colors the current screen has: 0 black, 1 white, 2 red, 3 yellow
+const modelOptions = tail => [["easyTag", m => !m[4]], ["WOLINK", m => m[4] === "wl"]].map(([g, f]) => `<optgroup label="${g}">${Object.keys(MODELS).filter(k => f(MODELS[k])).map(k => `<option value="${k}">${MODELS[k][0]} ${sizeColors(k)}${tail && !MODELS[k][4] ? ` (${k})` : ""}</option>`).join("")}</optgroup>`).join("");
+const modelText = m => { const d = MODELS[m]; return d ? `${d[0]} · ${d[1]}×${d[2]} · ${COLOR_TEXT[d[3]]}` : "unknown model"; };
 let W = 648, H = 480, COLORS = "BWR";
 
 // ---------- run-length storage for pixel arrays ----------
@@ -1262,9 +1276,9 @@ function gauss(a, w, h, sigma) {
 function majority(cls, w, h, need) {
   const out = cls.slice();
   for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
-    const n = [0, 0, 0];
-    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const c = cls[(y + dy) * w + x + dx]; if (c < 3) n[c]++; }
-    const m = n[0] >= n[1] ? (n[0] >= n[2] ? 0 : 2) : (n[1] >= n[2] ? 1 : 2);
+    const n = [0, 0, 0, 0];
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const c = cls[(y + dy) * w + x + dx]; if (c < 4) n[c]++; }
+    let m = n[0] >= n[1] ? (n[0] >= n[2] ? 0 : 2) : (n[1] >= n[2] ? 1 : 2); if (n[3] > n[m]) m = 3;
     if (n[m] >= need) out[y * w + x] = m;
   }
   return out;
@@ -1326,16 +1340,16 @@ function classify(R, G, B, w, h, o) {
       rgba[i * 4] = (R[i] - 128) * con + 128 + o.bri; rgba[i * 4 + 1] = (G[i] - 128) * con + 128 + o.bri;
       rgba[i * 4 + 2] = (B[i] - 128) * con + 128 + o.bri; rgba[i * 4 + 3] = 255;
     }
-    cls = quantize(rgba, w, h, o.dither, o.useRed && COLORS === "BWR" ? 3 : 2);
+    cls = quantize(rgba, w, h, o.dither, o.useRed ? nCol() : 2);
   } else {
     let r = R, g = G, b = B;
     if (o.flat) [r, g, b] = flatten(R, G, B, w, h);
-    let L = new Float32Array(N), red = new Float32Array(N), sat = new Float32Array(N);
+    let yel = new Float32Array(N), L = new Float32Array(N), red = new Float32Array(N), sat = new Float32Array(N);
     for (let i = 0; i < N; i++) {
-      L[i] = 0.299 * r[i] + 0.587 * g[i] + 0.114 * b[i]; red[i] = r[i] - Math.max(g[i], b[i]);
+      L[i] = 0.299 * r[i] + 0.587 * g[i] + 0.114 * b[i]; red[i] = r[i] - Math.max(g[i], b[i]); yel[i] = Math.min(r[i], g[i]) - b[i];
       sat[i] = Math.max(r[i], g[i], b[i]) - Math.min(r[i], g[i], b[i]);
     }
-    L = gauss(L, w, h, o.smooth); red = gauss(red, w, h, o.smooth); const rr = gauss(r, w, h, o.smooth); sat = gauss(sat, w, h, o.smooth);
+    L = gauss(L, w, h, o.smooth); red = gauss(red, w, h, o.smooth); const four = COLORS === "BWRY" && o.useRed; if (four) yel = gauss(yel, w, h, o.smooth); const rr = gauss(r, w, h, o.smooth); sat = gauss(sat, w, h, o.smooth);
     const hist = new Uint32Array(256);
     for (let i = 0; i < N; i++) hist[Math.max(0, Math.min(255, Math.round(L[i])))]++;
     const pct = f => { let n = 0; for (let k = 0; k < 256; k++) { n += hist[k]; if (n >= f * N) return k; } return 255; };
@@ -1344,13 +1358,14 @@ function classify(R, G, B, w, h, o) {
     const other = { white: 1, black: 0, red: 2 }[o.other];
     cls = new Uint8Array(N);
     for (let i = 0; i < N; i++) {
-      if (red[i] > rk && rr[i] > lo + span * 0.2) cls[i] = 2;
+      if (four && yel[i] > Math.max(45, span * 0.28) && yel[i] > red[i] * 1.2 && rr[i] > lo + span * 0.4) cls[i] = 3;
+      else if (red[i] > rk && rr[i] > lo + span * 0.2) cls[i] = 2;
       else if (L[i] < t) cls[i] = 0;
       else if (sat[i] > 45 && o.other !== "white") {
         if (other !== undefined) cls[i] = other;
         else { // nearest
           const p = [r[i], g[i], b[i]]; let best = 1, bd = Infinity;
-          PALETTE.forEach((q, n) => { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < bd) { bd = d; best = n; } });
+          PALETTE.slice(0, nCol()).forEach((q, n) => { const d = (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2; if (d < bd) { bd = d; best = n; } });
           cls[i] = best;
         }
       } else cls[i] = 1;
@@ -1685,7 +1700,7 @@ function emojiPixels(ch, size, color) {
     const sat = Math.max(r, g, b) - Math.min(r, g, b);
     // red stays red; dark parts and strong darker colors (blue and green boxes like ✅ ℹ️ 🅿️) become black; light parts white
     if (edge) edges++;
-    cls[i] = edge ? color : r > 150 && r - g > 70 && r - b > 50 ? 2 : L <= thr ? color : 1;
+    cls[i] = edge ? color : r > 150 && r - g > 70 && r - b > 50 ? 2 : COLORS === "BWRY" && r > 170 && g > 120 && Math.min(r, g) - b > 70 ? 3 : L <= thr ? color : 1;
   }
   return { w: S, h: S, cls, edges };
 }
@@ -1708,12 +1723,12 @@ function emojiOk(ch) {
   if (on < S * S * 0.12) return false; // nothing or almost nothing drawn
   for (const t of tofuSigs) { let diff = 0; for (let i = 0; i < sig.length; i++) diff += sig[i] !== t[i]; if (diff < sig.length * 0.02) return false; }
   const p = emojiPixels(ch, 64, 0); let inside = 0, ink = 0;
-  for (const v of p.cls) { if (v !== 255) inside++; if (v === 0 || v === 2) ink++; }
+  for (const v of p.cls) { if (v !== 255) inside++; if (v !== 255 && v !== 1) ink++; }
   // a big blank blob with only an outline isn't worth it; thin line drawings (⚙️ 🎵) are fine
   return inside > 0 && ((ink - p.edges) / inside > 0.05 || inside / (p.w * p.h) < 0.3);
 }
 function shapePixels(kind, size, color, ch) {
-  const key = kind + (ch || "") + size + "/" + color;
+  const key = kind + (ch || "") + size + "/" + color + (kind === "emoji" && COLORS === "BWRY" ? "y" : "");
   if (shapeCache.has(key)) return shapeCache.get(key);
   let res;
   if (kind === "emoji") res = emojiPixels(ch, size, color);
@@ -1796,7 +1811,7 @@ function renderDoc(d) {
     else if (o.type === "paint") rasterPaint(o, out, d.w, d.h);
     else if (o.type === "shape") rasterShape(o, out, d.w, d.h);
   }
-  for (let i = 0; i < out.length; i++) { if (out[i] === 255) out[i] = 1; else if (out[i] === 2 && COLORS === "BW") out[i] = 0; }
+  for (let i = 0; i < out.length; i++) { if (out[i] === 255) out[i] = 1; else if (out[i] >= nCol()) out[i] = COLORS === "BWR" ? 2 : 0; } // yellow shows as red, and red as black, on screens without them
   return out;
 }
 function paint(canvas, cls, w, h) {
@@ -1843,7 +1858,7 @@ async function migrateOld(s, model = "4F") {
     const c = document.createElement("canvas"); c.width = w; c.height = h;
     const g = c.getContext("2d"); g.drawImage(await loadImg(s.picture), 0, 0, w, h);
     const img = g.getImageData(0, 0, w, h).data;
-    d.bg = quantize(img, w, h, false, COLORS === "BWR" ? 3 : 2);
+    d.bg = quantize(img, w, h, false, nCol());
     return d;
   }
   const lines = (s.text || "").trim(), heb = hasHeb(lines), hasD = s.design && s.design !== "none";
@@ -1895,10 +1910,10 @@ const onChip = (name, f) => (chipHandlers[name] ||= []).push(f);
 function buildColorChips() {
   document.querySelectorAll(".chips.colors").forEach(g => {
     const cur = val[g.dataset.name];
-    g.innerHTML = [[0, "#000", "Black"], [2, RED, "Red"], [1, "#fff", "White"]]
-      .filter(([v]) => !(v === 2 && COLORS === "BW"))
+    g.innerHTML = [[0, "#000", "Black"], [2, RED, "Red"], [3, "#f2c800", "Yellow"], [1, "#fff", "White"]]
+      .filter(([v]) => v < nCol())
       .map(([v, c, n]) => `<button class="sw" data-v="${v}" style="--c:${c}" aria-label="${n}"></button>`).join("");
-    if (cur !== undefined) setVal(g.dataset.name, cur);
+    if (cur !== undefined) setVal(g.dataset.name, +cur < nCol() ? cur : 0);
   });
 }
 function status(m) { const l = $("log"); if (l) l.textContent = m; }
@@ -2009,7 +2024,7 @@ $("openPresets").onclick = () => openDrawer("presetsPanel");
 // ================= main screen =================
 let doc = null, target = null, busy = false;
 const seen = new Map();
-const short = name => name.replace(/^easyTag/i, "");
+const short = name => name.replace(/^(easyTag|WOLINK_)/i, "");
 function saveDoc() { if (!store.set("doc", serializeDoc(doc))) status("Couldn't save the design: phone storage is full. Delete a preset."); }
 function drawMain() {
   paint($("view"), renderDoc(doc), doc.w, doc.h);
@@ -2026,8 +2041,8 @@ function setModel(model, quiet) {
   $("modelSel").value = model; store.set("model", model);
   buildColorChips(); updateSummary(); drawMain();
 }
-$("modelSel").innerHTML = Object.keys(MODELS).map(k => `<option value="${k}">${MODELS[k][0]} ${MODELS[k][1]}×${MODELS[k][2]} ${MODELS[k][3] === "BW" ? "B/W" : "B/W/R"} (${k})</option>`).join("");
-$("modelSel").onchange = () => setModel($("modelSel").value);
+$("modelSel").innerHTML = modelOptions(true);
+$("modelSel").onchange = () => { const k = $("modelSel").value, mac = target && famOf(target.name) === "wl" && macFromName(target.name); if (mac && MODELS[k][4] === "wl") setLabelModel(mac, k); setModel(k); };
 
 function macFromName(name) {
   const tail = (name.match(/[0-9A-F]+$/i) || [""])[0].toUpperCase();
@@ -2037,7 +2052,7 @@ function macFromName(name) {
   return null;
 }
 const fmtMac = m => m.match(/../g).join(":");
-const modelOf = name => { const m = macFromName(name); return m && MODELS[m.slice(0, 2)] ? m.slice(0, 2) : null; };
+const modelOf = name => { const m = macFromName(name); return !m ? null : famOf(name) === "wl" ? wlModelOf(m) : MODELS[m.slice(0, 2)] ? m.slice(0, 2) : null; };
 function updateSummary() {
   const m = target && modelOf(target.name);
   const place = target && typeof placeOf === "function" ? placeOf(target.name) : null;
@@ -2048,7 +2063,7 @@ function updateSummary() {
   const ph = target && pathFind(target.name);
   $("labelName").textContent = target ? ((ph && ph.d.nick) || short(target.name)) : tr("No label selected");
   renderPath();
-  $("labelSum").textContent = target ? [m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] + " " + (MODELS[m][3] === "BW" ? "B/W" : "B/W/R") : "size unknown", ph && ph.d.nick ? "…" + short(target.name).slice(-6) : null].filter(Boolean).join(" · ") : `Tap to find a label · canvas ${MODELS[doc.model][0]}`;
+  $("labelSum").textContent = target ? [m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] + " " + COLOR_SHORT[MODELS[m][3]] : "size unknown", ph && ph.d.nick ? "…" + short(target.name).slice(-6) : null].filter(Boolean).join(" · ") : `Tap to find a label · canvas ${MODELS[doc.model][0]}`;
   $("labelSig").innerHTML = d && typeof sigHTML === "function" ? sigHTML(d) : "";
 }
 function bars(rssi) {
@@ -2360,6 +2375,7 @@ $("send").onclick = async () => {
   const mac = macFromName(target.name);
   if (!mac) { $("labelMore").open = true; $("secLabel").scrollIntoView({ behavior: "smooth" }); status("Enter this label's address under Enter address manually (from nRF Connect)."); return; }
   if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser can't use Bluetooth."); return; }
+  const wl = famOf(target.name) === "wl"; if (wl && !modelOf(target.name)) { if (!await ensureModel(target.name)) return; }
   const m = modelOf(target.name);
   if (m && m !== doc.model) setModel(m);
   if (!window.qrcode && doc.objects.some(o => o.type === "qr")) { alert("The QR code in this design can't be drawn, so nothing was sent. Close the app and open it again."); loadLib("qrgen").then(drawMain).catch(() => {}); return; }
@@ -2367,14 +2383,16 @@ $("send").onclick = async () => {
   const prog = $("prog"); let device;
   try {
     // Chrome only opens its picker straight from a tap, so ask before any other dialog
-    device = target.device || await navigator.bluetooth.requestDevice({ filters: [{ name: target.name }], optionalServices: [SERVICE] });
+    device = target.device || await navigator.bluetooth.requestDevice({ filters: wl && !NATIVE ? FAMS.wl.filters : [{ name: target.name }], optionalServices: BLE_SERVICES });
+    if (wl && !NATIVE && "WOLINK_" + idHex(device.id) !== target.name) { alert("That is a different label. Nothing was sent. Pick the label you selected, or select the other one first."); return; }
     const inProj = S.confirm === "project" && placeOf(target.name);
-    if (!inProj && !confirm(`Replace the screen of ${short(device.name || target.name)}?`)) { status("Cancelled."); return; }
-    const sentDoc = serializeDoc(doc), sentImg = $("view").toDataURL(), codes = renderDoc(doc), frames = imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
+    if (!inProj && !confirm(`Replace the screen of ${short(target.name)}?`)) { status("Cancelled."); return; }
+    const sentDoc = serializeDoc(doc), sentImg = $("view").toDataURL(), codes = renderDoc(doc), frames = wl ? [] : imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
     let reply = null;
     for (let attempt = 0; ; attempt++) {
       try {
         status(attempt ? "Sending failed. Trying again…" : "Connecting…");
+        if (wl) { reply = await wlSend(device, codes, doc.model, (n, all) => { prog.hidden = false; prog.max = all; prog.value = n; if (n === all) status("Sent. Waiting for the label to redraw…"); }); break; }
         if (device.gatt.connected) device.gatt.disconnect();
         const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
         const writer = await service.getCharacteristic(WRITE), notifier = await service.getCharacteristic(NOTIFY);
@@ -2383,11 +2401,12 @@ $("send").onclick = async () => {
         prog.hidden = false; prog.max = frames.length;
         for (let i = 0; i < frames.length; i++) { await writer.writeValueWithoutResponse(frames[i]); await sleep(i % 5 ? 20 : 23); prog.value = i + 1; }
         break;
-      } catch (e) { if (!S.retry || attempt >= 1 || e.name === "NotFoundError") throw e; await sleep(1500); }
+      } catch (e) { if (!S.retry || attempt >= 1 || e.final || e.name === "NotFoundError") throw e; await sleep(1500); }
     }
     status("Sent. Waiting for the label to redraw…");
-    for (let t = 0; t < 200 && !reply; t++) await sleep(100);
-    if (reply) { const p = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0)); status(`Done. Battery ${(p[2] / 10).toFixed(1)} V, ${(p[3] << 24 >> 24)} °C.`); }
+    for (let t = 0; t < 200 && !reply && !wl; t++) await sleep(100);
+    if (reply && wl) status("Done. The label confirmed the new picture.");
+    else if (reply) { const p = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0)); status(`Done. Battery ${(p[2] / 10).toFixed(1)} V, ${(p[3] << 24 >> 24)} °C.`); }
     else status("No reply from the label. Check the screen.");
     if (!await labPut(mac, { sent: { img: sentImg, doc: sentDoc, t: Date.now(), ok: !!reply }, draft: null })) alert("The label was updated, but the design couldn't be kept on this phone: its storage is full.");
     PREV = null; renderProjects();
@@ -2431,12 +2450,24 @@ const PANEL_LINKS = { "33": ["ET0154", "https://www.good-display.com/product/585
   "3A": ["ET0266", "https://www.good-display.com/product/684.html"], "3D": ["ET0290", "https://www.good-display.com/product/589.html"], "FF": ["ET0290", "https://www.good-display.com/product/589.html"],
   "55": ["ET0350", "https://www.good-display.com/product/689.html"], "40": ["ET0420", "https://www.good-display.com/product/590.html"], "43": ["ET0420", "https://www.good-display.com/product/590.html"],
   "4F": ["ET0580", "https://www.good-display.com/product/685.html"], "64": ["ET1020", "https://www.good-display.com/product/591.html"] };
+const MAKERS = [
+  { how: "ble", title: "Zhsunyco, Good Display", sys: "easyTag", text: "Three-color labels whose Bluetooth name starts with easyTag. The first two characters of the address give the model, and the app picks the size by itself.", has: m => !m[4], ok: k => k === "4F" ? "Tested" : "Should work" },
+  { how: "ble", title: "Zhsunyco", sys: "WOLINK", text: "Mostly four-color labels, used with the WOLINK phone app. You choose the size the first time you pick one.", has: m => m[4] === "wl", ok: () => "Not tested yet" },
+  { how: "nfc", title: "Santek", sys: "EZ Sign NFC", text: "Battery-free. You update them by holding the phone against the label. Support is planned for the Android app. It isn't there yet.", has: () => false },
+];
+const dotsHTML = c => `<span class="dots"><i style="background:#000"></i><i style="background:#fff"></i>${c.length > 2 ? '<i style="background:#d0021b"></i>' : ""}${c.length > 3 ? '<i style="background:#f2c800"></i>' : ""}</span>`;
 function renderPanels() {
-  $("panelList").innerHTML = Object.entries(MODELS).sort((a, b) => parseFloat(a[1][0]) - parseFloat(b[1][0]) || a[1][1] - b[1][1]).map(([k, [sz, w, h, c]]) => {
-    const l = PANEL_LINKS[k], cur = target && modelOf(target.name) === k;
-    return `<div class="pcard"${cur ? ' style="border-color:var(--acc)"' : ""}><div class="prow"><span class="psz">${sz.split(" ")[0]}</span><div class="pdet"><b>${w}×${h}</b> · <span class="dots"><i style="background:#000"></i><i style="background:#fff"></i>${c === "BWR" ? '<i style="background:#d0021b"></i>' : ""}</span> ${c === "BWR" ? "black/white/red" : "black/white"}<br>Code ${k}${l ? ` · ${l[0]}` : ""} · ${k === "4F" ? '<span class="badge" style="margin:0">Tested</span>' : "Should work"}${cur ? " · Your label" : ""}</div>${l ? `<a href="${l[1]}" target="_blank" rel="noopener">Specs</a>` : ""}</div></div>`;
+  const how = val.phow || "all", mine = target && modelOf(target.name);
+  $("panelList").innerHTML = MAKERS.filter(g => how === "all" || g.how === how).map(g => {
+    const rows = Object.entries(MODELS).filter(([, m]) => g.has(m)).sort((a, b) => parseFloat(a[1][0]) - parseFloat(b[1][0]) || a[1][1] - b[1][1]);
+    return `<h3 class="mkh"><span data-notr>${g.title}</span><span class="mks"><span data-notr>${g.sys}</span><span class="tagp">${ic(g.how === "nfc" ? "wifi" : "bt")}<span data-notr>${g.how === "nfc" ? "NFC" : "Bluetooth"}</span></span></span></h3><p class="hint mkt">${g.text}</p>` + rows.map(([k, [sz, w, h, c]]) => {
+      const l = PANEL_LINKS[k], cur = mine === k, st = g.ok(k);
+      return `<div class="pcard"${cur ? ' style="border-color:var(--acc)"' : ""}><div class="prow"><span class="psz">${sz.split(" ")[0]}</span><div class="pdet"><b>${w}×${h}</b> · ${dotsHTML(c)} <span>${COLOR_TEXT[c]}</span><br>${g.has(MODELS["4F"]) ? `<span>Code ${k}</span>${l ? ` · ${l[0]}` : ""} · ` : ""}${st === "Tested" ? '<span class="badge" style="margin:0">Tested</span>' : `<span>${st}</span>`}${cur ? " · <span>Your label</span>" : ""}</div>${l ? `<a href="${l[1]}" target="_blank" rel="noopener">Specs</a>` : ""}</div></div>`;
+    }).join("");
   }).join("");
+  $("noLabels").hidden = how === "nfc";
 }
+onChip("phow", renderPanels);
 const openNews = async () => {
   $("news").showModal();
   try {
@@ -2455,7 +2486,7 @@ $("edit").onclick = () => openEditor();
 $("newDesign").onclick = () => { if (confirm("Start a new blank design? (Save the current one as a preset first if you want to keep it.)")) { doc = newDoc(doc.model); saveDoc(); drawMain(); } };
 
 // labels that don't work yet: how an owner can help
-const NOLABEL = { four: ["Four-color labels (with yellow)", "Four-color easyTag label"], nfc: ["Battery-free NFC labels", "NFC label"] };
+const NOLABEL = { four: ["Four-color easyTag labels", "Four-color easyTag label"], other: ["Another label", "Another maker or model"] };
 let nlKind = "four";
 document.querySelectorAll("[data-nl]").forEach(b => b.onclick = () => { nlKind = b.dataset.nl; $("nlTitle").textContent = NOLABEL[nlKind][0]; $("nlDlg").showModal(); });
 $("nlGo").onclick = () => {
@@ -3565,7 +3596,7 @@ function pickPiece(p) {
   let sx = -1, sy = -1, best = 1e9;
   for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) {
     const x = X + dx, y = Y + dy; if (x < 0 || y < 0 || x >= W || y >= H) continue;
-    const v = bg[y * W + x]; if ((v === 0 || v === 2) && dx * dx + dy * dy < best) { best = dx * dx + dy * dy; sx = x; sy = y; }
+    const v = bg[y * W + x]; if ((v !== 1 && v !== 255) && dx * dx + dy * dy < best) { best = dx * dx + dy * dy; sx = x; sy = y; }
   }
   if (sx < 0) return -1;
   const col = bg[sy * W + sx], seen = new Uint8Array(W * H), q = new Int32Array(W * H); let qh = 0, qt = 0;
@@ -3594,7 +3625,7 @@ function regionSelect(pts) {
   else { if (pts.length < 3) { edRender(); return; } inside = (x, y) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const [xi, yi] = pts[i], [xj, yj] = pts[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }; }
   const bg = ED.doc.bg, cls = new Uint8Array(W * H).fill(255); let n = 0;
   const bx = pts.map(q => q[0]), by = pts.map(q => q[1]), X0 = Math.max(0, Math.floor(Math.min(...bx))), X1 = Math.min(W - 1, Math.ceil(Math.max(...bx))), Y0 = Math.max(0, Math.floor(Math.min(...by))), Y1 = Math.min(H - 1, Math.ceil(Math.max(...by)));
-  for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) { const i = y * W + x, v = bg[i]; if ((v === 0 || v === 2) && inside(x + 0.5, y + 0.5)) { cls[i] = v; n++; } }
+  for (let y = Y0; y <= Y1; y++) for (let x = X0; x <= X1; x++) { const i = y * W + x, v = bg[i]; if ((v !== 1 && v !== 255) && inside(x + 0.5, y + 0.5)) { cls[i] = v; n++; } }
   if (n >= 4) {
     pushUndo(); for (let i = 0; i < cls.length; i++) if (cls[i] !== 255) bg[i] = 1;
     ED.doc.objects.unshift({ type: "paint", piece: true, cls, x: W / 2, y: H / 2 }); select(0);
@@ -3670,7 +3701,7 @@ function oToUI() {
   $("pBri").value = o.bri; $("pCon").value = o.con; $("pUseRed").checked = o.useRed; $("pDither").checked = o.dither;
   $("pAng").value = o.ang; $("pVk").value = o.vk; $("pHk").value = o.hk;
   $("pSharp").hidden = o.mode !== "sharp"; $("pPhoto").hidden = o.mode !== "photo";
-  $("pUseRed").closest("label").hidden = COLORS === "BW";
+  $("pUseRed").closest("label").hidden = COLORS === "BW"; $("pUseRedT").textContent = COLORS === "BWRY" ? "Use red and yellow" : "Use red";
   setVal("pratio", o.ratio || "free"); $("pQrOn").checked = o.qrOn !== false; showQR(); syncNums();
 }
 function uiToO() {
@@ -3896,10 +3927,11 @@ async function startLive(sec = 30) {
   LIVE.on = true; liveErr = ""; liveBanner();
   const names = LIVE.names = LIVE.names || new Map();
   navigator.bluetooth.onadvertisementreceived = e => {
-    const id = e.device && e.device.id, nm = e.name || (e.device && e.device.name) || (id && names.get(id));
-    if (!nm || !/^easyTag/i.test(nm)) return;
+    const id = e.device && e.device.id, nm = advName(e.name || (e.device && e.device.name), id, e.manufacturerData, e.uuids) || (id && names.get(id));
+    if (!nm) return;
     if (id) names.set(id, nm);
-    const d = { ...(seen.get(nm) || {}), name: nm };
+    const d = { ...(seen.get(nm) || {}), name: nm }, mf = e.manufacturerData && e.manufacturerData.get && e.manufacturerData.get(WL.COMPANY);
+    if (mf && mf.byteLength >= 8) d.screen = mf.getUint16(6); // WOLINK: screen version, tells the size of some models
     if (e.rssi == null) return;
     d.rssi = e.rssi; d.t = Date.now(); d.hist = [...(d.hist || []).slice(-4), e.rssi];
     seen.set(nm, d); liveUI();
@@ -3913,17 +3945,17 @@ async function scanAny(onPicked) {
   if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser has no Bluetooth. Use Chrome."); return; }
   if (canLive()) { try { await startLive(S.scanSec); return; } catch (e) { if (e.name === "NotAllowedError" && /cancel|denied/i.test(e.message)) { liveErr = "permission was not given. Tap Scan again and allow it."; liveBanner(); return; } liveErr = e.message; liveBanner(); } }
   try {
-    const d = await navigator.bluetooth.requestDevice({ filters: [{ namePrefix: "easyTag" }], optionalServices: [SERVICE] });
-    seen.set(d.name, { ...(seen.get(d.name) || {}), name: d.name, device: d, picked: true });
-    onPicked(d.name);
-    watchSignal(d);
+    const d = await navigator.bluetooth.requestDevice({ filters: BLE_FILTERS, optionalServices: BLE_SERVICES }), nm = advName(d.name, d.id) || "WOLINK_" + idHex(d.id);
+    seen.set(nm, { ...(seen.get(nm) || {}), name: nm, device: d, picked: true });
+    onPicked(nm);
+    watchSignal(d, nm);
   } catch (e) { if (e.name === "NotFoundError") nothingFound(); else status("Error: " + e.message); }
 }
 // after a pick, Chrome may report that label's signal (where supported)
-async function watchSignal(dev) {
+async function watchSignal(dev, nm = dev && dev.name) {
   if (!dev || !dev.watchAdvertisements) return;
   try {
-    dev.addEventListener("advertisementreceived", e => { const d = seen.get(dev.name); if (!d || e.rssi == null) return; d.rssi = e.rssi; d.t = Date.now(); d.hist = [...(d.hist || []).slice(-4), e.rssi]; liveUI(); });
+    dev.addEventListener("advertisementreceived", e => { const d = seen.get(nm); if (!d || e.rssi == null) return; d.rssi = e.rssi; d.t = Date.now(); d.hist = [...(d.hist || []).slice(-4), e.rssi]; liveUI(); });
     await dev.watchAdvertisements(); setTimeout(() => { try { dev.unwatchAdvertisements && dev.unwatchAdvertisements(); } catch {} }, 20000);
   } catch {}
 }
@@ -4103,7 +4135,8 @@ function renderPick() {
 $("dpList").onclick = e => { const li = e.target.closest("li[data-n]"); if (li) assign(li.dataset.n); };
 $("dpScan").onclick = () => scanAny(name => { renderPick(); assign(name); });
 $("dpClose").onclick = () => { $("devPick").close(); if (LIVE.on) stopLive(); };
-function assign(name) {
+async function assign(name) {
+  if (!await ensureModel(name)) return;
   const p = curProj(), mac = macFromName(name); if (!p || !pickTo) return;
   if (!mac) { alert("This label's address isn't known. Enter it under Screen size and address → Enter address manually first."); return; }
   const h = findDev(p, mac);
@@ -4139,7 +4172,7 @@ $("projShareAll").onclick = () => { if (projects.length) shareProjects(projects,
 const validProj = p => p && typeof p.name === "string" && Array.isArray(p.floors) && p.floors.every(f => f && typeof f.name === "string" && Array.isArray(f.rooms) && f.rooms.every(r => r && typeof r.name === "string" && Array.isArray(r.devices) && r.devices.every(d => d && typeof d.mac === "string" && typeof d.name === "string")));
 function cleanProj(p) { // fresh, safe copy with string fields only
   return { id: String(p.id || uid()), name: p.name.slice(0, 80), floors: p.floors.map(f => ({ id: String(f.id || uid()), name: f.name.slice(0, 60), rooms: f.rooms.map(r => ({ id: String(r.id || uid()), name: r.name.slice(0, 60),
-    devices: r.devices.filter(d => /^[0-9A-F]{12}$/i.test(d.mac)).map(d => ({ mac: d.mac.toUpperCase(), name: d.name.slice(0, 60), model: MODELS[d.model] ? d.model : (MODELS[d.mac.slice(0, 2).toUpperCase()] ? d.mac.slice(0, 2).toUpperCase() : null), nick: String(d.nick || "").slice(0, 60) })) })) })) };
+    devices: r.devices.filter(d => /^[0-9A-F]{12}$/i.test(d.mac)).map(d => ({ mac: d.mac.toUpperCase(), name: d.name.slice(0, 60), model: MODELS[d.model] ? d.model : (famOf(d.name) === "et" && MODELS[d.mac.slice(0, 2).toUpperCase()] ? d.mac.slice(0, 2).toUpperCase() : null), nick: String(d.nick || "").slice(0, 60) })) })) })) };
 }
 $("projImport").onchange = async e => {
   const file = e.target.files[0]; e.target.value = ""; if (!file) return;
@@ -4162,6 +4195,88 @@ $("projImport").onchange = async e => {
     afterImport(j, j.projects.flatMap(p => (p && Array.isArray(p.presets) ? p.presets : [])).filter(q => q && q.doc && Array.isArray(q.doc.objects)).map(q => q.doc));
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
+
+// ================= WOLINK labels (Zhsunyco four-color Bluetooth) =================
+// Protocol ported from github.com/eigger/hass-ble-esl (wolink), MIT License, Copyright (c) 2025 eigger.
+const WL = { SERVICE: "30323032-4c53-4545-4c42-4b4e494c4f57", DATA: "31323032-4c53-4545-4c42-4b4e494c4f57", AUTH: "33323032-4c53-4545-4c42-4b4e494c4f57", STATUS: "34323032-4c53-4545-4c42-4b4e494c4f57", COMPANY: 0xBBAA,
+  KEY: "9b609f28bc49e25729bd7b8df22b4420", ERR: { 1: "the screen didn't start", 2: "the screen couldn't be written", 3: "the picture data was damaged", 4: "the label is updating itself", 5: "the label refused the connection" } };
+const hexBytes = s => Uint8Array.from(s.match(/../g), x => parseInt(x, 16));
+// the picture in the order the screen is drawn: turned clockwise by (360 - rot), then mirrored
+function wlScan(codes, w, h, { rot = 0, mx = false, my = false }) {
+  const W2 = rot === 270 ? h : w, H2 = rot === 270 ? w : h, out = new Uint8Array(w * h);
+  for (let y = 0; y < H2; y++) for (let x = 0; x < W2; x++) {
+    const X = mx ? W2 - 1 - x : x, Y = my ? H2 - 1 - y : y; // position before mirroring
+    out[y * W2 + x] = rot === 270 ? codes[(h - 1 - X) * w + Y] : codes[Y * w + X];
+  }
+  return { codes: out, w: W2, h: H2 };
+}
+function wlEncode(codes, w, h, colors, opt) { // our colors: 0 black, 1 white, 2 red, 3 yellow
+  const s = wlScan(codes, w, h, opt), out = [];
+  if (colors === "BWRY") {
+    const px = [0, 1, 3, 2]; // black, white, red, yellow as the screen numbers them
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x += 4) { let b = 0; for (let k = 0; k < 4; k++) b = b << 2 | (x + k < s.w ? px[s.codes[y * s.w + x + k]] : 1); out.push(b); }
+  } else for (const on of [c => c !== 0, c => c === 2])
+    for (let y = 0; y < s.h; y++) for (let x = 0; x < s.w; x += 8) { let b = 0; for (let k = 0; k < 8; k++) b = b << 1 | (x + k < s.w && on(s.codes[y * s.w + x + k]) ? 1 : 0); out.push(b); }
+  return Uint8Array.from(out);
+}
+async function wlCompress(data) { // raw deflate per 8 KiB block: A5 A6 <blocks> 02, then <index> <size u16 LE> <data>
+  const n = Math.ceil(data.length / 8192), out = [0xA5, 0xA6, n, 2];
+  for (let i = 0; i < n; i++) { const z = await pipe(data.slice(i * 8192, (i + 1) * 8192), new CompressionStream("deflate-raw")); out.push(i + 1, z.length & 255, z.length >> 8); for (const b of z) out.push(b); }
+  return Uint8Array.from(out);
+}
+async function wlUnlock(nonce) { // AES-128-ECB, done as CBC with an empty IV, one block at a time
+  const key = await crypto.subtle.importKey("raw", hexBytes(WL.KEY), "AES-CBC", false, ["encrypt"]), out = new Uint8Array(nonce.length);
+  for (let i = 0; i < nonce.length; i += 16) out.set(new Uint8Array(await crypto.subtle.encrypt({ name: "AES-CBC", iv: new Uint8Array(16) }, key, nonce.slice(i, i + 16))).slice(0, 16), i);
+  return out;
+}
+const wlCmd = (op, n, data = []) => Uint8Array.from([op & 255, op >> 8, n & 255, n >> 8 & 255, n >> 16 & 255, n >>> 24, ...data]);
+const dvBytes = v => new Uint8Array(v.buffer, v.byteOffset, v.byteLength);
+async function wlSend(device, codes, model, step) { // step(done, total); returns true when the label confirmed
+  const [, w, h, colors, , opt] = MODELS[model], raw = wlEncode(codes, w, h, colors, opt), pic = await wlCompress(raw);
+  if (device.gatt.connected) device.gatt.disconnect();
+  const server = await device.gatt.connect(), sv = await server.getPrimaryService(WL.SERVICE);
+  const auth = await sv.getCharacteristic(WL.AUTH), data = await sv.getCharacteristic(WL.DATA), stat = await sv.getCharacteristic(WL.STATUS);
+  await auth.writeValueWithResponse(await wlUnlock(dvBytes(await auth.readValue()).slice())); await sleep(500);
+  if (!device.gatt.connected) throw new Error(WL.ERR[5]);
+  let frames = []; stat.addEventListener("characteristicvaluechanged", e => frames.push(dvBytes(e.target.value).slice())); await stat.startNotifications();
+  const bad = () => { const f = frames.find(f => f.length >= 2 && f[1]); if (f) throw Object.assign(new Error(WL.ERR[f[1]] || "error " + f[1]), { final: true }); };
+  const size = Math.max(200, Math.min(506, (server.mtu || 0) - 9)), total = Math.ceil(pic.length / size);
+  for (let i = 0; i < total; i++) { await data.writeValueWithResponse(wlCmd(0xA500, i * size, pic.slice(i * size, (i + 1) * size))); bad(); step(i + 1, total); }
+  frames = []; await data.writeValueWithResponse(wlCmd(0xA502, pic.length));
+  const limit = raw.length > 100000 ? 120 : raw.length > 20000 ? 60 : 30;
+  for (let t = 0; t < limit * 10; t++) { bad(); if (frames.some(f => f[0] === 0 || f[0] === 255)) return true; await sleep(100); }
+  return false;
+}
+
+// ---------- which label is it: every family gets a name that ends in 12 hex digits ----------
+// easyTag labels put their address in the name; WOLINK labels are all called the same, so the address (Android app) or Chrome's id for the label is added
+const famOf = name => /^WOLINK_/.test(name || "") ? "wl" : "et";
+const FAMS = { et: { name: "easyTag", filters: [{ namePrefix: "easyTag" }], service: SERVICE }, wl: { name: "WOLINK", filters: [{ services: [WL.SERVICE] }, { manufacturerData: [{ companyIdentifier: WL.COMPANY }] }], service: WL.SERVICE } };
+const BLE_SERVICES = Object.values(FAMS).map(f => f.service), BLE_FILTERS = Object.values(FAMS).flatMap(f => f.filters);
+function idHex(id) { // a MAC stays as it is; Chrome's random id becomes 12 stable hex digits
+  const m = String(id).replace(/[^0-9a-f]/gi, ""); if (/^([0-9a-f]{2}:){5}[0-9a-f]{2}$/i.test(id)) return m.toUpperCase();
+  let a = 0x811c9dc5, b = 0x01000193; for (const c of String(id)) { a = Math.imul(a ^ c.charCodeAt(0), 16777619) >>> 0; b = Math.imul(b + c.charCodeAt(0), 2654435761) >>> 0; }
+  return (a.toString(16).padStart(8, "0") + b.toString(16).padStart(8, "0")).slice(0, 12).toUpperCase();
+}
+function advName(raw, id, mfr, uuids) { // null when it isn't a label we know
+  if (/^easyTag/i.test(raw || "")) return raw; if (/^WOLINK_[0-9A-F]{12}$/.test(raw || "")) return raw;
+  return id && ((mfr && mfr.has && mfr.has(WL.COMPANY)) || (uuids || []).some(u => String(u).toLowerCase() === WL.SERVICE) || /^WOLINK/i.test(raw || "")) ? "WOLINK_" + idHex(id) : null;
+}
+const wlSizes = () => store.get("wlModel", {}) || {};
+function setLabelModel(mac, model) { store.set("wlModel", { ...wlSizes(), [mac]: model }); let ch = 0; for (const p of projects) { const h = findDev(p, mac); if (h && h.d.model !== model) { h.d.model = model; ch = 1; } } if (ch) saveProjects(); }
+function wlModelOf(mac) { const m = wlSizes()[mac]; if (MODELS[m]) return m; for (const p of projects) { const h = findDev(p, mac); if (h && MODELS[h.d.model]) return h.d.model; } return null; }
+// WOLINK labels don't say their size (a few do, by screen version), so ask once
+const WL_SCREEN = { 0x0303: "wl290r", 0x0201: "wl350" };
+let szDone = null;
+async function ensureModel(name) { // true when the size is known
+  const mac = macFromName(name); if (famOf(name) !== "wl" || !mac || wlModelOf(mac)) return true;
+  const s = seen.get(name), guess = s && WL_SCREEN[s.screen]; if (guess) { setLabelModel(mac, guess); return true; }
+  $("szList").innerHTML = Object.keys(MODELS).filter(k => MODELS[k][4] === "wl").map(k => `<button type="button" class="parow" data-id="${k}">${ic("tag")}<span class="pat"><b data-notr>${MODELS[k][0]}</b><span class="hint">${sizeColors(k)}</span></span></button>`).join("");
+  const k = await new Promise(ok => { szDone = ok; $("sizeDlg").showModal(); $("szList").scrollTop = 0; });
+  if (!k) return false; setLabelModel(mac, k); return true;
+}
+$("sizeDlg").onclose = () => { const f = szDone; szDone = null; if (f) f(null); };
+$("szList").onclick = e => { const b = e.target.closest("[data-id]"); if (!b) return; const f = szDone; szDone = null; $("sizeDlg").close(); if (f) f(b.dataset.id); };
 
 // ================= the path above the label (project › floor › room): tap a part to switch quickly =================
 function pathFind(name) { // like pathOf, with the objects themselves
@@ -4280,7 +4395,7 @@ async function sentToDoc(last) { // a kept sent design as a document; older reco
   let d = last.doc ? deserializeDoc(last.doc) : last.s ? await migrateOld(last.s, doc.model) : null;
   if (!d) {
     const c = document.createElement("canvas"); c.width = doc.w; c.height = doc.h; c.getContext("2d").drawImage(await loadImg(last.img), 0, 0, doc.w, doc.h);
-    d = newDoc(doc.model); d.bg = quantize(c.getContext("2d").getImageData(0, 0, doc.w, doc.h).data, doc.w, doc.h, false, COLORS === "BWR" ? 3 : 2);
+    d = newDoc(doc.model); d.bg = quantize(c.getContext("2d").getImageData(0, 0, doc.w, doc.h).data, doc.w, doc.h, false, nCol());
   }
   return d;
 }
@@ -4291,6 +4406,7 @@ async function selectLabel(name) { // true when the label was selected; false wh
   switching = true;
   try {
     const from = curMac(), st = labState(), before = serializeDoc(doc), had = !!target; let dropped = false;
+    if (!await ensureModel(name)) return false;
     if (isDirty(st)) { const a = await askLeave(); if (!a) return false; if (a === "save") { if (!await saveLabel()) return false; } else dropped = true; }
     applyTarget(name);
     const mac = curMac(), r = labOf(mac), k = r.draft || r.sent, wasBlank = isBlank(deserializeDoc(before)); PREV = null;
@@ -4305,12 +4421,12 @@ async function selectLabel(name) { // true when the label was selected; false wh
 const labMark = mac => { const r = labOf(mac); return r.draft ? "Saved, not sent yet" : r.sent ? "Sent" : ""; };
 
 // ================= ⚙️ settings panel, backup and reset =================
-const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib"].includes(k) || /^(last|draft):/.test(k);
+const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib", "wlModel"].includes(k) || /^(last|draft):/.test(k);
 let sBuilt = false;
 function settingsUI() {
   if (!sBuilt) {
     sBuilt = true;
-    $("sDefModel").innerHTML = `<option value="">Last used</option>` + Object.keys(MODELS).map(k => `<option value="${k}">${MODELS[k][0]} ${MODELS[k][1]}×${MODELS[k][2]} ${MODELS[k][3] === "BW" ? "B/W" : "B/W/R"}</option>`).join("");
+    $("sDefModel").innerHTML = `<option value="">Last used</option>` + modelOptions(false);
   }
   $("sDefModel").value = S.defModel; setFontBtn("sFont", S.font); $("sTSize").value = S.tsize; syncNums();
   setVal("sLang", S.lang); setVal("sTheme", S.theme); setVal("sScanSec", String(S.scanSec)); setVal("sMinRssi", String(S.minRssi));
@@ -4475,6 +4591,24 @@ const HE = {
   "Day": "יום",
   "Week": "שבוע",
   "Wait until sending is finished, then switch.": "חכו שהשליחה תסתיים ואז החליפו תווית.",
+  "Yellow": "צהוב",
+  "Use red and yellow": "שימוש באדום ובצהוב",
+  "Not tested yet": "עוד לא נבדק",
+  "black/white/red/yellow": "שחור/לבן/אדום/צהוב",
+  "Three-color labels whose Bluetooth name starts with easyTag. The first two characters of the address give the model, and the app picks the size by itself.": "תוויות בשלושה צבעים ששם ה-Bluetooth שלהן מתחיל ב-easyTag. שני התווים הראשונים בכתובת הם הדגם, והאפליקציה בוחרת את הגודל לבד.",
+  "Mostly four-color labels, used with the WOLINK phone app. You choose the size the first time you pick one.": "בעיקר תוויות בארבעה צבעים, שעובדות עם אפליקציית WOLINK. בפעם הראשונה שבוחרים תווית כזו, בוחרים גם את הגודל.",
+  "Battery-free. You update them by holding the phone against the label. Support is planned for the Android app. It isn't there yet.": "בלי סוללה. מעדכנים אותן בהצמדת הטלפון לתווית. התמיכה מתוכננת לאפליקציית האנדרואיד, ועדיין לא קיימת.",
+  "Doesn't work": "לא עובד",
+  "Four-color easyTag labels": "תוויות easyTag בארבעה צבעים",
+  "easyTag labels with yellow need a picture format we haven't found documentation for. WOLINK four-color labels are the ones to get.": "תוויות easyTag עם צהוב צריכות פורמט תמונה שלא מצאנו לו תיעוד. אם צריך ארבעה צבעים, קנו תוויות WOLINK.",
+  "Labels that need a gateway": "תוויות שצריכות תחנת בסיס",
+  "Some shops sell the same sizes in a version that only works with a base station (often called 2.4 GHz or GW). A phone can't send to those. Look for BLE or \"phone app\" in the product name.": "יש חנויות שמוכרות את אותם גדלים בגרסה שעובדת רק עם תחנת בסיס (לרוב כתוב 2.4 GHz או GW). טלפון לא יכול לשלוח אליהן. חפשו BLE או phone app בשם המוצר.",
+  "I have another kind of label": "יש לי תווית מסוג אחר",
+  "Another label": "תווית אחרת",
+  "Which size is this label?": "מה הגודל של התווית?",
+  "This kind of label doesn't tell its size. The size is usually printed on the back or in the shop's listing. You can change it later under Screen size and address.": "תווית מהסוג הזה לא מוסרת את הגודל שלה. הגודל מופיע בדרך כלל בגב התווית או בדף המוצר. אפשר לשנות אחר כך תחת גודל מסך וכתובת.",
+  "That is a different label. Nothing was sent. Pick the label you selected, or select the other one first.": "זו תווית אחרת. לא נשלח דבר. בחרו את התווית שסימנתם, או סמנו קודם את התווית האחרת.",
+  "Done. The label confirmed the new picture.": "בוצע. התווית אישרה את התמונה החדשה.",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4742,7 +4876,7 @@ const HE_RX = [
   [/^Waiting for the label… (\d+) s$/, "ממתין לתווית… $1 שנ׳"],
 ];
 // pieces inside longer lines (label size details, places)
-const HE_SUB = [["black/white/red", "שחור/לבן/אדום"], ["black/white", "שחור/לבן"], ["size unknown", "גודל לא ידוע"], ["address needed", "חסרה כתובת"], ["not seen now", "לא נראית כעת"], ["unknown model", "דגם לא ידוע"]];
+const HE_SUB = [["black/white/red/yellow", "שחור/לבן/אדום/צהוב"], ["black/white/red", "שחור/לבן/אדום"], ["black/white", "שחור/לבן"], ["size unknown", "גודל לא ידוע"], ["address needed", "חסרה כתובת"], ["not seen now", "לא נראית כעת"], ["unknown model", "דגם לא ידוע"]];
 // keep sizes like 648×480 and signals like −48 dBm in reading order inside right-to-left text
 const LRI = "\u2066", PDI = "\u2069";
 function isoNums(t) {

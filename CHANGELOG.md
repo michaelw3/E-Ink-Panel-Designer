@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.38.0 (new feature) – 2026-12-22
+- Four-color Bluetooth labels of the WOLINK kind (Zhsunyco, 1.54" to 7.5"): find them, add them to rooms and send to them. Not tested on a real label yet.
+- Yellow in the editor for text, shapes, drawing, QR codes, emoji and photos when the label has it. On three-color labels yellow is shown as red.
+- Supported labels are now grouped by maker, with a filter for Bluetooth and NFC.
+
 ## 0.37.0 (new feature) – 2026-12-22
 - Every label now keeps its own design. Switching room or label shows that label's design instead of the one you were editing.
 - Save a design for a label without sending it. A line under the canvas shows if it was sent, saved but not sent, or not saved. Projects and the room list show it too.

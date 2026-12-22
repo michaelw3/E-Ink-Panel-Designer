@@ -1,6 +1,6 @@
 # Third-party notices
 
-The easyTag protocol code in `index.html` (frame format, key table, CRC, image encoding) is ported from
+The easyTag and WOLINK protocol code in `index.html` (frame format, keys, CRC, compression, image encoding) is ported from
 https://github.com/eigger/hass-ble-esl
 
 MIT License

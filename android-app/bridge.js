@@ -16,12 +16,17 @@ if (Capacitor.isNativePlatform()) {
   let scanning = false, scanOwner = null;
   const toDV = v => v instanceof DataView ? v : new DataView(v.buffer ? v.buffer.slice(v.byteOffset, v.byteOffset + v.byteLength) : v);
 
+  // WOLINK labels all have the same name, so their address is added: the web app uses it to tell them apart
+  const WOLINK = 0xBBAA, WOLINK_SERVICE = "30323032-4c53-4545-4c42-4b4e494c4f57";
+  const isWolink = (name, r) => /^WOLINK/i.test(name || "") || !!(r.manufacturerData && r.manufacturerData[WOLINK]) || (r.uuids || []).some(u => u.toLowerCase() === WOLINK_SERVICE);
+  const labelName = (name, r) => r.device && !/^easyTag/i.test(name || "") && isWolink(name, r) ? "WOLINK_" + r.device.deviceId.replace(/:/g, "").toUpperCase() : name;
+
   async function startScan(onResult) {
     await init();
     if (scanning) { try { await BleClient.stopLEScan(); } catch {} }
     scanning = true; scanOwner = onResult;
     await BleClient.requestLEScan({ allowDuplicates: true, scanMode: ScanMode.SCAN_MODE_LOW_LATENCY }, r => {
-      const name = r.localName || (r.device && r.device.name);
+      const name = labelName(r.localName || (r.device && r.device.name), r);
       if (name && r.device) known.set(name, r.device.deviceId);
       if (scanOwner === onResult) onResult(r, name);
     });
@@ -50,7 +55,9 @@ if (Capacitor.isNativePlatform()) {
           await BleClient.connect(deviceId, () => { dev.gatt.connected = false; });
           dev.gatt.connected = true;
           try { await BleClient.requestConnectionPriority(deviceId, 1); } catch {} // high priority: faster image upload
+          let mtu = 0; try { mtu = await BleClient.getMtu(deviceId); } catch {}
           return {
+            mtu,
             async getPrimaryService(service) {
               return {
                 async getCharacteristic(ch) {
@@ -64,6 +71,8 @@ if (Capacitor.isNativePlatform()) {
                     },
                     writeValueWithoutResponse: v => BleClient.writeWithoutResponse(deviceId, service, ch, toDV(v)),
                     writeValue: v => BleClient.write(deviceId, service, ch, toDV(v)),
+                    writeValueWithResponse: v => BleClient.write(deviceId, service, ch, toDV(v)),
+                    readValue: async () => (c.value = await BleClient.read(deviceId, service, ch)),
                   };
                   return c;
                 },
@@ -93,7 +102,7 @@ if (Capacitor.isNativePlatform()) {
     async requestLEScan() {
       const owner = (r, name) => {
         if (!name || r.rssi == null || !bt.onadvertisementreceived) return;
-        bt.onadvertisementreceived({ name, rssi: r.rssi, device: { id: r.device.deviceId, name } });
+        bt.onadvertisementreceived({ name, rssi: r.rssi, device: { id: r.device.deviceId, name }, manufacturerData: new Map(Object.entries(r.manufacturerData || {}).map(([k, v]) => [+k, toDV(v)])), uuids: r.uuids || [] });
       };
       await startScan(owner);
       return { active: true, stop() { this.active = false; stopScan(owner); } };
