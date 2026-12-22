@@ -1,6 +1,6 @@
 // Label Studio offline support: the app itself is fetched fresh when online (so updates arrive) and from the cache when offline.
 // The bundled font files have a cache of their own that updates keep; the HEIC / QR helpers are kept after their first use.
-const CACHE = "label-studio-0.32.0", EXT = "label-studio-ext", FONTS = "label-studio-fonts-1";
+const CACHE = "label-studio-0.33.0", EXT = "label-studio-ext", FONTS = "label-studio-fonts-1";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable-512.png", "CHANGELOG.md", "fonts/fonts.css"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE && k !== EXT && k !== FONTS).map(k => caches.delete(k)))).then(() => self.clients.claim())));

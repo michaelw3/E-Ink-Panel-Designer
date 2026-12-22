@@ -4,7 +4,7 @@
 // always reports signal strength, and labels seen in a scan are connected to directly, with no picker.
 import { Capacitor } from "@capacitor/core";
 import { BleClient, ScanMode } from "@capacitor-community/bluetooth-le";
-import { Filesystem, Directory, Encoding } from "@capacitor/filesystem";
+import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
 
 if (Capacitor.isNativePlatform()) {
@@ -100,8 +100,9 @@ if (Capacitor.isNativePlatform()) {
   };
   Object.defineProperty(navigator, "bluetooth", { value: bt, configurable: true });
   // sharing presets, projects and backups through the phone's share sheet
-  window.LS_shareFile = async (name, text, message) => {
-    const w = await Filesystem.writeFile({ path: name, data: text, directory: Directory.Cache, encoding: Encoding.UTF8 });
+  // (ZIP files, handed over as base64: without an encoding the plugin writes the decoded bytes)
+  window.LS_shareFile = async (name, base64, message) => {
+    const w = await Filesystem.writeFile({ path: name, data: base64, directory: Directory.Cache });
     await Share.share({ title: "Label Studio", text: message, files: [w.uri], dialogTitle: "Share" });
   };
   window.LS_NATIVE = true;

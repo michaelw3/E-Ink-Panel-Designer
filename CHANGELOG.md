@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.0 (new feature) – 2026-12-22
+- Import your own fonts (.ttf, .otf, .woff, .woff2) from the font list. They stay on the phone, work offline, and the app tells you if a font has no Hebrew letters.
+- Designs always carry the names of their fonts. If a font is missing after an import, you can download it from Google Fonts, choose its file, or use another font.
+- When sharing, you can choose to include your font files. Back up everything always includes them.
+- Exports are now ZIP files with the design, photos and fonts inside. The share button in the web app still sends .txt, because Chrome doesn't share ZIP files. Older .json and .txt files can still be imported.
+
 ## 0.32.0 (new feature) – 2026-12-22
 - All fonts now come with the app and work offline. Nothing is loaded from Google anymore.
 - 41 fonts to choose from (was 14), 26 of them with Hebrew letters, including the handwritten Gveret Levin, Solitreo and Playpen.

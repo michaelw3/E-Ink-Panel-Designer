@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.32.0</title>
+<title>Label Studio v0.33.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -266,19 +266,21 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin-inline-end:3px;color:var(--acc)}
 .fontbtn{justify-content:space-between;min-width:150px;max-width:100%;min-height:44px;background:var(--bg);font-size:15px}.set .fontbtn{width:100%}.fontbtn .fnm{overflow:hidden;text-overflow:ellipsis}
 .fcv{width:7px;height:7px;border-right:1.8px solid var(--mut);border-bottom:1.8px solid var(--mut);transform:rotate(45deg);flex:none;margin-top:-4px}
-.fbar{padding:4px 14px 10px;border-bottom:1px solid var(--line)}.fbar .chips{margin-top:8px}
+.fbar{--tbg:var(--bg);padding:4px 14px 10px;border-bottom:1px solid var(--line)}.fbar .chips{margin-top:8px}
 #fontList{flex:1;overflow:auto;padding:4px 14px calc(24px + var(--sab))}#fontList .fnone{padding:16px 2px}
 .frow{display:flex;align-items:center;border-bottom:1px solid var(--line);content-visibility:auto;contain-intrinsic-size:auto 66px}
 .fpick{flex:1;min-width:0;text-align:start;padding:9px 4px;min-height:60px;display:flex;flex-direction:column;gap:2px;justify-content:center}
 .fsmp{display:block;width:100%;font-size:21px;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:start}[dir=ltr] .fsmp,:root:not([dir]) .fsmp{text-align:left}[dir=rtl] .fsmp{text-align:right}
 .fcap{font-size:12px;color:var(--mut)}.frow.on .fcap,.frow.on .fsmp{color:var(--acc)}
 .fstar{width:44px;height:48px;display:grid;place-items:center;color:var(--mut);flex:none}.fstar.on{color:var(--acc)}.fstar.on svg{fill:currentColor}
+.fgonerow{display:flex;gap:10px;align-items:center;width:100%;text-align:start;padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}.fgonerow svg{color:var(--bad)}.fontbtn.fgone{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
+.fmiss{border-top:1px solid var(--line);padding:12px 0}.fmiss .hint{display:block;margin:2px 0 0}.fmiss .btnrow{margin-top:8px}
 </style>
 </head>
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.32.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.33.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -366,11 +368,11 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.32.0</div>
+  <div class="mfoot">Version 0.33.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
-  <div class="dbody"><label class="qf" style="margin:0 0 10px"><span>Show</span><select id="psScope"></select></label><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><button id="psExport" class="btn"><i data-ic="share"></i>Share / export</button><label class="file btn"><input id="pImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+  <div class="dbody"><label class="qf" style="margin:0 0 10px"><span>Show</span><select id="psScope"></select></label><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><button id="psExport" class="btn"><i data-ic="share"></i>Share / export</button><label class="file btn"><input id="pImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
     <div class="btnrow" id="psSelBar" hidden><button id="psAll" class="btn">Select all</button><button id="psShare" class="btn on"><i data-ic="share"></i>Share</button><button id="psMove" class="btn"><i data-ic="move"></i>Move or copy</button><span style="flex:1"></span><button id="psDelete" class="btn danger"><i data-ic="trash"></i>Delete</button><button id="psDone" class="btn">Done</button></div>
     <p class="hint">Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. Share / export sends the presets of the project shown (as a message, to another app, or as a file). To pick only some, or to delete, move or copy them to another project, tap Select. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.</p></div>
 </dialog>
@@ -413,7 +415,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     </div>
     <h3>Backup</h3>
     <div class="grp">
-    <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on"><i data-ic="share"></i>Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Restore</label></div><p class="hint">One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.</p></div>
+    <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on"><i data-ic="share"></i>Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Restore</label></div><p class="hint">One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.</p></div>
     <div class="srow"><button id="sReset" class="btn danger"><i data-ic="refresh"></i>Reset app</button><p class="hint">Deletes everything stored by this app on this phone. Back up first.</p></div>
     </div>
     <p class="hint" id="sVer" style="margin-top:14px"></p>
@@ -438,7 +440,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dbody">
     <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn"><i data-ic="plus"></i>New</button></div>
     <div id="projTree"></div>
-    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projBulk" class="btn"><i data-ic="layers"></i>Add several</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projBulk" class="btn"><i data-ic="layers"></i>Add several</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
     <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn"><i data-ic="share"></i>Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger"><i data-ic="trash"></i>Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
     <p class="hint">Tap a label to select it for sending. Edit shows rename, move and delete. Deleting only removes it from the project; the label isn't changed.</p>
   </div>
@@ -531,7 +533,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <div id="sManageBar" class="btnrow" style="margin-top:8px" hidden><button id="smRename" class="btn" disabled>Rename</button><select id="smMove" disabled><option value="">Move to…</option></select><button id="smDel" class="btn danger" disabled><i data-ic="trash"></i>Delete</button></div>
     <div class="sgrid" id="sGrid"></div>
     <div class="row" id="sEmojiRow" style="margin-top:8px" hidden><input id="eText" type="text" placeholder="Or type / paste any emoji" style="flex:1"><button id="eAdd" class="btn"><i data-ic="plus"></i>Add</button></div>
-    <div class="btnrow"><button id="sManage" class="btn"><i data-ic="edit"></i>Edit</button><button id="sDraw" class="btn"><i data-ic="pen"></i>Draw a new shape</button><label class="file btn"><input id="shImport" type="file" accept="image/*,.json,.txt,application/json,text/plain"><i data-ic="import"></i>Import</label><button id="shExport" class="btn"><i data-ic="share"></i>Export</button></div>
+    <div class="btnrow"><button id="sManage" class="btn"><i data-ic="edit"></i>Edit</button><button id="sDraw" class="btn"><i data-ic="pen"></i>Draw a new shape</button><label class="file btn"><input id="shImport" type="file" accept="image/*,.zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label><button id="shExport" class="btn"><i data-ic="share"></i>Export</button></div>
     <p class="hint" style="margin-top:4px">Import a picture to turn it into a shape, or a shapes file someone shared. Export shares your own shapes (in Edit: the selected ones).</p>
     <p class="hint" id="sHint">Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. To save your own: Draw a new shape, or select anything on the canvas, then Move → Save as shape. Tap + to add a category.</p>
   </div>
@@ -557,10 +559,23 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <!-- ================= image preparation ================= -->
 <dialog id="fontDlg" class="full">
-  <div class="edtop"><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button><b>Choose a font</b><span class="sp"></span></div>
+  <div class="edtop"><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button><b>Choose a font</b><span class="sp"></span><label class="file btn"><input id="fImport" type="file" multiple><i data-ic="import"></i>Import</label></div>
   <div class="fbar"><input id="fSearch" type="search" placeholder="Search fonts" aria-label="Search fonts" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <div class="tabwrap"><div class="chips cats" data-name="fgroup"><button class="chip on" data-v="all">All</button><button class="chip" data-v="fav">Favorites</button><button class="chip" data-v="he">Hebrew</button><button class="chip" data-v="en">English only</button></div></div></div>
+  <div class="tabwrap"><div class="chips cats" data-name="fgroup"><button class="chip on" data-v="all">All</button><button class="chip" data-v="fav">Favorites</button><button class="chip" data-v="my">My fonts</button><button class="chip" data-v="he">Hebrew</button><button class="chip" data-v="en">English only</button></div></div></div>
+  <p class="hint" id="fMy" style="margin:10px 14px 0" hidden>Import .ttf, .otf, .woff or .woff2 files. They stay on this phone and work offline. Only import fonts you are allowed to use.</p>
   <div id="fontList"></div>
+</dialog>
+<dialog id="fontEditDlg" class="sheet">
+  <h2>My font</h2>
+  <label class="qf"><span>Name in the list</span><input id="feName" type="text" maxlength="60" dir="auto"></label>
+  <p class="hint" id="feInfo"></p>
+  <div class="btnrow"><button id="feDel" class="btn danger"><i data-ic="trash"></i>Delete</button><span style="flex:1"></span><button class="btn" data-close>Cancel</button><button id="feOk" class="btn on">Save</button></div>
+</dialog>
+<dialog id="fontMissDlg" class="sheet">
+  <h2>Missing fonts</h2>
+  <p class="hint" style="margin-top:0">Some designs use fonts that are not on this phone. Another font is shown until you add them. Download looks for the font on Google Fonts and needs internet.</p>
+  <div id="fmList"></div><input id="fmFile" type="file" hidden>
+  <div class="btnrow"><span style="flex:1"></span><button class="btn on" data-close>Done</button></div>
 </dialog>
 <dialog id="prep" class="full">
   <div class="edtop"><button id="pCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b id="pTitle">Prepare image</b><span class="sp"></span><button id="pDone" class="primary sm">Import</button></div>
@@ -616,10 +631,11 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="btnrow" style="margin-top:12px"><button class="btn" data-close>Cancel</button><button id="psOk" class="btn on">Save</button></div>
 </dialog>
 <dialog id="psShareDlg" class="sheet">
-  <h2 id="psShTitle">Share presets</h2>
+  <h2 id="psShTitle" data-notr>Share presets</h2>
+  <div id="psShFonts" hidden><label class="tog"><input id="psShInc" type="checkbox"> Include font files</label><p class="hint"><span>Your own fonts used here:</span> <span id="psShNames" data-notr></span>. <span>Without the files, only the font names are sent, and the other phone asks what to use. Only send font files you are allowed to share.</span></p></div>
   <div class="btnrow" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:10px">
     <button id="psShSend" class="btn on"><i data-ic="share"></i>Send as message or to an app</button>
-    <button id="psShFile" class="btn"><i data-ic="import"></i>Save as a file</button>
+    <button id="psShFile" class="btn"><i data-ic="import"></i>Save as a file (ZIP)</button>
     <button id="psShProj" class="btn"><i data-ic="move"></i>Copy to another project…</button>
     <button class="btn" data-close>Cancel</button>
   </div>
@@ -656,7 +672,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Draw on the background, or on a layer above text and pictures.</li>
 <li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White erases.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>Editor: text</span></summary><div class="hbody"><ul><li>Type, then tap the canvas to place it, or <b>Add in center</b>. Tap existing text to edit it.</li>
-<li>Tap the font name to choose from 41 fonts, 26 of them with Hebrew letters. Type to search, or tap a star to keep a font under Favorites. All fonts work without internet.</li><li>Bold, italic, size, alignment, color and a box behind it.</li></ul></div></details>
+<li>Tap the font name to choose from 41 fonts, 26 of them with Hebrew letters. Type to search, or tap a star to keep a font under Favorites. All fonts work without internet.</li><li>To use your own fonts, tap <b>Import</b> in the font list and pick .ttf, .otf, .woff or .woff2 files. If a design uses a font that is not on this phone, you can download it, choose its file or use another font.</li><li>Bold, italic, size, alignment, color and a box behind it.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>Pictures and photos</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>Camera</b> or <i data-ic="image" class="hi"></i><b>Gallery</b> (HEIC works). Crop and straighten, then pick colors and import.</li>
 <li>For a photo of a label: shoot straight on, even light, no reflections, and put the four corners on the grey screen.</li>
 <li>QR codes in photos are found and redrawn sharp.</li>
@@ -683,7 +699,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>It's <b>experimental</b>: before installing a newer version, back up in the app (Settings → Back up everything), uninstall the old one, install, then Restore.</li>
 <li>In the app, the menu item is <b>Get latest version</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>Settings and backup</span></summary><div class="hbody"><ul><li>Default label size, language (English or Hebrew), theme, scan length and weak signals, asking before sending and retrying, photo starting values, default font and size, restore default shapes.</li>
-<li><i data-ic="share" class="hi"></i><b>Back up everything</b> saves one file with presets, projects, your shapes and settings. <i data-ic="import" class="hi"></i><b>Restore</b> brings it back, also on another phone.</li></ul></div></details>
+<li><i data-ic="share" class="hi"></i><b>Back up everything</b> saves one file with presets, projects, your shapes and settings. <i data-ic="import" class="hi"></i><b>Restore</b> brings it back, also on another phone.</li><li>Backups and shared files are ZIP files with the designs, photos and, if you choose, your own fonts. Backups always include your fonts. Older .json and .txt files can still be imported.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>Install the web app</span></summary><div class="hbody"><p>Tap <b>Install</b> when it shows, or Chrome ⋮ → <b>Add to home screen</b> → Install. It opens full screen, works offline for designing and updates itself. On the home screen it's called <b>Label Web</b>.</p></div></details>
 <details class="hsec" open data-tab="problems"><summary><span class="mi"><i data-ic="wrench" class="hi"></i></span><span>Label not found? Problems?</span></summary><div class="hbody"><ul><li>Open <i data-ic="wrench" class="hi"></i><b>Bluetooth check</b> in Find labels: it shows what works and what to fix.</li>
 <li><b>Location must be on</b>, and Chrome needs <b>Nearby devices</b> and <b>Location</b> permission (Settings → Apps → Chrome → Permissions).</li>
@@ -708,7 +724,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>ציור על הרקע, או בשכבה מעל טקסט ותמונות.</li>
 <li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>עורך: טקסט</span></summary><div class="hbody"><ul><li>הקלידו ואז הקישו על הקנבס כדי למקם, או <b>הוספה במרכז</b>. הקשה על טקסט קיים עורכת אותו.</li>
-<li>הקישו על שם הגופן כדי לבחור מתוך 41 גופנים, 26 מהם עם אותיות עבריות. הקלידו לחיפוש, או הקישו על כוכב כדי לשמור גופן במועדפים. כל הגופנים עובדים בלי אינטרנט.</li><li>מודגש, נטוי, גודל, יישור, צבע ורקע מלבני.</li></ul></div></details>
+<li>הקישו על שם הגופן כדי לבחור מתוך 41 גופנים, 26 מהם עם אותיות עבריות. הקלידו לחיפוש, או הקישו על כוכב כדי לשמור גופן במועדפים. כל הגופנים עובדים בלי אינטרנט.</li><li>כדי להשתמש בגופנים משלכם, הקישו <b>ייבוא</b> ברשימת הגופנים ובחרו קובצי ‎.ttf, ‎.otf, ‎.woff או ‎.woff2. אם עיצוב משתמש בגופן שלא נמצא בטלפון, אפשר להוריד אותו, לבחור את הקובץ שלו או להשתמש בגופן אחר.</li><li>מודגש, נטוי, גודל, יישור, צבע ורקע מלבני.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>תמונות וצילומים</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>מצלמה</b> או <i data-ic="image" class="hi"></i><b>גלריה</b> (גם HEIC). חיתוך ויישור, בחירת צבעים ואז ייבוא.</li>
 <li>לצילום של תווית: צלמו ישר מול התווית, בתאורה אחידה ובלי השתקפויות, ושימו את ארבע הפינות על המסך האפור.</li>
 <li>קודי QR בצילום מזוהים ומצוירים מחדש חדים.</li>
@@ -735,7 +751,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>היא <b>ניסיונית</b>: לפני התקנת גרסה חדשה, גבו באפליקציה (הגדרות ← גיבוי של הכול), הסירו את הישנה, התקינו ושחזרו.</li>
 <li>באפליקציה, פריט התפריט נקרא <b>קבלת הגרסה האחרונה</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>הגדרות וגיבוי</span></summary><div class="hbody"><ul><li>גודל תווית ברירת מחדל, שפה (עברית או אנגלית), ערכת נושא, משך סריקה ואותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל ברירת מחדל, שחזור צורות ברירת מחדל.</li>
-<li><i data-ic="share" class="hi"></i><b>גיבוי של הכול</b> שומר קובץ אחד עם תבניות, פרויקטים, הצורות שלכם וההגדרות. <i data-ic="import" class="hi"></i><b>שחזור</b> מחזיר אותו, גם בטלפון אחר.</li></ul></div></details>
+<li><i data-ic="share" class="hi"></i><b>גיבוי של הכול</b> שומר קובץ אחד עם תבניות, פרויקטים, הצורות שלכם וההגדרות. <i data-ic="import" class="hi"></i><b>שחזור</b> מחזיר אותו, גם בטלפון אחר.</li><li>גיבויים וקבצים משותפים הם קובצי ZIP עם העיצובים, התמונות, ואם תבחרו גם הגופנים שלכם. גיבוי תמיד כולל את הגופנים שלכם. עדיין אפשר לייבא קובצי ‎.json ו-‎.txt ישנים.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>התקנת אפליקציית הרשת</span></summary><div class="hbody"><p>הקישו <b>התקנה</b> כשהיא מופיעה, או ב-Chrome ⋮ ← <b>הוספה למסך הבית</b> ← התקנה. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד. במסך הבית היא נקראת <b>Label Web</b>.</p></div></details>
 <details class="hsec" open data-tab="problems"><summary><span class="mi"><i data-ic="wrench" class="hi"></i></span><span>התווית לא נמצאת? בעיות?</span></summary><div class="hbody"><ul><li>פתחו <i data-ic="wrench" class="hi"></i><b>בדיקת Bluetooth</b> בחיפוש תוויות: היא מראה מה עובד ומה לתקן.</li>
 <li><b>המיקום חייב להיות פועל</b>, ול-Chrome צריך הרשאות <b>מכשירים בקרבת מקום</b> ו<b>מיקום</b> (הגדרות ← אפליקציות ← Chrome ← הרשאות).</li>
@@ -906,7 +922,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.32.0";
+const VERSION = "0.33.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1039,7 +1055,7 @@ const FONTS = [
   ["Silkscreen", "Silkscreen (pixel)", "en"],
   ["system-ui", "Phone default", "he"],
 ];
-const fontStr = t => `${t.italic ? "italic " : ""}${t.bold ? "bold " : ""}${Math.max(4, Math.round(t.size))}px "${t.font || "Heebo"}", system-ui, sans-serif`;
+const fontStr = t => `${t.italic ? "italic " : ""}${t.bold ? "bold " : ""}${Math.max(4, Math.round(t.size))}px "${resolveFont(t.font)}", system-ui, sans-serif`;
 const loadFont = t => document.fonts ? document.fonts.load(fontStr(t), "Aaאב" + (t.t || "")).catch(() => {}) : Promise.resolve();
 
 // ---------- HEIC and file decoding ----------
@@ -2207,22 +2223,16 @@ $("psAll").onclick = () => {
   pSel = ids.every(i => pSel.has(i)) ? new Set() : new Set(ids); renderPresets();
 };
 // Share: one small dialog with the ways to send (works for the selected presets, or for everything shown when nothing is being selected)
-let psShareIdx = [];
 function openShareDlg(idx) {
-  if (!idx.length) { alert("There are no presets to share."); return; }
-  psShareIdx = idx; const one = idx.length === 1;
-  $("psShTitle").textContent = one ? `${tr("Share")} "${presets[idx[0]].name}"` : `${tr("Share")} ${idx.length} ${tr("presets")}`;
-  $("psShFile").hidden = !!window.LS_shareFile;
-  $("psShareDlg").showModal();
+  const list = idx.map(i => presets[i]).filter(Boolean); if (!list.length) { alert("There are no presets to share."); return; }
+  const one = list.length === 1;
+  exportDlg({ title: one ? `${tr("Share")} "${list[0].name}"` : `${tr("Share")} ${list.length} ${tr("presets")}`, name: one ? list[0].name : list.length === presets.length ? "all presets" : list.length + " presets", docs: list.map(p => p.doc),
+    text: `Label Studio preset${one ? "" : "s"}: open Label Studio → Presets → Import, and pick this file.`, toProject: () => { pSel = new Set(idx); renderPresets(); $("psMove").click(); },
+    obj: () => ({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => { const s = scValid(p.scope), pr = s && projects.find(q => q.id === s.p), fl = s && s.f && pr.floors.find(f => f.id === s.f); return { name: p.name, doc: p.doc, ...(s ? { scope: s, project: pr.name, ...(fl ? { floor: fl.name } : {}) } : {}) }; }) }) });
 }
-const psShareList = () => psShareIdx.map(i => presets[i]).filter(Boolean);
-const psShareTitle = () => { const l = psShareList(); return l.length === 1 ? l[0].name : l.length === presets.length ? "all presets" : l.length + " presets"; };
 $("psShare").onclick = () => openShareDlg([...pSel].sort((a, b) => a - b));
 // Share / export sends the presets that belong to what is shown (a project's own presets, not the shared ones that show everywhere)
 $("psExport").onclick = () => openShareDlg(presets.map((p, i) => [p, i]).filter(([p]) => { if (psView === "*") return true; const sc = scValid(p.scope); return psView === "" ? !sc : !!sc && sc.p === psView; }).map(([, i]) => i));
-$("psShSend").onclick = () => { $("psShareDlg").close(); sharePresets(psShareList(), psShareTitle()); };
-$("psShFile").onclick = () => { $("psShareDlg").close(); sharePresets(psShareList(), psShareTitle(), true); };
-$("psShProj").onclick = () => { $("psShareDlg").close(); pSel = new Set(psShareIdx); renderPresets(); $("psMove").click(); };
 $("psDelete").onclick = () => {
   const n = pSel.size; if (!n) return;
   const names = [...pSel].map(i => presets[i].name);
@@ -2274,35 +2284,12 @@ function addProjectPresets(list, fromId, toId) {
   }
   if (n) store.set("presets2", presets); return n;
 }
-// ---------- sharing presets: a .json file with the designs (pictures included) ----------
+// ---------- names for exported files (the export window itself is in k_files.js) ----------
 const fileSafe = s => s.replace(/[^\p{L}\p{N} ._-]+/gu, "").trim().slice(0, 40) || "presets";
-async function sharePresets(list, title, asFile) {
-  if (!list.length) { alert("There are no presets to share."); return; }
-  (asFile ? saveJSON : shareJSON)({ app: "label-studio", v: 1, exported: new Date().toISOString(), presets: list.map(p => { const s = scValid(p.scope), pr = s && projects.find(q => q.id === s.p), fl = s && s.f && pr.floors.find(f => f.id === s.f); return { name: p.name, doc: p.doc, ...(s ? { scope: s, project: pr.name, ...(fl ? { floor: fl.name } : {}) } : {}) }; }) }, title,
-    `Label Studio preset${list.length > 1 ? "s" : ""}: open Label Studio → Presets → Import, and pick this file.`);
-}
-function saveJSON(obj, title) {
-  const name = `Label Studio - ${fileSafe(title)}.json`, a = document.createElement("a");
-  a.href = URL.createObjectURL(new File([JSON.stringify(obj)], name, { type: "application/json" })); a.download = name; document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000); status(`Saved ${name} to your downloads.`);
-}
-// Android's share sheet doesn't take .json files, so sharing uses .txt (same content); downloads stay .json
-async function shareJSON(obj, title, text) {
-  const data = JSON.stringify(obj), base = `Label Studio - ${fileSafe(title)}`, file = new File([data], base + ".txt", { type: "text/plain" }), name = base + ".json";
-  if (window.LS_shareFile) { // Android app: the phone's share sheet
-    try { await window.LS_shareFile(base + ".txt", data, text); status(`Shared ${title}.`); } catch (e) { if (!/cancel/i.test(e.message || "")) status("Couldn't share: " + e.message); }
-    return;
-  }
-  try {
-    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "Label Studio", text }); status(`Shared ${title}.`); return; }
-  } catch (e) { if (e.name === "AbortError") return; }
-  const a = document.createElement("a"); a.href = URL.createObjectURL(new File([data], name, { type: "application/json" })); a.download = name; document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(a.href), 5000); status(`Saved ${name} to your downloads.`);
-}
 $("pImport").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   try {
-    const j = JSON.parse(await f.text());
+    const j = await readExport(f);
     const list = Array.isArray(j) ? j : j && j.app === "label-studio" && Array.isArray(j.presets) ? j.presets : null;
     if (!list) throw new Error("this isn't a Label Studio presets file");
     let added = 0, skipped = 0, same = 0;
@@ -2320,6 +2307,7 @@ $("pImport").onchange = async e => {
     if (!store.set("presets2", presets)) { presets.splice(presets.length - added, added); throw new Error("phone storage is full. Delete some presets with photos and try again"); }
     renderPresets(); openDrawer("presetsPanel");
     status(`Imported ${added} preset${added === 1 ? "" : "s"}${same ? `, ${same} you already had` : ""}${skipped ? `, skipped ${skipped} that couldn't be read` : ""}.${added ? " Tap one to use it." : ""}`);
+    afterImport(j, list.filter(p => p && p.doc && Array.isArray(p.doc.objects)).map(p => p.doc));
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
 $("save").onclick = () => openSavePreset(doc);
@@ -2424,14 +2412,18 @@ $("edit").onclick = () => openEditor();
 $("newDesign").onclick = () => { if (confirm("Start a new blank design? (Save the current one as a preset first if you want to keep it.)")) { doc = newDoc(doc.model); saveDoc(); drawMain(); } };
 
 // ================= fonts: search picker, favorites and recent =================
-const fontInfo = f => { const x = allFonts().find(q => q[0] === f); if (!x) return { name: f, tag: "", g: "" }; const m = x[1].match(/^(.+?) \((.+)\)$/); return { name: m ? m[1] : x[1], tag: m ? m[2] : "", g: x[2] }; };
-const allFonts = () => FONTS;
+const allFonts = () => [...myFamilies().map(f => { const r = MYF.find(x => x.family === f); return [f, r.label, "my", r.heb]; }), ...FONTS];
+const fontInfo = f => {
+  const x = allFonts().find(q => q[0] === f); if (!x) return { name: f, tag: "not on this phone", g: "" };
+  if (x[2] === "my") return { name: x[1], tag: x[3] ? "" : "English only", g: x[3] ? "he" : "en" };
+  const m = x[1].match(/^(.+?) \((.+)\)$/); return { name: m ? m[1] : x[1], tag: m ? m[2] : "", g: x[2] };
+};
 const fontCss = f => f === "system-ui" ? "system-ui,sans-serif" : `"${f}",system-ui,sans-serif`;
 // the font buttons (text panel, settings) keep the chosen font in .value, like a list would
 function setFontBtn(id, f) {
   const b = $(id), i = fontInfo(f); b.value = f;
   b.innerHTML = `<span class="fnm"${f === "system-ui" ? "" : " data-notr"}>${esc(i.name)}</span><span class="fcv"></span>`;
-  b.firstChild.style.fontFamily = fontCss(f);
+  b.firstChild.style.fontFamily = fontCss(resolveFont(f)); b.classList.toggle("fgone", !!f && !hasFont(f));
 }
 let fontPick = null; // { cur, sample, done }
 function pickFont(cur, sample, done) {
@@ -2443,22 +2435,23 @@ const fontRecent = () => Array.isArray(S.fontRecent) ? S.fontRecent : [];
 const fontRow = (f, i) => `<div class="frow${f === fontPick.cur ? " on" : ""}"><button class="fpick" data-f="${esc(f)}"${f === fontPick.cur ? ' aria-current="true"' : ""}>
   <span class="fsmp" data-notr dir="auto" style='font-family:${esc(fontCss(f))}'>${esc(fontPick.sample || (i.g === "en" ? "Abc 123" : "אבג Abc 123"))}</span>
   <span class="fcap"><span${f === "system-ui" ? "" : " data-notr"}>${esc(i.name)}</span>${i.tag ? ` · <span>${esc(i.tag)}</span>` : ""}</span></button>
-  <button class="fstar${fontFavs().includes(f) ? " on" : ""}" data-s="${esc(f)}" aria-label="Favorite" aria-pressed="${fontFavs().includes(f)}">${ic("star")}</button></div>`;
+  ${MYF.some(r => r.family === f) ? `<button class="fstar" data-e="${esc(f)}" aria-label="Edit font">${ic("edit")}</button>` : ""}<button class="fstar${fontFavs().includes(f) ? " on" : ""}" data-s="${esc(f)}" aria-label="Favorite" aria-pressed="${fontFavs().includes(f)}">${ic("star")}</button></div>`;
 function renderFonts() {
+  if (!fontPick) return;
   const q = $("fSearch").value.toLowerCase().trim(), g = val.fgroup || "all", ALL = allFonts(), have = f => ALL.some(x => x[0] === f);
-  const secs = [];
+  $("fMy").hidden = g !== "my"; const secs = [];
   const add = (title, list) => { if (list.length) secs.push([title, list]); };
   if (q) { // names that start with the text first, then the rest
     const hit = ALL.map(x => { const n = fontInfo(x[0]), all = `${x[0]} ${x[1]} ${tr(n.tag)}`.toLowerCase(); return [x[0], [x[0], n.name].some(s => s.toLowerCase().startsWith(q)) ? 0 : q.split(/\s+/).every(w => all.includes(w)) ? 1 : 9, x[2]]; })
-      .filter(h => h[1] < 9 && (g === "all" || h[2] === g || (g === "fav" && fontFavs().includes(h[0])))).sort((a, b) => a[1] - b[1]).map(h => h[0]);
+      .filter(h => h[1] < 9 && (g === "all" || h[2] === g || (h[2] === "my" && g === fontInfo(h[0]).g) || (g === "fav" && fontFavs().includes(h[0])))).sort((a, b) => a[1] - b[1]).map(h => h[0]);
     add("", hit);
   } else if (g === "fav") add("", fontFavs().filter(have));
   else if (g === "all") {
     add("Favorites", fontFavs().filter(have)); add("Recently used", fontRecent().filter(f => have(f) && !fontFavs().includes(f)).slice(0, 5));
     add("My fonts", ALL.filter(x => x[2] === "my").map(x => x[0]));
     add("Hebrew and English", ALL.filter(x => x[2] === "he").map(x => x[0])); add("English only", ALL.filter(x => x[2] === "en").map(x => x[0]));
-  } else add("", ALL.filter(x => x[2] === g).map(x => x[0]));
-  $("fontList").innerHTML = secs.map(([t, l]) => (t ? `<div class="plh">${esc(t)}</div>` : "") + l.map(f => fontRow(f, fontInfo(f))).join("")).join("")
+  } else add("", ALL.filter(x => x[2] === g || (x[2] === "my" && fontInfo(x[0]).g === g)).map(x => x[0]));
+  $("fontList").innerHTML = (fontPick && fontPick.cur && !hasFont(fontPick.cur) && !q ? `<button class="fgonerow" data-m="1">${ic("bad")}<span><b data-notr>${esc(fontPick.cur)}</b> <span>is not on this phone. Tap to add it.</span></span></button>` : "") + secs.map(([t, l]) => (t ? `<div class="plh">${esc(t)}</div>` : "") + l.map(f => fontRow(f, fontInfo(f))).join("")).join("")
     || `<p class="hint fnone">${g === "fav" && !q ? "Tap the star next to a font to keep it here." : g === "my" && !q ? "No fonts of your own yet." : "No font matches this search."}</p>`;
 }
 function chooseFont(f) {
@@ -2482,7 +2475,9 @@ $("fontList").onclick = e => {
     const f = s.dataset.s, on = !fontFavs().includes(f), top = $("fontList").scrollTop, h = $("fontList").scrollHeight;
     S.fontFav = on ? [...fontFavs(), f] : fontFavs().filter(x => x !== f); saveS(); renderFonts();
     $("fontList").scrollTop = top + (top > 0 ? $("fontList").scrollHeight - h : 0); // the list stays put while Favorites above it grows
-  } else if (p) chooseFont(p.dataset.f);
+  } else if (e.target.closest("[data-e]")) openFontEdit(e.target.closest("[data-e]").dataset.e);
+  else if (e.target.closest("[data-m]")) openMissing([fontPick.cur]);
+  else if (p) chooseFont(p.dataset.f);
 };
 // web app: keep every bundled font on the phone, so all of them work offline (the Android app has them inside)
 if (!NATIVE && "caches" in window && "serviceWorker" in navigator && location.protocol === "https:" && !(navigator.connection && navigator.connection.saveData)) setTimeout(async () => {
@@ -2491,6 +2486,224 @@ if (!NATIVE && "caches" in window && "serviceWorker" in navigator && location.pr
     for (const m of css.matchAll(/url\(([^)]+\.woff2)\)/g)) { const u = new URL("fonts/" + m[1], location.href).href; if (!await c.match(u)) await c.add(u).catch(() => {}); }
   } catch {}
 }, 4000);
+
+// ================= your own fonts: import, storage, missing fonts =================
+// Kept in IndexedDB (font files are too big for localStorage). One record per file: { id, family, label, file, ext, weight, style, range, heb, data }
+let MYF = [];
+const idb = () => new Promise((ok, bad) => { const r = indexedDB.open("label-studio-fonts", 1); r.onupgradeneeded = () => r.result.createObjectStore("fonts", { keyPath: "id" }); r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); });
+async function idbRun(mode, fn) {
+  const db = await idb();
+  try { return await new Promise((ok, bad) => { const t = db.transaction("fonts", mode), rq = fn(t.objectStore("fonts")); t.oncomplete = () => ok(rq && rq.result); t.onerror = t.onabort = () => bad(t.error || new Error("the phone's storage is full")); }); }
+  finally { db.close(); }
+}
+const famClean = s => String(s || "").replace(/["'\\<>{};\u0000-\u001f]/g, "").replace(/\s+/g, " ").trim().slice(0, 60);
+const myFamilies = () => [...new Set(MYF.map(r => r.family))];
+const hasFont = f => FONTS.some(x => x[0] === f) || MYF.some(r => r.family === f);
+async function addFace(r) { r.face = new FontFace(r.family, r.data.slice(0), { weight: r.weight, style: r.style, ...(r.range ? { unicodeRange: r.range } : {}) }); await r.face.load(); document.fonts.add(r.face); }
+async function loadMyFonts() {
+  let l = []; try { l = await idbRun("readonly", s => s.getAll()); } catch {}
+  for (const r of l || []) { try { await addFace(r); MYF.push(r); } catch {} }
+}
+const rec = ({ face, ...r }) => r;
+async function storeFont(r) { // checks the font opens, then keeps it
+  r.id = [r.family, r.weight, r.style, r.range || ""].join("|"); await addFace(r);
+  try { await idbRun("readwrite", s => s.put(rec(r))); } catch (e) { document.fonts.delete(r.face); throw new Error("the phone's storage is full"); }
+  const old = MYF.find(x => x.id === r.id); if (old) { document.fonts.delete(old.face); MYF.splice(MYF.indexOf(old), 1); }
+  MYF.push(r); if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+}
+async function removeFont(family) {
+  const l = MYF.filter(r => r.family === family); await idbRun("readwrite", s => { l.forEach(r => s.delete(r.id)); });
+  l.forEach(r => document.fonts.delete(r.face)); MYF = MYF.filter(r => r.family !== family);
+}
+// does the font have Hebrew letters? With two very different stand-ins, the width only stays the same if the font draws every letter itself
+async function hebrewIn(family) {
+  const t = "אבגדהוזחטיכלמנסעפצקרשתםןץףך", c = document.createElement("canvas").getContext("2d");
+  const w = async fb => { c.font = `60px "${family}", "${fb}"`; await document.fonts.load(c.font, t); return [...t].map(ch => c.measureText(ch).width.toFixed(2)).join(); };
+  await Promise.all(["Heebo", "Karantina"].map(f => document.fonts.load(`60px "${f}"`, t))); return await w("Heebo") === await w("Karantina");
+}
+// name, bold, italic and variable weight from inside a .ttf / .otf file; other types go by the file name
+function sfntInfo(buf) {
+  try {
+    const v = new DataView(buf), tag = v.getUint32(0); if (![0x00010000, 0x4F54544F, 0x74727565].includes(tag)) return null;
+    const T = {}; for (let i = 0; i < v.getUint16(4); i++) { const p = 12 + i * 16; T[String.fromCharCode(...new Uint8Array(buf, p, 4))] = v.getUint32(p + 8); }
+    const n = T.name, out = {}; if (!n) return null; const so = n + v.getUint16(n + 4);
+    for (let i = 0; i < v.getUint16(n + 2); i++) {
+      const p = n + 6 + i * 12, pl = v.getUint16(p), lang = v.getUint16(p + 4), id = v.getUint16(p + 6); if (id !== 1 && id !== 2) continue;
+      const b = new Uint8Array(buf, so + v.getUint16(p + 10), v.getUint16(p + 8)), s = pl === 1 ? new TextDecoder("latin1").decode(b) : new TextDecoder("utf-16be").decode(b), score = pl === 3 && lang === 0x409 ? 3 : pl === 3 ? 2 : 1;
+      if (!out[id] || score > out[id][1]) out[id] = [s, score];
+    }
+    return { family: out[1] && out[1][0], sub: (out[2] && out[2][0]) || "", variable: !!T.fvar };
+  } catch { return null; }
+}
+const FONT_EXT = /\.(ttf|otf|woff2?)$/i;
+async function importFontFile(f, asFamily) {
+  if (!FONT_EXT.test(f.name)) throw new Error(tr("only .ttf, .otf, .woff and .woff2 font files work"));
+  if (f.size > 20e6) throw new Error(tr("this font file is too big (over 20 MB)"));
+  const data = await f.arrayBuffer(), base = f.name.replace(FONT_EXT, ""), inf = sfntInfo(data);
+  const st = inf ? inf.sub : (base.match(/[-_ ]((?:bold|italic|oblique|regular)+)$/i) || ["", ""])[1];
+  let family = asFamily || famClean((inf && inf.family) || base.replace(/[-_ ](bold|italic|oblique|regular)+$/i, "").replace(/[-_]+/g, " ")) || "My font";
+  if (!asFamily && FONTS.some(x => x[0] === family)) family += " (my file)";
+  const same = MYF.find(r => r.family === family);
+  const r = { family, label: same ? same.label : family, file: f.name, ext: f.name.match(FONT_EXT)[1].toLowerCase(), weight: inf && inf.variable ? "100 900" : /bold/i.test(st) ? "700" : "400", style: /italic|oblique/i.test(st) ? "italic" : "normal", range: "", heb: false, data };
+  try { await storeFont(r); } catch (e) { throw new Error(/storage/.test(e.message) ? tr("the phone's storage is full") : tr("this isn't a font file that can be opened")); }
+  r.heb = await hebrewIn(family); MYF.filter(x => x.family === family).forEach(x => x.heb = r.heb); await idbRun("readwrite", s => s.put(rec(r)));
+  return r;
+}
+const redrawFonts = async () => { await docFonts(doc); drawMain(); if ($("ed").open) { await docFonts(ED.doc); edRender(); } };
+$("fImport").onchange = async e => {
+  const fs = [...e.target.files]; e.target.value = ""; const bad = [], good = new Set(); let last;
+  for (const f of fs) { try { last = await importFontFile(f); good.add(last.family); } catch (er) { bad.push(`${f.name}: ${er.message}`); } }
+  if (bad.length) alert(tr("Couldn't import:") + "\n" + bad.join("\n"));
+  if (good.size) { setVal("fgroup", "my"); $("fSearch").value = ""; renderFonts(); $("fontList").scrollTop = 0; redrawFonts(); }
+};
+// a font's own little page: its name in the list, details, delete
+let feFam = "";
+function openFontEdit(f) {
+  const l = MYF.filter(r => r.family === f); if (!l.length) return; feFam = f;
+  $("feName").value = l[0].label; $("feInfo").innerHTML = `<span data-notr>${esc([...new Set(l.map(r => r.file))].slice(0, 4).join(", "))} · ${Math.round(l.reduce((n, r) => n + r.data.byteLength, 0) / 1024)} KB</span> · <span>${l[0].heb ? "Has Hebrew letters" : "No Hebrew letters: Hebrew text will show in another font"}</span>`;
+  $("fontEditDlg").showModal();
+}
+$("feOk").onclick = async () => {
+  const n = famClean($("feName").value); if (!n) return; const l = MYF.filter(r => r.family === feFam); l.forEach(r => r.label = n);
+  await idbRun("readwrite", s => { l.forEach(r => s.put(rec(r))); }); $("fontEditDlg").close(); renderFonts(); if ($("tFont").value === feFam) setFontBtn("tFont", feFam);
+};
+$("feDel").onclick = async () => {
+  const n = presets.filter(p => docFams(p.doc).includes(feFam)).length + (docFams(doc).includes(feFam) ? 1 : 0);
+  if (!confirm(`Delete the font "${MYF.find(r => r.family === feFam).label}"?${n ? ` ${n} of your designs use it and will show another font.` : ""}`)) return;
+  await removeFont(feFam); $("fontEditDlg").close(); renderFonts(); ["tFont", "sFont"].forEach(id => { if ($(id).value === feFam) setFontBtn(id, feFam); }); redrawFonts();
+};
+
+// ---------- fonts a design asks for that aren't on this phone ----------
+const docFams = d => [...new Set(((d && d.objects) || []).filter(o => o.type === "text" && o.font).map(o => String(o.font)))];
+const missingIn = docs => [...new Set(docs.flatMap(docFams))].filter(f => !hasFont(f));
+const guessFont = f => /arial|helvet/i.test(f) ? "Arimo" : /mono|courier|code|console/i.test(f) ? "Cousine" : /hand|script|brush|ktav|marker/i.test(f) ? "Gveret Levin" : /times|david|frank|garamond|georgia|(?<!sans.?)serif/i.test(f) ? "Frank Ruhl Libre" : /condens|narrow/i.test(f) ? "Karantina" : "Heebo";
+// what is really drawn for a font name; the design keeps the original name, so adding the font later puts it right
+function resolveFont(f) {
+  if (!f) return "Heebo"; if (hasFont(f)) return f;
+  const s = S.fontSub && S.fontSub[f]; return s && hasFont(s) ? s : guessFont(f);
+}
+let missFams = [], missAt = null;
+function openMissing(fams) { missFams = fams; renderMissing(); if (!$("fontMissDlg").open) $("fontMissDlg").showModal(); }
+function renderMissing() {
+  $("fmList").innerHTML = missFams.map((f, i) => { const ok = hasFont(f), s = fontInfo(resolveFont(f)); return `<div class="fmiss"><b data-notr>${esc(f)}</b><span class="hint">${ok ? "Added. Your designs use it now." : `<span>Showing instead:</span> <span data-notr>${esc(s.name)}</span>`}</span>
+    ${ok ? "" : `<div class="btnrow"><button class="btn" data-dl="${i}">${ic("import")}<span>Download</span></button><button class="btn" data-file="${i}">${ic("plus")}<span>Choose file</span></button><button class="btn" data-sub="${i}">${ic("type")}<span>Use another font</span></button></div>`}</div>`; }).join("");
+}
+const afterFont = () => { renderMissing(); if ($("fontDlg").open) renderFonts(); redrawFonts(); if ($("tFont").value) setFontBtn("tFont", $("tFont").value); };
+$("fmList").onclick = async e => {
+  const b = e.target.closest("button"); if (!b) return; const f = missFams[b.dataset.dl ?? b.dataset.file ?? b.dataset.sub];
+  if (b.dataset.file !== undefined) { missAt = f; $("fmFile").click(); }
+  else if (b.dataset.sub !== undefined) pickFont(resolveFont(f), "", g => { S.fontSub = { ...(S.fontSub || {}), [f]: g }; saveS(); afterFont(); });
+  else {
+    b.disabled = true; b.querySelector("span").textContent = "Downloading…";
+    try { await googleFont(f); afterFont(); } catch (er) { renderMissing(); alert(er.message); }
+  }
+};
+$("fmFile").onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f || !missAt) return; try { await importFontFile(f, famClean(missAt)); afterFont(); } catch (er) { alert(tr("Couldn't import:") + "\n" + er.message); } };
+// the only time the app asks Google for a font: when Download is tapped
+async function googleFont(family) {
+  if (!/^[\w .+-]{1,60}$/.test(family)) throw new Error(tr("Google Fonts has no font with this name. Choose the font file instead."));
+  const q = encodeURIComponent(family).replace(/%20/g, "+"); let css = "", net = false;
+  for (const w of [":wght@400;700", ""]) { try { const r = await fetch(`https://fonts.googleapis.com/css2?family=${q}${w}`); net = true; if (r.ok) { css = await r.text(); break; } } catch {} }
+  if (!css) throw new Error(tr(net ? "Google Fonts has no font with this name. Choose the font file instead." : "Couldn't get this font. Either there is no internet, or Google Fonts has no font with this name."));
+  const list = [...css.matchAll(/(?:\/\*\s*([\w-]+)\s*\*\/\s*)?@font-face\s*\{([^}]*)\}/g)].filter(m => !m[1] || /^(latin|latin-ext|hebrew|cyrillic|arabic)$/.test(m[1])).map(m => {
+    const g = k => (m[2].match(new RegExp(k + ":\\s*([^;]+)")) || [])[1]; return { sub: m[1] || "", weight: (g("font-weight") || "400").trim(), style: (g("font-style") || "normal").trim(), range: (g("unicode-range") || "").trim(), url: (m[2].match(/url\((https:\/\/fonts\.gstatic\.com\/[^)]+)\)/) || [])[1] }; }).filter(x => x.url);
+  try {
+    const heb = list.some(x => x.sub === "hebrew"), got = await Promise.all(list.map(async x => { const r = await fetch(x.url); if (!r.ok) throw 0; return { ...x, data: await r.arrayBuffer() }; })); if (!got.length) throw 0;
+    for (const x of got) await storeFont({ family, label: family, file: "Google Fonts", ext: "woff2", weight: x.weight, style: x.style, range: x.range, heb, data: x.data });
+  } catch { throw new Error(tr("The font download didn't finish. Check the internet connection and try again.")); }
+}
+
+// ================= export files: ZIP (design, photos and fonts as separate files), reading ZIP, JSON and TXT =================
+const CRC = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+const crc32 = b => { let c = ~0; for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8); return ~c >>> 0; };
+const pipe = async (b, s) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(s)).arrayBuffer());
+async function makeZip(files) { // [[name, Uint8Array, compress]]
+  const parts = [], dir = []; let at = 0; const d = new Date(), dt = ((d.getFullYear() - 1980) << 25 | (d.getMonth() + 1) << 21 | d.getDate() << 16 | d.getHours() << 11 | d.getMinutes() << 5 | d.getSeconds() >> 1) >>> 0;
+  for (const [name, raw, comp] of files) {
+    const n = new TextEncoder().encode(name), z = comp && window.CompressionStream ? await pipe(raw, new CompressionStream("deflate-raw")) : raw, m = z === raw ? 0 : 8;
+    const common = v => { v.u16(20); v.u16(0x800); v.u16(m); v.u32(dt); v.u32(crc32(raw)); v.u32(z.length); v.u32(raw.length); v.u16(n.length); v.u16(0); };
+    const w = size => { const b = new DataView(new ArrayBuffer(size)); let p = 0; return { b, u16(x) { b.setUint16(p, x, true); p += 2; }, u32(x) { b.setUint32(p, x, true); p += 4; } }; };
+    const h = w(30); h.u32(0x04034b50); common(h); parts.push(h.b.buffer, n, z);
+    const c = w(46); c.u32(0x02014b50); c.u16(20); common(c); c.u16(0); c.u16(0); c.u16(0); c.u32(0); c.u32(at); dir.push(c.b.buffer, n); at += 30 + n.length + z.length;
+  }
+  const size = dir.reduce((s, x) => s + x.byteLength, 0), e = new DataView(new ArrayBuffer(22));
+  e.setUint32(0, 0x06054b50, true); e.setUint16(8, files.length, true); e.setUint16(10, files.length, true); e.setUint32(12, size, true); e.setUint32(16, at, true);
+  return new Blob([...parts, ...dir, e.buffer], { type: "application/zip" });
+}
+async function readZip(buf) {
+  const v = new DataView(buf), out = new Map(); let e = buf.byteLength - 22, total = 0;
+  while (e >= 0 && v.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error("the ZIP file is damaged");
+  let p = v.getUint32(e + 16, true);
+  for (let i = v.getUint16(e + 10, true); i > 0; i--) {
+    if (v.getUint32(p, true) !== 0x02014b50) throw new Error("the ZIP file is damaged");
+    const m = v.getUint16(p + 10, true), cs = v.getUint32(p + 20, true), us = v.getUint32(p + 24, true), nl = v.getUint16(p + 28, true), lo = v.getUint32(p + 42, true), name = new TextDecoder().decode(new Uint8Array(buf, p + 46, nl));
+    p += 46 + nl + v.getUint16(p + 30, true) + v.getUint16(p + 32, true);
+    if (name.endsWith("/")) continue; if ((total += us) > 300e6) throw new Error("the ZIP file is too big");
+    const z = new Uint8Array(buf, lo + 30 + v.getUint16(lo + 26, true) + v.getUint16(lo + 28, true), cs);
+    const b = m === 0 ? z.slice() : m === 8 ? await pipe(z, new DecompressionStream("deflate-raw")) : null;
+    if (!b || b.length !== us) throw new Error("the ZIP file is damaged"); out.set(name, b);
+  }
+  return out;
+}
+const b64 = b => new Promise((ok, bad) => { const r = new FileReader(); r.onload = () => ok(r.result.slice(r.result.indexOf(",") + 1)); r.onerror = () => bad(r.error); r.readAsDataURL(new Blob([b])); });
+const unb64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+const fontMeta = ({ family, label, file, ext, weight, style, range, heb }) => ({ family, label, file, ext, weight, style, range, heb });
+async function packZip(obj, recs) {
+  const files = [], photos = new Map(), o = { ...obj };
+  if (recs.length || obj.kind === "backup") o.fontFiles = recs.map((r, i) => { const path = `fonts/${i + 1} ${r.family.replace(/[^\p{L}\p{N} ._-]+/gu, "")}.${r.ext}`; files.push([path, new Uint8Array(r.data), /ttf|otf/.test(r.ext)]); return { ...fontMeta(r), path }; });
+  // photos sit inside the design as text; in the ZIP they become normal picture files
+  const json = JSON.stringify(o).replace(/data:image\/(jpeg|png|webp);base64,([A-Za-z0-9+/=]+)/g, (m, t, d) => { if (!photos.has(m)) { const n = `${photos.size + 1}.${t === "jpeg" ? "jpg" : t}`; photos.set(m, n); files.push(["photos/" + n, unb64(d), false]); } return `@@photo:${photos.get(m)}@@`; });
+  return makeZip([["label-studio.json", new TextEncoder().encode(json), true], ...files]);
+}
+async function packText(obj, recs) {
+  return JSON.stringify(recs.length || obj.kind === "backup" ? { ...obj, fontFiles: await Promise.all(recs.map(async r => ({ ...fontMeta(r), data: await b64(r.data) }))) } : obj);
+}
+async function readExport(f) { // any Label Studio file: .zip, .json or .txt
+  const buf = await f.arrayBuffer(), h = new Uint8Array(buf, 0, Math.min(2, buf.byteLength));
+  if (!(h[0] === 0x50 && h[1] === 0x4B)) { const j = JSON.parse(new TextDecoder().decode(buf)); if (j && Array.isArray(j.fontFiles)) for (const r of j.fontFiles) try { r.data = unb64(r.data).buffer; } catch { r.data = null; } return j; }
+  const z = await readZip(buf), main = z.get("label-studio.json"); if (!main) throw new Error("this ZIP isn't from Label Studio");
+  const urls = {}; for (const [n, b] of z) if (n.startsWith("photos/")) urls[n.slice(7)] = `data:image/${n.endsWith("jpg") ? "jpeg" : n.split(".").pop()};base64,` + await b64(b);
+  const j = JSON.parse(new TextDecoder().decode(main).replace(/@@photo:(\d+\.(?:jpg|png|webp))@@/g, (m, n) => urls[n] || m));
+  if (Array.isArray(j.fontFiles)) for (const r of j.fontFiles) { const b = z.get(r.path); r.data = b ? b.buffer : null; }
+  return j;
+}
+// fonts that came with a file; the ones already here stay as they are
+async function addFontFiles(list) {
+  const have = new Set(myFamilies()), added = new Set();
+  for (const r of Array.isArray(list) ? list : []) {
+    const family = famClean(r && r.family); if (!family || !(r.data instanceof ArrayBuffer) || have.has(family) || FONTS.some(x => x[0] === family)) continue;
+    try { await storeFont({ family, label: famClean(r.label) || family, file: String(r.file || "").slice(0, 80), ext: /^(ttf|otf|woff2?)$/.test(r.ext) ? r.ext : "ttf", weight: /^[1-9]\d{2,3}( [1-9]\d{2,3})?$/.test(r.weight) ? r.weight : "400", style: r.style === "italic" ? "italic" : "normal", range: /^[U+0-9A-Fa-f,\-? ]*$/.test(r.range || "") ? r.range || "" : "", heb: !!r.heb, data: r.data }); added.add(family); } catch {}
+  }
+  return added.size;
+}
+async function afterImport(j, docs) { // bring in the fonts sent along, then ask about any that are still missing
+  const n = await addFontFiles(j.fontFiles); if (n) redrawFonts();
+  const miss = missingIn(docs).filter(f => !(S.fontSub && S.fontSub[f])); if (miss.length) openMissing(miss);
+}
+
+// ---------- the Share / export window, used for presets, projects, shapes and backups ----------
+let EX = null;
+const canShareText = () => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["{}"], "a.txt", { type: "text/plain" })] })); } catch { return false; } };
+function exportDlg(x) { // { title, name, obj: () => data, text, docs, toProject }
+  EX = x; const fams = [...new Set((x.docs || []).flatMap(docFams))].filter(f => MYF.some(r => r.family === f)), app = !!window.LS_shareFile, send = app || canShareText();
+  EX.fams = fams; $("psShTitle").textContent = x.title; $("psShSend").hidden = !send; $("psShFile").hidden = app; $("psShProj").hidden = !x.toProject;
+  $("psShFonts").hidden = !fams.length; $("psShInc").checked = false; $("psShNames").textContent = fams.map(f => fontInfo(f).name).join(", ");
+  if (!x.toProject && !fams.length && send !== !app) return runExport(app); // only one way to go: no need to ask
+  $("psShareDlg").showModal();
+}
+async function runExport(send) {
+  const x = EX, obj = x.obj(), recs = obj.kind === "backup" ? MYF : $("psShInc").checked ? MYF.filter(r => x.fams.includes(r.family)) : [], base = `Label Studio - ${fileSafe(x.name)}`;
+  if ($("psShareDlg").open) $("psShareDlg").close();
+  try {
+    if (send && window.LS_shareFile) { await window.LS_shareFile(base + ".zip", await b64(await packZip(obj, recs)), x.text); status(`Shared ${x.name}.`); return; }
+    if (send) { await navigator.share({ files: [new File([await packText(obj, recs)], base + ".txt", { type: "text/plain" })], title: "Label Studio", text: x.text }); status(`Shared ${x.name}.`); return; } // Chrome's share button takes .txt but not .zip
+    const a = document.createElement("a"); a.href = URL.createObjectURL(await packZip(obj, recs)); a.download = base + ".zip"; document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 20000); status(`Saved ${base}.zip to your downloads.`);
+  } catch (e) { if (e.name !== "AbortError" && !/cancel/i.test(e.message || "")) alert(tr("Couldn't share:") + " " + e.message); }
+}
+$("psShSend").onclick = () => runExport(true);
+$("psShFile").onclick = () => runExport(false);
+$("psShProj").onclick = () => { $("psShareDlg").close(); EX.toProject(); };
 
 // ================= the canvas editor =================
 const ED = { doc: null, sel: -1, tab: "move", undo: [], redo: [], zoom: 0, drag: null, pending: false, line: null, box: null, regen: 0 };
@@ -3099,7 +3312,7 @@ function catFor(it) {
 $("shImport").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
   if (/^image\//.test(f.type) || isHeic(f)) { ED.toShape = true; await pickImage({ target: { files: [f], value: "" } }, false); return; }
-  let j; try { j = JSON.parse(await f.text()); } catch { alert("That file isn't a picture or a Label Studio shapes file."); return; }
+  let j; try { j = await readExport(f); } catch { alert("That file isn't a picture or a Label Studio shapes file."); return; }
   const list = j && j.app === "label-studio" && j.kind === "shapes" && Array.isArray(j.shapes) ? j.shapes : null;
   if (!list) { alert(j && j.app === "label-studio" ? "That's a presets, projects or backup file. Import it from Presets, Projects or Settings instead." : "That file isn't a picture or a Label Studio shapes file."); return; }
   let added = 0, same = 0, bad = 0;
@@ -3117,8 +3330,8 @@ $("shImport").onchange = async e => {
 $("shExport").onclick = () => {
   const own = sEdit && sPick.size ? SL.custom.filter(c => sPick.has(c.id)) : SL.custom;
   if (!own.length) { alert(sEdit && sPick.size ? "Only your own shapes can be exported. Select some from My shapes or another tab." : "You have no shapes of your own yet."); return; }
-  shareJSON({ app: "label-studio", kind: "shapes", v: 1, shapes: own.map(c => ({ name: c.name, cat: c.cat, catName: (SL.cats.find(x => x.k === c.cat) || {}).n, bmp: { w: c.bmp.w, h: c.bmp.h, cls: rle(c.bmp.cls) } })) },
-    own.length === 1 ? own[0].name : `${own.length} shapes`, "Label Studio shapes: open Label Studio → Edit → Shapes → Import, and pick this file.");
+  exportDlg({ title: tr("Share shapes"), name: own.length === 1 ? own[0].name : `${own.length} shapes`, text: "Label Studio shapes: open Label Studio → Edit → Shapes → Import, and pick this file.",
+    obj: () => ({ app: "label-studio", kind: "shapes", v: 1, shapes: own.map(c => ({ name: c.name, cat: c.cat, catName: (SL.cats.find(x => x.k === c.cat) || {}).n, bmp: { w: c.bmp.w, h: c.bmp.h, cls: rle(c.bmp.cls) } })) }) });
 };
 $("sSize").addEventListener("input", () => editSel(o => o.size = +$("sSize").value));
 // ---------- QR builder: website, contact card (with website), Wi-Fi, phone, email, text ----------
@@ -3785,8 +3998,12 @@ $("mvOk").onclick = () => {
   $("moveDlg").close();
 };
 // ---------- sharing projects ----------
-$("projShare").onclick = () => { const p = curProj(); if (p) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects: [{ ...p, presets: presetsOfProject(p) }] }, p.name, `Label Studio project "${p.name}": open Label Studio → 🏢 Projects → Import, and pick this file.`); };
-$("projShareAll").onclick = () => { if (projects.length) shareJSON({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects: projects.map(p => ({ ...p, presets: presetsOfProject(p) })) }, "all projects", "Label Studio projects: open Label Studio → 🏢 Projects → Import, and pick this file."); };
+function shareProjects(list, name, text) {
+  exportDlg({ title: `${tr("Share")} ${list.length === 1 ? `"${list[0].name}"` : tr("all projects")}`, name, text, docs: list.flatMap(p => presetsOfProject(p).map(q => q.doc)),
+    obj: () => ({ app: "label-studio", kind: "projects", v: 1, exported: new Date().toISOString(), projects: list.map(p => ({ ...p, presets: presetsOfProject(p) })) }) });
+}
+$("projShare").onclick = () => { const p = curProj(); if (p) shareProjects([p], p.name, `Label Studio project "${p.name}": open Label Studio → Projects → Import, and pick this file.`); };
+$("projShareAll").onclick = () => { if (projects.length) shareProjects(projects, "all projects", "Label Studio projects: open Label Studio → Projects → Import, and pick this file."); };
 const validProj = p => p && typeof p.name === "string" && Array.isArray(p.floors) && p.floors.every(f => f && typeof f.name === "string" && Array.isArray(f.rooms) && f.rooms.every(r => r && typeof r.name === "string" && Array.isArray(r.devices) && r.devices.every(d => d && typeof d.mac === "string" && typeof d.name === "string")));
 function cleanProj(p) { // fresh, safe copy with string fields only
   return { id: String(p.id || uid()), name: p.name.slice(0, 80), floors: p.floors.map(f => ({ id: String(f.id || uid()), name: f.name.slice(0, 60), rooms: f.rooms.map(r => ({ id: String(r.id || uid()), name: r.name.slice(0, 60),
@@ -3795,7 +4012,7 @@ function cleanProj(p) { // fresh, safe copy with string fields only
 $("projImport").onchange = async e => {
   const file = e.target.files[0]; e.target.value = ""; if (!file) return;
   try {
-    const j = JSON.parse(await file.text());
+    const j = await readExport(file);
     if (!j || j.app !== "label-studio" || !Array.isArray(j.projects)) throw new Error(j && j.presets ? "this is a presets file: import it under Presets" : "this isn't a Label Studio projects file");
     let added = 0, replaced = 0, same = 0, bad = 0, pres = 0;
     for (const raw of j.projects) {
@@ -3810,6 +4027,7 @@ $("projImport").onchange = async e => {
     saveProjects(); renderProjects(); openDrawer("projDrawer");
     if (pres) renderPresets();
     status(`Projects: ${added} added${replaced ? `, ${replaced} replaced` : ""}${same ? `, ${same} already up to date` : ""}${bad ? `, ${bad} couldn't be read` : ""}.${pres ? ` ${pres} preset${pres === 1 ? "" : "s"} came with ${pres === 1 ? "it" : "them"}.` : ""}`);
+    afterImport(j, j.projects.flatMap(p => (p && Array.isArray(p.presets) ? p.presets : [])).filter(q => q && q.doc && Array.isArray(q.doc.objects)).map(q => q.doc));
   } catch (err) { alert("Couldn't import: " + err.message + "."); }
 };
 
@@ -3854,12 +4072,12 @@ $("sExport").onclick = () => {
   const data = {};
   for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (APP_KEYS(k)) data[k] = localStorage.getItem(k); }
   const d = new Date(), stamp = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  shareJSON({ app: "label-studio", kind: "backup", v: 1, version: VERSION, exported: d.toISOString(), data }, "Backup " + stamp,
-    `Label Studio backup: ${presets.length} presets, ${projects.length} projects. Restore it in ⚙️ Settings → Restore.`);
+  exportDlg({ title: tr("Back up everything"), name: "Backup " + stamp, text: `Label Studio backup: ${presets.length} presets, ${projects.length} projects. Restore it in ⚙️ Settings → Restore.`,
+    obj: () => ({ app: "label-studio", kind: "backup", v: 1, version: VERSION, exported: d.toISOString(), data }) });
 };
 $("sImport").onchange = async e => {
   const f = e.target.files[0]; e.target.value = ""; if (!f) return;
-  let j; try { j = JSON.parse(await f.text()); } catch { alert("That file isn't a Label Studio backup."); return; }
+  let j; try { j = await readExport(f); } catch { alert("That file isn't a Label Studio backup."); return; }
   if (!j || j.app !== "label-studio" || j.kind !== "backup" || !j.data || typeof j.data !== "object") {
     alert(j && j.app === "label-studio" ? "That's a presets or projects file. Import it from ⭐ Presets or 🏢 Projects instead." : "That file isn't a Label Studio backup."); return;
   }
@@ -3868,12 +4086,15 @@ $("sImport").onchange = async e => {
   for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (APP_KEYS(k)) localStorage.removeItem(k); }
   try { for (const k of keys) if (typeof j.data[k] === "string") localStorage.setItem(k, j.data[k]); }
   catch { alert("The phone's storage is full; part of the backup couldn't be restored."); }
+  if (Array.isArray(j.fontFiles)) { for (const x of myFamilies()) await removeFont(x).catch(() => {}); await addFontFiles(j.fontFiles); } // backups from before v0.33 have no fonts: keep the ones here
+  try { sessionStorage.setItem("fontCheck", "1"); } catch {}
   location.reload();
 };
-$("sReset").onclick = () => {
-  if (!confirm("Reset the app? This deletes all presets, projects, saved labels, settings and the current design on this phone.")) return;
+$("sReset").onclick = async () => {
+  if (!confirm("Reset the app? This deletes all presets, projects, saved labels, imported fonts, settings and the current design on this phone.")) return;
   if (!confirm("Are you sure? This can't be undone.")) return;
   for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (APP_KEYS(k)) localStorage.removeItem(k); }
+  for (const x of myFamilies()) await removeFont(x).catch(() => {});
   location.reload();
 };
 
@@ -3883,6 +4104,14 @@ const HE = {
   "Hebrew": "עברית", "All": "הכול", "Choose a font": "בחירת גופן", "Search fonts": "חיפוש גופנים", "Font": "גופן", "Favorites": "מועדפים", "Favorite": "מועדף", "Recently used": "בשימוש לאחרונה", "My fonts": "הגופנים שלי", "Hebrew and English": "עברית ואנגלית", "English only": "אנגלית בלבד",
   "No font matches this search.": "אין גופן שמתאים לחיפוש.", "Tap the star next to a font to keep it here.": "הקישו על הכוכב ליד גופן כדי לשמור אותו כאן.", "No fonts of your own yet.": "עדיין אין גופנים משלכם.", "Phone default": "ברירת המחדל של הטלפון",
   "narrow": "צר", "serif": "סריף", "handwritten": "כתב יד", "script": "כתב מחובר", "fixed width": "רוחב קבוע", "heavy": "כבד", "pixel": "פיקסלים", "like Arial": "דומה ל-Arial", "like Times": "דומה ל-Times",
+  "Import": "ייבוא", "Include font files": "לצרף את קובצי הגופנים", "Your own fonts used here:": "הגופנים שלכם שבשימוש כאן:", "Without the files, only the font names are sent, and the other phone asks what to use. Only send font files you are allowed to share.": "בלי הקבצים נשלחים רק שמות הגופנים, והטלפון השני ישאל במה להשתמש. שלחו רק קובצי גופנים שמותר לכם לשתף.",
+  "Save as a file (ZIP)": "שמירה כקובץ (ZIP)", "Share shapes": "שיתוף צורות", "all projects": "כל הפרויקטים",
+  "Import .ttf, .otf, .woff or .woff2 files. They stay on this phone and work offline. Only import fonts you are allowed to use.": "ייבאו קובצי ‎.ttf, ‎.otf, ‎.woff או ‎.woff2‏. הם נשארים בטלפון ועובדים בלי אינטרנט. ייבאו רק גופנים שמותר לכם להשתמש בהם.",
+  "My font": "הגופן שלי", "Name in the list": "השם ברשימה", "Edit font": "עריכת הגופן", "Has Hebrew letters": "כולל אותיות עבריות", "No Hebrew letters: Hebrew text will show in another font": "אין אותיות עבריות: טקסט בעברית יוצג בגופן אחר",
+  "Missing fonts": "גופנים חסרים", "Some designs use fonts that are not on this phone. Another font is shown until you add them. Download looks for the font on Google Fonts and needs internet.": "יש עיצובים עם גופנים שלא נמצאים בטלפון. עד שתוסיפו אותם יוצג גופן אחר. ההורדה מחפשת את הגופן ב-Google Fonts ודורשת אינטרנט.",
+  "Showing instead:": "מוצג במקומו:", "Added. Your designs use it now.": "נוסף. העיצובים שלכם משתמשים בו עכשיו.", "Download": "הורדה", "Downloading…": "מוריד…", "Choose file": "בחירת קובץ", "Use another font": "גופן אחר", "not on this phone": "לא נמצא בטלפון", "is not on this phone. Tap to add it.": "לא נמצא בטלפון. הקישו כדי להוסיף אותו.",
+  "Couldn't import:": "הייבוא נכשל:", "Couldn't share:": "השיתוף נכשל:", "only .ttf, .otf, .woff and .woff2 font files work": "אפשר לייבא רק קובצי ‎.ttf, ‎.otf, ‎.woff ו-‎.woff2", "this font file is too big (over 20 MB)": "קובץ הגופן גדול מדי (מעל 20 MB)", "the phone's storage is full": "האחסון בטלפון מלא", "this isn't a font file that can be opened": "אי אפשר לפתוח את הקובץ הזה כגופן",
+  "Google Fonts has no font with this name. Choose the font file instead.": "אין ב-Google Fonts גופן בשם הזה. בחרו את קובץ הגופן במקום.", "Couldn't get this font. Either there is no internet, or Google Fonts has no font with this name.": "לא הצלחנו להביא את הגופן. ייתכן שאין אינטרנט, או שאין ב-Google Fonts גופן בשם הזה.", "The font download didn't finish. Check the internet connection and try again.": "הורדת הגופן לא הסתיימה. בדקו את החיבור לאינטרנט ונסו שוב.",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4010,7 +4239,7 @@ const HE = {
   "Switching language…": "מחליף שפה…", "That file isn't a Label Studio backup.": "הקובץ הזה אינו גיבוי של Label Studio.",
   "That's a presets or projects file. Import it from ⭐ Presets or 🏢 Projects instead.": "זה קובץ תבניות או פרויקטים. ייבאו אותו מתבניות או מפרויקטים.",
   "The phone's storage is full; part of the backup couldn't be restored.": "אחסון הטלפון מלא; חלק מהגיבוי לא שוחזר.",
-  "Reset the app? This deletes all presets, projects, saved labels, settings and the current design on this phone.": "לאפס את האפליקציה? הפעולה מוחקת את כל התבניות, הפרויקטים, התוויות השמורות, ההגדרות והעיצוב הנוכחי בטלפון הזה.",
+  "Reset the app? This deletes all presets, projects, saved labels, imported fonts, settings and the current design on this phone.": "לאפס את האפליקציה? הפעולה מוחקת את כל התבניות, הפרויקטים, התוויות השמורות, ההגדרות והעיצוב הנוכחי בטלפון הזה.",
   "Are you sure? This can't be undone.": "בטוחים? אי אפשר לבטל את זה.",
 };
 // v0.19: buttons now show line icons, so the same words appear without their emoji
@@ -4085,6 +4314,7 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^Delete the font "(.+)"\?(?: (\d+) of your designs use it and will show another font\.)?$/s, (m, a, n) => `למחוק את הגופן "${a}"?${n ? ` ${n} מהעיצובים שלכם משתמשים בו ויוצגו בגופן אחר.` : ""}`],
   [/^Preset "(.+)" saved for (.+)\.$/s, "התבנית \"$1\" נשמרה עבור $2."],
   [/^(Moved|Copied) (\d+) presets? to (.+)\.$/s, (m, a, n, w) => `${a === "Moved" ? "הועברו" : "הועתקו"} ${n} תבניות אל ${w}.`],
   [/^(\d+) new floors? and (\d+) new rooms? will be added\.$/, "יתווספו $1 קומות חדשות ו-$2 חדרים חדשים."],
@@ -4202,8 +4432,9 @@ if (LANG === "he") {
   if (doc.model !== model) doc = convertDoc(doc, model);
   $("modelSel").value = model; buildColorChips(); enhanceRanges();
   renderProjects(); scanButtons(); renderDevices(); updateSummary(); showLast(); drawMain();
-  await loadPresets();
+  await loadPresets(); await loadMyFonts();
   await docFonts(doc); drawMain();
+  try { if (sessionStorage.getItem("fontCheck")) { sessionStorage.removeItem("fontCheck"); const m = missingIn([doc, ...presets.map(p => p.doc)]).filter(f => !(S.fontSub && S.fontSub[f])); if (m.length) openMissing(m); } } catch {}
 })();
 
 </script>
