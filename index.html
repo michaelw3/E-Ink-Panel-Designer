@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.39.3</title>
+<title>Label Studio v0.40.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -289,7 +289,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.39.3</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.40.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -386,7 +386,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.39.3</div>
+  <div class="mfoot">Version 0.40.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -523,6 +523,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <div class="row" style="margin-top:8px;justify-content:flex-start"><div class="chips colors" data-name="dcol"></div></div>
     <label class="field" id="f-size"><span>Size <b id="dSizeV">8</b> px</span><input id="dSize" type="range" min="1" max="60" value="8"></label>
     <label class="field" id="f-cell"><span>Pixel size <b id="dCellV">4</b></span><input id="dCell" type="range" min="1" max="24" value="4"></label>
+    <div class="chips" id="f-ldir" data-name="ldir" style="margin-top:6px"><button class="chip" data-v="free">Any angle</button><button class="chip" data-v="90">90°</button><button class="chip" data-v="45">45°</button></div>
+    <div class="chips" id="f-pdir" data-name="pdir" style="margin-top:6px"><button class="chip" data-v="hand">Freehand</button><button class="chip" data-v="free">Any angle</button><button class="chip" data-v="90">90°</button><button class="chip" data-v="45">45°</button></div>
     <div class="chips" id="f-tip" data-name="dtip" style="margin-top:6px"><button class="chip" data-v="round">Round tip</button><button class="chip" data-v="square">Square tip</button></div>
     <div class="chips" id="f-box" data-name="dbox" style="margin-top:6px" hidden><button class="chip" data-v="ink">Recolor ink in box</button><button class="chip" data-v="solid">Fill whole box</button></div>
     <p class="hint" id="dHelp"></p>
@@ -727,7 +729,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>Shapes and pieces can be rotated a quarter turn and flipped.</li>
 <li>Undo and redo are at the top. Zoom with − and +.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Draw on the background, or on a layer above text and pictures.</li>
-<li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White erases.</li></ul></div></details>
+<li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White erases.</li><li>For lines and the Pixel tool, pick a direction: <b>Any angle</b>, <b>90°</b> (level or upright) or <b>45°</b> (diagonals too).</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>Editor: text</span></summary><div class="hbody"><ul><li>Type, then tap the canvas to place it, or <b>Add in center</b>. Tap existing text to edit it.</li>
 <li>Tap the font name to choose from 41 fonts, 26 of them with Hebrew letters. Type to search, or tap a star to keep a font under Favorites. All fonts work without internet.</li><li>To use your own fonts, tap <b>Import</b> in the font list and pick .ttf, .otf, .woff or .woff2 files. If a design uses a font that is not on this phone, you can download it, choose its file or use another font.</li><li>Bold, italic, size, alignment, color and a box behind it.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>Pictures and photos</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>Camera</b> or <i data-ic="image" class="hi"></i><b>Gallery</b> (HEIC works). Crop and straighten, then pick colors and import.</li>
@@ -782,7 +784,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>אפשר לסובב צורות וחלקים ברבע סיבוב ולהפוך אותם.</li>
 <li>ביטול וביצוע מחדש נמצאים למעלה. זום עם − ו-+.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>ציור על הרקע, או בשכבה מעל טקסט ותמונות.</li>
-<li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li></ul></div></details>
+<li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li><li>לקו ולעט הפיקסלים בוחרים כיוון: <b>כל זווית</b>, <b>90°</b> (אופקי או אנכי) או <b>45°</b> (גם אלכסונים).</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>עורך: טקסט</span></summary><div class="hbody"><ul><li>הקלידו ואז הקישו על הקנבס כדי למקם, או <b>הוספה במרכז</b>. הקשה על טקסט קיים עורכת אותו.</li>
 <li>הקישו על שם הגופן כדי לבחור מתוך 41 גופנים, 26 מהם עם אותיות עבריות. הקלידו לחיפוש, או הקישו על כוכב כדי לשמור גופן במועדפים. כל הגופנים עובדים בלי אינטרנט.</li><li>כדי להשתמש בגופנים משלכם, הקישו <b>ייבוא</b> ברשימת הגופנים ובחרו קובצי ‎.ttf, ‎.otf, ‎.woff או ‎.woff2. אם עיצוב משתמש בגופן שלא נמצא בטלפון, אפשר להוריד אותו, לבחור את הקובץ שלו או להשתמש בגופן אחר.</li><li>מודגש, נטוי, גודל, יישור, צבע ורקע מלבני.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>תמונות וצילומים</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>מצלמה</b> או <i data-ic="image" class="hi"></i><b>גלריה</b> (גם HEIC). חיתוך ויישור, בחירת צבעים ואז ייבוא.</li>
@@ -990,7 +992,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.39.3";
+const VERSION = "0.40.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2943,13 +2945,14 @@ document.querySelectorAll("#edTabs button").forEach(b => b.onclick = () => showT
 // ---------- rendering with overlays ----------
 function edRender() {
   if (!ED.doc) return;
-  const cls = renderDoc(ED.doc);
+  let cls = renderDoc(ED.doc);
   ED.comp = cls;
+  if (ED.line) { cls = cls.slice(); TG = { buf: cls, ox: 0, oy: 0 }; strokeLine(...ED.line); TG = null; } // shows exactly what will be drawn
   const img = ectx.createImageData(W, H);
   for (let i = 0; i < W * H; i++) { const p = PALETTE[cls[i]]; img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255; }
   ectx.putImageData(img, 0, 0);
   const k = W / (ecv.getBoundingClientRect().width || W);
-  if (ED.tab === "draw" && (val.dtool === "pixel" || val.dtool === "line") && cell() >= 3 && cell() / k >= 5) {
+  if (ED.tab === "draw" && val.dtool === "pixel" && cell() >= 3 && cell() / k >= 5) {
     const c = cell(); ectx.save(); ectx.strokeStyle = "rgba(37,99,235,0.2)"; ectx.lineWidth = k; ectx.beginPath();
     for (let x = c; x < W; x += c) { ectx.moveTo(x, 0); ectx.lineTo(x, H); }
     for (let y = c; y < H; y += c) { ectx.moveTo(0, y); ectx.lineTo(W, y); }
@@ -2967,11 +2970,6 @@ function edRender() {
     const r = ED.region.pts; ectx.save(); ectx.setLineDash([6 * k, 4 * k]); ectx.lineWidth = 2 * k; ectx.strokeStyle = "#2563eb"; ectx.fillStyle = "rgba(37,99,235,.1)"; ectx.beginPath();
     if (val.msel === "box") ectx.rect(r[0][0], r[0][1], r[1][0] - r[0][0], r[1][1] - r[0][1]); else { ectx.moveTo(...r[0]); r.forEach(q => ectx.lineTo(...q)); ectx.closePath(); }
     ectx.fill(); ectx.stroke(); ectx.restore();
-  }
-  if (ED.line) {
-    const col = PALETTE[+val.dcol]; ectx.save(); ectx.strokeStyle = `rgb(${col})`; ectx.globalAlpha = 0.75;
-    ectx.lineWidth = cell() > 1 ? cell() : +$("dSize").value; ectx.lineCap = val.dtip === "square" ? "square" : "round";
-    ectx.beginPath(); ectx.moveTo(...ED.line[0]); ectx.lineTo(...ED.line[1]); ectx.stroke(); ectx.restore();
   }
   if (ED.box && ED.box[1]) {
     const [a, b] = ED.box; ectx.save(); ectx.setLineDash([6 * k, 4 * k]); ectx.lineWidth = 2 * k; ectx.strokeStyle = "#2563eb";
@@ -3035,9 +3033,9 @@ function updatePanels() {
 
   const t = val.dtool;
   $("f-size").hidden = !(t === "pen" || t === "line"); $("f-tip").hidden = !(t === "pen" || t === "line");
-  $("f-cell").hidden = !(t === "pixel" || t === "line"); $("f-box").hidden = t !== "box";
+  $("f-cell").hidden = $("f-pdir").hidden = t !== "pixel"; $("f-ldir").hidden = t !== "line"; $("f-box").hidden = t !== "box";
   syncNums();
-  $("dHelp").textContent = { pen: "Freehand drawing. White erases.", pixel: "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.", line: "Drag from start to end. With pixel size above 1 the line snaps to the grid.", fill: "Tap an area of the drawing to recolor everything connected to it.", box: "Drag a box over part of the drawing." }[t] || "";
+  $("dHelp").textContent = { pen: "Freehand drawing. White erases.", pixel: "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.", line: "Drag from start to end. 90° keeps it level or upright, 45° also allows diagonals.", fill: "Tap an area of the drawing to recolor everything connected to it.", box: "Drag a box over part of the drawing." }[t] || "";
 }
 function editSel(fn) { const o = sel(); if (!o) return; if (ED.pending) pushUndo(); fn(o); edRender(); }
 
@@ -3141,6 +3139,17 @@ function smoothLine(a, b) {
   const step = Math.max(0.5, $("dSize").value / 4), n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / step));
   for (let k = 0; k <= n; k++) dab(a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n);
 }
+// keeps a line level or upright (90), or also exactly diagonal (45)
+function straighten(dx, dy, mode) {
+  const x = Math.abs(dx), y = Math.abs(dy);
+  if (mode === "45" && Math.min(x, y) > Math.max(x, y) * 0.4142) { const d = Math.round((x + y) / 2); return [Math.sign(dx) * d, Math.sign(dy) * d]; }
+  return mode === "free" ? [dx, dy] : x >= y ? [dx, 0] : [0, dy];
+}
+function strokeLine(a, b) {
+  if (val.dtool !== "pixel") { const [dx, dy] = straighten(b[0] - a[0], b[1] - a[1], val.ldir); smoothLine(a, [a[0] + dx, a[1] + dy]); return; }
+  const c = cell(), g = v => Math.floor(v / c), x = g(a[0]), y = g(a[1]), [dx, dy] = straighten(g(b[0]) - x, g(b[1]) - y, val.pdir); // in whole squares
+  pixelLine([(x + 0.5) * c, (y + 0.5) * c], [(x + dx + 0.5) * c, (y + dy + 0.5) * c]);
+}
 // What you see decides the area on a layer; on the background it's the background itself
 const lookAt = () => val.dlayer === "layer" ? renderDoc(ED.doc) : ED.doc.bg;
 function flood(x, y) {
@@ -3158,7 +3167,7 @@ let penLast = null;
 function drawDown(p) {
   const t = val.dtool;
   if (t === "fill") { flood(...p); edRender(); renderLayers(); return; }
-  if (t === "line") { ED.line = [p, p]; return; }
+  if (t === "line" || t === "pixel" && val.pdir !== "hand") { ED.line = [p, p]; edRender(); return; }
   if (t === "box") { ED.box = [p, null]; return; }
   pushUndo(); TG = drawTarget(); penLast = p;
   if (t === "pixel") pixelDab(Math.floor(p[0] / cell()), Math.floor(p[1] / cell())); else dab(...p);
@@ -3172,7 +3181,7 @@ function drawMove(p) {
   penLast = p; edRender();
 }
 function drawUp() {
-  if (ED.line) { pushUndo(); TG = drawTarget(); const [a, b] = ED.line; if (cell() > 1) pixelLine(a, b); else smoothLine(a, b); ED.line = null; }
+  if (ED.line) { pushUndo(); TG = drawTarget(); strokeLine(...ED.line); ED.line = null; }
   if (ED.box) {
     const [a, b] = ED.box; ED.box = null;
     if (b) {
@@ -3188,7 +3197,7 @@ function drawUp() {
 }
 onChip("dlayer", () => updatePanels());
 onChip("dtool", () => { updatePanels(); edRender(); });
-onChip("dtip", () => {}); onChip("dbox", () => {});
+onChip("dtip", () => {}); onChip("ldir", () => {}); onChip("pdir", () => {}); onChip("dbox", () => {});
 $("dSize").oninput = () => $("dSizeV").textContent = $("dSize").value;
 $("dCell").oninput = () => { $("dCellV").textContent = $("dCell").value; edRender(); };
 
@@ -4827,7 +4836,7 @@ const HE = {
   "Add a photo or picture": "הוספת צילום או תמונה", "Tap a shape to add it": "הקישו על צורה כדי להוסיף", "Make a QR code": "יצירת קוד QR", "Clean up grainy backgrounds": "ניקוי רקע מגורען",
   "▦ QR code": "▦ קוד QR", "✏️ Drawing layer": "✏️ שכבת ציור", "🖌️ Background drawing": "🖌️ ציור רקע",
   "Freehand drawing. White erases.": "ציור חופשי. לבן מוחק.", "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.": "מצייר ריבועים שלמים ברשת. גודל פיקסל = פיקסלים של התווית בכל ריבוע; 1 הכי עדין.",
-  "Drag from start to end. With pixel size above 1 the line snaps to the grid.": "גררו מההתחלה לסוף. בגודל פיקסל מעל 1 הקו נצמד לרשת.", "Tap an area of the drawing to recolor everything connected to it.": "הקישו על אזור בציור כדי לצבוע מחדש את כל מה שמחובר אליו.",
+  "Drag from start to end. 90° keeps it level or upright, 45° also allows diagonals.": "גררו מההתחלה לסוף. 90° שומר על קו אופקי או אנכי, 45° מאפשר גם אלכסונים.", "Any angle": "כל זווית", "Freehand": "ציור חופשי", "Tap an area of the drawing to recolor everything connected to it.": "הקישו על אזור בציור כדי לצבוע מחדש את כל מה שמחובר אליו.",
   "Drag a box over part of the drawing.": "גררו מלבן על חלק מהציור.", "Type the text first": "הקלידו קודם את הטקסט", "Converting HEIC photo…": "ממיר תמונת HEIC…", "Opening photo…": "פותח תמונה…",
   "Preparing the preview…": "מכין תצוגה מקדימה…", "Updating the image…": "מעדכן את התמונה…", "Placing the image…": "ממקם את התמונה…", "Image cleaned.": "התמונה נוקתה.", "Checking which emoji work on this phone…": "בודק אילו אימוג׳י עובדים בטלפון הזה…",
   "Website address": "כתובת אתר", "First name": "שם פרטי", "Last name": "שם משפחה", "Company": "חברה", "Job title": "תפקיד", "Mobile": "נייד", "Work phone": "טלפון בעבודה", "Email": "אימייל", "Website": "אתר",
@@ -5033,7 +5042,7 @@ if (LANG === "he") {
     const r = $("mApkRow"); r.querySelector(".ms").textContent = ""; r.querySelector("button").lastChild.previousSibling.textContent = "Check for updates";
     $("sUpdSec").hidden = !canUpdate(); setTimeout(autoUpdate, 1500); renderUpBar();
   }
-  setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
+  setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("ldir", "free"); setVal("pdir", "hand"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));
   const t = store.get("target", null);
   if (t && saved().includes(t)) target = { name: t, device: null };

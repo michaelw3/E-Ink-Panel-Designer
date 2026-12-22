@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.40.0 (new feature) – 2026-12-22
+- Draw → Line: choose Any angle, 90° (level or upright) or 45° (diagonals too).
+- Draw → Pixel: draw freehand, or straight lines on the grid at any angle, 90° or 45°.
+- Fixed: a line with a round tip came out square. Lines now have one size, and Pixel size is only for the Pixel tool.
+- While you drag a line you see exactly what will be drawn.
+
 ## 0.39.3 (small tweak) – 2026-12-22
 - Android app: a new version is easier to notice. The notice on the home screen is solid blue, the menu button gets a blue dot, and "New" in the menu is blue.
 
