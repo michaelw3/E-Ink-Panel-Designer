@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.33.0</title>
+<title>Label Studio v0.33.1</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -280,7 +280,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.33.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.33.1</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -368,7 +368,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.33.0</div>
+  <div class="mfoot">Version 0.33.1</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -701,6 +701,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>Settings and backup</span></summary><div class="hbody"><ul><li>Default label size, language (English or Hebrew), theme, scan length and weak signals, asking before sending and retrying, photo starting values, default font and size, restore default shapes.</li>
 <li><i data-ic="share" class="hi"></i><b>Back up everything</b> saves one file with presets, projects, your shapes and settings. <i data-ic="import" class="hi"></i><b>Restore</b> brings it back, also on another phone.</li><li>Backups and shared files are ZIP files with the designs, photos and, if you choose, your own fonts. Backups always include your fonts. Older .json and .txt files can still be imported.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>Install the web app</span></summary><div class="hbody"><p>Tap <b>Install</b> when it shows, or Chrome ⋮ → <b>Add to home screen</b> → Install. It opens full screen, works offline for designing and updates itself. On the home screen it's called <b>Label Web</b>.</p></div></details>
+<details class="hsec" open data-tab="problems"><summary><span class="mi"><i data-ic="globe" class="hi"></i></span><span>What needs internet</span></summary><div class="hbody"><p>Almost everything works offline: designing, all built-in fonts, HEIC photos, QR codes, projects, presets, backups and sending to labels.</p><p>You need internet only for:</p><ul><li>Installing the app and getting updates.</li><li>Downloading a missing font, when you tap <b>Download</b>.</li><li>Links that open websites, such as label specs.</li></ul><p>In the web app, open it once with internet and leave it open for about a minute, so everything is saved on your phone. Your photos and designs are never uploaded.</p></div></details>
 <details class="hsec" open data-tab="problems"><summary><span class="mi"><i data-ic="wrench" class="hi"></i></span><span>Label not found? Problems?</span></summary><div class="hbody"><ul><li>Open <i data-ic="wrench" class="hi"></i><b>Bluetooth check</b> in Find labels: it shows what works and what to fix.</li>
 <li><b>Location must be on</b>, and Chrome needs <b>Nearby devices</b> and <b>Location</b> permission (Settings → Apps → Chrome → Permissions).</li>
 <li>Disconnect the label from other phones and close nRF Connect.</li>
@@ -753,6 +754,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>הגדרות וגיבוי</span></summary><div class="hbody"><ul><li>גודל תווית ברירת מחדל, שפה (עברית או אנגלית), ערכת נושא, משך סריקה ואותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל ברירת מחדל, שחזור צורות ברירת מחדל.</li>
 <li><i data-ic="share" class="hi"></i><b>גיבוי של הכול</b> שומר קובץ אחד עם תבניות, פרויקטים, הצורות שלכם וההגדרות. <i data-ic="import" class="hi"></i><b>שחזור</b> מחזיר אותו, גם בטלפון אחר.</li><li>גיבויים וקבצים משותפים הם קובצי ZIP עם העיצובים, התמונות, ואם תבחרו גם הגופנים שלכם. גיבוי תמיד כולל את הגופנים שלכם. עדיין אפשר לייבא קובצי ‎.json ו-‎.txt ישנים.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>התקנת אפליקציית הרשת</span></summary><div class="hbody"><p>הקישו <b>התקנה</b> כשהיא מופיעה, או ב-Chrome ⋮ ← <b>הוספה למסך הבית</b> ← התקנה. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד. במסך הבית היא נקראת <b>Label Web</b>.</p></div></details>
+<details class="hsec" open data-tab="problems"><summary><span class="mi"><i data-ic="globe" class="hi"></i></span><span>מה דורש אינטרנט</span></summary><div class="hbody"><p>כמעט הכול עובד בלי אינטרנט: עיצוב, כל הגופנים המובנים, תמונות HEIC, קודי QR, פרויקטים, תבניות, גיבויים ושליחה לתוויות.</p><p>צריך אינטרנט רק בשביל:</p><ul><li>התקנת האפליקציה ועדכונים.</li><li>הורדת גופן חסר, כשמקישים <b>הורדה</b>.</li><li>קישורים שפותחים אתרים, למשל מפרטי תוויות.</li></ul><p>באפליקציית הרשת, פתחו אותה פעם אחת עם אינטרנט והשאירו אותה פתוחה כדקה, כדי שהכול יישמר בטלפון. התמונות והעיצובים שלכם אף פעם לא מועלים.</p></div></details>
 <details class="hsec" open data-tab="problems"><summary><span class="mi"><i data-ic="wrench" class="hi"></i></span><span>התווית לא נמצאת? בעיות?</span></summary><div class="hbody"><ul><li>פתחו <i data-ic="wrench" class="hi"></i><b>בדיקת Bluetooth</b> בחיפוש תוויות: היא מראה מה עובד ומה לתקן.</li>
 <li><b>המיקום חייב להיות פועל</b>, ול-Chrome צריך הרשאות <b>מכשירים בקרבת מקום</b> ו<b>מיקום</b> (הגדרות ← אפליקציות ← Chrome ← הרשאות).</li>
 <li>נתקו את התווית מטלפונים אחרים וסגרו את nRF Connect.</li>
@@ -769,6 +771,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <div id="licList">
       <div class="lic" data-notr><b>hass-ble-esl</b><span class="hint">MIT License · Copyright (c) 2025 eigger</span><span class="hint lf" >easyTag Bluetooth protocol (ported)</span><a href="https://github.com/eigger/hass-ble-esl" target="_blank" rel="noopener">github.com/eigger/hass-ble-esl</a></div>
       <div class="lic" data-notr><b>heic2any</b><span class="hint">MIT License · Copyright (c) 2019 Alex Corvi</span><span class="hint lf" >Opening iPhone HEIC photos</span><a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></div>
+      <div class="lic" data-notr><b>libheif, libde265</b><span class="hint">GNU LGPL 3.0 · Copyright (c) Struktur AG and contributors</span><span class="hint lf">Inside heic2any</span><a href="libs/LICENSES.txt" target="_blank" rel="noopener">libs/LICENSES.txt</a></div>
       <div class="lic" data-notr><b>qrcode-generator</b><span class="hint">MIT License · Copyright (c) 2009 Kazuhiko Arase</span><span class="hint lf" >Drawing QR codes</span><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">github.com/kazuhikoarase/qrcode-generator</a></div>
       <div class="lic" data-notr><b>jsQR</b><span class="hint">Apache License 2.0 · Copyright Cosmo Wolfe</span><span class="hint lf" >Reading QR codes from photos</span><a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></div>
       <div class="lic" data-notr><b>43 fonts</b><span class="hint">SIL Open Font License 1.1 (Permanent Marker: Apache License 2.0) · Copyright their authors</span><span class="hint lf">Fonts for text and for the app itself</span><a href="fonts/LICENSES.txt" target="_blank" rel="noopener">fonts/LICENSES.txt</a></div>
@@ -922,7 +925,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.33.0";
+const VERSION = "0.33.1";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1059,13 +1062,13 @@ const fontStr = t => `${t.italic ? "italic " : ""}${t.bold ? "bold " : ""}${Math
 const loadFont = t => document.fonts ? document.fonts.load(fontStr(t), "Aaאב" + (t.t || "")).catch(() => {}) : Promise.resolve();
 
 // ---------- HEIC and file decoding ----------
-const HEIC_LIB = "https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js";
+const HEIC_LIB = "libs/heic2any.min.js";
 let heicLib = null;
 const isHeic = f => /hei[cf]/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
 function loadHeicLib() {
   return heicLib ||= new Promise((ok, bad) => {
     const s = document.createElement("script"); s.src = HEIC_LIB;
-    s.onload = () => ok(window.heic2any); s.onerror = () => { heicLib = null; bad(new Error("couldn't load the HEIC converter. Check the internet connection.")); };
+    s.onload = () => ok(window.heic2any); s.onerror = () => { heicLib = null; bad(new Error("couldn't load the HEIC converter. Close the app and open it again.")); };
     document.head.append(s);
   });
 }
@@ -1093,14 +1096,14 @@ function toCanvas(img, max) {
 }
 
 // ---------- QR codes: read with jsQR, redraw sharp with qrcode-generator (both loaded only when needed) ----------
-const LIBS = { jsqr: ["https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js", "jsQR"], qrgen: ["https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js", "qrcode"] };
+const LIBS = { jsqr: ["libs/jsQR.js", "jsQR"], qrgen: ["libs/qrcode.js", "qrcode"] };
 const libP = {};
 function loadLib(name) {
   const [url, glob] = LIBS[name];
   return libP[name] ||= new Promise((ok, bad) => {
     if (window[glob]) return ok(window[glob]);
     const s = document.createElement("script"); s.src = url;
-    s.onload = () => ok(window[glob]); s.onerror = () => { libP[name] = null; bad(new Error("couldn't load the QR tools. Check the internet connection.")); };
+    s.onload = () => ok(window[glob]); s.onerror = () => { libP[name] = null; bad(new Error("couldn't load the QR tools. Close the app and open it again.")); };
     document.head.append(s);
   });
 }
@@ -2321,6 +2324,7 @@ $("send").onclick = async () => {
   if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser can't use Bluetooth."); return; }
   const m = modelOf(target.name);
   if (m && m !== doc.model) setModel(m);
+  if (!window.qrcode && doc.objects.some(o => o.type === "qr")) { alert("The QR code in this design can't be drawn, so nothing was sent. Close the app and open it again."); loadLib("qrgen").then(drawMain).catch(() => {}); return; }
   busy = true; $("send").disabled = true;
   const prog = $("prog"); let device;
   try {
@@ -2602,6 +2606,7 @@ $("fmFile").onchange = async e => { const f = e.target.files[0]; e.target.value 
 // the only time the app asks Google for a font: when Download is tapped
 async function googleFont(family) {
   if (!/^[\w .+-]{1,60}$/.test(family)) throw new Error(tr("Google Fonts has no font with this name. Choose the font file instead."));
+  if (navigator.onLine === false) throw new Error(tr("You're offline. Connect to the internet and tap Download again, or choose the font file."));
   const q = encodeURIComponent(family).replace(/%20/g, "+"); let css = "", net = false;
   for (const w of [":wght@400;700", ""]) { try { const r = await fetch(`https://fonts.googleapis.com/css2?family=${q}${w}`); net = true; if (r.ok) { css = await r.text(); break; } } catch {} }
   if (!css) throw new Error(tr(net ? "Google Fonts has no font with this name. Choose the font file instead." : "Couldn't get this font. Either there is no internet, or Google Fonts has no font with this name."));
@@ -4112,6 +4117,7 @@ const HE = {
   "Showing instead:": "מוצג במקומו:", "Added. Your designs use it now.": "נוסף. העיצובים שלכם משתמשים בו עכשיו.", "Download": "הורדה", "Downloading…": "מוריד…", "Choose file": "בחירת קובץ", "Use another font": "גופן אחר", "not on this phone": "לא נמצא בטלפון", "is not on this phone. Tap to add it.": "לא נמצא בטלפון. הקישו כדי להוסיף אותו.",
   "Couldn't import:": "הייבוא נכשל:", "Couldn't share:": "השיתוף נכשל:", "only .ttf, .otf, .woff and .woff2 font files work": "אפשר לייבא רק קובצי ‎.ttf, ‎.otf, ‎.woff ו-‎.woff2", "this font file is too big (over 20 MB)": "קובץ הגופן גדול מדי (מעל 20 MB)", "the phone's storage is full": "האחסון בטלפון מלא", "this isn't a font file that can be opened": "אי אפשר לפתוח את הקובץ הזה כגופן",
   "Google Fonts has no font with this name. Choose the font file instead.": "אין ב-Google Fonts גופן בשם הזה. בחרו את קובץ הגופן במקום.", "Couldn't get this font. Either there is no internet, or Google Fonts has no font with this name.": "לא הצלחנו להביא את הגופן. ייתכן שאין אינטרנט, או שאין ב-Google Fonts גופן בשם הזה.", "The font download didn't finish. Check the internet connection and try again.": "הורדת הגופן לא הסתיימה. בדקו את החיבור לאינטרנט ונסו שוב.",
+  "You're offline. Connect to the internet and tap Download again, or choose the font file.": "אין חיבור לאינטרנט. התחברו והקישו שוב על הורדה, או בחרו את קובץ הגופן.", "The QR code in this design can't be drawn, so nothing was sent. Close the app and open it again.": "אי אפשר לצייר את קוד ה-QR שבעיצוב, ולכן לא נשלח דבר. סגרו את האפליקציה ופתחו אותה שוב.",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4430,6 +4436,7 @@ if (LANG === "he") {
   [, W, H, COLORS] = MODELS[model];
   doc = deserializeDoc(store.get("doc", null)) || deserializeDoc(starters(model)[0].doc);
   if (doc.model !== model) doc = convertDoc(doc, model);
+  if (doc.objects.some(o => o.type === "qr")) await loadLib("qrgen").catch(() => {});
   $("modelSel").value = model; buildColorChips(); enhanceRanges();
   renderProjects(); scanButtons(); renderDevices(); updateSummary(); showLast(); drawMain();
   await loadPresets(); await loadMyFonts();

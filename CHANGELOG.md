@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.33.1 (bug fix) – 2026-12-22
+- HEIC photos and QR codes now work without internet. Their tools come with the app.
+- Fixed: without internet, a QR code in a saved design could be left out without a warning, also when sending to a label.
+- Tapping Download for a missing font while offline now says that you are offline.
+- Help has a new section, What needs internet, under Problems.
+
 ## 0.33.0 (new feature) – 2026-12-22
 - Import your own fonts (.ttf, .otf, .woff, .woff2) from the font list. They stay on the phone, work offline, and the app tells you if a font has no Hebrew letters.
 - Designs always carry the names of their fonts. If a font is missing after an import, you can download it from Google Fonts, choose its file, or use another font.
