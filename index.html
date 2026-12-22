@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.35.1</title>
+<title>Label Studio v0.36.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -277,15 +277,17 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 .fstar{width:44px;height:48px;display:grid;place-items:center;color:var(--mut);flex:none}.fstar.on{color:var(--acc)}.fstar.on svg{fill:currentColor}
 .fgonerow{display:flex;gap:10px;align-items:center;width:100%;text-align:start;padding:12px;margin-top:10px;border:1px solid var(--line);border-radius:12px;font-size:13.5px}.fgonerow svg{color:var(--bad)}.fontbtn.fgone{border-color:color-mix(in srgb,var(--bad) 55%,var(--line))}
 .fmiss{border-top:1px solid var(--line);padding:12px 0}.fmiss .hint{display:block;margin:2px 0 0}.fmiss .btnrow{margin-top:8px}
+.updbar{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);border-radius:14px;padding:6px 6px 6px 14px;margin-bottom:12px;font-size:14px}[dir=rtl] .updbar{padding:6px 14px 6px 6px}.updbar span{flex:1;min-width:0}.updbar .icon{background:none;border:0;color:var(--mut)}
 </style>
 </head>
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.35.1</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.36.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
+<div id="updBar" class="updbar" hidden><span id="updBarT" role="status"></span><button id="updBarGo" class="btn on">See update</button><button id="updBarX" class="icon" aria-label="Later"><i data-ic="x"></i></button></div>
 <div id="nobt" class="warn" hidden><b>This browser can't use Bluetooth.</b> Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.</div>
 
 <section class="card" id="secLabel">
@@ -358,7 +360,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <progress id="upProg" max="1" value="0" style="width:100%;margin:12px 0" hidden></progress>
   <div id="upNews" data-notr dir="ltr" style="text-align:left;font-size:14px;max-height:40dvh;overflow:auto;margin-top:8px" hidden></div>
   <p class="hint" id="upHint" hidden>The switch is still off. Without it, Android can't install the update.</p>
-  <div class="btnrow" style="margin-top:14px"><span style="flex:1"></span><button id="upRetry" class="btn"><i data-ic="refresh"></i>Try again</button><button id="upBrowser" class="btn"><i data-ic="globe"></i>Open in browser</button><button id="upAllow" class="primary sm"><i data-ic="sliders"></i>Open settings</button><button id="upNow" class="primary sm"><i data-ic="install"></i>Update now</button><button id="upInstall" class="primary sm"><i data-ic="install"></i>Install</button></div>
+  <label class="tog" id="upAutoRow" style="margin-top:10px"><input id="upAuto" type="checkbox"> Check for updates automatically</label>
+  <div class="btnrow" style="margin-top:14px"><button id="upSkip" class="btn">Skip this version</button><button id="upLater" class="btn">Remind me in 3 days</button><span style="flex:1"></span><button id="upRetry" class="btn"><i data-ic="refresh"></i>Try again</button><button id="upBrowser" class="btn"><i data-ic="globe"></i>Open in browser</button><button id="upAllow" class="primary sm"><i data-ic="sliders"></i>Open settings</button><button id="upNow" class="primary sm"><i data-ic="install"></i>Update now</button><button id="upInstall" class="primary sm"><i data-ic="install"></i>Install</button></div>
 </dialog>
 <!-- ================= side panels ================= -->
 <dialog id="menu" class="side menu">
@@ -376,7 +379,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.35.1</div>
+  <div class="mfoot">Version 0.36.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -421,6 +424,10 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <div class="grp">
     <div class="srow"><button id="sShapesReset" class="btn"><i data-ic="refresh"></i>Restore default shapes</button><p class="hint">Brings back built-in shapes you deleted, renamed or moved. Your own shapes stay.</p></div>
     </div>
+    <div id="sUpdSec" hidden><h3 style="margin-top:20px">Updates</h3>
+    <div class="grp">
+    <div class="srow"><label class="tog"><input id="sAutoUpd" type="checkbox"> Check for updates automatically</label><p class="hint">Once a day when you open the app. If there is a new version, a notice appears on the home screen. Nothing is downloaded until you say so.</p></div>
+    </div></div>
     <h3>Backup</h3>
     <div class="grp">
     <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on"><i data-ic="share"></i>Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Restore</label></div><p class="hint">One file with your presets, projects, labels, settings and current design. Restore it on another phone or after a reset.</p></div>
@@ -659,6 +666,14 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div id="paList"></div>
   <div class="btnrow"><button id="paAdd" class="btn on" hidden><i data-ic="plus"></i>Add a label</button></div>
 </dialog>
+<dialog id="nlDlg" class="sheet">
+  <h2 id="nlTitle">Four-color labels (with yellow)</h2>
+  <p>This label can't be used with Label Studio today, and there is no date for it. Owners can help, because support has to be worked out and tested on a real label.</p>
+  <p><b>How to help:</b></p>
+  <ol style="padding-inline-start:20px;margin:4px 0;font-size:14px"><li>Look at the back of the label and note the model name.</li><li>Take a photo of the front and back.</li><li>Tap Continue. A form opens on GitHub where you fill in the model and add the photos.</li></ol>
+  <p class="hint">You need internet and a free GitHub account. The form is public, so leave out private details. If more is needed, you'll get an answer there.</p>
+  <div class="btnrow" style="margin-top:14px"><button class="btn" data-close>Close</button><span style="flex:1"></span><button id="nlGo" class="btn on"><i data-ic="globe"></i>Continue</button></div>
+</dialog>
 <dialog id="moveDlg" class="sheet">
   <h2 id="mvTitle">Move to</h2>
   <select id="mvSel" style="width:100%;margin:8px 0"></select>
@@ -711,6 +726,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>Without it, Scan opens Chrome's own list, which the app can't sort.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
 <li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay. The first time, the app opens an Android setting where you allow it to install updates.</li>
+<li>Settings → <b>Check for updates automatically</b> is off at first. When it is on, the app looks once a day and shows a notice. You can update, be reminded in 3 days, or skip that version.</li>
 <li>Back up now and then anyway (Settings → Back up everything): uninstalling the app or clearing its data deletes everything.</li>
 <li>From a version older than 0.30.0, back up, uninstall it, install the new one, then Restore.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>Settings and backup</span></summary><div class="hbody"><ul><li>Default label size, language (English or Hebrew), theme, scan length and weak signals, asking before sending and retrying, photo starting values, default font and size, restore default shapes.</li>
@@ -765,6 +781,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
 <li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים. בפעם הראשונה האפליקציה פותחת הגדרה של אנדרואיד שבה מאשרים לה להתקין עדכונים.</li>
+<li>הגדרות ← <b>בדיקת עדכונים אוטומטית</b> כבויה בהתחלה. כשהיא פעילה, האפליקציה בודקת פעם ביום ומציגה הודעה. אפשר לעדכן, לקבל תזכורת בעוד 3 ימים או לדלג על הגרסה.</li>
 <li>כדאי לגבות מדי פעם בכל זאת (הגדרות ← גיבוי של הכול): הסרת האפליקציה או מחיקת הנתונים שלה מוחקת הכול.</li>
 <li>מגרסה ישנה מ-0.30.0: גבו, הסירו אותה, התקינו את החדשה ושחזרו.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>הגדרות וגיבוי</span></summary><div class="hbody"><ul><li>גודל תווית ברירת מחדל, שפה (עברית או אנגלית), ערכת נושא, משך סריקה ואותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל ברירת מחדל, שחזור צורות ברירת מחדל.</li>
@@ -815,9 +832,10 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
   <div class="dbody">
     <p class="hint" style="margin-top:0">easyTag Bluetooth labels (Good Display ET series, "B" phone-app versions). The first two characters of a label's address give its model, and the app picks the right size by itself.</p>
     <div id="panelList"></div>
-    <h3 class="plh">Not supported yet</h3>
-    <div class="pcard"><b>Four-color labels (with yellow)</b><p class="hint">They exist for most sizes, but send pictures differently. With one in hand and a Bluetooth capture from nRF Connect, support could be added.</p></div>
-    <div class="pcard"><b>Battery-free NFC labels</b><p class="hint">Updated by holding the phone against them. Chrome doesn't let web pages do that; it would need the Android app.</p></div>
+    <h3 class="plh">These don't work with Label Studio</h3>
+    <p class="hint" style="margin:0 2px 10px">Listed so you can tell before you buy or try one.</p>
+    <div class="pcard"><b>Four-color labels (with yellow)</b><p class="hint">They look the same as the labels above but need a different picture format, and we haven't found public documentation for it. The app can't send to them.</p><button class="btn" data-nl="four" style="margin-top:10px">I have one of these</button></div>
+    <div class="pcard"><b>Battery-free NFC labels</b><p class="hint">They have no Bluetooth. You update them by holding the phone against them, with the maker's own app. Label Studio only sends over Bluetooth, on the web and in the Android app.</p><button class="btn" data-nl="nfc" style="margin-top:10px">I have one of these</button></div>
   </div>
 </dialog>
 
@@ -942,7 +960,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.35.1";
+const VERSION = "0.36.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -992,7 +1010,7 @@ const ic = (n, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="no
 function iconize(root = document) { root.querySelectorAll("i[data-ic]").forEach(i => { i.outerHTML = ic(i.dataset.ic, i.className); }); }
 iconize();
 // ---------- settings (⚙️ in the side menu) ----------
-const S_DEFAULTS = { defModel: "", lang: "auto", theme: "dark", scanSec: 30, minRssi: -200, onlyProj: false, confirm: "always", retry: true, look: "sharp", clean: "normal", font: "Heebo", tsize: 48 };
+const S_DEFAULTS = { defModel: "", lang: "auto", theme: "dark", scanSec: 30, minRssi: -200, onlyProj: false, confirm: "always", retry: true, look: "sharp", clean: "normal", font: "Heebo", tsize: 48, autoUpd: false };
 const S = Object.assign({}, S_DEFAULTS, (() => { try { return JSON.parse(localStorage.getItem("settings")) || {}; } catch { return {}; } })());
 const saveS = () => { try { localStorage.setItem("settings", JSON.stringify(S)); } catch {} };
 const LANG = S.lang === "auto" ? (/^he|^iw/i.test(navigator.language || "") ? "he" : "en") : S.lang;
@@ -2430,6 +2448,15 @@ $("view").onclick = () => openEditor();
 $("edit").onclick = () => openEditor();
 $("newDesign").onclick = () => { if (confirm("Start a new blank design? (Save the current one as a preset first if you want to keep it.)")) { doc = newDoc(doc.model); saveDoc(); drawMain(); } };
 
+// labels that don't work yet: how an owner can help
+const NOLABEL = { four: ["Four-color labels (with yellow)", "Four-color easyTag label"], nfc: ["Battery-free NFC labels", "NFC label"] };
+let nlKind = "four";
+document.querySelectorAll("[data-nl]").forEach(b => b.onclick = () => { nlKind = b.dataset.nl; $("nlTitle").textContent = NOLABEL[nlKind][0]; $("nlDlg").showModal(); });
+$("nlGo").onclick = () => {
+  const body = `I have a label that Label Studio doesn't support yet.\n\nType: ${NOLABEL[nlKind][1]}\nModel printed on the back: \nScreen size: \nWhere I bought it (link): \nApp that came with it: \n\nPhotos of the front and back:\n`;
+  window.open(`https://github.com/michaelw3/E-Ink-Panel-Designer/issues/new?title=${encodeURIComponent("Label support: " + NOLABEL[nlKind][1])}&body=${encodeURIComponent(body)}`, "_blank", "noopener"); $("nlDlg").close();
+};
+
 // ================= fonts: search picker, favorites and recent =================
 const allFonts = () => [...myFamilies().map(f => { const r = MYF.find(x => x.family === f); return [f, r.label, "my", r.heb]; }), ...FONTS];
 const fontInfo = f => {
@@ -2735,7 +2762,7 @@ function upShow(state, x = {}) { // checking | latest | new | perm | loading | r
   $("upVer").textContent = UP && state !== "latest" && state !== "error" ? `${VERSION} → ${UP.v}` : state === "checking" ? "" : `Version ${VERSION}`;
   $("upProg").hidden = state !== "loading"; if (state === "loading") $("upProg").value = 0;
   $("upNews").hidden = !(state === "new" && UP && UP.news); $("upHint").hidden = !(state === "perm" && x.again);
-  $("upNow").hidden = state !== "new"; $("upAllow").hidden = state !== "perm"; $("upInstall").hidden = state !== "ready"; $("upRetry").hidden = !(state === "error" && !x.browser); $("upBrowser").hidden = !(state === "error" && x.browser);
+  $("upNow").hidden = state !== "new"; $("upAllow").hidden = state !== "perm"; $("upLater").hidden = $("upSkip").hidden = !(state === "new" && S.autoUpd); $("upAutoRow").hidden = state !== "new" && state !== "latest"; $("upAuto").checked = S.autoUpd; $("upInstall").hidden = state !== "ready"; $("upRetry").hidden = !(state === "error" && !x.browser); $("upBrowser").hidden = !(state === "error" && x.browser);
 }
 async function checkUpdate() {
   if (window.LS_update && window.LS_update.store) { location.href = "https://play.google.com/store/apps/details?id=io.github.michaelw3.labelstudio"; return; }
@@ -2743,17 +2770,21 @@ async function checkUpdate() {
   if (UP && UP.path) return upShow("ready"); if (UP && UP.busy) return;
   UP = null; upShow("checking");
   if (navigator.onLine === false) return upShow("error", { msg: "You're offline. Connect to the internet and try again." });
+  try { UP = await findUpdate(); } catch { return upShow("error", { msg: "Couldn't check for updates. Try again in a few minutes." }); }
+  if (!UP) return upShow("latest");
+  upShow("new"); loadNews(UP);
+}
+async function findUpdate() { // the newest release if it's newer than this app, else null; throws when it can't tell
+  const r = await fetch(REPO_API, { cache: "no-store", signal: AbortSignal.timeout(20000) }); if (!r.ok) throw 0;
+  const j = await r.json(), v = (String(j.tag_name).match(/^android-v(\d+\.\d+\.\d+)$/) || [])[1], a = (j.assets || []).find(x => x.name === "LabelStudio.apk"); if (!v || !a || !String(a.browser_download_url).toLowerCase().startsWith(REL_BASE.toLowerCase())) throw 0;
+  const newer = verNum(v) > verNum(VERSION); updState({ last: Date.now(), found: newer ? v : "" }); renderUpBar();
+  return newer ? { v, url: a.browser_download_url, size: a.size, news: "" } : null;
+}
+async function loadNews(mine) { // what's new since the version on this phone
   try {
-    const r = await fetch(REPO_API, { cache: "no-store", signal: AbortSignal.timeout(20000) }); if (!r.ok) throw 0;
-    const j = await r.json(), v = (String(j.tag_name).match(/^android-v(\d+\.\d+\.\d+)$/) || [])[1], a = (j.assets || []).find(x => x.name === "LabelStudio.apk"); if (!v || !a || !String(a.browser_download_url).toLowerCase().startsWith(REL_BASE.toLowerCase())) throw 0;
-    if (verNum(v) <= verNum(VERSION)) return upShow("latest");
-    UP = { v, url: a.browser_download_url, size: a.size, news: "" };
-  } catch { return upShow("error", { msg: "Couldn't check for updates. Try again in a few minutes." }); }
-  const mine = UP; upShow("new");
-  try { // what's new since the version on this phone
     const md = await (await fetch(NEWS_URL, { cache: "no-store", signal: AbortSignal.timeout(20000) })).text();
     mine.news = md.split(/^## /m).slice(1).filter(s => { const n = verNum((s.match(/^(\d+\.\d+\.\d+)/) || [])[1] || 0); return n > verNum(VERSION) && n <= verNum(mine.v); }).map(s => { const [h, ...l] = s.trim().split("\n"); return `<b>${esc(h.split(" ")[0])}</b><ul>${l.filter(x => x.startsWith("- ")).map(x => `<li>${esc(x.slice(2)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</li>`).join("")}</ul>`; }).join("");
-    if (UP === mine && !mine.busy && !mine.path) { $("upNews").innerHTML = mine.news; upShow("new"); }
+    if (UP === mine && !mine.busy && !mine.path && !$("upNow").hidden) { $("upNews").innerHTML = mine.news; upShow("new"); }
   } catch {}
 }
 $("upNow").onclick = async () => {
@@ -2778,6 +2809,27 @@ function resumeUpdate() {
   let t = 0; try { t = +localStorage.getItem("updResume"); localStorage.removeItem("updResume"); } catch {}
   if (t && Date.now() - t < 600000 && window.LS_update && !window.LS_update.store) checkUpdate();
 }
+
+// ---------- automatic check (off unless turned on in Settings): once a day, while the app is open ----------
+const canUpdate = () => !!(window.LS_update && !window.LS_update.store), DAY = 864e5;
+function updState(x) { const s = store.get("updState", {}) || {}; if (x) store.set("updState", Object.assign(s, x)); return s; } // { last, found, later: time, skip: version }
+function renderUpBar() {
+  const s = updState(), on = canUpdate() && !!s.found && verNum(s.found) > verNum(VERSION);
+  if (canUpdate()) $("mApkRow").querySelector(".ms").textContent = on ? "New" : "";
+  $("updBar").hidden = !(on && S.autoUpd && s.skip !== s.found && !(s.later > Date.now())); $("updBarT").textContent = on ? `Version ${s.found} is available` : "";
+}
+async function autoUpdate() {
+  if (!canUpdate()) return; renderUpBar();
+  const s = updState(); if (!S.autoUpd || navigator.onLine === false || $("upDlg").open || (UP && (UP.busy || UP.path)) || Date.now() - (s.last || 0) < DAY * 0.9) return;
+  try { await findUpdate(); } catch {} // tries again the next time the app is opened
+}
+function setAuto(on) { setS("autoUpd", on); $("sAutoUpd").checked = $("upAuto").checked = on; if (on) { updState({ later: 0, skip: "" }); autoUpdate(); } renderUpBar(); if (UP && !$("upNow").hidden) upShow("new"); }
+$("sAutoUpd").onchange = () => setAuto($("sAutoUpd").checked);
+$("upAuto").onchange = () => setAuto($("upAuto").checked);
+$("updBarGo").onclick = () => checkUpdate();
+$("updBarX").onclick = $("upLater").onclick = () => { updState({ later: Date.now() + 3 * DAY }); renderUpBar(); if ($("upDlg").open) $("upDlg").close(); status("You'll be reminded in 3 days. You can also update from the menu at any time."); };
+$("upSkip").onclick = () => { updState({ skip: UP ? UP.v : updState().found }); renderUpBar(); $("upDlg").close(); status("No more reminders for this version. You can still update from the menu."); };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) autoUpdate(); });
 
 // ================= the canvas editor =================
 const ED = { doc: null, sel: -1, tab: "move", undo: [], redo: [], zoom: 0, drag: null, pending: false, line: null, box: null, regen: 0 };
@@ -4167,7 +4219,7 @@ function settingsUI() {
   $("sDefModel").value = S.defModel; setFontBtn("sFont", S.font); $("sTSize").value = S.tsize; syncNums();
   setVal("sLang", S.lang); setVal("sTheme", S.theme); setVal("sScanSec", String(S.scanSec)); setVal("sMinRssi", String(S.minRssi));
   setVal("sConfirm", S.confirm); setVal("sLook", S.look); setVal("sClean", S.clean);
-  $("sOnlyProj").checked = S.onlyProj; $("sRetry").checked = S.retry;
+  $("sOnlyProj").checked = S.onlyProj; $("sRetry").checked = S.retry; $("sAutoUpd").checked = S.autoUpd;
   $("sVer").textContent = `Label Studio v${VERSION}`;
 }
 const setS = (k, v) => { S[k] = v; saveS(); };
@@ -4277,6 +4329,27 @@ const HE = {
   "Before the first update, Android needs your permission. Tap Open settings, turn on the switch for Label Studio, then go back. You only do this once.": "לפני העדכון הראשון, אנדרואיד צריך את האישור שלכם. הקישו על פתיחת ההגדרות, הפעילו את המתג של Label Studio וחזרו לכאן. עושים את זה פעם אחת בלבד.",
   "The switch is still off. Without it, Android can't install the update.": "המתג עדיין כבוי. בלעדיו אנדרואיד לא יכול להתקין את העדכון.",
   "Open settings": "פתיחת ההגדרות",
+  "These don't work with Label Studio": "אלה לא עובדות עם Label Studio",
+  "Listed so you can tell before you buy or try one.": "הן מופיעות כאן כדי שתדעו לפני שקונים או מנסים.",
+  "They look the same as the labels above but need a different picture format, and we haven't found public documentation for it. The app can't send to them.": "הן נראות כמו התוויות שלמעלה, אבל צריכות פורמט תמונה אחר, ולא מצאנו לו תיעוד ציבורי. האפליקציה לא יכולה לשלוח אליהן.",
+  "They have no Bluetooth. You update them by holding the phone against them, with the maker's own app. Label Studio only sends over Bluetooth, on the web and in the Android app.": "אין בהן Bluetooth. מעדכנים אותן בהצמדת הטלפון, עם האפליקציה של היצרן. Label Studio שולחת רק ב-Bluetooth, גם באתר וגם באפליקציית האנדרואיד.",
+  "I have one of these": "יש לי אחת כזו",
+  "This label can't be used with Label Studio today, and there is no date for it. Owners can help, because support has to be worked out and tested on a real label.": "אי אפשר להשתמש בתווית הזו עם Label Studio היום, ואין תאריך לתמיכה. מי שיש לו אחת יכול לעזור, כי צריך לפתח ולבדוק את התמיכה על תווית אמיתית.",
+  "How to help:": "איך אפשר לעזור:",
+  "Look at the back of the label and note the model name.": "הסתכלו בגב התווית ורשמו את שם הדגם.",
+  "Take a photo of the front and back.": "צלמו את החזית ואת הגב.",
+  "Tap Continue. A form opens on GitHub where you fill in the model and add the photos.": "הקישו המשך. ייפתח טופס ב-GitHub שבו ממלאים את הדגם ומוסיפים את התמונות.",
+  "You need internet and a free GitHub account. The form is public, so leave out private details. If more is needed, you'll get an answer there.": "צריך אינטרנט וחשבון GitHub חינמי. הטופס ציבורי, אז אל תכתבו פרטים אישיים. אם יידרש עוד משהו, תקבלו שם תשובה.",
+  "Continue": "המשך",
+  "See update": "לעדכון",
+  "Later": "אחר כך",
+  "Updates": "עדכונים",
+  "Check for updates automatically": "בדיקת עדכונים אוטומטית",
+  "Skip this version": "דילוג על הגרסה",
+  "Remind me in 3 days": "תזכורת בעוד 3 ימים",
+  "Once a day when you open the app. If there is a new version, a notice appears on the home screen. Nothing is downloaded until you say so.": "פעם ביום כשפותחים את האפליקציה. אם יש גרסה חדשה, תופיע הודעה במסך הבית. שום דבר לא יורד בלי אישור שלכם.",
+  "You'll be reminded in 3 days. You can also update from the menu at any time.": "נזכיר בעוד 3 ימים. אפשר גם לעדכן מהתפריט בכל זמן.",
+  "No more reminders for this version. You can still update from the menu.": "לא יהיו עוד תזכורות לגרסה הזו. עדיין אפשר לעדכן מהתפריט.",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4479,6 +4552,7 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^Version (\S+) is available$/, "גרסה $1 זמינה"],
   [/^(\d+) labels$/, "$1 תוויות"],
   [/^Delete the font "(.+)"\?(?: (\d+) of your designs use it and will show another font\.)?$/s, (m, a, n) => `למחוק את הגופן "${a}"?${n ? ` ${n} מהעיצובים שלכם משתמשים בו ויוצגו בגופן אחר.` : ""}`],
   [/^Preset "(.+)" saved for (.+)\.$/s, "התבנית \"$1\" נשמרה עבור $2."],
@@ -4586,6 +4660,7 @@ if (LANG === "he") {
   if (NATIVE) { resumeUpdate(); // in the app: the same item checks for a newer version
     $("btnInstall").hidden = true;
     const r = $("mApkRow"); r.querySelector(".ms").textContent = ""; r.querySelector("button").lastChild.previousSibling.textContent = "Check for updates";
+    $("sUpdSec").hidden = !canUpdate(); setTimeout(autoUpdate, 1500); renderUpBar();
   }
   setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));

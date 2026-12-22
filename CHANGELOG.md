@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.36.0 (new feature) – 2026-12-22
+- Android app: Settings → Check for updates automatically (off at first). Once a day it looks for a new version and shows a notice on the home screen. You can update, be reminded in 3 days, or skip that version. Nothing downloads without your OK.
+- The menu shows New next to Check for updates when a newer version is known.
+- Supported labels: clearer text about four-color and NFC labels, which don't work with the app, and a way for owners to help.
+
 ## 0.35.1 (small tweak) – 2026-12-22
 - Android app: before the first update, the app explains the install permission Android needs, opens the right settings screen and continues when you come back. If you already allowed it, nothing changes.
 
