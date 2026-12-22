@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.38.0</title>
+<title>Label Studio v0.39.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -229,6 +229,8 @@ details.hsec>summary::after{content:"";width:8px;height:8px;border-right:1.8px s
 details.hsec[open]>summary::after{transform:rotate(225deg)}
 .hbody{padding:0 16px 12px;font-size:14px}.hbody ul,.hbody ol{padding-inline-start:20px;margin:2px 0}.hbody li{margin:6px 0}.hbody p{margin:6px 0}
 .pcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.btn.wide{width:100%;justify-content:center;margin-top:10px}.nfcpic{display:flex;justify-content:center;align-items:center;gap:14px;margin:18px 0 12px;color:var(--mut)}.nfcpic .ic{width:52px;height:52px}.nfcpic .ic:nth-child(2){width:34px;height:34px;color:var(--acc);animation:nfcp 1.4s ease-in-out infinite}.nfcmsg{text-align:center;min-height:3em;margin:0}.nfcmsg.warnt{font-weight:600}
+@keyframes nfcp{50%{opacity:.25}}@media (prefers-reduced-motion:reduce){.nfcpic .ic{animation:none!important}}
 .pcard .prow{display:flex;align-items:center;gap:10px}.pcard .psz{font-family:"Space Grotesk",Inter,sans-serif;font-size:20px;font-weight:600;min-width:62px}
 .pcard .pdet{flex:1;min-width:0;font-size:13px;color:var(--mut)}.pcard .pdet b{color:var(--fg);font-size:14px}
 .pcard a{color:var(--acc);font-size:13px;text-decoration:none;white-space:nowrap}
@@ -286,7 +288,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.38.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.39.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -295,7 +297,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <section class="card" id="secLabel">
   <div id="labelPath" class="crumbs" role="group" aria-label="Project, floor and room" hidden></div>
-  <button id="openScan" class="lrow" aria-label="Find labels"><span class="tile"><i data-ic="bt"></i></span><span class="lt"><b id="labelName" data-notr>No label selected</b><span class="sum-val" id="labelSum" dir="auto">None selected</span></span><span id="labelSig" class="sigc"></span><i data-ic="chev" class="chev"></i></button>
+  <button id="openScan" class="lrow" aria-label="Find labels"><span class="tile"><span id="labelIc" style="display:contents"><i data-ic="bt"></i></span></span><span class="lt"><b id="labelName" data-notr>No label selected</b><span class="sum-val" id="labelSum" dir="auto">None selected</span></span><span id="labelSig" class="sigc"></span><i data-ic="chev" class="chev"></i></button>
   <span id="projSum" hidden></span>
   <details class="sub" id="labelMore"><summary>Screen size and address</summary>
     <label class="field"><span>Screen size</span><select id="modelSel"></select></label>
@@ -383,7 +385,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.38.0</div>
+  <div class="mfoot">Version 0.39.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -446,6 +448,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Find labels</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
     <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn on"><i data-ic="bt"></i>Scan</button></div>
+    <button id="scanNfc" class="btn wide" hidden><i data-ic="nfc"></i>Find an NFC label</button>
     <div id="liveOff" class="warn" hidden></div>
     <ul id="devices"></ul>
     <details class="sub" id="btCheck"><summary><i data-ic="wrench"></i>Bluetooth check <span id="btSum"></span></summary>
@@ -633,6 +636,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <dialog id="devPick" class="sheet">
   <div class="row"><h2 id="dpTitle" style="margin:0">Add a label</h2><button id="dpClose" class="icon" aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="row" style="margin-top:6px"><span class="hint" id="dpHint" style="margin:0"></span><button id="dpScan" class="btn on"><i data-ic="bt"></i>Scan</button></div>
+  <button id="dpNfc" class="btn wide" hidden><i data-ic="nfc"></i>Find an NFC label</button>
   <ul id="dpList"></ul>
 </dialog>
 <dialog id="qrDlg" class="sheet">
@@ -690,6 +694,13 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <p class="hint">This kind of label doesn't tell its size. The size is usually printed on the back or in the shop's listing. You can change it later under Screen size and address.</p>
   <div id="szList" style="max-height:56dvh;overflow:auto"></div>
 </dialog>
+<dialog id="nfcDlg" class="sheet">
+  <h2 id="nfcTitle">Send to label</h2>
+  <div class="nfcpic" aria-hidden="true"><i data-ic="phoneDev"></i><i data-ic="nfc"></i><i data-ic="tag"></i></div>
+  <p id="nfcMsg" class="nfcmsg" role="status"></p>
+  <progress id="nfcProg" max="1" value="0" style="width:100%;margin:12px 0" hidden></progress>
+  <button id="nfcCancel" class="btn wide">Cancel</button>
+</dialog>
 <dialog id="moveDlg" class="sheet">
   <h2 id="mvTitle">Move to</h2>
   <select id="mvSel" style="width:100%;margin:8px 0"></select>
@@ -739,7 +750,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="select" class="hi"></i><b>Select</b>, pick presets, then <i data-ic="share" class="hi"></i><b>Share</b> (WhatsApp, email…) or <i data-ic="trash" class="hi"></i><b>Delete</b>. Others load the file with <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>Finding labels and signal</span></summary><div class="hbody"><ul><li>With live scan, labels are listed closest first with signal bars and dBm.</li>
 <li>In Chrome, live scan needs one setting: in Find labels, tap <b>Copy</b>, paste it in the address bar, set <b>Experimental Web Platform features</b> to Enabled, relaunch. The Android app doesn't need it.</li>
-<li>Without it, Scan opens Chrome's own list, which the app can't sort.</li><li>Four-color labels (black, white, red, yellow) of the WOLINK kind work too: the editor then also offers yellow. These labels don't tell their size, so the app asks once. See Menu → Supported labels, sorted by maker, Bluetooth and NFC.</li></ul></div></details>
+<li>Without it, Scan opens Chrome's own list, which the app can't sort.</li><li>Four-color labels (black, white, red, yellow) of the WOLINK kind work too: the editor then also offers yellow. These labels don't tell their size, so the app asks once. See Menu → Supported labels, sorted by maker, Bluetooth and NFC.</li><li><b>NFC labels</b> (EZ Sign, four colors) have no battery and work only in the Android app: tap <b>Find an NFC label</b> and hold the back of the phone against it. When sending, keep the phone on the label until the app says it is done, about half a minute.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
 <li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay. The first time, the app opens an Android setting where you allow it to install updates.</li>
 <li>Settings → <b>Check for updates automatically</b> is off at first. When it is on, you choose how often the app looks: every time you open it, every 6 hours, daily or weekly. It shows a notice when there is a new version. You can update, be reminded in 3 days, or skip that version.</li>
@@ -794,7 +805,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="select" class="hi"></i><b>בחירה</b>, סמנו תבניות ואז <i data-ic="share" class="hi"></i><b>שיתוף</b> (וואטסאפ, אימייל…) או <i data-ic="trash" class="hi"></i><b>מחיקה</b>. אחרים טוענים את הקובץ עם <i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>חיפוש תוויות ועוצמת אות</span></summary><div class="hbody"><ul><li>בסריקה חיה התוויות מוצגות מהקרובה לרחוקה, עם פסי אות ו-dBm.</li>
 <li>ב-Chrome סריקה חיה צריכה הגדרה אחת: בחיפוש תוויות הקישו <b>העתקה</b>, הדביקו בשורת הכתובת, העבירו את <b>Experimental Web Platform features</b> ל-Enabled והפעילו מחדש. אפליקציית האנדרואיד לא צריכה את זה.</li>
-<li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li><li>גם תוויות בארבעה צבעים (שחור, לבן, אדום, צהוב) מסוג WOLINK עובדות, ואז יש בעורך גם צהוב. התוויות האלה לא מוסרות את הגודל שלהן, ולכן האפליקציה שואלת פעם אחת. ראו תפריט ← תוויות נתמכות, לפי יצרן, Bluetooth ו-NFC.</li></ul></div></details>
+<li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li><li>גם תוויות בארבעה צבעים (שחור, לבן, אדום, צהוב) מסוג WOLINK עובדות, ואז יש בעורך גם צהוב. התוויות האלה לא מוסרות את הגודל שלהן, ולכן האפליקציה שואלת פעם אחת. ראו תפריט ← תוויות נתמכות, לפי יצרן, Bluetooth ו-NFC.</li><li><b>תוויות NFC</b> (EZ Sign, ארבעה צבעים) הן בלי סוללה ועובדות רק באפליקציית האנדרואיד: הקישו <b>חיפוש תווית NFC</b> והצמידו את גב הטלפון לתווית. בזמן שליחה השאירו את הטלפון צמוד עד שהאפליקציה מודיעה שסיימה, בערך חצי דקה.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
 <li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים. בפעם הראשונה האפליקציה פותחת הגדרה של אנדרואיד שבה מאשרים לה להתקין עדכונים.</li>
 <li>הגדרות ← <b>בדיקת עדכונים אוטומטית</b> כבויה בהתחלה. כשהיא פעילה, בוחרים כל כמה זמן לבדוק: בכל פתיחה, כל 6 שעות, פעם ביום או פעם בשבוע. כשיש גרסה חדשה מופיעה הודעה. אפשר לעדכן, לקבל תזכורת בעוד 3 ימים או לדלג על הגרסה.</li>
@@ -819,6 +830,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <p class="hint">It uses these open-source parts. Thank you to their authors.</p>
     <div id="licList">
       <div class="lic" data-notr><b>hass-ble-esl</b><span class="hint">MIT License · Copyright (c) 2025 eigger</span><span class="hint lf" >easyTag and WOLINK Bluetooth protocols (ported)</span><a href="https://github.com/eigger/hass-ble-esl" target="_blank" rel="noopener">github.com/eigger/hass-ble-esl</a></div>
+      <div class="lic" data-notr><b>ezsign-nfc</b><span class="hint">MIT License · Copyright (c) 2026 Kevin Gomez</span><span class="hint lf">EZ Sign NFC commands and picture layout (ported)</span><a href="https://github.com/nThanksForAllTheFish/ezsign-nfc" target="_blank" rel="noopener">github.com/nThanksForAllTheFish/ezsign-nfc</a></div>
+      <div class="lic" data-notr><b>ezsign-nfc-tools</b><span class="hint">MIT License · Copyright (c) 2026 KOBAYASHI Jun</span><span class="hint lf">EZ Sign NFC protocol notes</span><a href="https://github.com/JUN-KOBAYASHI/ezsign-nfc-tools" target="_blank" rel="noopener">github.com/JUN-KOBAYASHI/ezsign-nfc-tools</a></div>
       <div class="lic" data-notr><b>heic2any</b><span class="hint">MIT License · Copyright (c) 2019 Alex Corvi</span><span class="hint lf" >Opening iPhone HEIC photos</span><a href="https://github.com/alexcorvi/heic2any" target="_blank" rel="noopener">github.com/alexcorvi/heic2any</a></div>
       <div class="lic" data-notr><b>libheif, libde265</b><span class="hint">GNU LGPL 3.0 · Copyright (c) Struktur AG and contributors</span><span class="hint lf">Inside heic2any</span><a href="libs/LICENSES.txt" target="_blank" rel="noopener">libs/LICENSES.txt</a></div>
       <div class="lic" data-notr><b>qrcode-generator</b><span class="hint">MIT License · Copyright (c) 2009 Kazuhiko Arase</span><span class="hint lf" >Drawing QR codes</span><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">github.com/kazuhikoarase/qrcode-generator</a></div>
@@ -846,7 +859,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 <dialog id="panelsDlg" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Supported labels</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
-    <div class="chips segm" data-name="phow"><button class="chip on" data-v="all">All</button><button class="chip" data-v="ble"><i data-ic="bt"></i><span data-notr>Bluetooth</span></button><button class="chip" data-v="nfc"><i data-ic="wifi"></i><span data-notr>NFC</span></button></div>
+    <div class="chips segm" data-name="phow"><button class="chip on" data-v="all">All</button><button class="chip" data-v="ble"><i data-ic="bt"></i><span data-notr>Bluetooth</span></button><button class="chip" data-v="nfc"><i data-ic="nfc"></i><span data-notr>NFC</span></button></div>
     <div id="panelList"></div>
     <div id="noLabels"><h3 class="mkh">Doesn't work</h3>
     <div class="pcard"><b>Four-color easyTag labels</b><p class="hint">easyTag labels with yellow need a picture format we haven't found documentation for. WOLINK four-color labels are the ones to get.</p><button class="btn" data-nl="four" style="margin-top:10px">I have one of these</button></div>
@@ -976,7 +989,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.38.0";
+const VERSION = "0.39.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1009,6 +1022,7 @@ const ICONS = {
   tag: '<path d="M3.5 12V4.5a1 1 0 0 1 1-1H12l8.5 8.5-8.5 8.5z"/><circle cx="8" cy="8" r="1.5"/>', swap: '<path d="M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.8 2.5 14.2 0 17M12 3.5c-2.5 2.8-2.5 14.2 0 17"/>',
   user: '<circle cx="12" cy="8.5" r="3.5"/><path d="M5 20c.8-3.7 3.6-5.5 7-5.5s6.2 1.8 7 5.5"/>',
+  nfc: '<path d="M5 9a7 7 0 0 1 0 6M8.8 7a11 11 0 0 1 0 10M12.6 5a15 15 0 0 1 0 14M16.4 3a19 19 0 0 1 0 18"/>',
   wifi: '<path d="M3.5 9a12 12 0 0 1 17 0M6.5 12.5a7.5 7.5 0 0 1 11 0M9.5 16a3.2 3.2 0 0 1 5 0"/><circle cx="12" cy="19" r=".6"/>',
   phone: '<path d="M6 3.5h3l1.5 4.5-2 1.5a10 10 0 0 0 6 6l1.5-2 4.5 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5.5a2 2 0 0 1 2-2z"/>',
   mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>', note: '<path d="M6 3.5h9l3.5 3.5v13.5H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/>',
@@ -1052,11 +1066,13 @@ const MODELS = {
   wl154: ['1.54"', 200, 200, "BWRY", "wl", { rot: 270, ok: 1 }], wl213: ['2.13"', 250, 122, "BWRY", "wl", { rot: 270 }], wl266: ['2.66"', 296, 152, "BWRY", "wl", { rot: 270, mx: true, ok: 1 }],
   wl290: ['2.9"', 296, 128, "BWRY", "wl", { rot: 270, mx: true, ok: 1 }], wl290r: ['2.9"', 296, 128, "BWR", "wl", { rot: 270, ok: 1 }], wl350: ['3.5"', 384, 184, "BWRY", "wl", { rot: 270, ok: 1 }],
   wl370: ['3.7"', 416, 240, "BWRY", "wl", { rot: 270, my: true, ok: 1 }], wl420: ['4.2"', 400, 300, "BWRY", "wl", { ok: 1 }], wl583: ['5.8"', 648, 480, "BWRY", "wl", {}], wl750: ['7.5"', 800, 480, "BWRY", "wl", {}],
+  // Santek EZ Sign (NFC): size, width, height, colors, family, order of the pixels in the picture
+  ez213: ['2.13"', 250, 122, "BWRY", "ez", { col: true, mx: true, pad: 6 }], ez290: ['2.9"', 296, 128, "BWRY", "ez", { col: true }], ez420: ['4.2"', 400, 300, "BWRY", "ez", { mx: true }],
 };
 const COLOR_TEXT = { BW: "black/white", BWR: "black/white/red", BWRY: "black/white/red/yellow" }, COLOR_SHORT = { BW: "B/W", BWR: "B/W/R", BWRY: "B/W/R/Y" };
 const sizeColors = k => `${MODELS[k][1]}×${MODELS[k][2]} ${COLOR_SHORT[MODELS[k][3]]}`;
 const nCol = () => COLORS.length; // how many colors the current screen has: 0 black, 1 white, 2 red, 3 yellow
-const modelOptions = tail => [["easyTag", m => !m[4]], ["WOLINK", m => m[4] === "wl"]].map(([g, f]) => `<optgroup label="${g}">${Object.keys(MODELS).filter(k => f(MODELS[k])).map(k => `<option value="${k}">${MODELS[k][0]} ${sizeColors(k)}${tail && !MODELS[k][4] ? ` (${k})` : ""}</option>`).join("")}</optgroup>`).join("");
+const modelOptions = tail => [["easyTag", m => !m[4]], ["WOLINK", m => m[4] === "wl"], ["EZ Sign NFC", m => m[4] === "ez"]].map(([g, f]) => `<optgroup label="${g}">${Object.keys(MODELS).filter(k => f(MODELS[k])).map(k => `<option value="${k}">${MODELS[k][0]} ${sizeColors(k)}${tail && !MODELS[k][4] ? ` (${k})` : ""}</option>`).join("")}</optgroup>`).join("");
 const modelText = m => { const d = MODELS[m]; return d ? `${d[0]} · ${d[1]}×${d[2]} · ${COLOR_TEXT[d[3]]}` : "unknown model"; };
 let W = 648, H = 480, COLORS = "BWR";
 
@@ -2024,7 +2040,7 @@ $("openPresets").onclick = () => openDrawer("presetsPanel");
 // ================= main screen =================
 let doc = null, target = null, busy = false;
 const seen = new Map();
-const short = name => name.replace(/^(easyTag|WOLINK_)/i, "");
+const short = name => name.replace(/^(easyTag|WOLINK_|EZSIGN_0{0,4})/i, "");
 function saveDoc() { if (!store.set("doc", serializeDoc(doc))) status("Couldn't save the design: phone storage is full. Delete a preset."); }
 function drawMain() {
   paint($("view"), renderDoc(doc), doc.w, doc.h);
@@ -2052,7 +2068,7 @@ function macFromName(name) {
   return null;
 }
 const fmtMac = m => m.match(/../g).join(":");
-const modelOf = name => { const m = macFromName(name); return !m ? null : famOf(name) === "wl" ? wlModelOf(m) : MODELS[m.slice(0, 2)] ? m.slice(0, 2) : null; };
+const modelOf = name => { const m = macFromName(name); return !m ? null : famOf(name) !== "et" ? wlModelOf(m) : MODELS[m.slice(0, 2)] ? m.slice(0, 2) : null; };
 function updateSummary() {
   const m = target && modelOf(target.name);
   const place = target && typeof placeOf === "function" ? placeOf(target.name) : null;
@@ -2064,6 +2080,7 @@ function updateSummary() {
   $("labelName").textContent = target ? ((ph && ph.d.nick) || short(target.name)) : tr("No label selected");
   renderPath();
   $("labelSum").textContent = target ? [m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] + " " + COLOR_SHORT[MODELS[m][3]] : "size unknown", ph && ph.d.nick ? "…" + short(target.name).slice(-6) : null].filter(Boolean).join(" · ") : `Tap to find a label · canvas ${MODELS[doc.model][0]}`;
+  $("labelIc").innerHTML = ic(target && famOf(target.name) === "ez" ? "nfc" : "bt");
   $("labelSig").innerHTML = d && typeof sigHTML === "function" ? sigHTML(d) : "";
 }
 function bars(rssi) {
@@ -2079,9 +2096,9 @@ function renderDevices() {
   list.forEach((d, i) => {
     const li = document.createElement("li"), mac = macFromName(d.name), m = modelOf(d.name), place = typeof placeOf === "function" ? placeOf(d.name) : null;
     li.className = (target && target.name === d.name ? "on" : "") + (d.t && !fresh(d) ? " stale" : "");
-    li.innerHTML = `<span class="sigc">${sigHTML(d) || `<span class="tile sm" title="No signal reading">${ic("bt")}</span>`}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? '<span class="badge">closest</span>' : ""}<div class="hint" style="margin:2px 0 0"></div></div>`;
+    li.innerHTML = `<span class="sigc">${sigHTML(d) || `<span class="tile sm" title="No signal reading">${ic(famOf(d.name) === "ez" ? "nfc" : "bt")}</span>`}</span><div style="min-width:0;flex:1"><b></b>${i === 0 && fresh(d) ? '<span class="badge">closest</span>' : ""}<div class="hint" style="margin:2px 0 0"></div></div>`;
     li.querySelector("b").textContent = short(d.name);
-    li.querySelector(".hint").textContent = [place || null, m ? modelText(m) : "size unknown", mac ? fmtMac(mac) : "address needed"].filter(Boolean).map(t => "\u2068" + t + "\u2069").join(" · ");
+    li.querySelector(".hint").textContent = [place || null, m ? modelText(m) : "size unknown", famOf(d.name) === "ez" ? "NFC" : mac ? fmtMac(mac) : "address needed"].filter(Boolean).map(t => "\u2068" + t + "\u2069").join(" · ");
     if (saved().includes(d.name)) {
       const x = document.createElement("button"); x.innerHTML = ic("x"); x.className = "tb"; x.title = "Forget"; x.setAttribute("aria-label", "Forget");
       x.onclick = ev => { ev.stopPropagation(); store.set("labels", saved().filter(n => n !== d.name)); if (d.rssi == null) seen.delete(d.name); if (target && target.name === d.name) target = null; renderDevices(); updateSummary(); };
@@ -2374,8 +2391,10 @@ $("send").onclick = async () => {
   if (!target) { status("Pick a label first: tap the label row at the top, then Scan."); openDrawer("scanDrawer"); return; }
   const mac = macFromName(target.name);
   if (!mac) { $("labelMore").open = true; $("secLabel").scrollIntoView({ behavior: "smooth" }); status("Enter this label's address under Enter address manually (from nRF Connect)."); return; }
-  if (!navigator.bluetooth) { $("nobt").hidden = false; status("This browser can't use Bluetooth."); return; }
-  const wl = famOf(target.name) === "wl"; if (wl && !modelOf(target.name)) { if (!await ensureModel(target.name)) return; }
+  const fam = famOf(target.name), wl = fam === "wl", ez = fam === "ez";
+  if (ez && !NFC) { alert("This is an NFC label. Only the Android app can update it."); return; }
+  if (!ez && !navigator.bluetooth) { $("nobt").hidden = false; status("This browser can't use Bluetooth."); return; }
+  if (fam !== "et" && !modelOf(target.name)) { if (!await ensureModel(target.name)) return; }
   const m = modelOf(target.name);
   if (m && m !== doc.model) setModel(m);
   if (!window.qrcode && doc.objects.some(o => o.type === "qr")) { alert("The QR code in this design can't be drawn, so nothing was sent. Close the app and open it again."); loadLib("qrgen").then(drawMain).catch(() => {}); return; }
@@ -2383,15 +2402,16 @@ $("send").onclick = async () => {
   const prog = $("prog"); let device;
   try {
     // Chrome only opens its picker straight from a tap, so ask before any other dialog
-    device = target.device || await navigator.bluetooth.requestDevice({ filters: wl && !NATIVE ? FAMS.wl.filters : [{ name: target.name }], optionalServices: BLE_SERVICES });
+    if (!ez) device = target.device || await navigator.bluetooth.requestDevice({ filters: wl && !NATIVE ? FAMS.wl.filters : [{ name: target.name }], optionalServices: BLE_SERVICES });
     if (wl && !NATIVE && "WOLINK_" + idHex(device.id) !== target.name) { alert("That is a different label. Nothing was sent. Pick the label you selected, or select the other one first."); return; }
     const inProj = S.confirm === "project" && placeOf(target.name);
     if (!inProj && !confirm(`Replace the screen of ${short(target.name)}?`)) { status("Cancelled."); return; }
-    const sentDoc = serializeDoc(doc), sentImg = $("view").toDataURL(), codes = renderDoc(doc), frames = wl ? [] : imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
+    const sentDoc = serializeDoc(doc), sentImg = $("view").toDataURL(), codes = renderDoc(doc), frames = fam !== "et" ? [] : imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
     let reply = null;
     for (let attempt = 0; ; attempt++) {
       try {
         status(attempt ? "Sending failed. Trying again…" : "Connecting…");
+        if (ez) { status("Hold the phone against the label…"); reply = await ezSend(mac, codes, doc.model); if (!reply) { status("Cancelled. If the screen was already changing, send again."); return; } break; }
         if (wl) { reply = await wlSend(device, codes, doc.model, (n, all) => { prog.hidden = false; prog.max = all; prog.value = n; if (n === all) status("Sent. Waiting for the label to redraw…"); }); break; }
         if (device.gatt.connected) device.gatt.disconnect();
         const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
@@ -2405,7 +2425,7 @@ $("send").onclick = async () => {
     }
     status("Sent. Waiting for the label to redraw…");
     for (let t = 0; t < 200 && !reply && !wl; t++) await sleep(100);
-    if (reply && wl) status("Done. The label confirmed the new picture.");
+    if (reply && fam !== "et") status("Done. The label confirmed the new picture.");
     else if (reply) { const p = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0)); status(`Done. Battery ${(p[2] / 10).toFixed(1)} V, ${(p[3] << 24 >> 24)} °C.`); }
     else status("No reply from the label. Check the screen.");
     if (!await labPut(mac, { sent: { img: sentImg, doc: sentDoc, t: Date.now(), ok: !!reply }, draft: null })) alert("The label was updated, but the design couldn't be kept on this phone: its storage is full.");
@@ -2453,14 +2473,14 @@ const PANEL_LINKS = { "33": ["ET0154", "https://www.good-display.com/product/585
 const MAKERS = [
   { how: "ble", title: "Zhsunyco, Good Display", sys: "easyTag", text: "Three-color labels whose Bluetooth name starts with easyTag. The first two characters of the address give the model, and the app picks the size by itself.", has: m => !m[4], ok: k => k === "4F" ? "Tested" : "Should work" },
   { how: "ble", title: "Zhsunyco", sys: "WOLINK", text: "Mostly four-color labels, used with the WOLINK phone app. You choose the size the first time you pick one.", has: m => m[4] === "wl", ok: () => "Not tested yet" },
-  { how: "nfc", title: "Santek", sys: "EZ Sign NFC", text: "Battery-free. You update them by holding the phone against the label. Support is planned for the Android app. It isn't there yet.", has: () => false },
+  { how: "nfc", title: "Santek", sys: "EZ Sign NFC", text: "Battery-free. You update them by holding the phone against the label for about half a minute. Works only in the Android app, on a phone with NFC. Only the four-color ones are supported.", has: m => m[4] === "ez", ok: () => "Not tested yet" },
 ];
 const dotsHTML = c => `<span class="dots"><i style="background:#000"></i><i style="background:#fff"></i>${c.length > 2 ? '<i style="background:#d0021b"></i>' : ""}${c.length > 3 ? '<i style="background:#f2c800"></i>' : ""}</span>`;
 function renderPanels() {
   const how = val.phow || "all", mine = target && modelOf(target.name);
   $("panelList").innerHTML = MAKERS.filter(g => how === "all" || g.how === how).map(g => {
     const rows = Object.entries(MODELS).filter(([, m]) => g.has(m)).sort((a, b) => parseFloat(a[1][0]) - parseFloat(b[1][0]) || a[1][1] - b[1][1]);
-    return `<h3 class="mkh"><span data-notr>${g.title}</span><span class="mks"><span data-notr>${g.sys}</span><span class="tagp">${ic(g.how === "nfc" ? "wifi" : "bt")}<span data-notr>${g.how === "nfc" ? "NFC" : "Bluetooth"}</span></span></span></h3><p class="hint mkt">${g.text}</p>` + rows.map(([k, [sz, w, h, c]]) => {
+    return `<h3 class="mkh"><span data-notr>${g.title}</span><span class="mks"><span data-notr>${g.sys}</span><span class="tagp">${ic(g.how === "nfc" ? "nfc" : "bt")}<span data-notr>${g.how === "nfc" ? "NFC" : "Bluetooth"}</span></span></span></h3><p class="hint mkt">${g.text}</p>` + rows.map(([k, [sz, w, h, c]]) => {
       const l = PANEL_LINKS[k], cur = mine === k, st = g.ok(k);
       return `<div class="pcard"${cur ? ' style="border-color:var(--acc)"' : ""}><div class="prow"><span class="psz">${sz.split(" ")[0]}</span><div class="pdet"><b>${w}×${h}</b> · ${dotsHTML(c)} <span>${COLOR_TEXT[c]}</span><br>${g.has(MODELS["4F"]) ? `<span>Code ${k}</span>${l ? ` · ${l[0]}` : ""} · ` : ""}${st === "Tested" ? '<span class="badge" style="margin:0">Tested</span>' : `<span>${st}</span>`}${cur ? " · <span>Your label</span>" : ""}</div>${l ? `<a href="${l[1]}" target="_blank" rel="noopener">Specs</a>` : ""}</div></div>`;
     }).join("");
@@ -4128,7 +4148,7 @@ function renderPick() {
   $("dpHint").textContent = canLive() ? (LIVE.on ? "Live: closest first. Stand next to the label you want." : "Tap Scan to look for labels, closest first.") : "Tap Scan to pick a label in Chrome's list. For a live list with signal strength, turn on live scan in 🔧 Bluetooth check.";
   $("dpList").innerHTML = list.length ? list.map((d, i) => {
     const mac = macFromName(d.name), h = mac && findDev(p, mac), m = modelOf(d.name);
-    return `<li data-n="${esc(d.name)}" class="${fresh(d) ? "" : "stale"}">${sigHTML(d) || `<span class="tile sm">${ic("bt")}</span>`}<div class="dvt"><b>${esc(short(d.name))}</b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}
+    return `<li data-n="${esc(d.name)}" class="${fresh(d) ? "" : "stale"}">${sigHTML(d) || `<span class="tile sm">${ic(famOf(d.name) === "ez" ? "nfc" : "bt")}</span>`}<div class="dvt"><b>${esc(short(d.name))}</b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}
       <div class="hint">${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}${h ? ` · in ${esc(h.f.name)} › ${esc(h.r.name)}` : ""}</div></div></li>`;
   }).join("") : '<p class="hint">No labels yet. Tap Scan.</p>';
 }
@@ -4250,7 +4270,7 @@ async function wlSend(device, codes, model, step) { // step(done, total); return
 
 // ---------- which label is it: every family gets a name that ends in 12 hex digits ----------
 // easyTag labels put their address in the name; WOLINK labels are all called the same, so the address (Android app) or Chrome's id for the label is added
-const famOf = name => /^WOLINK_/.test(name || "") ? "wl" : "et";
+const famOf = name => /^WOLINK_/.test(name || "") ? "wl" : /^EZSIGN_/.test(name || "") ? "ez" : "et";
 const FAMS = { et: { name: "easyTag", filters: [{ namePrefix: "easyTag" }], service: SERVICE }, wl: { name: "WOLINK", filters: [{ services: [WL.SERVICE] }, { manufacturerData: [{ companyIdentifier: WL.COMPANY }] }], service: WL.SERVICE } };
 const BLE_SERVICES = Object.values(FAMS).map(f => f.service), BLE_FILTERS = Object.values(FAMS).flatMap(f => f.filters);
 function idHex(id) { // a MAC stays as it is; Chrome's random id becomes 12 stable hex digits
@@ -4269,7 +4289,8 @@ function wlModelOf(mac) { const m = wlSizes()[mac]; if (MODELS[m]) return m; for
 const WL_SCREEN = { 0x0303: "wl290r", 0x0201: "wl350" };
 let szDone = null;
 async function ensureModel(name) { // true when the size is known
-  const mac = macFromName(name); if (famOf(name) !== "wl" || !mac || wlModelOf(mac)) return true;
+  const mac = macFromName(name), fam = famOf(name); if (fam === "ez") { if (!wlModelOf(mac)) alert("This label's size isn't known. Find it again with Find an NFC label."); return !!wlModelOf(mac); }
+  if (fam !== "wl" || !mac || wlModelOf(mac)) return true;
   const s = seen.get(name), guess = s && WL_SCREEN[s.screen]; if (guess) { setLabelModel(mac, guess); return true; }
   $("szList").innerHTML = Object.keys(MODELS).filter(k => MODELS[k][4] === "wl").map(k => `<button type="button" class="parow" data-id="${k}">${ic("tag")}<span class="pat"><b data-notr>${MODELS[k][0]}</b><span class="hint">${sizeColors(k)}</span></span></button>`).join("");
   const k = await new Promise(ok => { szDone = ok; $("sizeDlg").showModal(); $("szList").scrollTop = 0; });
@@ -4277,6 +4298,65 @@ async function ensureModel(name) { // true when the size is known
 }
 $("sizeDlg").onclose = () => { const f = szDone; szDone = null; if (f) f(null); };
 $("szList").onclick = e => { const b = e.target.closest("[data-id]"); if (!b) return; const f = szDone; szDone = null; $("sizeDlg").close(); if (f) f(b.dataset.id); };
+
+// ================= battery-free NFC labels: Santek EZ Sign, four colors (Android app only) =================
+// picture layout from ezsign-nfc (MIT, Kevin Gomez) and magic-epaper-app; the commands run in java/NfcLabelPlugin.java
+const NFC = window.LS_nfc || null;
+function ezEncode(codes, w, h, { col = false, mx = false, pad = 0 }) { // our colors: 0 black, 1 white, 2 red, 3 yellow; the label swaps the last two
+  const px = [0, 1, 3, 2], H2 = h + pad, out = new Uint8Array(w * H2 / 4);
+  for (let y = 0; y < H2; y++) for (let x = 0; x < w; x++) {
+    const X = mx ? w - 1 - x : x, i = col ? X * H2 + y : y * w + X;
+    out[i >> 2] |= (y < h ? px[codes[y * w + x]] : 1) << (6 - 2 * (i & 3));
+  }
+  return out;
+}
+// the label's own description: ? | colors | ? | height in bits (2 bytes) | width (2 bytes)
+function ezModel(hex) {
+  if (!/^([0-9a-f]{2}){7,}$/i.test(hex || "")) return null; const a = hexBytes(hex);
+  const four = a[1] === 7, w = a[5] << 8 | a[6], h = (a[3] << 8 | a[4]) / (four ? 2 : 1), long = Math.max(w, h);
+  const id = four ? { 250: "ez213", 296: "ez290", 400: "ez420" }[long] : null; return { id, four, w: long, h: Math.min(w, h) };
+}
+const ezName = uid => "EZSIGN_" + String(uid).slice(-12).padStart(12, "0").toUpperCase(), ezUid = mac => mac.replace(/^0{4}/, "");
+let nfcEnd = null;
+$("nfcCancel").onclick = () => $("nfcDlg").close();
+$("nfcDlg").onclose = () => { if (nfcEnd) { nfcEnd = null; NFC.cancel(); } };
+// waits for the label; null when the user cancelled
+async function nfcRun(kind, opts, title) {
+  const st = await NFC.status().catch(() => ({}));
+  if (!st.supported) { alert("This phone has no NFC, so it can't update battery-free labels."); return null; }
+  if (!st.enabled) { alert("NFC is off. Turn it on in the phone's quick settings, then try again."); return null; }
+  const say = (t, warn) => { $("nfcMsg").textContent = t; $("nfcMsg").classList.toggle("warnt", !!warn); }, bar = $("nfcProg"), hold = "Hold the back of the phone flat against the label.";
+  $("nfcTitle").textContent = title; say(hold); bar.hidden = true; $("nfcDlg").classList.remove("live"); $("nfcDlg").showModal();
+  const run = nfcEnd = {};
+  try {
+    const r = await NFC.run(kind, opts, e => {
+      if (nfcEnd !== run) return;
+      $("nfcDlg").classList.toggle("live", e.stage === "send" || e.stage === "draw");
+      if (e.stage === "send") { bar.hidden = false; bar.value = e.done / e.total * .4; say("Sending. Keep the phone still."); }
+      else if (e.stage === "draw") { bar.hidden = false; bar.value = .4 + Math.min(.58, e.done / e.total * .58); say("The screen is changing. Keep the phone on the label for about half a minute."); }
+      else { bar.hidden = true; say({ lost: "Contact was lost. Hold the phone on the label again, it will start over.", wrong: "That is a different label. Hold the phone against the one you selected.", other: "This isn't an EZ Sign label. Try another spot, or another label." }[e.stage] || hold, true); }
+    });
+    return nfcEnd === run ? r : null;
+  } catch (e) {
+    if (nfcEnd !== run || e.code === "CANCELLED") return null;
+    throw Object.assign(new Error(e.message), { final: true });
+  } finally { if (nfcEnd === run) nfcEnd = null; $("nfcDlg").close(); }
+}
+async function nfcFind() { // reads a label and returns its name, or null
+  let r; try { r = await nfcRun("read", {}, "Find an NFC label"); } catch (e) { alert("Couldn't read this label: " + e.message); return null; }
+  if (!r) return null;
+  const m = ezModel(r.screen);
+  if (!m || !m.id) { alert(m && !m.four ? "This is a two-color EZ Sign label. Only the four-color ones work for now." : `This EZ Sign size (${m ? m.w + "×" + m.h : "unknown"}) isn't supported yet.`); return null; }
+  const name = ezName(r.uid); setLabelModel(macFromName(name), m.id); seen.set(name, { ...(seen.get(name) || {}), name, picked: true });
+  return name;
+}
+async function ezSend(mac, codes, model) { // true when done, null when cancelled
+  const [, w, h, , , opt] = MODELS[model], bytes = ezEncode(codes, w, h, opt); let s = ""; for (const b of bytes) s += String.fromCharCode(b);
+  return await nfcRun("write", { uid: ezUid(mac), frame: btoa(s) }, "Send to label") ? true : null;
+}
+for (const id of ["scanNfc", "dpNfc"]) $(id).hidden = !NFC;
+$("scanNfc").onclick = async () => { if (LIVE.on) stopLive(); const n = await nfcFind(); if (n && await selectLabel(n)) { closeSide($("scanDrawer")); status(`Selected ${placeOf(n) || short(n)}. Tap Send to update it.`); } };
+$("dpNfc").onclick = async () => { if (LIVE.on) stopLive(); const n = await nfcFind(); if (n) { renderPick(); assign(n); } };
 
 // ================= the path above the label (project › floor › room): tap a part to switch quickly =================
 function pathFind(name) { // like pathOf, with the objects themselves
@@ -4597,7 +4677,21 @@ const HE = {
   "black/white/red/yellow": "שחור/לבן/אדום/צהוב",
   "Three-color labels whose Bluetooth name starts with easyTag. The first two characters of the address give the model, and the app picks the size by itself.": "תוויות בשלושה צבעים ששם ה-Bluetooth שלהן מתחיל ב-easyTag. שני התווים הראשונים בכתובת הם הדגם, והאפליקציה בוחרת את הגודל לבד.",
   "Mostly four-color labels, used with the WOLINK phone app. You choose the size the first time you pick one.": "בעיקר תוויות בארבעה צבעים, שעובדות עם אפליקציית WOLINK. בפעם הראשונה שבוחרים תווית כזו, בוחרים גם את הגודל.",
-  "Battery-free. You update them by holding the phone against the label. Support is planned for the Android app. It isn't there yet.": "בלי סוללה. מעדכנים אותן בהצמדת הטלפון לתווית. התמיכה מתוכננת לאפליקציית האנדרואיד, ועדיין לא קיימת.",
+  "Battery-free. You update them by holding the phone against the label for about half a minute. Works only in the Android app, on a phone with NFC. Only the four-color ones are supported.": "בלי סוללה. מעדכנים אותן בהצמדת הטלפון לתווית לכחצי דקה. עובד רק באפליקציית האנדרואיד, בטלפון עם NFC. נתמכות רק תוויות בארבעה צבעים.",
+  "Find an NFC label": "חיפוש תווית NFC",
+  "Hold the back of the phone flat against the label.": "הצמידו את גב הטלפון לתווית.",
+  "Hold the phone against the label…": "הצמידו את הטלפון לתווית…",
+  "Sending. Keep the phone still.": "שולח. אל תזיזו את הטלפון.",
+  "The screen is changing. Keep the phone on the label for about half a minute.": "המסך מתחלף. השאירו את הטלפון צמוד לתווית לכחצי דקה.",
+  "Contact was lost. Hold the phone on the label again, it will start over.": "המגע נותק. הצמידו שוב את הטלפון לתווית והשליחה תתחיל מחדש.",
+  "That is a different label. Hold the phone against the one you selected.": "זו תווית אחרת. הצמידו את הטלפון לתווית שבחרתם.",
+  "This isn't an EZ Sign label. Try another spot, or another label.": "זו לא תווית EZ Sign. נסו נקודה אחרת או תווית אחרת.",
+  "This phone has no NFC, so it can't update battery-free labels.": "בטלפון הזה אין NFC, ולכן הוא לא יכול לעדכן תוויות ללא סוללה.",
+  "NFC is off. Turn it on in the phone's quick settings, then try again.": "ה-NFC כבוי. הפעילו אותו בהגדרות המהירות של הטלפון ונסו שוב.",
+  "This is an NFC label. Only the Android app can update it.": "זו תווית NFC. רק אפליקציית האנדרואיד יכולה לעדכן אותה.",
+  "This is a two-color EZ Sign label. Only the four-color ones work for now.": "זו תווית EZ Sign בשני צבעים. כרגע עובדות רק תוויות בארבעה צבעים.",
+  "This label's size isn't known. Find it again with Find an NFC label.": "הגודל של התווית הזו לא ידוע. חפשו אותה שוב עם \"חיפוש תווית NFC\".",
+  "Cancelled. If the screen was already changing, send again.": "בוטל. אם המסך כבר התחיל להתחלף, שלחו שוב.",
   "Doesn't work": "לא עובד",
   "Four-color easyTag labels": "תוויות easyTag בארבעה צבעים",
   "easyTag labels with yellow need a picture format we haven't found documentation for. WOLINK four-color labels are the ones to get.": "תוויות easyTag עם צהוב צריכות פורמט תמונה שלא מצאנו לו תיעוד. אם צריך ארבעה צבעים, קנו תוויות WOLINK.",
@@ -4811,6 +4905,8 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^This EZ Sign size \((.+)\) isn't supported yet\.$/, "הגודל הזה של EZ Sign ($1) עוד לא נתמך."],
+  [/^Couldn't read this label: (.+)$/s, "לא ניתן לקרוא את התווית: $1"],
   [/^Version (\S+) is available$/, "גרסה $1 זמינה"],
   [/^(\d+) labels$/, "$1 תוויות"],
   [/^Delete the font "(.+)"\?(?: (\d+) of your designs use it and will show another font\.)?$/s, (m, a, n) => `למחוק את הגופן "${a}"?${n ? ` ${n} מהעיצובים שלכם משתמשים בו ויוצגו בגופן אחר.` : ""}`],

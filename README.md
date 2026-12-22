@@ -33,7 +33,7 @@
 - **Works offline** once loaded. Everything stays on your device: no account, no server, no tracking.
 - **Hebrew** interface with right-to-left layout.
 
-Tested on the 5.8" black/white/red label (ET0580 / ETR0580-4FB). The other easyTag sizes and the four-color WOLINK labels (black/white/red/yellow) are supported by the protocol but untested; see **Supported labels** in the app.
+Tested on the 5.8" black/white/red label (ET0580 / ETR0580-4FB). The other easyTag sizes and the four-color WOLINK labels (black/white/red/yellow) are supported by the protocol but untested, and so are the battery-free Santek EZ Sign NFC labels in the Android app; see **Supported labels** in the app.
 
 ## Get it
 
@@ -73,4 +73,4 @@ The full guide is in the app under Menu → **Help**, with a tab for each topic.
 
 MIT License, Copyright (c) 2026 Michael Werner. See [LICENSE](LICENSE).
 
-The easyTag and WOLINK Bluetooth protocols are ported from [eigger/hass-ble-esl](https://github.com/eigger/hass-ble-esl) (MIT). All open-source parts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in the app under Menu → **Open-source licenses**.
+The EZ Sign NFC support (Android app) is based on [ezsign-nfc](https://github.com/nThanksForAllTheFish/ezsign-nfc) (MIT). The easyTag and WOLINK Bluetooth protocols are ported from [eigger/hass-ble-esl](https://github.com/eigger/hass-ble-esl) (MIT). All open-source parts are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and in the app under Menu → **Open-source licenses**.

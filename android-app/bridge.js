@@ -136,6 +136,13 @@ if (Capacitor.isNativePlatform()) {
       install: path => FileOpener.openFile({ path, mimeType: "application/vnd.android.package-archive" }),
     };
   }
+  // battery-free NFC labels (java/NfcLabelPlugin.java)
+  const Nfc = registerPlugin("NfcLabel");
+  window.LS_nfc = {
+    status: () => Nfc.status(),
+    async run(kind, opts, onStep) { const l = await Nfc.addListener("step", onStep); try { return await Nfc[kind](opts || {}); } finally { l.remove(); } }, // kind: read | write
+    cancel: () => Nfc.cancel().catch(() => {}),
+  };
   window.LS_NATIVE = true;
   document.documentElement.classList.add("native");
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.39.0 (new feature) – 2026-12-22
+- Android app: battery-free NFC labels, Santek EZ Sign with four colors (2.13", 2.9" and 4.2"). Tap Find an NFC label, hold the phone against it, and send. Not tested on a real label yet.
+- Help and Supported labels explain which NFC labels work.
+
 ## 0.38.0 (new feature) – 2026-12-22
 - Four-color Bluetooth labels of the WOLINK kind (Zhsunyco, 1.54" to 7.5"): find them, add them to rooms and send to them. Not tested on a real label yet.
 - Yellow in the editor for text, shapes, drawing, QR codes, emoji and photos when the label has it. On three-color labels yellow is shown as red.
