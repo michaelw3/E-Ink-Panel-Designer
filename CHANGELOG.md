@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.32.0 (new feature) – 2026-12-22
+- All fonts now come with the app and work offline. Nothing is loaded from Google anymore.
+- 41 fonts to choose from (was 14), 26 of them with Hebrew letters, including the handwritten Gveret Levin, Solitreo and Playpen.
+- New font picker: type to search, see your own text in each font, star favorites, and find the fonts you used last at the top.
+
 ## 0.31.0 (new feature) – 2026-12-21
 - Presets: a visible Share / export button. It offers sending as a message or to another app, saving as a file (web), or copying to another project.
 - The Show list now lists projects only (no floors or rooms) and opens on the current project. A project view shows that project's presets, including its floors, plus the shared ones.

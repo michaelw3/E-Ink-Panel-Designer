@@ -36,7 +36,7 @@ QR codes are read with jsQR (https://github.com/cozmo/jsQR, Apache License 2.0) 
 
 ---
 
-The app's fonts are Inter (https://github.com/rsms/inter) and Space Grotesk (https://github.com/floriankarsten/space-grotesk), both under the SIL Open Font License 1.1 (https://openfontlicense.org), loaded from Google Fonts.
+The fonts in the `fonts` folder (43 families, for text and for the app itself) are under the SIL Open Font License 1.1, except Permanent Marker, which is under the Apache License 2.0. Copyright lines and full licence texts: [fonts/LICENSES.txt](fonts/LICENSES.txt). The files come from the Fontsource packages and are included unchanged.
 
 ## Android app only
 
