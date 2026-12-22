@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.40.2 (small tweak) – 2026-12-22
+- Wipe background: makes the background white again without touching layers, text or pictures. In Draw on background, in Clean (was "Erase drawing") and in the layer list.
+- The layer list shows whether the background is plain white or has a drawing on it.
+
 ## 0.40.1 (small tweak) – 2026-12-22
 - Drawing now goes on top of everything by default. Draw on background is the second choice.
 

@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.40.1</title>
+<title>Label Studio v0.40.2</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -210,7 +210,7 @@ dialog.sheet p{font-size:14px;margin:6px 0}
 #layerList{list-style:none;padding:0;margin:6px 0 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;max-height:150px;overflow-y:auto;background:var(--bg)}
 #layerList li{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:13px;border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #layerList li svg.ic{width:16px;height:16px;color:var(--mut)}
-#layerList li:last-child{border-bottom:0}#layerList li.on{background:var(--soft);color:var(--acc);font-weight:600}#layerList li.on svg.ic{color:var(--acc)}#layerList li.bgrow{color:var(--mut)}
+#layerList li:last-child{border-bottom:0}#layerList li.on{background:var(--soft);color:var(--acc);font-weight:600}#layerList li.on svg.ic{color:var(--acc)}#layerList li.bgrow{color:var(--mut)}#layerList .bgrow .icon{margin-inline-start:auto;margin-block:-5px;border:0;background:none;height:40px}
 .emo{font-size:18px;padding:0 8px}
 .field input.num{width:52px;flex:none;min-height:32px;padding:4px;text-align:center;font-size:13px;border-radius:9px}
 .field{gap:6px}.field input[type=range]{min-width:60px}
@@ -289,7 +289,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.40.1</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.40.2</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -386,7 +386,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.40.1</div>
+  <div class="mfoot">Version 0.40.2</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -528,6 +528,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <div class="chips" id="f-tip" data-name="dtip" style="margin-top:6px"><button class="chip" data-v="round">Round tip</button><button class="chip" data-v="square">Square tip</button></div>
     <div class="chips" id="f-box" data-name="dbox" style="margin-top:6px" hidden><button class="chip" data-v="ink">Recolor ink in box</button><button class="chip" data-v="solid">Fill whole box</button></div>
     <p class="hint" id="dHelp"></p>
+    <button id="dWipe" class="btn" style="margin-top:8px" hidden><i data-ic="trash"></i>Wipe background</button>
   </div>
   <div class="panel" id="p-text" hidden>
     <textarea id="tText" rows="2" dir="auto" placeholder="Type text, then tap the canvas to place it"></textarea>
@@ -576,7 +577,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <button id="cClean" class="big"><i data-ic="clean"></i>Clean background</button>
     <label class="field"><span>Remove specks up to <b id="cSpeckV">40</b> px</span><input id="cSpeck" type="range" min="5" max="400" step="5" value="40"></label>
     <p class="hint">Turns grainy grey and stray red or black dots in the drawing and photos into clean white, and smooths edges. Text and shapes stay as they are. Undo if something disappears.</p>
-    <div class="btnrow"><button id="cErase" class="btn">Erase drawing</button><button id="cAll" class="btn">Clear everything</button></div>
+    <div class="btnrow"><button id="cErase" class="btn">Wipe background</button><button id="cAll" class="btn">Clear everything</button></div>
   </div>
   <nav class="tabs" id="edTabs">
     <button data-t="move"><i data-ic="move"></i><span>Move</span></button><button data-t="draw"><i data-ic="pen"></i><span>Draw</span></button><button data-t="text"><i data-ic="type"></i><span>Text</span></button><button data-t="image"><i data-ic="image"></i><span>Image</span></button><button data-t="shapes"><i data-ic="shapes"></i><span>Shapes</span></button><button data-t="qr"><i data-ic="qr"></i><span>QR</span></button><button data-t="clean"><i data-ic="clean"></i><span>Clean</span></button>
@@ -728,7 +729,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>Select: Tap, Box or Lasso</b>. With Box or Lasso, drag around part of the background drawing to make it one piece.</li>
 <li>Shapes and pieces can be rotated a quarter turn and flipped.</li>
 <li>Undo and redo are at the top. Zoom with − and +.</li></ul></div></details>
-<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Drawings go on a layer above text and pictures. You can also choose to draw on the background, under everything.</li>
+<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Drawings go on a layer above text and pictures. You can also choose to draw on the background, under everything.</li><li>The background is plain white until you draw on it. <b>Wipe background</b> makes it white again and leaves layers, text and pictures alone. It is in Draw on background, in Clean, and next to the background in the layer list.</li>
 <li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White covers what is under it, and on the background it erases.</li><li>For lines and the Pixel tool, pick a direction: <b>Any angle</b>, <b>90°</b> (level or upright) or <b>45°</b> (diagonals too).</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>Editor: text</span></summary><div class="hbody"><ul><li>Type, then tap the canvas to place it, or <b>Add in center</b>. Tap existing text to edit it.</li>
 <li>Tap the font name to choose from 41 fonts, 26 of them with Hebrew letters. Type to search, or tap a star to keep a font under Favorites. All fonts work without internet.</li><li>To use your own fonts, tap <b>Import</b> in the font list and pick .ttf, .otf, .woff or .woff2 files. If a design uses a font that is not on this phone, you can download it, choose its file or use another font.</li><li>Bold, italic, size, alignment, color and a box behind it.</li></ul></div></details>
@@ -783,7 +784,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>בחירה: הקשה, מלבן או לאסו</b>. עם מלבן או לאסו, גררו מסביב לחלק מציור הרקע כדי להפוך אותו לחלק אחד.</li>
 <li>אפשר לסובב צורות וחלקים ברבע סיבוב ולהפוך אותם.</li>
 <li>ביטול וביצוע מחדש נמצאים למעלה. זום עם − ו-+.</li></ul></div></details>
-<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>הציור נמצא בשכבה מעל טקסט ותמונות. אפשר לבחור גם ציור על הרקע, מתחת להכול.</li>
+<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>הציור נמצא בשכבה מעל טקסט ותמונות. אפשר לבחור גם ציור על הרקע, מתחת להכול.</li><li>הרקע לבן עד שמציירים עליו. <b>ניקוי הרקע</b> מחזיר אותו ללבן בלי לגעת בשכבות, בטקסט ובתמונות. הכפתור נמצא בציור על הרקע, בלשונית ניקוי ולצד הרקע ברשימת השכבות.</li>
 <li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מכסה את מה שמתחתיו, ועל הרקע הוא מוחק.</li><li>לקו ולעט הפיקסלים בוחרים כיוון: <b>כל זווית</b>, <b>90°</b> (אופקי או אנכי) או <b>45°</b> (גם אלכסונים).</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>עורך: טקסט</span></summary><div class="hbody"><ul><li>הקלידו ואז הקישו על הקנבס כדי למקם, או <b>הוספה במרכז</b>. הקשה על טקסט קיים עורכת אותו.</li>
 <li>הקישו על שם הגופן כדי לבחור מתוך 41 גופנים, 26 מהם עם אותיות עבריות. הקלידו לחיפוש, או הקישו על כוכב כדי לשמור גופן במועדפים. כל הגופנים עובדים בלי אינטרנט.</li><li>כדי להשתמש בגופנים משלכם, הקישו <b>ייבוא</b> ברשימת הגופנים ובחרו קובצי ‎.ttf, ‎.otf, ‎.woff או ‎.woff2. אם עיצוב משתמש בגופן שלא נמצא בטלפון, אפשר להוריד אותו, לבחור את הקובץ שלו או להשתמש בגופן אחר.</li><li>מודגש, נטוי, גודל, יישור, צבע ורקע מלבני.</li></ul></div></details>
@@ -992,7 +993,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.40.1";
+const VERSION = "0.40.2";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2936,7 +2937,7 @@ function showTab(t) {
   ED.tab = t;
   document.querySelectorAll("#edTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   for (const n of ["move", "draw", "text", "image", "shapes", "qr", "clean"]) $("p-" + n).hidden = n !== t;
-  $("edHint").textContent = t === "draw" && val.dlayer === "bg" ? "Draws on the background, under everything" : TAB_HINT[t];
+  $("edHint").textContent = t === "draw" && val.dlayer === "bg" ? "Draws under everything" : TAB_HINT[t];
   if (t === "shapes") fillEmoji();
   updatePanels(); edRender();
 }
@@ -2993,12 +2994,15 @@ function renderLayers() {
   const ul = $("layerList"); if (!ul) return;
   const objs = ED.doc.objects;
   [...mPick].forEach(o => { if (!objs.includes(o)) mPick.delete(o); });
-  ul.innerHTML = objs.map((o, i) => `<li data-i="${i}" class="${!mMode && i === ED.sel ? "on" : ""}${mMode && mPick.has(o) ? " picked" : ""}"></li>`).reverse().join("") + (mMode ? "" : `<li data-i="-1" class="bgrow">${ic("layers")}<span>Background drawing</span></li>`);
+  ul.innerHTML = objs.map((o, i) => `<li data-i="${i}" class="${!mMode && i === ED.sel ? "on" : ""}${mMode && mPick.has(o) ? " picked" : ""}"></li>`).reverse().join("") + (mMode ? "" : `<li data-i="-1" class="bgrow">${ic("layers")}<span>${bgEmpty() ? "White background" : "Background drawing"}</span></li>`);
   ul.querySelectorAll("li[data-i]").forEach(li => {
     const i = +li.dataset.i;
     if (i >= 0) { li.innerHTML = (mMode ? `<span class="tk">${mPick.has(objs[i]) ? ic("check") : ""}</span>` : "") + ic(objIcon(objs[i])) + "<span></span>"; li.lastChild.textContent = objName(objs[i]); }
     li.onclick = () => { if (!mMode) return select(i); const o = objs[i]; mPick.has(o) ? mPick.delete(o) : mPick.add(o); renderLayers(); };
   });
+  const none = bgEmpty(), row = ul.querySelector(".bgrow");
+  if (row && !none) { const b = document.createElement("button"); b.className = "icon"; b.innerHTML = ic("trash"); b.setAttribute("aria-label", tr("Wipe background")); b.onclick = e => { e.stopPropagation(); wipeBg(); }; row.append(b); }
+  $("cErase").disabled = $("dWipe").disabled = none;
   $("mSelect").classList.toggle("on", mMode); $("mBar").hidden = !mMode; $("objActs").hidden = mMode || ED.sel < 0;
   $("mDel").disabled = !mPick.size; $("mDel").innerHTML = ic("trash") + (mPick.size ? `Delete (${mPick.size})` : "Delete");
   if (!objs.length && !mMode) ul.insertAdjacentHTML("afterbegin", "");
@@ -3007,6 +3011,9 @@ $("mSelect").onclick = () => { mMode = !mMode; mPick.clear(); if (mMode) select(
 $("mAll").onclick = () => { const objs = ED.doc.objects; if (mPick.size === objs.length) mPick.clear(); else objs.forEach(o => mPick.add(o)); renderLayers(); };
 $("mDel").onclick = () => { if (!mPick.size) return; pushUndo(); ED.doc.objects = ED.doc.objects.filter(o => !mPick.has(o)); mPick.clear(); select(-1); edRender(); };
 $("mClear").onclick = () => { if (!confirm("Clear the whole canvas?")) return; pushUndo(); ED.doc.objects = []; ED.doc.bg.fill(1); mPick.clear(); mMode = false; select(-1); edRender(); };
+const bgEmpty = () => ED.doc.bg.every(v => v === 1);
+function wipeBg() { if (bgEmpty()) return; pushUndo(); ED.doc.bg.fill(1); edRender(); updatePanels(); $("edHint").textContent = "Background wiped. Undo brings it back."; }
+$("dWipe").onclick = $("cErase").onclick = wipeBg;
 function moveLayer(to) {
   if (ED.sel < 0) return; const objs = ED.doc.objects, n = objs.length;
   const j = to === "front" ? n - 1 : to === "back" ? 0 : to === "up" ? Math.min(n - 1, ED.sel + 1) : Math.max(0, ED.sel - 1);
@@ -3033,7 +3040,7 @@ function updatePanels() {
 
   const t = val.dtool;
   $("f-size").hidden = !(t === "pen" || t === "line"); $("f-tip").hidden = !(t === "pen" || t === "line");
-  $("f-cell").hidden = $("f-pdir").hidden = t !== "pixel"; $("f-ldir").hidden = t !== "line"; $("f-box").hidden = t !== "box";
+  $("f-cell").hidden = $("f-pdir").hidden = t !== "pixel"; $("f-ldir").hidden = t !== "line"; $("f-box").hidden = t !== "box"; $("dWipe").hidden = val.dlayer !== "bg";
   syncNums();
   $("dHelp").textContent = { pen: val.dlayer === "bg" ? "Freehand drawing. White erases." : "Freehand drawing. White covers what is under it. To remove strokes, use Undo.", pixel: "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.", line: "Drag from start to end. 90° keeps it level or upright, 45° also allows diagonals.", fill: "Tap an area of the drawing to recolor everything connected to it.", box: "Drag a box over part of the drawing." }[t] || "";
 }
@@ -3195,7 +3202,7 @@ function drawUp() {
   }
   penLast = null; edRender(); renderLayers();
 }
-onChip("dlayer", v => { if (ED.tab === "draw") $("edHint").textContent = v === "bg" ? "Draws on the background, under everything" : TAB_HINT.draw; updatePanels(); });
+onChip("dlayer", v => { if (ED.tab === "draw") $("edHint").textContent = v === "bg" ? "Draws under everything" : TAB_HINT.draw; updatePanels(); });
 onChip("dtool", () => { updatePanels(); edRender(); });
 onChip("dtip", () => {}); onChip("ldir", () => {}); onChip("pdir", () => {}); onChip("dbox", () => {});
 $("dSize").oninput = () => $("dSizeV").textContent = $("dSize").value;
@@ -3706,7 +3713,6 @@ $("cClean").onclick = () => {
   for (const o of ED.doc.objects) if (o.type === "img") cleanImgObj(o);
   edRender(); $("edHint").textContent = "Cleaned. Undo if something you wanted disappeared.";
 };
-$("cErase").onclick = () => { pushUndo(); ED.doc.bg.fill(1); edRender(); };
 $("cAll").onclick = () => { if (!confirm("Clear the whole canvas?")) return; pushUndo(); ED.doc.bg.fill(1); ED.doc.objects = []; select(-1); };
 
 // ================= image preparation: crop, straighten, colors =================
@@ -4773,7 +4779,7 @@ const HE = {
   "Tap a type to make a new QR code. A contact card can include a website. Tap a QR on the canvas to move, resize or edit it. Black on white scans best.": "הקישו על סוג כדי ליצור קוד QR חדש. כרטיס ביקור יכול לכלול גם אתר. הקישו על QR בקנבס כדי להזיז, לשנות גודל או לערוך. שחור על לבן נסרק הכי טוב.",
   "✨ Clean background": "✨ ניקוי רקע", "Remove specks up to": "הסרת נקודות עד",
   "Turns grainy grey and stray red or black dots in the drawing and photos into clean white, and smooths edges. Text and shapes stay as they are. Undo if something disappears.": "הופך אפור מגורען ונקודות אדומות או שחורות תועות בציור ובתמונות ללבן נקי ומחליק קצוות. טקסט וצורות נשארים כמו שהם. בטלו אם משהו נעלם.",
-  "Erase drawing": "מחיקת הציור", "Clear everything": "ניקוי הכול", "Move": "הזזה", "Draw": "ציור", "Image": "תמונה", "QR": "QR", "Clean": "ניקוי",
+  "Wipe background": "ניקוי הרקע", "White background": "רקע לבן", "Background wiped. Undo brings it back.": "הרקע נוקה. ביטול יחזיר אותו.", "Clear everything": "ניקוי הכול", "Move": "הזזה", "Draw": "ציור", "Image": "תמונה", "QR": "QR", "Clean": "ניקוי",
   "Prepare image": "הכנת תמונה", "Import": "ייבוא", "Update": "עדכון", "✂️ Crop & straighten": "✂️ חיתוך ויישור", "🎨 Colors": "🎨 צבעים", "Updating…": "מעדכן…", "Make it sharp": "חידוד",
   "Drag a": "גררו", "corner": "פינה", "to crop and fix perspective, a": "כדי לחתוך ולתקן פרספקטיבה,", "square": "ריבוע",
   "to move an edge, inside the box to move it, and the red": "כדי להזיז צלע, בתוך המסגרת כדי להזיז אותה, ואת האדום",
@@ -4832,7 +4838,7 @@ const HE = {
   "this isn't a Label Studio presets file": "זה לא קובץ תבניות של Label Studio", "all projects": "כל הפרויקטים", "all presets": "כל התבניות",
   // editor
   "Design updated. Tap Send to put it on the label.": "העיצוב עודכן. הקישו שליחה כדי להעביר לתווית.", "Discard your changes?": "לבטל את השינויים?",
-  "Tap to select · drag to move · corner to resize": "הקישו לבחירה · גררו להזזה · פינה לשינוי גודל", "Draws on top of everything": "מצייר מעל הכול", "Draws on the background, under everything": "מצייר על הרקע, מתחת להכול", "Tap empty space to add text": "הקישו על שטח ריק כדי להוסיף טקסט",
+  "Tap to select · drag to move · corner to resize": "הקישו לבחירה · גררו להזזה · פינה לשינוי גודל", "Draws on top of everything": "מצייר מעל הכול", "Draws under everything": "מצייר מתחת להכול", "Tap empty space to add text": "הקישו על שטח ריק כדי להוסיף טקסט",
   "Add a photo or picture": "הוספת צילום או תמונה", "Tap a shape to add it": "הקישו על צורה כדי להוסיף", "Make a QR code": "יצירת קוד QR", "Clean up grainy backgrounds": "ניקוי רקע מגורען",
   "▦ QR code": "▦ קוד QR", "✏️ Drawing layer": "✏️ שכבת ציור", "🖌️ Background drawing": "🖌️ ציור רקע",
   "Freehand drawing. White covers what is under it. To remove strokes, use Undo.": "ציור חופשי. לבן מכסה את מה שמתחתיו. להסרת קווים השתמשו בביטול.",
