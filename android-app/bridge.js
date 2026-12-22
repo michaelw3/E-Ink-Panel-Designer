@@ -2,7 +2,7 @@
 // In the Android app (Capacitor) there is no Web Bluetooth, so this gives the web app the same
 // navigator.bluetooth calls it already uses, built on the native Bluetooth plugin. Native scanning
 // always reports signal strength, and labels seen in a scan are connected to directly, with no picker.
-import { Capacitor } from "@capacitor/core";
+import { Capacitor, registerPlugin } from "@capacitor/core";
 import { BleClient, ScanMode } from "@capacitor-community/bluetooth-le";
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
@@ -110,6 +110,7 @@ if (Capacitor.isNativePlatform()) {
   // Updates. The APK from GitHub updates itself; in the Google Play build (PLAY=1) the store does it, as Play requires.
   if (__PLAY__) window.LS_update = { store: true };
   else {
+    const Perm = registerPlugin("InstallPermission"); // java/InstallPermissionPlugin.java
     const APK = { path: "LabelStudio-update.apk", directory: Directory.Cache };
     Filesystem.deleteFile(APK).catch(() => {}); // left over from the last update
     window.LS_update = {
@@ -120,6 +121,8 @@ if (Capacitor.isNativePlatform()) {
         if (size && (await Filesystem.stat(APK)).size !== size) throw new Error("incomplete download");
         return uri;
       },
+      canInstall: async () => (await Perm.check()).allowed,
+      allowInstall: async () => (await Perm.request()).allowed, // opens the settings screen; resolves on return
       // Android checks the signature itself: an APK signed with another key can't replace the app
       install: path => FileOpener.openFile({ path, mimeType: "application/vnd.android.package-archive" }),
     };

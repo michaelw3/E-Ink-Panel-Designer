@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.35.0</title>
+<title>Label Studio v0.35.1</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -282,7 +282,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.35.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.35.1</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -357,8 +357,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <p id="upMsg" role="status"></p><p class="hint" id="upVer" dir="ltr" style="text-align:start"></p>
   <progress id="upProg" max="1" value="0" style="width:100%;margin:12px 0" hidden></progress>
   <div id="upNews" data-notr dir="ltr" style="text-align:left;font-size:14px;max-height:40dvh;overflow:auto;margin-top:8px" hidden></div>
-  <p class="hint" id="upHint" hidden>The first time, Android asks you to allow installs from Label Studio. Turn it on, go back and continue.</p>
-  <div class="btnrow" style="margin-top:14px"><span style="flex:1"></span><button id="upRetry" class="btn"><i data-ic="refresh"></i>Try again</button><button id="upBrowser" class="btn"><i data-ic="globe"></i>Open in browser</button><button id="upNow" class="primary sm"><i data-ic="install"></i>Update now</button><button id="upInstall" class="primary sm"><i data-ic="install"></i>Install</button></div>
+  <p class="hint" id="upHint" hidden>The switch is still off. Without it, Android can't install the update.</p>
+  <div class="btnrow" style="margin-top:14px"><span style="flex:1"></span><button id="upRetry" class="btn"><i data-ic="refresh"></i>Try again</button><button id="upBrowser" class="btn"><i data-ic="globe"></i>Open in browser</button><button id="upAllow" class="primary sm"><i data-ic="sliders"></i>Open settings</button><button id="upNow" class="primary sm"><i data-ic="install"></i>Update now</button><button id="upInstall" class="primary sm"><i data-ic="install"></i>Install</button></div>
 </dialog>
 <!-- ================= side panels ================= -->
 <dialog id="menu" class="side menu">
@@ -376,7 +376,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.35.0</div>
+  <div class="mfoot">Version 0.35.1</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -710,7 +710,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>In Chrome, live scan needs one setting: in Find labels, tap <b>Copy</b>, paste it in the address bar, set <b>Experimental Web Platform features</b> to Enabled, relaunch. The Android app doesn't need it.</li>
 <li>Without it, Scan opens Chrome's own list, which the app can't sort.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
-<li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay.</li>
+<li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay. The first time, the app opens an Android setting where you allow it to install updates.</li>
 <li>Back up now and then anyway (Settings → Back up everything): uninstalling the app or clearing its data deletes everything.</li>
 <li>From a version older than 0.30.0, back up, uninstall it, install the new one, then Restore.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>Settings and backup</span></summary><div class="hbody"><ul><li>Default label size, language (English or Hebrew), theme, scan length and weak signals, asking before sending and retrying, photo starting values, default font and size, restore default shapes.</li>
@@ -764,7 +764,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>ב-Chrome סריקה חיה צריכה הגדרה אחת: בחיפוש תוויות הקישו <b>העתקה</b>, הדביקו בשורת הכתובת, העבירו את <b>Experimental Web Platform features</b> ל-Enabled והפעילו מחדש. אפליקציית האנדרואיד לא צריכה את זה.</li>
 <li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
-<li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים.</li>
+<li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים. בפעם הראשונה האפליקציה פותחת הגדרה של אנדרואיד שבה מאשרים לה להתקין עדכונים.</li>
 <li>כדאי לגבות מדי פעם בכל זאת (הגדרות ← גיבוי של הכול): הסרת האפליקציה או מחיקת הנתונים שלה מוחקת הכול.</li>
 <li>מגרסה ישנה מ-0.30.0: גבו, הסירו אותה, התקינו את החדשה ושחזרו.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>הגדרות וגיבוי</span></summary><div class="hbody"><ul><li>גודל תווית ברירת מחדל, שפה (עברית או אנגלית), ערכת נושא, משך סריקה ואותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל ברירת מחדל, שחזור צורות ברירת מחדל.</li>
@@ -942,7 +942,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.35.0";
+const VERSION = "0.35.1";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2726,16 +2726,16 @@ $("psShFile").onclick = () => runExport(false);
 $("psShProj").onclick = () => { $("psShareDlg").close(); EX.toProject(); };
 
 // ================= Android app: check for updates, download and install =================
-// window.LS_update comes from the app bridge: { store: bool, download(url, size, onProgress) -> path, install(path) }
+// window.LS_update comes from the app bridge: { store: bool, download(url, size, onProgress) -> path, install(path), canInstall() -> bool, allowInstall() -> bool }
 const REPO_API = "https://api.github.com/repos/michaelw3/E-Ink-Panel-Designer/releases/latest", NEWS_URL = "https://michaelw3.github.io/E-Ink-Panel-Designer/CHANGELOG.md", REL_BASE = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/download/";
 const verNum = v => String(v).split(".").reduce((n, x) => n * 1000 + (+x || 0), 0);
 let UP = null;
-function upShow(state, x = {}) { // checking | latest | new | loading | ready | error
-  $("upMsg").textContent = { checking: "Checking for updates…", latest: "You have the latest version.", new: "A new version is available.", loading: "Downloading the update…", ready: "The update is downloaded. Confirm it on Android's install screen. Your designs and settings stay.", error: x.msg || "" }[state];
+function upShow(state, x = {}) { // checking | latest | new | perm | loading | ready | error
+  $("upMsg").textContent = { checking: "Checking for updates…", latest: "You have the latest version.", new: "A new version is available.", perm: "Before the first update, Android needs your permission. Tap Open settings, turn on the switch for Label Studio, then go back. You only do this once.", loading: "Downloading the update…", ready: "The update is downloaded. Confirm it on Android's install screen. Your designs and settings stay.", error: x.msg || "" }[state];
   $("upVer").textContent = UP && state !== "latest" && state !== "error" ? `${VERSION} → ${UP.v}` : state === "checking" ? "" : `Version ${VERSION}`;
   $("upProg").hidden = state !== "loading"; if (state === "loading") $("upProg").value = 0;
-  $("upNews").hidden = !(state === "new" && UP && UP.news); $("upHint").hidden = state !== "new" && state !== "ready";
-  $("upNow").hidden = state !== "new"; $("upInstall").hidden = state !== "ready"; $("upRetry").hidden = !(state === "error" && !x.browser); $("upBrowser").hidden = !(state === "error" && x.browser);
+  $("upNews").hidden = !(state === "new" && UP && UP.news); $("upHint").hidden = !(state === "perm" && x.again);
+  $("upNow").hidden = state !== "new"; $("upAllow").hidden = state !== "perm"; $("upInstall").hidden = state !== "ready"; $("upRetry").hidden = !(state === "error" && !x.browser); $("upBrowser").hidden = !(state === "error" && x.browser);
 }
 async function checkUpdate() {
   if (window.LS_update && window.LS_update.store) { location.href = "https://play.google.com/store/apps/details?id=io.github.michaelw3.labelstudio"; return; }
@@ -2757,7 +2757,10 @@ async function checkUpdate() {
   } catch {}
 }
 $("upNow").onclick = async () => {
-  const u = UP; if (!u || u.busy) return; u.busy = true; upShow("loading");
+  const u = UP; if (!u || u.busy) return; u.busy = true;
+  let ok = true; try { ok = await window.LS_update.canInstall(); } catch {} // can't tell: Android asks by itself at the end
+  if (!ok) { u.busy = false; return upShow("perm"); }
+  upShow("loading");
   try { u.path = await window.LS_update.download(u.url, u.size, p => { $("upProg").value = p; }); u.busy = false; upShow("ready"); if ($("upDlg").open) await upInstall(); }
   catch { u.busy = false; if (!u.path) upShow("error", { browser: true, msg: "The download didn't finish. You can get the update in the browser instead." }); }
 };
@@ -2765,6 +2768,16 @@ async function upInstall() { try { await window.LS_update.install(UP.path); } ca
 $("upInstall").onclick = upInstall;
 $("upRetry").onclick = checkUpdate;
 $("upBrowser").onclick = () => { $("upDlg").close(); location.href = APK_URL; };
+// Some phones close the app when this permission is turned on, so remember that an update was under way
+$("upAllow").onclick = async () => {
+  const mark = v => { try { v ? localStorage.setItem("updResume", v) : localStorage.removeItem("updResume"); } catch {} };
+  mark(String(Date.now())); let ok = false; try { ok = await window.LS_update.allowInstall(); } catch {}
+  mark(""); if (ok) $("upNow").onclick(); else upShow("perm", { again: true });
+};
+function resumeUpdate() {
+  let t = 0; try { t = +localStorage.getItem("updResume"); localStorage.removeItem("updResume"); } catch {}
+  if (t && Date.now() - t < 600000 && window.LS_update && !window.LS_update.store) checkUpdate();
+}
 
 // ================= the canvas editor =================
 const ED = { doc: null, sel: -1, tab: "move", undo: [], redo: [], zoom: 0, drag: null, pending: false, line: null, box: null, regen: 0 };
@@ -4261,6 +4274,9 @@ const HE = {
   "Add a label": "הוספת תווית",
   "Open Projects": "פתיחת הפרויקטים",
   "Back": "חזרה",
+  "Before the first update, Android needs your permission. Tap Open settings, turn on the switch for Label Studio, then go back. You only do this once.": "לפני העדכון הראשון, אנדרואיד צריך את האישור שלכם. הקישו על פתיחת ההגדרות, הפעילו את המתג של Label Studio וחזרו לכאן. עושים את זה פעם אחת בלבד.",
+  "The switch is still off. Without it, Android can't install the update.": "המתג עדיין כבוי. בלעדיו אנדרואיד לא יכול להתקין את העדכון.",
+  "Open settings": "פתיחת ההגדרות",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4567,7 +4583,7 @@ if (LANG === "he") {
 // ================= start-up =================
 (async () => {
   if (!navigator.bluetooth) $("nobt").hidden = false;
-  if (NATIVE) { // in the app: the same item checks for a newer version
+  if (NATIVE) { resumeUpdate(); // in the app: the same item checks for a newer version
     $("btnInstall").hidden = true;
     const r = $("mApkRow"); r.querySelector(".ms").textContent = ""; r.querySelector("button").lastChild.previousSibling.textContent = "Check for updates";
   }

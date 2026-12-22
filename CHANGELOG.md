@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.35.1 (small tweak) – 2026-12-22
+- Android app: before the first update, the app explains the install permission Android needs, opens the right settings screen and continues when you come back. If you already allowed it, nothing changes.
+
 ## 0.35.0 (new feature) – 2026-12-22
 - The path above the label (project, floor, room) is now a quick switcher. Tap the room to go to another room on that floor, the floor to pick another floor and room, or the project to pick everything.
 - The path has its own line above the label, and the name below it no longer repeats the room.
