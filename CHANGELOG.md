@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.42.0 (new feature) – 2026-12-22
+- Restore a sent design: the last 3 designs sent to each label are kept, so you can go back even after a wrong design was sent. Pick one from small previews. The same design is never kept twice.
+- The two older designs are stored compactly. Settings shows how much space they use, with a button to clear them.
+
 ## 0.41.0 (new feature) – 2026-12-22
 - Restore last sent: when a label's design was changed, even if the changes were saved, one button brings back the design that was last sent. You see it first, and you can undo.
 - The version number now says which app you are using: APK, Web or Play.

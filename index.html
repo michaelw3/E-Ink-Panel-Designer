@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.41.0</title>
+<title>Label Studio v0.42.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -282,7 +282,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 .fmiss{border-top:1px solid var(--line);padding:12px 0}.fmiss .hint{display:block;margin:2px 0 0}.fmiss .btnrow{margin-top:8px}
 .updbar{display:flex;align-items:center;gap:10px;background:var(--acc);color:var(--onacc);border-radius:14px;padding:8px 6px 8px 14px;margin-bottom:12px;font-size:14px;font-weight:600}[dir=rtl] .updbar{padding:8px 14px 8px 6px}.updbar[hidden]{display:none}.updbar>.ic{flex:none}.updbar span{flex:1;min-width:0}.updbar .btn{background:var(--onacc);color:var(--acc);border-color:transparent;font-weight:600}.updbar .icon{background:none;border:0;color:inherit}
 .mlist .ms.new{background:var(--soft);color:var(--acc);border:1.5px solid var(--acc);font-weight:700;font-size:12.5px;padding:2px 10px}#btnMenu{position:relative}#btnMenu.dot::after{content:"";position:absolute;top:-4px;inset-inline-end:-4px;width:13px;height:13px;border-radius:50%;background:var(--acc);border:2px solid var(--bg)}
-#labBack{flex:1 1 100%;justify-content:center}#backImg{display:block;width:100%;max-height:46vh;object-fit:contain;border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0}.labstate{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px;min-height:56px}.ltx{flex:1;min-width:0;display:flex;flex-direction:column}.ltx small{color:var(--mut);font-size:12px}.ltx small:empty{display:none}
+#labBack{flex:1 1 100%;justify-content:center}#backImg{display:block;width:100%;max-height:38vh;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin:10px 0}.backlist{display:flex;gap:8px}.backlist[hidden]{display:none}.backit{flex:1 1 0;max-width:33.4%;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px;border:1.5px solid var(--line);border-radius:12px;background:var(--card2);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}.backit canvas{width:100%;border-radius:6px}.backit small{color:var(--mut);font-size:11px;text-align:center}.backit.on{border-color:var(--acc);color:var(--acc)}.labstate{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:8px 14px;border-top:1px solid var(--line);font-size:13.5px;min-height:56px}.ltx{flex:1;min-width:0;display:flex;flex-direction:column}.ltx small{color:var(--mut);font-size:12px}.ltx small:empty{display:none}
 .ldot{width:9px;height:9px;border-radius:50%;background:var(--mut);flex:none}[data-s=sent] .ldot{background:var(--ok)}[data-s=draft] .ldot{background:var(--acc)}[data-s=new] .ldot,[data-s=changed] .ldot{background:none;border:2px solid var(--bad)}[data-s=empty] .ldot{background:none;border:2px solid var(--mut)}.lmk.dr{color:var(--acc)}
 .mkh{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:16px;font-weight:600;margin:22px 2px 2px}.mks{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);font-weight:500}.tagp{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:8px;background:var(--soft);color:var(--acc);font-size:12px}.tagp svg.ic{width:14px;height:14px}.mkt{margin:0 2px 10px}
 </style>
@@ -290,7 +290,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.41.0 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.42.0 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -310,7 +310,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <section class="card stagecard" aria-label="Design">
   <div class="viewwrap"><canvas id="view" title="Tap to edit"></canvas><span class="hint" id="canvasInfo"></span></div>
-  <div id="labState" class="labstate" hidden><span class="ldot"></span><span class="ltx"><span id="labTxt" role="status"></span><small id="labWhen" data-notr></small></span><button id="labPrev" class="btn" hidden>Use previous design</button><button id="labSave" class="btn on" hidden><i data-ic="check"></i>Save</button><button id="labBack" class="btn" hidden><i data-ic="undo"></i>Restore last sent</button></div>
+  <div id="labState" class="labstate" hidden><span class="ldot"></span><span class="ltx"><span id="labTxt" role="status"></span><small id="labWhen" data-notr></small></span><button id="labPrev" class="btn" hidden>Use previous design</button><button id="labSave" class="btn on" hidden><i data-ic="check"></i>Save</button><button id="labBack" class="btn" hidden><i data-ic="undo"></i>Restore a sent design</button></div>
   <div class="tools">
     <button id="edit" class="tool"><i data-ic="edit"></i>Edit</button>
     <button id="openPresets" class="tool"><i data-ic="bookmark"></i>Presets<span class="cnt" id="presetCount"></span></button>
@@ -322,7 +322,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <details class="card" id="secLast" hidden>
   <summary><i data-ic="tag"></i>On this label <span class="sum-val" id="lastsrc"></span></summary>
-  <div class="body"><img id="lastimg" alt=""><div class="row" style="margin-top:6px"><span class="hint" id="lasttime" style="margin:0"></span><button id="lastedit" class="btn" hidden><i data-ic="undo"></i>Restore last sent</button></div></div>
+  <div class="body"><img id="lastimg" alt=""><div class="row" style="margin-top:6px"><span class="hint" id="lasttime" style="margin:0"></span><button id="lastedit" class="btn" hidden><i data-ic="undo"></i>Restore a sent design</button></div></div>
 </details>
 
 
@@ -387,7 +387,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.41.0</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.42.0</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -440,6 +440,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <h3>Backup</h3>
     <div class="grp">
     <div class="srow"><div class="btnrow" style="margin-top:0"><button id="sExport" class="btn on"><i data-ic="share"></i>Back up everything</button><label class="file btn"><input id="sImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Restore</label></div><p class="hint">One file with your presets, projects, labels, the design saved or sent for each label, settings and current design. Restore it on another phone or after a reset.</p></div>
+    <div class="srow"><button id="histClear" class="btn"><i data-ic="trash"></i>Clear earlier designs</button><p class="hint"><b id="histSize"></b><br><span>Up to 3 sent designs are kept for each label, so you can go back. The older two stay on this phone and aren't in the backup file.</span></p></div>
     <div class="srow"><button id="sReset" class="btn danger"><i data-ic="refresh"></i>Reset app</button><p class="hint">Deletes everything stored by this app on this phone. Back up first.</p></div>
     </div>
     <p class="hint" id="sVer" style="margin-top:14px"></p>
@@ -700,11 +701,12 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div id="szList" style="max-height:56dvh;overflow:auto"></div>
 </dialog>
 <dialog id="backDlg" class="sheet">
-  <h2>Restore last sent</h2>
+  <h2>Restore a sent design</h2>
   <p class="hint" style="margin:0"><span>Sent:</span> <span id="backWhen" data-notr></span></p>
-  <img id="backImg" alt="The design that was last sent">
+  <canvas id="backImg" role="img" aria-label="The design that was sent"></canvas>
+  <div id="backList" class="backlist"></div>
   <p id="backWarn" hidden>The label didn't confirm this one, so it may still show an older design.</p>
-  <p style="margin:0">This replaces what is on the canvas and removes the changes saved for this label. You can undo it until you change something or close the app.</p>
+  <p id="backNote" style="margin:10px 0 0"></p>
   <div class="btnrow"><button id="backYes" class="btn on"><i data-ic="undo"></i>Restore</button><button id="backNo" class="btn">Cancel</button></div>
 </dialog>
 <dialog id="nfcDlg" class="sheet">
@@ -728,7 +730,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="spark" class="hi"></i></span><span>Getting started</span></summary><div class="hbody"><ol><li>Tap the label row at the top of the home screen (or Menu → <i data-ic="bt" class="hi"></i><b>Find labels</b>), then <b>Scan</b>, and tap your label. Its screen size is set for you.</li>
 <li>Tap the design or <i data-ic="edit" class="hi"></i><b>Edit</b> to open the editor. Tap <b>Done</b> when finished.</li>
 <li>Tap <b>Send to label</b> and keep the phone close until it says Done.</li></ol>
-<p>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</p><p>Did someone spoil the design? <b>Restore last sent</b> under the design brings back what was last sent to this label, even if the changes were saved. The screen itself changes only when you tap Send.</p></div></details>
+<p>Labels can't send their screen back. "On this label" shows the last design sent from this phone.</p><p>Did someone spoil the design? <b>Restore a sent design</b> under the design shows the last 3 designs sent to this label. Pick one to bring it back, even if the changes were saved or sent. The screen itself changes only when you tap Send. Older designs with a photo come back exactly as sent, but the photo can't be re-cropped or adjusted.</p></div></details>
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="menu" class="hi"></i></span><span>Home screen and menu</span></summary><div class="hbody"><ul><li>The label row shows the selected label, its signal and where it is: <b>project › floor › room</b>.</li>
 <li>Below the design: <b>Edit</b>, <b>Presets</b>, <b>Projects</b> and <b>New</b>.</li>
 <li><i data-ic="menu" class="hi"></i> opens the side menu. You can also swipe in from the left edge (right edge in Hebrew). Swipe it back or tap outside to close.</li></ul></div></details>
@@ -783,7 +785,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="spark" class="hi"></i></span><span>התחלה מהירה</span></summary><div class="hbody"><ol><li>הקישו על שורת התווית בראש מסך הבית (או תפריט ← <i data-ic="bt" class="hi"></i><b>חיפוש תוויות</b>), ואז <b>סריקה</b>, ובחרו את התווית. גודל המסך נקבע אוטומטית.</li>
 <li>הקישו על העיצוב או על <i data-ic="edit" class="hi"></i><b>עריכה</b> כדי לפתוח את העורך. בסיום הקישו <b>סיום</b>.</li>
 <li>הקישו <b>שליחה לתווית</b> והחזיקו את הטלפון קרוב עד שמופיע "בוצע".</li></ol>
-<p>תוויות לא יכולות לשלוח את המסך שלהן בחזרה. "על התווית הזו" מציג את העיצוב האחרון שנשלח מהטלפון הזה.</p><p>מישהו קלקל את העיצוב? <b>שחזור הנשלח האחרון</b> מתחת לעיצוב מחזיר את מה שנשלח לתווית לאחרונה, גם אם השינויים נשמרו. המסך עצמו משתנה רק כשלוחצים על שליחה.</p></div></details>
+<p>תוויות לא יכולות לשלוח את המסך שלהן בחזרה. "על התווית הזו" מציג את העיצוב האחרון שנשלח מהטלפון הזה.</p><p>מישהו קלקל את העיצוב? <b>שחזור עיצוב שנשלח</b> מתחת לעיצוב מציג את 3 העיצובים האחרונים שנשלחו לתווית. בוחרים אחד והוא חוזר, גם אם השינויים נשמרו או נשלחו. המסך עצמו משתנה רק כשלוחצים על שליחה. עיצובים ישנים עם תמונה חוזרים בדיוק כפי שנשלחו, אבל אי אפשר לחתוך או לכוון בהם את התמונה מחדש.</p></div></details>
 <details class="hsec" open data-tab="start"><summary><span class="mi"><i data-ic="menu" class="hi"></i></span><span>מסך הבית והתפריט</span></summary><div class="hbody"><ul><li>שורת התווית מציגה את התווית שנבחרה, את עוצמת האות ואת המיקום: <b>פרויקט › קומה › חדר</b>.</li>
 <li>מתחת לעיצוב: <b>עריכה</b>, <b>תבניות</b>, <b>פרויקטים</b> ו<b>חדש</b>.</li>
 <li><i data-ic="menu" class="hi"></i> פותח את תפריט הצד. אפשר גם להחליק פנימה מהקצה הימני. מחליקים חזרה או מקישים בחוץ כדי לסגור.</li></ul></div></details>
@@ -1002,7 +1004,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.41.0";
+const VERSION = "0.42.0";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -2437,7 +2439,7 @@ $("send").onclick = async () => {
     if (reply && fam !== "et") status("Done. The label confirmed the new picture.");
     else if (reply) { const p = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0)); status(`Done. Battery ${(p[2] / 10).toFixed(1)} V, ${(p[3] << 24 >> 24)} °C.`); }
     else status("No reply from the label. Check the screen.");
-    if (!await labPut(mac, { sent: { img: sentImg, doc: sentDoc, t: Date.now(), ok: !!reply }, draft: null })) alert("The label was updated, but the design couldn't be kept on this phone: its storage is full.");
+    if (!await keepSent(mac, { img: sentImg, doc: sentDoc, t: Date.now(), ok: !!reply })) alert("The label was updated, but the design couldn't be kept on this phone: its storage is full.");
     PREV = null; renderProjects();
     showLast();
   } catch (e) { if (e.name === "NotFoundError") { if (!device) nothingFound(); } else status("Error: " + e.message); }
@@ -4443,7 +4445,7 @@ async function pathGo(d) { // switch to this label; nothing is moved between roo
 }
 
 // ================= each label's own design: sent, saved (not sent) or unsaved =================
-// Kept in IndexedDB (photos would fill localStorage) and in memory. mac -> { mac, sent: { doc, img, t, ok }, draft: { doc, t } }
+// Kept in IndexedDB (photos would fill localStorage) and in memory. mac -> { mac, sent: { doc, img, t, ok }, draft: { doc, t }, hist: [older sent designs] }
 const LAB = new Map();
 const labDb = () => new Promise((ok, bad) => { const r = indexedDB.open("label-studio-labels", 1); r.onupgradeneeded = () => r.result.createObjectStore("labels", { keyPath: "mac" }); r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); });
 async function labRun(fn) {
@@ -4452,7 +4454,7 @@ async function labRun(fn) {
   finally { db.close(); }
 }
 async function labPut(mac, x) { // merge and keep; false when the phone couldn't store it
-  const r = Object.assign({ mac }, LAB.get(mac), x); for (const k of ["sent", "draft"]) if (!r[k]) delete r[k];
+  const r = Object.assign({ mac }, LAB.get(mac), x); for (const k of ["sent", "draft", "hist"]) if (!r[k]) delete r[k];
   LAB.set(mac, r); try { await labRun(s => s.put(r)); return true; } catch { return false; }
 }
 async function loadLabs() {
@@ -4463,8 +4465,8 @@ async function loadLabs() {
   }
 }
 const labBackup = () => { const o = {}; for (const [mac, r] of LAB) { if (r.sent) o["last:" + mac] = JSON.stringify(r.sent); if (r.draft) o["draft:" + mac] = JSON.stringify(r.draft); } return o; };
-async function labRestore(data) { // replaces everything; returns false if some couldn't be stored
-  await labRun(s => s.clear()).catch(() => {}); LAB.clear(); let ok = true; const m = {};
+async function labRestore(data) { // replaces everything but the earlier sent designs; returns false if some couldn't be stored
+  const old = [...LAB.values()].filter(r => r.hist); await labRun(s => s.clear()).catch(() => {}); LAB.clear(); for (const r of old) await labPut(r.mac, { hist: r.hist }); let ok = true; const m = {};
   for (const [k, v] of Object.entries(data)) { const x = k.match(/^(last|draft):([0-9A-F]{12})$/); if (x && typeof v === "string") try { (m[x[2]] ||= {})[x[1] === "last" ? "sent" : "draft"] = JSON.parse(v); } catch {} }
   for (const [mac, r] of Object.entries(m)) ok = await labPut(mac, r) && ok; return ok;
 }
@@ -4485,12 +4487,12 @@ let labT = 0;
 const renderLabState = () => { clearTimeout(labT); labT = setTimeout(drawLabState, 60); };
 function drawLabState() {
   const s = labState(), r = labOf(curMac()); $("labState").hidden = s === "none"; $("labState").dataset.s = s; if (s === "none") return;
-  $("labTxt").textContent = { empty: "Nothing saved for this label yet", new: "Not saved, not sent", changed: r.sent && !r.draft ? "Changed since it was sent, not saved" : "Changes not saved", draft: r.sent ? "Saved. The label still shows the earlier design" : "Saved, not sent yet",
+  $("labTxt").textContent = { empty: "Nothing saved for this label yet", new: "Not saved, not sent", changed: r.sent && !r.draft ? "Changed since it was sent, not saved" : "Changes not saved", draft: "Saved, not sent yet",
     sent: r.sent && r.sent.ok === false ? "Sent, but the label didn't confirm" : "Sent" }[s];
   $("labWhen").textContent = s === "draft" ? whenTxt(r.draft.t) : s === "sent" ? whenTxt(r.sent.t) : "";
-  const un = REVERT && REVERT.mac === curMac() && s === "sent";
+  const un = canUnrestore();
   $("labSave").hidden = !isDirty(s); $("labPrev").hidden = !(un || PREV && PREV.mac !== curMac() && !isDirty(s)); $("labPrev").textContent = un ? "Undo restore" : "Use previous design";
-  $("labBack").hidden = $("lastedit").hidden = !r.sent || s === "sent";
+  $("labBack").hidden = $("lastedit").hidden = !r.sent || s === "sent" && !(r.hist || []).length;
 }
 async function saveLabel() { // keep the design for the current label without sending
   const mac = curMac(); if (!mac) return false; const d = serializeDoc(doc), r = labOf(mac), same = r.sent && docSig(d) === keptSig(r.sent);
@@ -4498,21 +4500,70 @@ async function saveLabel() { // keep the design for the current label without se
   if (!ok) alert("Couldn't save the design: the phone's storage is full."); return ok;
 }
 $("labSave").onclick = async () => { if (await saveLabel()) status("Saved for this label. Tap Send to put it on the screen."); };
-// back to the design that was last sent; drops the saved changes, but keeps them for one undo
-let REVERT = null;
-$("labBack").onclick = $("lastedit").onclick = () => { const last = labOf(curMac()).sent; if (!last || busy) return; $("backImg").src = last.img; $("backWhen").textContent = whenTxt(last.t); $("backWarn").hidden = last.ok !== false; $("backDlg").showModal(); };
+// ---------- earlier sent designs: the last one stays complete, two older ones are kept compact ----------
+// hist (newest first): { sig, t, ok, doc, z } = document whose pixel blocks are in z (gzip); { t, ok, img } when only a picture was kept
+const SENT_KEEP = 3;
+const gz = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new S("gzip"))).arrayBuffer());
+const noSrc = s => ({ ...s, objects: s.objects.map(o => o.prep ? { ...o, prep: null } : o) }); // without the original photo
+const sentSig = s => { const t = JSON.stringify(noSrc(s)); let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677); } return (a >>> 0).toString(36) + (b >>> 0).toString(36) + t.length; };
+async function packSent(k) {
+  if (!k.doc) return { t: k.t, ok: k.ok, img: k.img, s: k.s };
+  const parts = [], put = (r, n) => { parts.push(unrle(r, n)); return n; }, s = noSrc(k.doc);
+  const d = { ...s, bg: put(s.bg, s.w * s.h), objects: s.objects.map(o => o.type === "paint" ? { ...o, cls: put(o.cls, s.w * s.h) } : o.type === "img" ? { ...o, cls: put(o.cls, o.cw * o.ch) }
+    : o.type === "shape" && o.kind === "custom" && o.bmp ? { ...o, bmp: { ...o.bmp, cls: put(o.bmp.cls, o.bmp.w * o.bmp.h) } } : o) };
+  return { t: k.t, ok: k.ok, sig: sentSig(k.doc), doc: d, z: await gz(new Blob(parts), CompressionStream) };
+}
+async function openSent(k) { // a kept sent design, complete or compact, as a document
+  if (!k.z) return sentToDoc(k);
+  const all = await gz(k.z, DecompressionStream); let at = 0; const cut = n => { at += n; return all.slice(at - n, at); }, d = k.doc;
+  return { ...d, bg: cut(d.bg), objects: d.objects.map(o => o.type === "paint" || o.type === "img" ? { ...o, cls: cut(o.cls) } : o.type === "shape" && o.bmp ? { ...o, bmp: { ...o.bmp, cls: cut(o.bmp.cls) } } : { ...o }) };
+}
+async function keepSent(mac, sent) { // after sending: the design that was last sent moves to the older ones, each design only once
+  const r = labOf(mac), sig = sentSig(sent.doc); let hist = (r.hist || []).filter(h => h.sig !== sig);
+  try { if (r.sent && !(r.sent.doc && sentSig(r.sent.doc) === sig)) { const p = await packSent(r.sent); hist = [p, ...hist.filter(h => !p.sig || h.sig !== p.sig)]; } } catch {} // never in the way of sending
+  return labPut(mac, { sent, draft: null, hist: hist.slice(0, SENT_KEEP - 1) });
+}
+function histSize() { let n = 0, bytes = 0; for (const r of LAB.values()) for (const h of r.hist || []) { n++; bytes += (h.z ? h.z.length : 0) + JSON.stringify({ ...h, z: null }).length; } return { n, bytes }; }
+function renderHistSize() {
+  const { n, bytes } = histSize(), kb = Math.max(1, Math.round(bytes / 1024));
+  $("histSize").textContent = n ? `${n} earlier design${n === 1 ? "" : "s"}, ${kb < 1000 ? kb + " KB" : (bytes / 1048576).toFixed(1) + " MB"}` : "No earlier sent designs yet"; $("histClear").disabled = !n;
+}
+$("histClear").onclick = async () => {
+  if (!confirm("Delete the earlier sent designs of all labels? The last sent design of each label stays.")) return;
+  for (const [mac, r] of [...LAB]) if (r.hist) await labPut(mac, { hist: null }); renderHistSize(); drawLabState();
+};
+// going back to one of them; the design it replaces can be brought back once
+let REVERT = null, BACK = null;
+$("labBack").onclick = $("lastedit").onclick = async () => {
+  const mac = curMac(), r = labOf(mac); if (!r.sent || busy) return;
+  const all = [r.sent, ...(r.hist || [])], docs = await Promise.all(all.map(k => openSent(k).catch(() => null))), now = labState() === "sent"; if (curMac() !== mac) return;
+  BACK = { mac, all, docs, now, i: 0 }; const ul = $("backList"); ul.innerHTML = ""; ul.hidden = all.length < 2;
+  for (const [i, d] of docs.entries()) {
+    const b = document.createElement("button"), c = document.createElement("canvas"), t = document.createElement("small"), n = document.createElement("span"); b.className = "backit";
+    if (d) { await docFonts(d); paint(c, renderDoc(d), d.w, d.h); } n.textContent = i ? "Earlier" : "Last sent"; t.dataset.notr = ""; t.textContent = whenTxt(all[i].t);
+    b.append(c, n, t); b.onclick = () => backPick(i); ul.append(b);
+  }
+  backPick(now && docs.length > 1 ? 1 : 0); $("backDlg").showModal();
+};
+function backPick(i) {
+  BACK.i = i; const d = BACK.docs[i], same = !i && BACK.now; if (d) paint($("backImg"), renderDoc(d), d.w, d.h); $("backImg").hidden = !d;
+  $("backList").querySelectorAll(".backit").forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-pressed", k === i); });
+  $("backWhen").textContent = whenTxt(BACK.all[i].t); $("backWarn").hidden = BACK.all[i].ok !== false; $("backYes").disabled = !d || same;
+  $("backNote").textContent = same ? "This one is already on the canvas." : "This replaces what is on the canvas and removes the changes saved for this label. You can undo it until you change something or close the app.";
+}
 $("backNo").onclick = () => $("backDlg").close();
 $("backYes").onclick = async () => {
-  $("backDlg").close(); const mac = curMac(), r = labOf(mac), last = r.sent; if (!last || busy) return;
+  $("backDlg").close(); const { mac, all, docs, i } = BACK, r = labOf(mac), last = r.sent, d = docs[i]; if (!d || busy || curMac() !== mac) return;
   const was = { mac, doc: serializeDoc(doc), draft: r.draft || null };
-  try { await useDoc(await sentToDoc(last)); } catch { alert("Couldn't open the design that was sent."); return; }
-  if (!last.doc) last.shown = docSig(serializeDoc(doc));
-  PREV = null; REVERT = was; await labPut(mac, { sent: last, draft: null }); drawLabState(); renderProjects(); status("Restored the design that was last sent. The label itself didn't change.");
+  await useDoc(cloneDoc(d)); const cur = serializeDoc(doc); if (!i && !last.doc) last.shown = docSig(cur);
+  PREV = null; REVERT = { ...was, sig: docSig(cur) }; await labPut(mac, { sent: last, draft: i ? { doc: cur, t: Date.now() } : null }); drawLabState(); renderProjects();
+  status(i ? "Restored an earlier design. Tap Send to put it on the label." : "Restored the design that was last sent. The label itself didn't change.");
 };
+const canUnrestore = () => !!REVERT && REVERT.mac === curMac() && !isDirty(labState()) && docSig(serializeDoc(doc)) === REVERT.sig;
 async function undoRestore() {
-  const u = REVERT; REVERT = null; await useDoc(deserializeDoc(u.doc)); if (u.draft) await labPut(u.mac, { draft: u.draft }); drawLabState(); renderProjects(); status("Your changes are back on the canvas.");
+  const u = REVERT; REVERT = null; await useDoc(deserializeDoc(u.doc)); await labPut(u.mac, { draft: u.draft }); drawLabState(); renderProjects(); status("Your changes are back on the canvas.");
 }
-$("labPrev").onclick = async () => { if (REVERT && REVERT.mac === curMac() && labState() === "sent") return undoRestore(); const p = PREV; PREV = null; if (p) { await useDoc(deserializeDoc(p.doc)); status("The previous design is on the canvas. Save it or send it to this label."); } };
+$("labPrev").onclick = async () => { if (canUnrestore()) return undoRestore(); const p = PREV; PREV = null; if (p) { await useDoc(deserializeDoc(p.doc)); status("The previous design is on the canvas. Save it or send it to this label."); } };
 // before leaving a label with unsaved changes: save | drop | null (stay)
 let lvDone = null;
 const askLeave = () => new Promise(ok => { lvDone = ok; const h = pathFind(target.name); $("lvName").textContent = h ? `${h.r.name} · ${h.d.nick || short(target.name)}` : short(target.name); $("leaveDlg").showModal(); });
@@ -4560,7 +4611,7 @@ function settingsUI() {
   setVal("sLang", S.lang); setVal("sTheme", S.theme); setVal("sScanSec", String(S.scanSec)); setVal("sMinRssi", String(S.minRssi));
   setVal("sConfirm", S.confirm); setVal("sLook", S.look); setVal("sClean", S.clean);
   $("sOnlyProj").checked = S.onlyProj; $("sRetry").checked = S.retry; $("sAutoUpd").checked = S.autoUpd; setVal("sUpdEvery", String(S.updEvery)); $("sUpdEveryRow").hidden = !S.autoUpd;
-  $("sVer").textContent = `Label Studio v${VERSION} · ${BUILD}`;
+  renderHistSize(); $("sVer").textContent = `Label Studio v${VERSION} · ${BUILD}`;
 }
 const setS = (k, v) => { S[k] = v; saveS(); };
 $("sDefModel").onchange = () => {
@@ -4703,7 +4754,10 @@ const HE = {
   "Sent, but the label didn't confirm": "נשלח, אבל התווית לא אישרה",
   "Sent": "נשלח",
   "Some not sent yet": "חלק עוד לא נשלחו",
-  "Restore last sent": "שחזור הנשלח האחרון", "Undo restore": "ביטול השחזור", "Sent:": "נשלח:", "Restore": "שחזור", "The design that was last sent": "העיצוב שנשלח לאחרונה",
+  "Restore a sent design": "שחזור עיצוב שנשלח", "Last sent": "נשלח אחרון", "Earlier": "קודם", "This one is already on the canvas.": "העיצוב הזה כבר על הקנבס.",
+  "Restored an earlier design. Tap Send to put it on the label.": "שוחזר עיצוב קודם. הקישו על שליחה כדי להעביר אותו לתווית.", "Clear earlier designs": "מחיקת עיצובים קודמים", "No earlier sent designs yet": "עוד אין עיצובים קודמים שנשלחו",
+  "Up to 3 sent designs are kept for each label, so you can go back. The older two stay on this phone and aren't in the backup file.": "נשמרים עד 3 עיצובים שנשלחו לכל תווית, כדי שאפשר יהיה לחזור אחורה. שני הישנים נשארים בטלפון הזה ואינם בקובץ הגיבוי.",
+  "Delete the earlier sent designs of all labels? The last sent design of each label stays.": "למחוק את העיצובים הקודמים של כל התוויות? העיצוב האחרון שנשלח לכל תווית יישאר.", "Undo restore": "ביטול השחזור", "Sent:": "נשלח:", "Restore": "שחזור", "The design that was sent": "העיצוב שנשלח לאחרונה",
   "The label didn't confirm this one, so it may still show an older design.": "התווית לא אישרה את העיצוב הזה, ולכן ייתכן שהיא עדיין מציגה עיצוב ישן יותר.",
   "This replaces what is on the canvas and removes the changes saved for this label. You can undo it until you change something or close the app.": "הפעולה מחליפה את מה שעל הקנבס ומוחקת את השינויים שנשמרו לתווית הזו. אפשר לבטל עד לשינוי הבא או עד סגירת האפליקציה.",
   "Restored the design that was last sent. The label itself didn't change.": "העיצוב שנשלח לאחרונה שוחזר. התווית עצמה לא השתנתה.",
@@ -4961,6 +5015,7 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^1 earlier design, (.+)$/, "עיצוב קודם אחד, \u2066$1\u2069"], [/^(\d+) earlier designs, (.+)$/, "$1 עיצובים קודמים, \u2066$2\u2069"],
   [/^Last checked: (.+?)\. Version (\S+) is available\.$/, "נבדק לאחרונה: $1. גרסה $2 זמינה."],
   [/^Last checked: (.+?)\. You have the latest version \((\S+)\)\.$/, "נבדק לאחרונה: $1. יש לכם את הגרסה העדכנית ($2)."],
   [/^This EZ Sign size \((.+)\) isn't supported yet\.$/, "הגודל הזה של EZ Sign ($1) עוד לא נתמך."],
