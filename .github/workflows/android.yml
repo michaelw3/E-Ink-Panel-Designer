@@ -42,6 +42,7 @@ jobs:
           cp -r res/* android/app/src/main/res/   # app icon with the Bluetooth badge (tells it apart from the web app)
           npm run version
           npx cap sync android
+          node permissions.mjs apk   # the APK may install its own updates
 
       - name: Build
         working-directory: android-app/android
@@ -61,7 +62,10 @@ jobs:
             "$BT/apksigner" verify "$GITHUB_WORKSPACE/LabelStudio.apk"
             echo "SIGNED=release" >> "$GITHUB_ENV"
             # App bundle for the Google Play Store, signed with the same (upload) key
+            # Play version: updates come from the store, so no self-update and no install permission
+            (cd .. && PLAY=1 npm run www && npx cap copy android && node permissions.mjs play)
             ./gradlew --no-daemon bundleRelease
+            if unzip -p app/build/outputs/bundle/release/app-release.aab base/manifest/AndroidManifest.xml | grep -a -q REQUEST_INSTALL_PACKAGES; then echo "::error::The Play bundle still has the install permission"; exit 1; fi
             jarsigner -keystore "$RUNNER_TEMP/release.jks" -storepass:env KS_PASS -keypass:env KEY_PASS -sigalg SHA256withRSA -digestalg SHA-256 \
               -signedjar "$GITHUB_WORKSPACE/LabelStudio.aab" app/build/outputs/bundle/release/app-release.aab "$KEY_ALIAS"
             jarsigner -verify "$GITHUB_WORKSPACE/LabelStudio.aab" | tail -1

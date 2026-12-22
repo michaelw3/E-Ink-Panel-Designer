@@ -42,7 +42,7 @@ Tested on the 5.8" black/white/red label (ET0580 / ETR0580-4FB). The other easyT
 | Icon | <img src="icons/icon-192.png" width="40"> | <img src="android-app/res/mipmap-xxxhdpi/ic_launcher.png" width="40"> (small Android head) |
 | How | [Open it in Chrome](https://michaelw3.github.io/E-Ink-Panel-Designer/) on Android, then Menu → **Install as app** | [Download LabelStudio.apk](https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk), open it, allow installing |
 | Bluetooth | Web Bluetooth in Chrome (Brave needs it switched on in `brave://flags`) | Built in, with real signal strength |
-| Updates | Automatic | Menu → **Android app** → Get latest version |
+| Updates | Automatic | Menu → **Check for updates**: downloads and installs over the old version, your data stays |
 
 For a live list of nearby labels in the web app, open `chrome://flags/#enable-experimental-web-platform-features`, set it to **Enabled** and relaunch Chrome. Without it, Scan opens Chrome's device picker.
 

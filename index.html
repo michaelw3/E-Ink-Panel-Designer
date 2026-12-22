@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.33.1</title>
+<title>Label Studio v0.34.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -280,7 +280,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.33.1</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.34.0</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -341,16 +341,21 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 </dialog>
 <dialog id="apkDlg" class="sheet">
   <button class="icon sheetclose" data-close aria-label="Close"><i data-ic="x"></i></button>
-  <h2>Android app <span class="badge" style="vertical-align:3px">Experimental</span></h2>
-  <p>The Android app shows real signal strength and finds the closest label without any Chrome setting. It's still experimental: for now, a new version can't install over an older one.</p>
-  <p><b>Before installing a new version:</b></p>
-  <ol style="padding-inline-start:20px;margin:4px 0;font-size:14px">
-    <li>In the app you have now, open <b>Settings → Back up everything</b> and save the file.</li>
-    <li>Uninstall the old Label Studio app.</li>
-    <li>Install the new one, then <b>Settings → Restore</b> the backup.</li>
-  </ol>
-  <p class="hint">Installing it the first time? Just download it. Android will ask you to allow installing from this source.</p>
-  <div class="btnrow" style="margin-top:14px"><button id="apkBackup" class="btn"><i data-ic="share"></i>Back up now</button><span style="flex:1"></span><button id="apkGo" class="primary sm"><i data-ic="install"></i>Download</button></div>
+  <h2>Android app</h2>
+  <p>The Android app shows real signal strength and finds the closest label without any Chrome setting.</p>
+  <p>Download it, open the file and allow installing from this source when Android asks. After that, the app updates itself from its menu: <b>Check for updates</b>.</p>
+  <p class="hint">Your designs in this web app don't move by themselves. Use Settings → Back up everything here, then Restore in the Android app.</p>
+  <p class="hint">Do you have an app version older than 0.30.0? Back it up and uninstall it first. Newer versions update without that.</p>
+  <div class="btnrow" style="margin-top:14px"><span style="flex:1"></span><button id="apkGo" class="primary sm"><i data-ic="install"></i>Download</button></div>
+</dialog>
+<dialog id="upDlg" class="sheet">
+  <button class="icon sheetclose" data-close aria-label="Close"><i data-ic="x"></i></button>
+  <h2>App update</h2>
+  <p id="upMsg" role="status"></p><p class="hint" id="upVer" dir="ltr" style="text-align:start"></p>
+  <progress id="upProg" max="1" value="0" style="width:100%;margin:12px 0" hidden></progress>
+  <div id="upNews" data-notr dir="ltr" style="text-align:left;font-size:14px;max-height:40dvh;overflow:auto;margin-top:8px" hidden></div>
+  <p class="hint" id="upHint" hidden>The first time, Android asks you to allow installs from Label Studio. Turn it on, go back and continue.</p>
+  <div class="btnrow" style="margin-top:14px"><span style="flex:1"></span><button id="upRetry" class="btn"><i data-ic="refresh"></i>Try again</button><button id="upBrowser" class="btn"><i data-ic="globe"></i>Open in browser</button><button id="upNow" class="primary sm"><i data-ic="install"></i>Update now</button><button id="upInstall" class="primary sm"><i data-ic="install"></i>Install</button></div>
 </dialog>
 <!-- ================= side panels ================= -->
 <dialog id="menu" class="side menu">
@@ -368,7 +373,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.33.1</div>
+  <div class="mfoot">Version 0.34.0</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -696,8 +701,9 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>In Chrome, live scan needs one setting: in Find labels, tap <b>Copy</b>, paste it in the address bar, set <b>Experimental Web Platform features</b> to Enabled, relaunch. The Android app doesn't need it.</li>
 <li>Without it, Scan opens Chrome's own list, which the app can't sort.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
-<li>It's <b>experimental</b>: before installing a newer version, back up in the app (Settings → Back up everything), uninstall the old one, install, then Restore.</li>
-<li>In the app, the menu item is <b>Get latest version</b>.</li></ul></div></details>
+<li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay.</li>
+<li>Back up now and then anyway (Settings → Back up everything): uninstalling the app or clearing its data deletes everything.</li>
+<li>From a version older than 0.30.0, back up, uninstall it, install the new one, then Restore.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>Settings and backup</span></summary><div class="hbody"><ul><li>Default label size, language (English or Hebrew), theme, scan length and weak signals, asking before sending and retrying, photo starting values, default font and size, restore default shapes.</li>
 <li><i data-ic="share" class="hi"></i><b>Back up everything</b> saves one file with presets, projects, your shapes and settings. <i data-ic="import" class="hi"></i><b>Restore</b> brings it back, also on another phone.</li><li>Backups and shared files are ZIP files with the designs, photos and, if you choose, your own fonts. Backups always include your fonts. Older .json and .txt files can still be imported.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>Install the web app</span></summary><div class="hbody"><p>Tap <b>Install</b> when it shows, or Chrome ⋮ → <b>Add to home screen</b> → Install. It opens full screen, works offline for designing and updates itself. On the home screen it's called <b>Label Web</b>.</p></div></details>
@@ -749,8 +755,9 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>ב-Chrome סריקה חיה צריכה הגדרה אחת: בחיפוש תוויות הקישו <b>העתקה</b>, הדביקו בשורת הכתובת, העבירו את <b>Experimental Web Platform features</b> ל-Enabled והפעילו מחדש. אפליקציית האנדרואיד לא צריכה את זה.</li>
 <li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
-<li>היא <b>ניסיונית</b>: לפני התקנת גרסה חדשה, גבו באפליקציה (הגדרות ← גיבוי של הכול), הסירו את הישנה, התקינו ושחזרו.</li>
-<li>באפליקציה, פריט התפריט נקרא <b>קבלת הגרסה האחרונה</b>.</li></ul></div></details>
+<li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים.</li>
+<li>כדאי לגבות מדי פעם בכל זאת (הגדרות ← גיבוי של הכול): הסרת האפליקציה או מחיקת הנתונים שלה מוחקת הכול.</li>
+<li>מגרסה ישנה מ-0.30.0: גבו, הסירו אותה, התקינו את החדשה ושחזרו.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="sliders" class="hi"></i></span><span>הגדרות וגיבוי</span></summary><div class="hbody"><ul><li>גודל תווית ברירת מחדל, שפה (עברית או אנגלית), ערכת נושא, משך סריקה ואותות חלשים, שאלה לפני שליחה וניסיון חוזר, ערכי התחלה לצילומים, גופן וגודל ברירת מחדל, שחזור צורות ברירת מחדל.</li>
 <li><i data-ic="share" class="hi"></i><b>גיבוי של הכול</b> שומר קובץ אחד עם תבניות, פרויקטים, הצורות שלכם וההגדרות. <i data-ic="import" class="hi"></i><b>שחזור</b> מחזיר אותו, גם בטלפון אחר.</li><li>גיבויים וקבצים משותפים הם קובצי ZIP עם העיצובים, התמונות, ואם תבחרו גם הגופנים שלכם. גיבוי תמיד כולל את הגופנים שלכם. עדיין אפשר לייבא קובצי ‎.json ו-‎.txt ישנים.</li></ul></div></details>
 <details class="hsec" open data-tab="settings"><summary><span class="mi"><i data-ic="install" class="hi"></i></span><span>התקנת אפליקציית הרשת</span></summary><div class="hbody"><p>הקישו <b>התקנה</b> כשהיא מופיעה, או ב-Chrome ⋮ ← <b>הוספה למסך הבית</b> ← התקנה. היא נפתחת במסך מלא, עובדת בלי אינטרנט לעיצוב ומתעדכנת לבד. במסך הבית היא נקראת <b>Label Web</b>.</p></div></details>
@@ -776,7 +783,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
       <div class="lic" data-notr><b>jsQR</b><span class="hint">Apache License 2.0 · Copyright Cosmo Wolfe</span><span class="hint lf" >Reading QR codes from photos</span><a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></div>
       <div class="lic" data-notr><b>43 fonts</b><span class="hint">SIL Open Font License 1.1 (Permanent Marker: Apache License 2.0) · Copyright their authors</span><span class="hint lf">Fonts for text and for the app itself</span><a href="fonts/LICENSES.txt" target="_blank" rel="noopener">fonts/LICENSES.txt</a></div>
       <div class="lic" data-notr data-apponly><b>Capacitor</b><span class="hint">MIT License · Copyright (c) 2017-present Drifty Co.</span><span class="hint lf" >Runs the app on Android</span><a href="https://github.com/ionic-team/capacitor" target="_blank" rel="noopener">github.com/ionic-team/capacitor</a></div>
-      <div class="lic" data-notr data-apponly><b>@capacitor/filesystem, @capacitor/share</b><span class="hint">MIT License · Copyright (c) 2020-present Ionic</span><span class="hint lf" >Saving and sharing files on Android</span><a href="https://github.com/ionic-team/capacitor-plugins" target="_blank" rel="noopener">github.com/ionic-team/capacitor-plugins</a></div>
+      <div class="lic" data-notr data-apponly><b>capacitor-file-opener</b><span class="hint">MIT License · Copyright (c) 2022 Robin Genz</span><span class="hint lf">Opening the update on Android</span><a href="https://github.com/capawesome-team/capacitor-plugins" target="_blank" rel="noopener">github.com/capawesome-team/capacitor-plugins</a></div>
+      <div class="lic" data-notr data-apponly><b>@capacitor/filesystem, @capacitor/share, @capacitor/file-transfer</b><span class="hint">MIT License · Copyright (c) 2020-present Ionic</span><span class="hint lf" >Saving and sharing files on Android</span><a href="https://github.com/ionic-team/capacitor-plugins" target="_blank" rel="noopener">github.com/ionic-team/capacitor-plugins</a></div>
       <div class="lic" data-notr data-apponly><b>@capacitor-community/bluetooth-le</b><span class="hint">MIT License · Copyright (c) 2020 Patrick Wespi</span><span class="hint lf" >Bluetooth on Android</span><a href="https://github.com/capacitor-community/bluetooth-le" target="_blank" rel="noopener">github.com/capacitor-community/bluetooth-le</a></div>
       <div class="lic" data-notr data-apponly><b>AndroidX libraries</b><span class="hint">Apache License 2.0 · Copyright The Android Open Source Project</span><span class="hint lf" >Android support libraries</span><a href="https://developer.android.com/jetpack/androidx" target="_blank" rel="noopener">developer.android.com/jetpack/androidx</a></div>
       <div class="lic" data-notr data-apponly><b>Android robot</b><span class="hint">Creative Commons Attribution 3.0 · Created and shared by Google</span><span class="hint lf" >Small Android head in the app icon</span><a href="https://developer.android.com/distribute/marketing-tools/brand-guidelines#android_robot" target="_blank" rel="noopener">developer.android.com/distribute/marketing-tools/brand-guidelines#android_robot</a></div>
@@ -925,7 +933,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.33.1";
+const VERSION = "0.34.0";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -1952,11 +1960,10 @@ document.querySelectorAll("#menu [data-go]").forEach(b => b.onclick = () => {
   if (go === "help") { closeSide($("menu")); openHelp(); }
   else if (go === "news") { closeSide($("menu")); openNews(); }
   else if (go === "install") { closeSide($("menu")); $("btnInstall").click(); }
-  else if (go === "apk") { closeSide($("menu")); $("apkDlg").showModal(); }
+  else if (go === "apk") { closeSide($("menu")); if (NATIVE) checkUpdate(); else $("apkDlg").showModal(); }
   else openDrawer(go);
 });
-// Android app download: always explain the back up → uninstall → reinstall steps first (experimental)
-$("apkBackup").onclick = () => $("sExport").click();
+// web app: what the Android app is, and the download
 $("apkGo").onclick = () => { $("apkDlg").close(); location.href = APK_URL; };
 $("openScan").onclick = () => openDrawer("scanDrawer");
 $("openProj").onclick = () => openDrawer("projDrawer");
@@ -2709,6 +2716,47 @@ async function runExport(send) {
 $("psShSend").onclick = () => runExport(true);
 $("psShFile").onclick = () => runExport(false);
 $("psShProj").onclick = () => { $("psShareDlg").close(); EX.toProject(); };
+
+// ================= Android app: check for updates, download and install =================
+// window.LS_update comes from the app bridge: { store: bool, download(url, size, onProgress) -> path, install(path) }
+const REPO_API = "https://api.github.com/repos/michaelw3/E-Ink-Panel-Designer/releases/latest", NEWS_URL = "https://michaelw3.github.io/E-Ink-Panel-Designer/CHANGELOG.md", REL_BASE = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/download/";
+const verNum = v => String(v).split(".").reduce((n, x) => n * 1000 + (+x || 0), 0);
+let UP = null;
+function upShow(state, x = {}) { // checking | latest | new | loading | ready | error
+  $("upMsg").textContent = { checking: "Checking for updates…", latest: "You have the latest version.", new: "A new version is available.", loading: "Downloading the update…", ready: "The update is downloaded. Confirm it on Android's install screen. Your designs and settings stay.", error: x.msg || "" }[state];
+  $("upVer").textContent = UP && state !== "latest" && state !== "error" ? `${VERSION} → ${UP.v}` : state === "checking" ? "" : `Version ${VERSION}`;
+  $("upProg").hidden = state !== "loading"; if (state === "loading") $("upProg").value = 0;
+  $("upNews").hidden = !(state === "new" && UP && UP.news); $("upHint").hidden = state !== "new" && state !== "ready";
+  $("upNow").hidden = state !== "new"; $("upInstall").hidden = state !== "ready"; $("upRetry").hidden = !(state === "error" && !x.browser); $("upBrowser").hidden = !(state === "error" && x.browser);
+}
+async function checkUpdate() {
+  if (window.LS_update && window.LS_update.store) { location.href = "https://play.google.com/store/apps/details?id=io.github.michaelw3.labelstudio"; return; }
+  if (!$("upDlg").open) $("upDlg").showModal();
+  if (UP && UP.path) return upShow("ready"); if (UP && UP.busy) return;
+  UP = null; upShow("checking");
+  if (navigator.onLine === false) return upShow("error", { msg: "You're offline. Connect to the internet and try again." });
+  try {
+    const r = await fetch(REPO_API, { cache: "no-store", signal: AbortSignal.timeout(20000) }); if (!r.ok) throw 0;
+    const j = await r.json(), v = (String(j.tag_name).match(/^android-v(\d+\.\d+\.\d+)$/) || [])[1], a = (j.assets || []).find(x => x.name === "LabelStudio.apk"); if (!v || !a || !String(a.browser_download_url).toLowerCase().startsWith(REL_BASE.toLowerCase())) throw 0;
+    if (verNum(v) <= verNum(VERSION)) return upShow("latest");
+    UP = { v, url: a.browser_download_url, size: a.size, news: "" };
+  } catch { return upShow("error", { msg: "Couldn't check for updates. Try again in a few minutes." }); }
+  const mine = UP; upShow("new");
+  try { // what's new since the version on this phone
+    const md = await (await fetch(NEWS_URL, { cache: "no-store", signal: AbortSignal.timeout(20000) })).text();
+    mine.news = md.split(/^## /m).slice(1).filter(s => { const n = verNum((s.match(/^(\d+\.\d+\.\d+)/) || [])[1] || 0); return n > verNum(VERSION) && n <= verNum(mine.v); }).map(s => { const [h, ...l] = s.trim().split("\n"); return `<b>${esc(h.split(" ")[0])}</b><ul>${l.filter(x => x.startsWith("- ")).map(x => `<li>${esc(x.slice(2)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")}</li>`).join("")}</ul>`; }).join("");
+    if (UP === mine && !mine.busy && !mine.path) { $("upNews").innerHTML = mine.news; upShow("new"); }
+  } catch {}
+}
+$("upNow").onclick = async () => {
+  const u = UP; if (!u || u.busy) return; u.busy = true; upShow("loading");
+  try { u.path = await window.LS_update.download(u.url, u.size, p => { $("upProg").value = p; }); u.busy = false; upShow("ready"); if ($("upDlg").open) await upInstall(); }
+  catch { u.busy = false; if (!u.path) upShow("error", { browser: true, msg: "The download didn't finish. You can get the update in the browser instead." }); }
+};
+async function upInstall() { try { await window.LS_update.install(UP.path); } catch { UP.path = null; upShow("error", { browser: true, msg: "Android's install screen didn't open. You can get the update in the browser instead." }); } }
+$("upInstall").onclick = upInstall;
+$("upRetry").onclick = checkUpdate;
+$("upBrowser").onclick = () => { $("upDlg").close(); location.href = APK_URL; };
 
 // ================= the canvas editor =================
 const ED = { doc: null, sel: -1, tab: "move", undo: [], redo: [], zoom: 0, drag: null, pending: false, line: null, box: null, regen: 0 };
@@ -4118,6 +4166,26 @@ const HE = {
   "Couldn't import:": "הייבוא נכשל:", "Couldn't share:": "השיתוף נכשל:", "only .ttf, .otf, .woff and .woff2 font files work": "אפשר לייבא רק קובצי ‎.ttf, ‎.otf, ‎.woff ו-‎.woff2", "this font file is too big (over 20 MB)": "קובץ הגופן גדול מדי (מעל 20 MB)", "the phone's storage is full": "האחסון בטלפון מלא", "this isn't a font file that can be opened": "אי אפשר לפתוח את הקובץ הזה כגופן",
   "Google Fonts has no font with this name. Choose the font file instead.": "אין ב-Google Fonts גופן בשם הזה. בחרו את קובץ הגופן במקום.", "Couldn't get this font. Either there is no internet, or Google Fonts has no font with this name.": "לא הצלחנו להביא את הגופן. ייתכן שאין אינטרנט, או שאין ב-Google Fonts גופן בשם הזה.", "The font download didn't finish. Check the internet connection and try again.": "הורדת הגופן לא הסתיימה. בדקו את החיבור לאינטרנט ונסו שוב.",
   "You're offline. Connect to the internet and tap Download again, or choose the font file.": "אין חיבור לאינטרנט. התחברו והקישו שוב על הורדה, או בחרו את קובץ הגופן.", "The QR code in this design can't be drawn, so nothing was sent. Close the app and open it again.": "אי אפשר לצייר את קוד ה-QR שבעיצוב, ולכן לא נשלח דבר. סגרו את האפליקציה ופתחו אותה שוב.",
+  "Check for updates": "בדיקת עדכונים",
+  "App update": "עדכון האפליקציה",
+  "Checking for updates…": "בודק אם יש עדכון…",
+  "You have the latest version.": "יש לכם את הגרסה האחרונה.",
+  "A new version is available.": "יש גרסה חדשה.",
+  "Downloading the update…": "מוריד את העדכון…",
+  "The update is downloaded. Confirm it on Android's install screen. Your designs and settings stay.": "העדכון הורד. אשרו אותו במסך ההתקנה של אנדרואיד. העיצובים וההגדרות שלכם נשארים.",
+  "The first time, Android asks you to allow installs from Label Studio. Turn it on, go back and continue.": "בפעם הראשונה אנדרואיד מבקש לאשר התקנות מ-Label Studio. הפעילו את האישור, חזרו והמשיכו.",
+  "Try again": "ניסיון נוסף",
+  "Open in browser": "פתיחה בדפדפן",
+  "Update now": "עדכון עכשיו",
+  "Install": "התקנה",
+  "You're offline. Connect to the internet and try again.": "אין חיבור לאינטרנט. התחברו ונסו שוב.",
+  "Couldn't check for updates. Try again in a few minutes.": "לא הצלחנו לבדוק אם יש עדכון. נסו שוב בעוד כמה דקות.",
+  "The download didn't finish. You can get the update in the browser instead.": "ההורדה לא הסתיימה. אפשר להוריד את העדכון בדפדפן.",
+  "Android's install screen didn't open. You can get the update in the browser instead.": "מסך ההתקנה של אנדרואיד לא נפתח. אפשר להוריד את העדכון בדפדפן.",
+  "The Android app shows real signal strength and finds the closest label without any Chrome setting.": "אפליקציית האנדרואיד מציגה עוצמת אות אמיתית ומוצאת את התווית הקרובה בלי שום הגדרה ב-Chrome.",
+  "Download it, open the file and allow installing from this source when Android asks. After that, the app updates itself from its menu:": "הורידו, פתחו את הקובץ ואשרו התקנה ממקור זה כשאנדרואיד שואל. אחרי זה האפליקציה מתעדכנת מהתפריט שלה:",
+  "Your designs in this web app don't move by themselves. Use Settings → Back up everything here, then Restore in the Android app.": "העיצובים שבאפליקציית הרשת לא עוברים לבד. השתמשו כאן בהגדרות ← גיבוי של הכול, ואז בשחזור באפליקציית האנדרואיד.",
+  "Do you have an app version older than 0.30.0? Back it up and uninstall it first. Newer versions update without that.": "יש לכם גרסה ישנה מ-0.30.0? גבו והסירו אותה קודם. גרסאות חדשות יותר מתעדכנות בלי זה.",
   "Menu": "תפריט", "📲 Install": "📲 התקנה", "Help": "עזרה", "Close": "סגירה", "Back to menu": "חזרה לתפריט",
   "This browser can't use Bluetooth.": "הדפדפן הזה לא יכול להשתמש ב-Bluetooth.",
   "Open this page in Chrome. In Brave, enable Web Bluetooth in brave://flags. You can still design and save presets.": "פתחו את הדף ב-Chrome. ב-Brave, הפעילו Web Bluetooth ב-brave://flags. עדיין אפשר לעצב ולשמור תבניות.",
@@ -4425,7 +4493,7 @@ if (LANG === "he") {
   if (!navigator.bluetooth) $("nobt").hidden = false;
   if (NATIVE) { // in the app: the same item checks for a newer version
     $("btnInstall").hidden = true;
-    const r = $("mApkRow"); r.querySelector(".ms").textContent = "Update"; r.querySelector("button").lastChild.previousSibling.textContent = "Get latest version";
+    const r = $("mApkRow"); r.querySelector(".ms").textContent = ""; r.querySelector("button").lastChild.previousSibling.textContent = "Check for updates";
   }
   setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));

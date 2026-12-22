@@ -6,6 +6,8 @@ import { Capacitor } from "@capacitor/core";
 import { BleClient, ScanMode } from "@capacitor-community/bluetooth-le";
 import { Filesystem, Directory } from "@capacitor/filesystem";
 import { Share } from "@capacitor/share";
+import { FileTransfer } from "@capacitor/file-transfer";
+import { FileOpener } from "@capawesome-team/capacitor-file-opener";
 
 if (Capacitor.isNativePlatform()) {
   let ready = null;
@@ -105,6 +107,23 @@ if (Capacitor.isNativePlatform()) {
     const w = await Filesystem.writeFile({ path: name, data: base64, directory: Directory.Cache });
     await Share.share({ title: "Label Studio", text: message, files: [w.uri], dialogTitle: "Share" });
   };
+  // Updates. The APK from GitHub updates itself; in the Google Play build (PLAY=1) the store does it, as Play requires.
+  if (__PLAY__) window.LS_update = { store: true };
+  else {
+    const APK = { path: "LabelStudio-update.apk", directory: Directory.Cache };
+    Filesystem.deleteFile(APK).catch(() => {}); // left over from the last update
+    window.LS_update = {
+      async download(url, size, onProgress) {
+        const { uri } = await Filesystem.getUri(APK);
+        const l = await FileTransfer.addListener("progress", p => { if (p.url === url && size) onProgress(Math.min(1, p.bytes / size)); });
+        try { await FileTransfer.downloadFile({ url, path: uri, progress: true }); } finally { l.remove(); }
+        if (size && (await Filesystem.stat(APK)).size !== size) throw new Error("incomplete download");
+        return uri;
+      },
+      // Android checks the signature itself: an APK signed with another key can't replace the app
+      install: path => FileOpener.openFile({ path, mimeType: "application/vnd.android.package-archive" }),
+    };
+  }
   window.LS_NATIVE = true;
   document.documentElement.classList.add("native");
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.34.0 (new feature) – 2026-12-22
+- Android app: Menu → Check for updates. It says when you already have the latest version. If there is a new one, it shows what's new, downloads it and opens Android's install screen. Your data stays.
+- The Android app is no longer marked experimental: new versions install over the old one.
+
 ## 0.33.1 (bug fix) – 2026-12-22
 - HEIC photos and QR codes now work without internet. Their tools come with the app.
 - Fixed: without internet, a QR code in a saved design could be left out without a warning, also when sending to a label.

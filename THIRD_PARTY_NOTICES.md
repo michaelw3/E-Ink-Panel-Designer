@@ -43,7 +43,8 @@ The fonts in the `fonts` folder (43 families, for text and for the app itself) a
 The Android app is built with:
 
 - Capacitor (https://github.com/ionic-team/capacitor), MIT License, Copyright (c) 2017-present Drifty Co.
-- @capacitor/filesystem and @capacitor/share (https://github.com/ionic-team/capacitor-plugins), MIT License, Copyright (c) 2020-present Ionic
+- @capacitor/filesystem, @capacitor/share and @capacitor/file-transfer (https://github.com/ionic-team/capacitor-plugins), MIT License, Copyright (c) 2020-present Ionic
+- @capawesome-team/capacitor-file-opener (https://github.com/capawesome-team/capacitor-plugins), MIT License, Copyright (c) 2022 Robin Genz
 - @capacitor-community/bluetooth-le (https://github.com/capacitor-community/bluetooth-le), MIT License, Copyright (c) 2020 Patrick Wespi
 - AndroidX libraries (https://developer.android.com/jetpack/androidx), Apache License 2.0 (https://www.apache.org/licenses/LICENSE-2.0)
 
