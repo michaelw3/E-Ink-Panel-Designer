@@ -1,7 +1,10 @@
 # Changelog
 
+## 0.39.1 (small tweak) – 2026-12-22
+- Scan and Scan NFC are now the same size, side by side.
+
 ## 0.39.0 (new feature) – 2026-12-22
-- Android app: battery-free NFC labels, Santek EZ Sign with four colors (2.13", 2.9" and 4.2"). Tap Find an NFC label, hold the phone against it, and send. Not tested on a real label yet.
+- Android app: battery-free NFC labels, Santek EZ Sign with four colors (2.13", 2.9" and 4.2"). Tap Scan NFC, hold the phone against it, and send. Not tested on a real label yet.
 - Help and Supported labels explain which NFC labels work.
 
 ## 0.38.0 (new feature) – 2026-12-22

@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.39.0</title>
+<title>Label Studio v0.39.1</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -34,7 +34,7 @@ details.card[open]>summary::after{transform:rotate(225deg)}
 .sum-val{color:var(--mut);font-weight:400;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .body{margin-top:10px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.scanrow{display:flex;gap:8px;margin:10px 0 12px}.scanrow .btn{flex:1 1 0;min-width:0;justify-content:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:0 14px;border-radius:12px;background:var(--card2);border:1px solid var(--line);font-size:14px;font-weight:500;white-space:nowrap;color:var(--fg)}
 .btn svg.ic{width:18px;height:18px}
 .btn.on{background:var(--soft);color:var(--acc);border-color:color-mix(in srgb,var(--acc) 45%,transparent)}
@@ -115,7 +115,7 @@ details.sub{margin-top:10px;font-size:13px}details.sub>summary{color:var(--mut);
 details.sub>summary::before{content:"";width:6px;height:6px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .15s;margin:0 4px}
 details.sub[open]>summary::before{transform:rotate(45deg)}[dir=rtl] details.sub:not([open])>summary::before{transform:rotate(135deg)}
 details.sub>*:not(summary){margin-top:6px}
-#btCheck{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px 14px 12px;margin-top:16px}
+#btCheck{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-top:16px}#btCheck[open]{padding-bottom:12px}
 #btCheck>summary{color:var(--fg);font-weight:500;font-size:14px;min-height:44px}
 #btCheck>summary svg.ic{color:var(--acc)}
 #btList{list-style:none;padding:0;margin:6px 0 0}#btList li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}#btList li>span{flex:none;padding-top:1px}
@@ -288,7 +288,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.39.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.39.1</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -385,7 +385,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.39.0</div>
+  <div class="mfoot">Version 0.39.1</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -447,8 +447,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <dialog id="scanDrawer" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Find labels</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
-    <div class="row"><span class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</span><button id="scan" class="btn on"><i data-ic="bt"></i>Scan</button></div>
-    <button id="scanNfc" class="btn wide" hidden><i data-ic="nfc"></i>Find an NFC label</button>
+    <p class="hint" id="scanhint" style="margin:0">Tap Scan next to the label.</p>
+    <div class="scanrow"><button id="scan" class="btn on"><i data-ic="bt"></i>Scan</button><button id="scanNfc" class="btn on" hidden><i data-ic="nfc"></i>Scan NFC</button></div>
     <div id="liveOff" class="warn" hidden></div>
     <ul id="devices"></ul>
     <details class="sub" id="btCheck"><summary><i data-ic="wrench"></i>Bluetooth check <span id="btSum"></span></summary>
@@ -635,8 +635,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <dialog id="devPick" class="sheet">
   <div class="row"><h2 id="dpTitle" style="margin:0">Add a label</h2><button id="dpClose" class="icon" aria-label="Close"><i data-ic="x"></i></button></div>
-  <div class="row" style="margin-top:6px"><span class="hint" id="dpHint" style="margin:0"></span><button id="dpScan" class="btn on"><i data-ic="bt"></i>Scan</button></div>
-  <button id="dpNfc" class="btn wide" hidden><i data-ic="nfc"></i>Find an NFC label</button>
+  <p class="hint" id="dpHint" style="margin:6px 0 0"></p>
+  <div class="scanrow"><button id="dpScan" class="btn on"><i data-ic="bt"></i>Scan</button><button id="dpNfc" class="btn on" hidden><i data-ic="nfc"></i>Scan NFC</button></div>
   <ul id="dpList"></ul>
 </dialog>
 <dialog id="qrDlg" class="sheet">
@@ -750,7 +750,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="select" class="hi"></i><b>Select</b>, pick presets, then <i data-ic="share" class="hi"></i><b>Share</b> (WhatsApp, email…) or <i data-ic="trash" class="hi"></i><b>Delete</b>. Others load the file with <i data-ic="import" class="hi"></i><b>Import</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>Finding labels and signal</span></summary><div class="hbody"><ul><li>With live scan, labels are listed closest first with signal bars and dBm.</li>
 <li>In Chrome, live scan needs one setting: in Find labels, tap <b>Copy</b>, paste it in the address bar, set <b>Experimental Web Platform features</b> to Enabled, relaunch. The Android app doesn't need it.</li>
-<li>Without it, Scan opens Chrome's own list, which the app can't sort.</li><li>Four-color labels (black, white, red, yellow) of the WOLINK kind work too: the editor then also offers yellow. These labels don't tell their size, so the app asks once. See Menu → Supported labels, sorted by maker, Bluetooth and NFC.</li><li><b>NFC labels</b> (EZ Sign, four colors) have no battery and work only in the Android app: tap <b>Find an NFC label</b> and hold the back of the phone against it. When sending, keep the phone on the label until the app says it is done, about half a minute.</li></ul></div></details>
+<li>Without it, Scan opens Chrome's own list, which the app can't sort.</li><li>Four-color labels (black, white, red, yellow) of the WOLINK kind work too: the editor then also offers yellow. These labels don't tell their size, so the app asks once. See Menu → Supported labels, sorted by maker, Bluetooth and NFC.</li><li><b>NFC labels</b> (EZ Sign, four colors) have no battery and work only in the Android app: tap <b>Scan NFC</b> and hold the back of the phone against it. When sending, keep the phone on the label until the app says it is done, about half a minute.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>Android app</span></summary><div class="hbody"><ul><li>Menu → <b>Android app</b>. It has Bluetooth built in: real signal, closest first, and sending without Chrome's list.</li>
 <li>In the app, Menu → <b>Check for updates</b> looks for a newer version, downloads it and opens Android's install screen. Your designs, projects and settings stay. The first time, the app opens an Android setting where you allow it to install updates.</li>
 <li>Settings → <b>Check for updates automatically</b> is off at first. When it is on, you choose how often the app looks: every time you open it, every 6 hours, daily or weekly. It shows a notice when there is a new version. You can update, be reminded in 3 days, or skip that version.</li>
@@ -805,7 +805,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="select" class="hi"></i><b>בחירה</b>, סמנו תבניות ואז <i data-ic="share" class="hi"></i><b>שיתוף</b> (וואטסאפ, אימייל…) או <i data-ic="trash" class="hi"></i><b>מחיקה</b>. אחרים טוענים את הקובץ עם <i data-ic="import" class="hi"></i><b>ייבוא</b>.</li></ul></div></details>
 <details class="hsec" open data-tab="labels"><summary><span class="mi"><i data-ic="bt" class="hi"></i></span><span>חיפוש תוויות ועוצמת אות</span></summary><div class="hbody"><ul><li>בסריקה חיה התוויות מוצגות מהקרובה לרחוקה, עם פסי אות ו-dBm.</li>
 <li>ב-Chrome סריקה חיה צריכה הגדרה אחת: בחיפוש תוויות הקישו <b>העתקה</b>, הדביקו בשורת הכתובת, העבירו את <b>Experimental Web Platform features</b> ל-Enabled והפעילו מחדש. אפליקציית האנדרואיד לא צריכה את זה.</li>
-<li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li><li>גם תוויות בארבעה צבעים (שחור, לבן, אדום, צהוב) מסוג WOLINK עובדות, ואז יש בעורך גם צהוב. התוויות האלה לא מוסרות את הגודל שלהן, ולכן האפליקציה שואלת פעם אחת. ראו תפריט ← תוויות נתמכות, לפי יצרן, Bluetooth ו-NFC.</li><li><b>תוויות NFC</b> (EZ Sign, ארבעה צבעים) הן בלי סוללה ועובדות רק באפליקציית האנדרואיד: הקישו <b>חיפוש תווית NFC</b> והצמידו את גב הטלפון לתווית. בזמן שליחה השאירו את הטלפון צמוד עד שהאפליקציה מודיעה שסיימה, בערך חצי דקה.</li></ul></div></details>
+<li>בלי ההגדרה, הסריקה פותחת את הרשימה של Chrome, שהאפליקציה לא יכולה למיין.</li><li>גם תוויות בארבעה צבעים (שחור, לבן, אדום, צהוב) מסוג WOLINK עובדות, ואז יש בעורך גם צהוב. התוויות האלה לא מוסרות את הגודל שלהן, ולכן האפליקציה שואלת פעם אחת. ראו תפריט ← תוויות נתמכות, לפי יצרן, Bluetooth ו-NFC.</li><li><b>תוויות NFC</b> (EZ Sign, ארבעה צבעים) הן בלי סוללה ועובדות רק באפליקציית האנדרואיד: הקישו <b>סריקת NFC</b> והצמידו את גב הטלפון לתווית. בזמן שליחה השאירו את הטלפון צמוד עד שהאפליקציה מודיעה שסיימה, בערך חצי דקה.</li></ul></div></details>
 <details class="hsec" open data-tab="app"><summary><span class="mi"><i data-ic="phoneDev" class="hi"></i></span><span>אפליקציית אנדרואיד</span></summary><div class="hbody"><ul><li>תפריט ← <b>אפליקציית אנדרואיד</b>. Bluetooth מובנה בה: עוצמת אות אמיתית, הקרובה ראשונה ושליחה בלי הרשימה של Chrome.</li>
 <li>באפליקציה, תפריט ← <b>בדיקת עדכונים</b> מחפש גרסה חדשה, מוריד אותה ופותח את מסך ההתקנה של אנדרואיד. העיצובים, הפרויקטים וההגדרות נשארים. בפעם הראשונה האפליקציה פותחת הגדרה של אנדרואיד שבה מאשרים לה להתקין עדכונים.</li>
 <li>הגדרות ← <b>בדיקת עדכונים אוטומטית</b> כבויה בהתחלה. כשהיא פעילה, בוחרים כל כמה זמן לבדוק: בכל פתיחה, כל 6 שעות, פעם ביום או פעם בשבוע. כשיש גרסה חדשה מופיעה הודעה. אפשר לעדכן, לקבל תזכורת בעוד 3 ימים או לדלג על הגרסה.</li>
@@ -989,7 +989,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.39.0";
+const VERSION = "0.39.1";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -4289,7 +4289,7 @@ function wlModelOf(mac) { const m = wlSizes()[mac]; if (MODELS[m]) return m; for
 const WL_SCREEN = { 0x0303: "wl290r", 0x0201: "wl350" };
 let szDone = null;
 async function ensureModel(name) { // true when the size is known
-  const mac = macFromName(name), fam = famOf(name); if (fam === "ez") { if (!wlModelOf(mac)) alert("This label's size isn't known. Find it again with Find an NFC label."); return !!wlModelOf(mac); }
+  const mac = macFromName(name), fam = famOf(name); if (fam === "ez") { if (!wlModelOf(mac)) alert("This label's size isn't known. Find it again with Scan NFC."); return !!wlModelOf(mac); }
   if (fam !== "wl" || !mac || wlModelOf(mac)) return true;
   const s = seen.get(name), guess = s && WL_SCREEN[s.screen]; if (guess) { setLabelModel(mac, guess); return true; }
   $("szList").innerHTML = Object.keys(MODELS).filter(k => MODELS[k][4] === "wl").map(k => `<button type="button" class="parow" data-id="${k}">${ic("tag")}<span class="pat"><b data-notr>${MODELS[k][0]}</b><span class="hint">${sizeColors(k)}</span></span></button>`).join("");
@@ -4678,6 +4678,7 @@ const HE = {
   "Three-color labels whose Bluetooth name starts with easyTag. The first two characters of the address give the model, and the app picks the size by itself.": "תוויות בשלושה צבעים ששם ה-Bluetooth שלהן מתחיל ב-easyTag. שני התווים הראשונים בכתובת הם הדגם, והאפליקציה בוחרת את הגודל לבד.",
   "Mostly four-color labels, used with the WOLINK phone app. You choose the size the first time you pick one.": "בעיקר תוויות בארבעה צבעים, שעובדות עם אפליקציית WOLINK. בפעם הראשונה שבוחרים תווית כזו, בוחרים גם את הגודל.",
   "Battery-free. You update them by holding the phone against the label for about half a minute. Works only in the Android app, on a phone with NFC. Only the four-color ones are supported.": "בלי סוללה. מעדכנים אותן בהצמדת הטלפון לתווית לכחצי דקה. עובד רק באפליקציית האנדרואיד, בטלפון עם NFC. נתמכות רק תוויות בארבעה צבעים.",
+  "Scan NFC": "סריקת NFC",
   "Find an NFC label": "חיפוש תווית NFC",
   "Hold the back of the phone flat against the label.": "הצמידו את גב הטלפון לתווית.",
   "Hold the phone against the label…": "הצמידו את הטלפון לתווית…",
@@ -4690,7 +4691,7 @@ const HE = {
   "NFC is off. Turn it on in the phone's quick settings, then try again.": "ה-NFC כבוי. הפעילו אותו בהגדרות המהירות של הטלפון ונסו שוב.",
   "This is an NFC label. Only the Android app can update it.": "זו תווית NFC. רק אפליקציית האנדרואיד יכולה לעדכן אותה.",
   "This is a two-color EZ Sign label. Only the four-color ones work for now.": "זו תווית EZ Sign בשני צבעים. כרגע עובדות רק תוויות בארבעה צבעים.",
-  "This label's size isn't known. Find it again with Find an NFC label.": "הגודל של התווית הזו לא ידוע. חפשו אותה שוב עם \"חיפוש תווית NFC\".",
+  "This label's size isn't known. Find it again with Scan NFC.": "הגודל של התווית הזו לא ידוע. חפשו אותה שוב עם \"סריקת NFC\".",
   "Cancelled. If the screen was already changing, send again.": "בוטל. אם המסך כבר התחיל להתחלף, שלחו שוב.",
   "Doesn't work": "לא עובד",
   "Four-color easyTag labels": "תוויות easyTag בארבעה צבעים",
