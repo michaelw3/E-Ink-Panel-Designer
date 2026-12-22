@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.40.1 (small tweak) – 2026-12-22
+- Drawing now goes on top of everything by default. Draw on background is the second choice.
+
 ## 0.40.0 (new feature) – 2026-12-22
 - Draw → Line: choose Any angle, 90° (level or upright) or 45° (diagonals too).
 - Draw → Pixel: draw freehand, or straight lines on the grid at any angle, 90° or 45°.

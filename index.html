@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.40.0</title>
+<title>Label Studio v0.40.1</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -289,7 +289,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.40.0</span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver">v0.40.1</span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -386,7 +386,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot">Version 0.40.0</div>
+  <div class="mfoot">Version 0.40.1</div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -518,7 +518,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <p class="hint" id="mHint">Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Tap any part of the background drawing, like a line or a logo, to pick it out as its own piece.</p>
   </div>
   <div class="panel" id="p-draw" hidden>
-    <div class="chips segm" data-name="dlayer" style="margin-bottom:6px"><button class="chip" data-v="bg">Draw on background</button><button class="chip" data-v="layer">Draw on a layer on top</button></div>
+    <div class="chips segm" data-name="dlayer" style="margin-bottom:6px"><button class="chip" data-v="layer">Draw on top</button><button class="chip" data-v="bg">Draw on background</button></div>
     <div class="chips" data-name="dtool"><button class="chip" data-v="pen">Pen</button><button class="chip" data-v="pixel">Pixel</button><button class="chip" data-v="line">Line</button><button class="chip" data-v="fill">Fill area</button><button class="chip" data-v="box">Box</button></div>
     <div class="row" style="margin-top:8px;justify-content:flex-start"><div class="chips colors" data-name="dcol"></div></div>
     <label class="field" id="f-size"><span>Size <b id="dSizeV">8</b> px</span><input id="dSize" type="range" min="1" max="60" value="8"></label>
@@ -728,8 +728,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>Select: Tap, Box or Lasso</b>. With Box or Lasso, drag around part of the background drawing to make it one piece.</li>
 <li>Shapes and pieces can be rotated a quarter turn and flipped.</li>
 <li>Undo and redo are at the top. Zoom with − and +.</li></ul></div></details>
-<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Draw on the background, or on a layer above text and pictures.</li>
-<li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White erases.</li><li>For lines and the Pixel tool, pick a direction: <b>Any angle</b>, <b>90°</b> (level or upright) or <b>45°</b> (diagonals too).</li></ul></div></details>
+<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>Editor: draw</span></summary><div class="hbody"><ul><li>Drawings go on a layer above text and pictures. You can also choose to draw on the background, under everything.</li>
+<li>Tools: pen, pixel pen (whole squares on a grid), straight line, fill area, recolor or fill a box. White covers what is under it, and on the background it erases.</li><li>For lines and the Pixel tool, pick a direction: <b>Any angle</b>, <b>90°</b> (level or upright) or <b>45°</b> (diagonals too).</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>Editor: text</span></summary><div class="hbody"><ul><li>Type, then tap the canvas to place it, or <b>Add in center</b>. Tap existing text to edit it.</li>
 <li>Tap the font name to choose from 41 fonts, 26 of them with Hebrew letters. Type to search, or tap a star to keep a font under Favorites. All fonts work without internet.</li><li>To use your own fonts, tap <b>Import</b> in the font list and pick .ttf, .otf, .woff or .woff2 files. If a design uses a font that is not on this phone, you can download it, choose its file or use another font.</li><li>Bold, italic, size, alignment, color and a box behind it.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>Pictures and photos</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>Camera</b> or <i data-ic="image" class="hi"></i><b>Gallery</b> (HEIC works). Crop and straighten, then pick colors and import.</li>
@@ -783,8 +783,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>בחירה: הקשה, מלבן או לאסו</b>. עם מלבן או לאסו, גררו מסביב לחלק מציור הרקע כדי להפוך אותו לחלק אחד.</li>
 <li>אפשר לסובב צורות וחלקים ברבע סיבוב ולהפוך אותם.</li>
 <li>ביטול וביצוע מחדש נמצאים למעלה. זום עם − ו-+.</li></ul></div></details>
-<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>ציור על הרקע, או בשכבה מעל טקסט ותמונות.</li>
-<li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מוחק.</li><li>לקו ולעט הפיקסלים בוחרים כיוון: <b>כל זווית</b>, <b>90°</b> (אופקי או אנכי) או <b>45°</b> (גם אלכסונים).</li></ul></div></details>
+<details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="pen" class="hi"></i></span><span>עורך: ציור</span></summary><div class="hbody"><ul><li>הציור נמצא בשכבה מעל טקסט ותמונות. אפשר לבחור גם ציור על הרקע, מתחת להכול.</li>
+<li>כלים: עט, עט פיקסלים (ריבועים שלמים ברשת), קו ישר, מילוי אזור, צביעה או מילוי של מלבן. לבן מכסה את מה שמתחתיו, ועל הרקע הוא מוחק.</li><li>לקו ולעט הפיקסלים בוחרים כיוון: <b>כל זווית</b>, <b>90°</b> (אופקי או אנכי) או <b>45°</b> (גם אלכסונים).</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="type" class="hi"></i></span><span>עורך: טקסט</span></summary><div class="hbody"><ul><li>הקלידו ואז הקישו על הקנבס כדי למקם, או <b>הוספה במרכז</b>. הקשה על טקסט קיים עורכת אותו.</li>
 <li>הקישו על שם הגופן כדי לבחור מתוך 41 גופנים, 26 מהם עם אותיות עבריות. הקלידו לחיפוש, או הקישו על כוכב כדי לשמור גופן במועדפים. כל הגופנים עובדים בלי אינטרנט.</li><li>כדי להשתמש בגופנים משלכם, הקישו <b>ייבוא</b> ברשימת הגופנים ובחרו קובצי ‎.ttf, ‎.otf, ‎.woff או ‎.woff2. אם עיצוב משתמש בגופן שלא נמצא בטלפון, אפשר להוריד אותו, לבחור את הקובץ שלו או להשתמש בגופן אחר.</li><li>מודגש, נטוי, גודל, יישור, צבע ורקע מלבני.</li></ul></div></details>
 <details class="hsec" open data-tab="editor"><summary><span class="mi"><i data-ic="image" class="hi"></i></span><span>תמונות וצילומים</span></summary><div class="hbody"><ul><li><i data-ic="camera" class="hi"></i><b>מצלמה</b> או <i data-ic="image" class="hi"></i><b>גלריה</b> (גם HEIC). חיתוך ויישור, בחירת צבעים ואז ייבוא.</li>
@@ -992,7 +992,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.40.0";
+const VERSION = "0.40.1";
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
 const APK_URL = "https://github.com/michaelw3/E-Ink-Panel-Designer/releases/latest/download/LabelStudio.apk";
@@ -2931,12 +2931,12 @@ $("edPreset").onclick = () => openSavePreset(ED.doc);
 $("edDone").onclick = () => { doc = ED.doc; saveDoc(); drawMain(); $("ed").close(); status("Design updated. Tap Send to put it on the label."); };
 $("edCancel").onclick = () => { if (!ED.undo.length || confirm("Discard your changes?")) $("ed").close(); };
 
-const TAB_HINT = { move: "Tap to select · drag to move · corner to resize", draw: "Draws on the background layer", text: "Tap empty space to add text", image: "Add a photo or picture", shapes: "Tap a shape to add it", qr: "Make a QR code", clean: "Clean up grainy backgrounds" };
+const TAB_HINT = { move: "Tap to select · drag to move · corner to resize", draw: "Draws on top of everything", text: "Tap empty space to add text", image: "Add a photo or picture", shapes: "Tap a shape to add it", qr: "Make a QR code", clean: "Clean up grainy backgrounds" };
 function showTab(t) {
   ED.tab = t;
   document.querySelectorAll("#edTabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   for (const n of ["move", "draw", "text", "image", "shapes", "qr", "clean"]) $("p-" + n).hidden = n !== t;
-  $("edHint").textContent = TAB_HINT[t];
+  $("edHint").textContent = t === "draw" && val.dlayer === "bg" ? "Draws on the background, under everything" : TAB_HINT[t];
   if (t === "shapes") fillEmoji();
   updatePanels(); edRender();
 }
@@ -3035,7 +3035,7 @@ function updatePanels() {
   $("f-size").hidden = !(t === "pen" || t === "line"); $("f-tip").hidden = !(t === "pen" || t === "line");
   $("f-cell").hidden = $("f-pdir").hidden = t !== "pixel"; $("f-ldir").hidden = t !== "line"; $("f-box").hidden = t !== "box";
   syncNums();
-  $("dHelp").textContent = { pen: "Freehand drawing. White erases.", pixel: "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.", line: "Drag from start to end. 90° keeps it level or upright, 45° also allows diagonals.", fill: "Tap an area of the drawing to recolor everything connected to it.", box: "Drag a box over part of the drawing." }[t] || "";
+  $("dHelp").textContent = { pen: val.dlayer === "bg" ? "Freehand drawing. White erases." : "Freehand drawing. White covers what is under it. To remove strokes, use Undo.", pixel: "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.", line: "Drag from start to end. 90° keeps it level or upright, 45° also allows diagonals.", fill: "Tap an area of the drawing to recolor everything connected to it.", box: "Drag a box over part of the drawing." }[t] || "";
 }
 function editSel(fn) { const o = sel(); if (!o) return; if (ED.pending) pushUndo(); fn(o); edRender(); }
 
@@ -3195,7 +3195,7 @@ function drawUp() {
   }
   penLast = null; edRender(); renderLayers();
 }
-onChip("dlayer", () => updatePanels());
+onChip("dlayer", v => { if (ED.tab === "draw") $("edHint").textContent = v === "bg" ? "Draws on the background, under everything" : TAB_HINT.draw; updatePanels(); });
 onChip("dtool", () => { updatePanels(); edRender(); });
 onChip("dtip", () => {}); onChip("ldir", () => {}); onChip("pdir", () => {}); onChip("dbox", () => {});
 $("dSize").oninput = () => $("dSizeV").textContent = $("dSize").value;
@@ -4761,7 +4761,7 @@ const HE = {
   "Cancel": "ביטול", "Edit design": "עריכת עיצוב", "Undo": "ביטול פעולה", "Redo": "ביצוע מחדש", "Zoom out": "הקטנה", "Fit": "התאמה", "Zoom in": "הגדלה",
   "Tap an item on the canvas or in the list. Drag to move, drag the blue corner square to resize. Drag empty space to scroll when zoomed in.": "הקישו על פריט בקנבס או ברשימה. גררו להזזה, גררו את הריבוע הכחול בפינה לשינוי גודל. בזום, גררו שטח ריק כדי לגלול.",
   "To front": "לחזית", "⤒ Front": "⤒ לחזית", "↑ Up": "↑ למעלה", "↓ Down": "↓ למטה", "To back": "לרקע", "⤓ Back": "⤓ לאחור", "⧉ Copy": "⧉ שכפול",
-  "Layers (top first)": "שכבות (העליונה ראשונה)", "Draw on background": "ציור על הרקע", "Draw on a layer on top": "ציור בשכבה עליונה",
+  "Layers (top first)": "שכבות (העליונה ראשונה)", "Draw on background": "ציור על הרקע", "Draw on top": "ציור מעל הכול",
   "Pen": "עט", "Pixel": "פיקסל", "Line": "קו", "Fill area": "מילוי אזור", "Box": "מלבן", "Size": "גודל", "Pixel size": "גודל פיקסל", "Round tip": "קצה עגול", "Square tip": "קצה מרובע",
   "Recolor ink in box": "צביעה מחדש במלבן", "Fill whole box": "מילוי כל המלבן", "Type text, then tap the canvas to place it": "הקלידו טקסט ואז הקישו על הקנבס כדי למקם",
   "⇥ Right": "⇥ ימין", "Center": "מרכז", "⇤ Left": "⇤ שמאל", "Box behind": "רקע מלבני", "＋ Add in center": "＋ הוספה במרכז", "🗑 Delete text": "🗑 מחיקת טקסט",
@@ -4832,9 +4832,10 @@ const HE = {
   "this isn't a Label Studio presets file": "זה לא קובץ תבניות של Label Studio", "all projects": "כל הפרויקטים", "all presets": "כל התבניות",
   // editor
   "Design updated. Tap Send to put it on the label.": "העיצוב עודכן. הקישו שליחה כדי להעביר לתווית.", "Discard your changes?": "לבטל את השינויים?",
-  "Tap to select · drag to move · corner to resize": "הקישו לבחירה · גררו להזזה · פינה לשינוי גודל", "Draws on the background layer": "מצייר על שכבת הרקע", "Tap empty space to add text": "הקישו על שטח ריק כדי להוסיף טקסט",
+  "Tap to select · drag to move · corner to resize": "הקישו לבחירה · גררו להזזה · פינה לשינוי גודל", "Draws on top of everything": "מצייר מעל הכול", "Draws on the background, under everything": "מצייר על הרקע, מתחת להכול", "Tap empty space to add text": "הקישו על שטח ריק כדי להוסיף טקסט",
   "Add a photo or picture": "הוספת צילום או תמונה", "Tap a shape to add it": "הקישו על צורה כדי להוסיף", "Make a QR code": "יצירת קוד QR", "Clean up grainy backgrounds": "ניקוי רקע מגורען",
   "▦ QR code": "▦ קוד QR", "✏️ Drawing layer": "✏️ שכבת ציור", "🖌️ Background drawing": "🖌️ ציור רקע",
+  "Freehand drawing. White covers what is under it. To remove strokes, use Undo.": "ציור חופשי. לבן מכסה את מה שמתחתיו. להסרת קווים השתמשו בביטול.",
   "Freehand drawing. White erases.": "ציור חופשי. לבן מוחק.", "Draws whole squares on a grid. Pixel size = label pixels per square; 1 is the finest.": "מצייר ריבועים שלמים ברשת. גודל פיקסל = פיקסלים של התווית בכל ריבוע; 1 הכי עדין.",
   "Drag from start to end. 90° keeps it level or upright, 45° also allows diagonals.": "גררו מההתחלה לסוף. 90° שומר על קו אופקי או אנכי, 45° מאפשר גם אלכסונים.", "Any angle": "כל זווית", "Freehand": "ציור חופשי", "Tap an area of the drawing to recolor everything connected to it.": "הקישו על אזור בציור כדי לצבוע מחדש את כל מה שמחובר אליו.",
   "Drag a box over part of the drawing.": "גררו מלבן על חלק מהציור.", "Type the text first": "הקלידו קודם את הטקסט", "Converting HEIC photo…": "ממיר תמונת HEIC…", "Opening photo…": "פותח תמונה…",
@@ -5042,7 +5043,7 @@ if (LANG === "he") {
     const r = $("mApkRow"); r.querySelector(".ms").textContent = ""; r.querySelector("button").lastChild.previousSibling.textContent = "Check for updates";
     $("sUpdSec").hidden = !canUpdate(); setTimeout(autoUpdate, 1500); renderUpBar();
   }
-  setVal("dlayer", "bg"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("ldir", "free"); setVal("pdir", "hand"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
+  setVal("dlayer", "layer"); setVal("dtool", "pen"); setVal("dcol", 0); setVal("dtip", "round"); setVal("ldir", "free"); setVal("pdir", "hand"); setVal("dbox", "ink"); setVal("talign", "center"); setVal("tcol", 0); setVal("scol", 0);
   saved().forEach(n => seen.set(n, { name: n, rssi: null }));
   const t = store.get("target", null);
   if (t && saved().includes(t)) target = { name: t, device: null };
