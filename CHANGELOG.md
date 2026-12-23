@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.46.0 (new feature) – 2026-12-23
+- New template, right in the template picker: opens an empty label in the editor, where you add {room}, {name} and other fields. Change this template works the same way, and your design on the main screen stays as it is.
+- The list follows the template: every field gets its column, and empty columns it doesn't need go away.
+- Project from a file (under Projects): one Excel or CSV file for a whole project, with floors, rooms, people, label addresses and a template for each room. In Excel the template is picked from a drop-down list.
+- Send all: sends all saved designs of a project one after another, with progress, stop and retry. In Chrome each label needs one tap.
+- Every label of a list can have its own template (Check, then tap a label).
+- Imports are more forgiving: label addresses may be missing in some or all rows, an empty project, floor or room means the same as above, and one room can have several labels.
+- QR codes are automatic by default: the link where there is one, otherwise a contact card.
+
 ## 0.45.0 (new feature) – 2026-12-23
 - Labels from a list → List → File to fill in: an empty Excel or CSV file with the right columns for the chosen template, also for your own templates. It has two example rows and a sheet that explains each column. The example rows are left out when you import it.
 

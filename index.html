@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.45.0</title>
+<title>Label Studio v0.46.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -254,7 +254,7 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 .lwbody{flex:1;overflow:auto;padding:14px 16px 24px;width:100%;max-width:900px;margin:0 auto;box-sizing:border-box}.lwbody h4{margin:18px 0 10px}.lwfoot{display:flex;align-items:center;gap:8px;padding:10px 16px calc(10px + var(--sab));border-top:1px solid var(--line);background:var(--card)}.lwfoot .sp{flex:1}
 .lwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.lwcard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font-size:13px;text-align:center;min-width:0}.lwcard canvas{width:100%;border-radius:6px;background:#fff;margin-bottom:4px}.lwcard b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.lwcard small{color:var(--mut);font-size:11px}.lwcard em{font-style:normal;font-size:11.5px;color:var(--mut);line-height:1.3}.lwcard.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.lwcard.warnc em{color:var(--bad)}.lwcard.off{opacity:.45}
 .lwscroll{overflow:auto;border:1px solid var(--line);border-radius:12px;max-width:100%}.lwscroll:empty{display:none}.lwtab{border-collapse:collapse;font-size:13.5px;min-width:100%}.lwtab th,.lwtab td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:6px 8px;text-align:start;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lwtab tr:last-child td{border-bottom:0}.lwtab th{background:var(--card2);font-weight:600}.lwedit th,.lwedit td{padding:0;max-width:none;overflow:visible}.lwedit input{width:148px;min-height:42px;border:0;border-radius:0;background:none;color:inherit;font:inherit;padding:0 10px;margin:0}.lwedit th input{font-weight:600;width:112px}.lwedit input:focus{outline:2px solid var(--acc);outline-offset:-2px}.lwedit [data-m]{width:160px;font-variant-numeric:tabular-nums}.lwedit .bad{color:var(--bad)}.lwedit input::placeholder{color:var(--mut);opacity:.45}.lwn{color:var(--mut);text-align:center!important;min-width:30px}.lwh,.lwm{display:flex;align-items:center}.lwl{padding:0 10px}.lwx,.lwb{display:grid;place-items:center;width:38px;height:42px;background:none;border:0;color:var(--mut);flex:none}.lwx .ic{width:16px;height:16px}.lwb{color:var(--acc)}.lwb .ic{width:20px;height:20px}
-.lwf{display:grid;grid-template-columns:minmax(90px,1fr) 1.4fr;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.lwf small{grid-column:2;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lwf select{min-width:0;width:100%}.lwto{display:flex;gap:10px}.lwto .qf{flex:1;min-width:0}.lwto select{width:100%}#lwBigC{display:block;width:100%;max-height:52vh;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin:10px 0 0;background:#fff}#lwBigW{color:var(--bad);font-size:13px;margin:0 0 8px;padding-inline-start:20px}#lwBigW:empty{display:none}
+.lwf{display:grid;grid-template-columns:minmax(90px,1fr) 1.4fr;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.lwf small{grid-column:2;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lwf select{min-width:0;width:100%}.lwnewt{justify-content:center;border-style:dashed;color:var(--acc);min-height:110px;gap:8px}.lwnewt .ic{width:28px;height:28px}#saBar{width:100%;margin:0 0 6px}.sai{display:flex;align-items:center;gap:12px;padding:10px 2px;border-bottom:1px solid var(--line)}.sai .pat{flex:1;min-width:0;display:flex;flex-direction:column}.sai .hint{margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sai em{font-style:normal;font-size:12.5px;color:var(--mut);max-width:42%;text-align:end}.sai.st-send em{color:var(--acc)}.sai.st-ok em{color:#3ecf8e}.sai.st-fail em,.sai.st-unsure em{color:var(--bad)}.lwto{display:flex;gap:10px}.lwto .qf{flex:1;min-width:0}.lwto select{width:100%}#lwBigC{display:block;width:100%;max-height:52vh;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin:10px 0 0;background:#fff}#lwBigW{color:var(--bad);font-size:13px;margin:0 0 8px;padding-inline-start:20px}#lwBigW:empty{display:none}
 .chip.addcat{border-style:dashed}
 .chip.preset small{opacity:.6;font-size:11px;margin-inline-start:6px}
 .lic{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.lic .hint{margin:0}.lic a{font-size:13px;word-break:break-all}
@@ -299,7 +299,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.45.0 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.46.0 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -397,7 +397,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.45.0</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.46.0</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <div id="toast" class="toast" popover="manual" role="status"></div>
 <dialog id="presetsPanel" class="side">
@@ -476,6 +476,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Projects</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody">
     <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn"><i data-ic="plus"></i>New</button></div>
+    <div class="btnrow"><button id="projSendAll" class="btn on" hidden><i data-ic="send"></i><span id="projSendAllT"></span></button><button id="projFile" class="btn"><i data-ic="note"></i>Project from a file</button></div>
     <div id="projTree"></div>
     <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projBulk" class="btn"><i data-ic="layers"></i>Add several</button><button id="projLists" class="btn"><i data-ic="copy"></i>From a list</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
     <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn"><i data-ic="share"></i>Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger"><i data-ic="trash"></i>Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
@@ -513,7 +514,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <!-- ================= canvas editor ================= -->
 <dialog id="ed" class="full">
-  <div class="edtop"><button id="edCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b>Edit</b><span class="sp"></span>
+  <div class="edtop"><button id="edCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b id="edTitle">Edit</b><span class="sp"></span>
     <button id="edUndo" class="icon plain" aria-label="Undo"><i data-ic="undo"></i></button><button id="edRedo" class="icon plain" aria-label="Redo"><i data-ic="redo"></i></button><button id="edPreset" class="icon plain" aria-label="Save as preset"><i data-ic="bookmark"></i></button><button id="edDone" class="primary sm">Done</button></div>
   <div class="stage" id="edStage"><canvas id="edCanvas"></canvas></div>
   <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out"><i data-ic="minus"></i></button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in"><i data-ic="plus"></i></button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0"></span><button id="zSave" class="btn" hidden><i data-ic="bookmark"></i>Save shape</button></div>
@@ -779,11 +780,13 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>＋ Label</b> in a room: stand next to the label and pick the closest one, then name it (like "Door").</li>
 <li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li><li>The path above the label shows its project, floor and room. Tap the room to switch to another room on that floor, the floor to pick another floor and room, or the project to pick project, floor and room. This only changes which label you work on; nothing is moved.</li><li>Each label keeps its own design. The line under the canvas says if it was sent, saved but not sent, or not saved. <b>Save</b> keeps it for that label without sending. When you switch labels with unsaved changes, the app asks first.</li><li>A label with nothing saved opens empty. <b>Use previous design</b> puts the last design there, so you can send the same one to several labels.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>Labels from a list</span></summary><div class="hbody"><p>Make many labels at once: one template, and a list with one row per label. Open it from the menu or from Projects.</p><ul>
-<li><b>Template</b>: pick a ready-made one, or your own. A template is a preset with fields such as <b>{room}</b>, <b>{name}</b> or <b>{qr}</b>. Add them in the editor: Text → <b>Field</b>, and QR → <b>From a list</b>. <b>People list</b> shows any number of people, with or without a QR code each.</li>
+<li><b>Template</b>: pick a ready-made one, or tap <b>New template</b>: an empty label opens, and you add fields such as <b>{room}</b> or <b>{name}</b> under Text, and <b>From a list</b> under QR. The list then gets a column for each field. Every preset with fields can be used too.</li>
 <li><b>List</b>: type it, paste cells from Excel or Google Sheets, or import .xlsx or .csv (up to 500 rows). A column with the label's address (MAC) is recognized. If each person has a row, rows of the same room are joined. Without addresses, <b>Choose labels one by one</b> walks you through the rooms.</li>
 <li><b>File to fill in</b>: an empty Excel or CSV file with the right columns for your template, sample rows and an explanation. Send it to whoever has the details, then import it.</li>
+<li><b>Whole project</b>: the same kind of file with columns for project, floor, room and template, so every room can have its own design. Get it with <b>Project from a file</b> under Projects. Importing it creates the project with its floors, rooms and labels. The MAC column is always there, and rows without an address are fine.</li>
 <li><b>Fields</b>: which column goes where, and whether the QR code is a link, text or a contact card made from the name, phone and email columns.</li>
-<li><b>Check</b>: see every label. Red notes mark problems. <b>Save</b> puts the designs in the rooms; you send each one when you are near it.</li>
+<li><b>Check</b>: see every label. Red notes mark problems. Tap one to give it another template. <b>Save</b> puts the designs in the rooms.</li>
+<li><b>Send all</b> opens after saving, and is also under Projects. The Android app sends them one after another and keeps the ones it can't reach, so you can walk closer and try again. In Chrome, each label needs one tap.</li>
 <li>Importing a newer list keeps the labels of rooms with the same name. Empty fields disappear from the label.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>Presets and sharing</span></summary><div class="hbody"><ul><li><b>Save current</b> keeps a design. Tap a preset to load it; it fits any label size.</li>
 <li><b>Save current</b>, or the <i data-ic="bookmark" class="hi"></i> button in the editor, asks for a name and where the preset belongs: all projects, one project or one floor. <b>Show</b> at the top picks which presets you see.</li>
@@ -841,11 +844,13 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><b>＋ תווית</b> בחדר: עמדו ליד התווית, בחרו את הקרובה ביותר ותנו לה שם (למשל "דלת").</li>
 <li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li><li>הנתיב מעל התווית מציג את הפרויקט, הקומה והחדר שלה. הקישו על החדר כדי לעבור לחדר אחר באותה קומה, על הקומה כדי לבחור קומה וחדר, או על הפרויקט כדי לבחור פרויקט, קומה וחדר. זה רק מחליף את התווית שעליה עובדים; שום דבר לא זז.</li><li>לכל תווית יש עיצוב משלה. השורה מתחת לקנבס מראה אם הוא נשלח, נשמר ולא נשלח, או לא נשמר. <b>שמירה</b> שומרת אותו לתווית בלי לשלוח. כשעוברים לתווית אחרת עם שינויים שלא נשמרו, האפליקציה שואלת קודם.</li><li>תווית שלא נשמר לה כלום נפתחת ריקה. <b>שימוש בעיצוב הקודם</b> מביא לשם את העיצוב האחרון, כדי לשלוח אותו לכמה תוויות.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>תוויות מרשימה</span></summary><div class="hbody"><p>יוצרים הרבה תוויות בבת אחת: תבנית אחת ורשימה עם שורה לכל תווית. פותחים מהתפריט או מהפרויקטים.</p><ul>
-<li><b>תבנית</b>: בוחרים תבנית מוכנה או משלכם. זו תבנית עם שדות כמו <b>{חדר}</b>, <b>{שם}</b> או <b>{qr}</b>. מוסיפים אותם בעורך: טקסט ← <b>שדה</b>, ו-QR ← <b>מרשימה</b>. <b>רשימת אנשים</b> מציגה כל מספר של אנשים, עם או בלי קוד QR לכל אחד.</li>
+<li><b>תבנית</b>: בוחרים תבנית מוכנה, או מקישים על <b>תבנית חדשה</b>: נפתחת תווית ריקה, ומוסיפים שדות כמו <b>{חדר}</b> או <b>{שם}</b> תחת טקסט, ו<b>מרשימה</b> תחת QR. לכל שדה מתווספת עמודה ברשימה. אפשר להשתמש גם בכל תבנית שמורה עם שדות.</li>
 <li><b>רשימה</b>: מקלידים, מדביקים תאים מ-Excel או מ-Google Sheets, או מייבאים קובץ ‎.xlsx או ‎.csv (עד 500 שורות). עמודה עם כתובת התווית (MAC) מזוהה לבד. אם יש שורה לכל אדם, שורות של אותו חדר מתאחדות. בלי כתובות, <b>בחירת תוויות אחת אחת</b> מעבירה אתכם בין החדרים.</li>
 <li><b>קובץ למילוי</b>: קובץ Excel או CSV ריק עם העמודות המתאימות לתבנית, שורות לדוגמה והסבר. שולחים למי שמחזיק בפרטים, ואז מייבאים.</li>
+<li><b>פרויקט שלם</b>: קובץ כזה עם עמודות לפרויקט, קומה, חדר ותבנית, כך שלכל חדר יכול להיות עיצוב משלו. מקבלים אותו דרך <b>פרויקט מקובץ</b> תחת פרויקטים. הייבוא יוצר את הפרויקט עם הקומות, החדרים והתוויות. עמודת ה-MAC תמיד שם, ושורות בלי כתובת הן בסדר.</li>
 <li><b>שדות</b>: איזו עמודה נכנסת לאן, והאם קוד ה-QR הוא קישור, טקסט או כרטיס איש קשר מעמודות השם, הטלפון והאימייל.</li>
-<li><b>בדיקה</b>: רואים כל תווית. הערות אדומות מסמנות בעיות. <b>שמירה</b> מכניסה את העיצובים לחדרים; שולחים כל אחד כשנמצאים ליד התווית.</li>
+<li><b>בדיקה</b>: רואים כל תווית. הערות אדומות מסמנות בעיות. הקישו על תווית כדי לתת לה תבנית אחרת. <b>שמירה</b> מכניסה את העיצובים לחדרים.</li>
+<li><b>שליחה לכולן</b> נפתחת אחרי השמירה, ונמצאת גם תחת פרויקטים. אפליקציית Android שולחת אחת אחרי השנייה ושומרת ברשימה את מה שלא הצליחה להגיע אליו, כדי שתוכלו להתקרב ולנסות שוב. ב-Chrome צריך הקשה אחת לכל תווית.</li>
 <li>ייבוא של רשימה חדשה יותר שומר את התוויות של חדרים עם אותו שם. שדות ריקים נעלמים מהתווית.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>תבניות ושיתוף</span></summary><div class="hbody"><ul><li><b>שמירת הנוכחי</b> שומר עיצוב. הקישו על תבנית כדי לטעון אותה; היא מתאימה לכל גודל תווית.</li>
 <li><b>שמירת הנוכחי</b>, או כפתור <i data-ic="bookmark" class="hi"></i> בעורך, מבקש שם ולאן התבנית שייכת: כל הפרויקטים, פרויקט אחד או קומה אחת. <b>הצג</b> למעלה בוחר אילו תבניות רואים.</li>
@@ -876,7 +881,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dbody abt">
     <img src="icons/icon-192.png" width="84" height="84" alt="">
     <h3 data-notr>Label Studio</h3>
-    <p class="hint"><span>Version 0.45.0</span> · <span class="bld" data-notr></span></p>
+    <p class="hint"><span>Version 0.46.0</span> · <span class="bld" data-notr></span></p>
     <p>Design e-ink labels on your phone and send them over Bluetooth or NFC. No account, no cloud: your designs, lists and projects stay on this device.</p>
     <p class="abn"><span>Developed by</span><b data-notr>Michael Werner</b></p>
     <div class="abl"><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer" target="_blank" rel="noopener"><i data-ic="code"></i>Source code on GitHub</a><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer/issues" target="_blank" rel="noopener"><i data-ic="mail"></i>Report a problem or suggest something</a><button class="btn" data-open="licDlg"><i data-ic="note"></i>Open-source licenses</button><button class="btn" id="abNews"><i data-ic="spark"></i>What's new</button></div>
@@ -893,25 +898,25 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
       <h4>Template</h4>
       <div id="lwTpls" class="lwgrid"></div>
       <div class="btnrow"><button id="lwEditTpl" class="btn"><i data-ic="edit"></i>Change this template</button></div>
-      <p class="hint">Make your own: in the editor, open Text → Field and add fields like {room} or {name}, then save it as a preset. Every preset with fields shows up here.</p>
+      <p class="hint">New template opens an empty label. Add fields like {room} or {name}, and tap Done. The list then gets a column for each of them.</p>
     </section>
     <section id="lw2" hidden>
       <div class="btnrow" style="margin-top:0"><button id="lwPaste" class="btn on"><i data-ic="copy"></i>Paste</button><label class="file btn on"><input id="lwFile" type="file" accept=".xlsx,.csv,.tsv,.txt,.zip,.json"><i data-ic="import"></i>Import</label><button id="lwBlank" class="btn"><i data-ic="note"></i>File to fill in</button><button id="lwAddR" class="btn"><i data-ic="plus"></i>Row</button><button id="lwAddC" class="btn"><i data-ic="plus"></i>Column</button></div>
       <p class="hint" id="lwCnt"></p>
-      <div class="lwscroll"><table id="lwTab" class="lwtab lwedit"></table></div>
+      <div class="lwscroll"><table id="lwTab" class="lwtab lwedit"></table><datalist id="lwTplNames"></datalist></div>
       <div class="btnrow"><button id="lwWalk" class="btn on"><i data-ic="bt"></i>Choose labels one by one</button></div>
       <p class="hint">Several people in one room: separate them with a semicolon (;), and their links or phone numbers in the same order. The label's address can stay empty until you are next to it.</p>
     </section>
     <section id="lw3" hidden>
       <p class="hint" style="margin-top:0">Which column goes where. The example is from your first row.</p>
       <div id="lwMap"></div>
-      <div id="lwQr" hidden><h4>QR code</h4><div class="chips segm" data-name="lwqk"><button class="chip" data-v="text">Link or text</button><button class="chip" data-v="card">Contact card</button></div><div id="lwQrF"></div><p class="hint">A contact card saves the person's details on the phone that scans it. More details make a denser code.</p></div>
+      <div id="lwQr" hidden><h4>QR code</h4><div class="chips segm" data-name="lwqk"><button class="chip" data-v="auto">Automatic</button><button class="chip" data-v="text">Link or text</button><button class="chip" data-v="card">Contact card</button></div><p class="hint" id="lwQrA">Automatic: the link where there is one, otherwise a contact card from the phone or email.</p><div id="lwQrF"></div><p class="hint">A contact card saves the person's details on the phone that scans it. More details make a denser code.</p></div>
     </section>
     <section id="lw4" hidden>
       <div class="lwto"><label class="qf"><span>Project</span><select id="lwProj" data-notr></select></label><label class="qf"><span>Floor</span><select id="lwFloor" data-notr></select></label></div>
       <p class="hint" id="lwSum"></p>
       <div id="lwCards" class="lwgrid"></div>
-      <p class="hint">Saving puts every label in its room with its design. Nothing is sent yet: pick a room and tap Send when you are near the label.</p>
+      <p class="hint">Saving puts every label in its room with its design. Nothing is sent yet: after saving you can send them all, or one by one.</p>
     </section>
   </div>
   <div class="lwfoot"><button id="lwBack" class="btn">Back</button><span class="sp"></span><button id="lwNext" class="primary sm">Next</button><button id="lwDo" class="primary sm" hidden><i data-ic="check"></i><span id="lwDoT">Save</span></button></div>
@@ -929,6 +934,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <dialog id="lwBig" class="sheet">
   <div class="row"><h2 id="lwBigT" style="margin:0" dir="auto" data-notr></h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <canvas id="lwBigC"></canvas><p class="hint" id="lwBigM" data-notr dir="ltr" style="text-align:center"></p><ul id="lwBigW" data-notr></ul>
+  <label class="qf"><span>Template of this label</span><select id="lwBigTp" data-notr></select></label>
   <label class="tog"><input id="lwBigX" type="checkbox"> Include this label</label>
   <div class="btnrow"><button id="lwBigO" class="btn on"><i data-ic="edit"></i>Open on canvas</button><button id="lwBigL" class="btn"><i data-ic="bt"></i>Choose the label</button><button id="lwBigE" class="btn"><i data-ic="note"></i>Edit the row</button></div>
 </dialog>
@@ -939,10 +945,16 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 </dialog>
 <dialog id="lwBlankDlg" class="sheet">
   <div class="row"><h2 style="margin:0">File to fill in</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
-  <p class="hint">These are the columns for the chosen template. Fill the file in on any computer, then tap Import.</p>
-  <div class="btnrow"><button id="blX" class="btn on">Excel (.xlsx)</button><button id="blC" class="btn">CSV</button></div>
+  <div class="chips segm" data-name="lwbk" style="margin-top:10px"><button class="chip" data-v="one">This template</button><button class="chip" data-v="all">Whole project</button></div>
+  <p class="hint" id="lwBlankH"></p>
+  <div class="btnrow"><button id="blX" class="btn on">Excel (.xlsx)</button><button id="blC" class="btn">CSV</button><label class="file btn"><input id="lwFile2" type="file" accept=".xlsx,.csv,.tsv,.txt,.zip,.json"><i data-ic="import"></i>Import</label></div>
   <p class="hint">Excel is the safer choice: in a CSV, spreadsheet programs drop the first 0 of phone numbers. Google Sheets opens both.</p>
   <div class="lwscroll" id="lwBlankT"></div>
+</dialog>
+<dialog id="saDlg" class="full">
+  <div class="edtop"><button id="saX" class="icon" aria-label="Close"><i data-ic="x"></i></button><b>Send all</b><span class="sp"></span><span id="saSum" class="hint"></span></div>
+  <div class="lwbody"><progress id="saBar"></progress><p class="hint" id="saHint"></p><div id="saList"></div></div>
+  <div class="lwfoot"><span class="sp"></span><button id="saGo" class="primary sm"><i data-ic="send"></i><span id="saGoT"></span></button></div>
 </dialog>
 <dialog id="licDlg" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Open-source licenses</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -1111,7 +1123,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.45.0";
+const VERSION = "0.46.0";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -2571,6 +2583,26 @@ $("pImport").onchange = async e => {
 $("save").onclick = () => openSavePreset(doc);
 
 // ---------- sending ----------
+// one picture to one label, with a second try if Settings say so; reply is empty when the label didn't answer
+async function pushPicture({ mac, fam, device, codes, model, w, h, colors, say, prog }) {
+  const wl = fam === "wl", ez = fam === "ez", frames = fam !== "et" ? [] : imageFrames(mac, encode(codes, w, h, colors)); let reply = null;
+  for (let attempt = 0; ; attempt++) {
+    try {
+      say(attempt ? "Sending failed. Trying again…" : "Connecting…");
+      if (ez) { say("Hold the phone against the label…"); reply = await ezSend(mac, codes, model); if (!reply) return { reply, cancelled: true }; break; }
+      if (wl) { reply = await wlSend(device, codes, model, (n, all) => { prog(n, all); if (n === all) say("Sent. Waiting for the label to redraw…"); }); break; }
+      if (device.gatt.connected) device.gatt.disconnect();
+      const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
+      const writer = await service.getCharacteristic(WRITE), notifier = await service.getCharacteristic(NOTIFY);
+      notifier.addEventListener("characteristicvaluechanged", e => reply = e.target.value);
+      await notifier.startNotifications(); await sleep(800); reply = null; prog(0, frames.length);
+      for (let i = 0; i < frames.length; i++) { await writer.writeValueWithoutResponse(frames[i]); await sleep(i % 5 ? 20 : 23); prog(i + 1, frames.length); }
+      break;
+    } catch (e) { if (!S.retry || attempt >= 1 || e.final || e.name === "NotFoundError") throw e; await sleep(1500); }
+  }
+  say("Sent. Waiting for the label to redraw…"); for (let t = 0; t < 200 && !reply && !wl; t++) await sleep(100);
+  return { reply };
+}
 $("send").onclick = async () => {
   if (busy) return;
   if (!target) { status("Pick a label first: tap the label row at the top, then Scan."); openDrawer("scanDrawer"); return; }
@@ -2593,25 +2625,9 @@ $("send").onclick = async () => {
     if (wl && !NATIVE && "WOLINK_" + idHex(device.id) !== target.name) { alert("That is a different label. Nothing was sent. Pick the label you selected, or select the other one first."); return; }
     const inProj = S.confirm === "project" && placeOf(target.name);
     if (!inProj && !confirm(`Replace the screen of ${short(target.name)}?`)) { status("Cancelled."); return; }
-    const sentDoc = serializeDoc(doc), sentImg = $("view").toDataURL(), codes = renderDoc(doc), frames = fam !== "et" ? [] : imageFrames(mac, encode(codes, doc.w, doc.h, COLORS));
-    let reply = null;
-    for (let attempt = 0; ; attempt++) {
-      try {
-        status(attempt ? "Sending failed. Trying again…" : "Connecting…");
-        if (ez) { status("Hold the phone against the label…"); reply = await ezSend(mac, codes, doc.model); if (!reply) { status("Cancelled. If the screen was already changing, send again."); return; } break; }
-        if (wl) { reply = await wlSend(device, codes, doc.model, (n, all) => { prog.hidden = false; prog.max = all; prog.value = n; if (n === all) status("Sent. Waiting for the label to redraw…"); }); break; }
-        if (device.gatt.connected) device.gatt.disconnect();
-        const service = await (await device.gatt.connect()).getPrimaryService(SERVICE);
-        const writer = await service.getCharacteristic(WRITE), notifier = await service.getCharacteristic(NOTIFY);
-        notifier.addEventListener("characteristicvaluechanged", e => reply = e.target.value);
-        await notifier.startNotifications(); await sleep(800); reply = null;
-        prog.hidden = false; prog.max = frames.length;
-        for (let i = 0; i < frames.length; i++) { await writer.writeValueWithoutResponse(frames[i]); await sleep(i % 5 ? 20 : 23); prog.value = i + 1; }
-        break;
-      } catch (e) { if (!S.retry || attempt >= 1 || e.final || e.name === "NotFoundError") throw e; await sleep(1500); }
-    }
-    status("Sent. Waiting for the label to redraw…");
-    for (let t = 0; t < 200 && !reply && !wl; t++) await sleep(100);
+    const sentDoc = serializeDoc(doc), sentImg = $("view").toDataURL(), codes = renderDoc(doc);
+    const { reply, cancelled } = await pushPicture({ mac, fam, device, codes, model: doc.model, w: doc.w, h: doc.h, colors: COLORS, say: status, prog: (n, all) => { prog.hidden = false; prog.max = all; prog.value = n; } });
+    if (cancelled) { status("Cancelled. If the screen was already changing, send again."); return; }
     if (reply && fam !== "et") status("Done. The label confirmed the new picture.");
     else if (reply) { const p = new Uint8Array(reply.buffer).map(b => b ^ sessionKey(mac, 0)); status(`Done. Battery ${(p[2] / 10).toFixed(1)} V, ${(p[3] << 24 >> 24)} °C.`); }
     else status("No reply from the label. Check the screen.");
@@ -3092,8 +3108,8 @@ const ecv = $("edCanvas"), ectx = ecv.getContext("2d"), stage = $("edStage");
 const ZOOMS = [1, 1.5, 2, 3, 4, 6, 8];
 const sel = () => ED.doc.objects[ED.sel];
 
-function openEditor() {
-  ED.doc = cloneDoc(doc); ED.sel = -1; ED.undo = []; ED.redo = []; ED.zoom = 0;
+function openEditor(from) {
+  ED.doc = cloneDoc(from || doc); ED.sel = -1; ED.undo = []; ED.redo = []; ED.zoom = 0;
   setFontBtn("tFont", S.font); $("tSize").value = S.tsize; $("tSizeV").textContent = S.tsize; syncNums();
   buildColorChips(); if (!val.msel) setVal("msel", "tap"); $("ed").showModal(); showTab("move"); sizeCanvas(); edRender();
   docFonts(ED.doc).then(edRender);
@@ -3112,7 +3128,7 @@ function pushUndo() { ED.undo.push(cloneDoc(ED.doc)); if (ED.undo.length > 30) E
 $("edUndo").onclick = () => { const p = ED.undo.pop(); if (!p) return; ED.redo.push(cloneDoc(ED.doc)); ED.doc = p; select(-1); };
 $("edRedo").onclick = () => { const p = ED.redo.pop(); if (!p) return; ED.undo.push(cloneDoc(ED.doc)); ED.doc = p; select(-1); };
 $("edPreset").onclick = () => openSavePreset(ED.doc);
-$("edDone").onclick = () => { doc = ED.doc; saveDoc(); drawMain(); $("ed").close(); status("Design updated. Tap Send to put it on the label."); };
+$("edDone").onclick = () => { if (ED.tpl) return tplDone(); doc = ED.doc; saveDoc(); drawMain(); $("ed").close(); status("Design updated. Tap Send to put it on the label."); };
 $("edCancel").onclick = () => { if (!ED.undo.length || confirm("Discard your changes?")) $("ed").close(); };
 
 const TAB_HINT = { move: "Tap to select · drag to move · corner to resize", draw: "Draws on top of everything", text: "Tap empty space to add text", image: "Add a photo or picture", shapes: "Tap a shape to add it", qr: "Make a QR code", clean: "Clean up grainy backgrounds" };
@@ -4231,6 +4247,7 @@ function renderProjects() {
   const nL = p ? p.floors.reduce((n, f) => n + f.rooms.reduce((m, r) => m + r.devices.length, 0), 0) : 0;
   $("projSum").textContent = p ? `${p.name} · ${nL} label${nL === 1 ? "" : "s"}` : "";
   $("projNormal").hidden = projEdit || !p; $("projEditBar").hidden = !projEdit || !p;
+  const nd = projDrafts(p).length; $("projSendAll").hidden = !nd || projEdit; $("projSendAllT").textContent = nd === 1 ? "Send the saved design" : `Send all ${nd} saved designs`;
   const tree = $("projTree");
   if (!p) { tree.innerHTML = '<p class="hint">Create a project to organise labels by floor and room or area.</p>'; return; }
   const E = projEdit, mine = target && macFromName(target.name);
@@ -4802,10 +4819,12 @@ const ALIAS = {
   mobile: ["mobile", "cell", "cellphone", "phone", "tel", "telephone", "phone number", "נייד", "טלפון", "טלפון נייד", "מספר טלפון", "סלולרי"],
   email: ["email", "e mail", "mail", "אימייל", "מייל", "דואל", "דוא ל", "דואר אלקטרוני"],
   qr: ["qr", "qr code", "link", "url", "website", "web", "קישור", "אתר", "קוד qr", "לינק"],
+  project: ["project", "project name", "site", "building", "פרויקט", "שם פרויקט", "שם הפרויקט", "אתר", "בניין", "מבנה"],
+  template: ["template", "template name", "design", "layout", "תבנית", "שם תבנית", "שם התבנית", "עיצוב"],
   mac: ["mac", "mac address", "bluetooth", "bluetooth mac", "ble", "ble mac", "label", "label mac", "address", "כתובת mac", "מאק", "תווית", "כתובת תווית", "בלוטוס"],
 };
 const aliasOf = s => { const k = fieldKey(s); return Object.keys(ALIAS).find(a => ALIAS[a].includes(k)) || k; };
-const COLNAME = { room: "Room", people: "People", name: "Name", title: "Job title", qr: "QR", mobile: "Phone", email: "Email", company: "Company", floor: "Floor" };
+const COLNAME = { room: "Room", people: "People", name: "Name", title: "Job title", qr: "QR", mobile: "Phone", email: "Email", company: "Company", floor: "Floor", project: "Project", template: "Template" };
 const qrTexts = o => o.qf ? Object.values(o.qf).filter(v => typeof v === "string") : [o.text || ""];
 function fieldsOf(d) { // every field a design uses, by key, in order; people items need the people (and maybe their QR codes)
   const out = new Map(), add = (s, qr) => { for (const m of String(s).matchAll(FIELD_RX)) { const k = aliasOf(m[1]); out.set(k, { key: k, label: m[1].trim(), qr: qr || !!(out.get(k) || {}).qr }); } };
@@ -4919,6 +4938,9 @@ function drawFor(d, cv) { const keep = COLORS; COLORS = MODELS[d.model][3]; try 
 const isTyped = () => $("tText").selectionStart ?? $("tText").value.length;
 function putField(f) {
   const o = sel(), ta = $("tText");
+  if (ED.tpl && document.activeElement !== ta) { // building a template: every field is a big text of its own, one below the other
+    const k = ED.doc.objects.filter(x => x.type === "text").length; ta.value = f; addText(W / 2, H * (0.2 + 0.2 * (k % 4))); const n = sel(); if (n) { n.size = Math.round(H * (k ? 0.13 : 0.19)); n.bold = true; n.align = "center"; select(ED.sel); edRender(); } ta.dataset.at = f.length; return;
+  }
   if (o && o.type === "text") { const a = ta === document.activeElement || ta.dataset.at ? Math.min(+(ta.dataset.at ?? isTyped()), ta.value.length) : ta.value.length; ta.value = ta.value.slice(0, a) + f + ta.value.slice(a); ta.dataset.at = a + f.length; editText(); return; }
   ta.value = f; addText(W / 2, H / 2); ta.dataset.at = f.length;
 }
@@ -4955,11 +4977,25 @@ addEventListener("pagehide", () => { if (lwT) lwSaveNow(); });
 const blankRow = n => ({ c: Array(n).fill(""), m: "", n: "" }), rowEmpty = r => !r.m && r.c.every(v => !String(v).trim());
 const colWord = k => LANG === "he" ? tr(COLNAME[k] || k) : COLNAME[k] || k;
 function newList(name) { const l = { id: uid(), name: name || `${tr("List")} ${LISTS.length + 1}`, tb: "people", tpl: null, tn: "", cols: [], rows: [], map: {}, qr: { kind: "text" } }; LISTS.push(l); LW = l; lwCols(); return l; }
-const lwFields = () => fieldsOf(LW.tb ? tplDoc(LW.tb, "4F") : LW.tpl || { objects: [] });
-function lwCols() { // columns for the chosen template: a new list gets exactly those, a filled one keeps its own
-  const f = lwFields();
-  if (LW.rows.every(rowEmpty)) { LW.cols = f.map(x => x.key in COLNAME ? colWord(x.key) : x.label); LW.rows = [1, 2, 3].map(() => blankRow(LW.cols.length)); LW.map = {}; }
-  lwMap();
+const colOf = k => LW.cols.findIndex(c => aliasOf(c) === k);
+const TPLF = {}, fieldsOfTpl = t => t.tb ? TPLF[t.tb] ||= fieldsOf(tplDoc(t.tb, "4F")) : fieldsOf(t.tpl || { objects: [] });
+function findTpl(name) { // a template by the name written in the list: a ready-made one in either language, or a preset
+  const k = fieldKey(name), t = TPL.find(t => [t.name, HE[t.name]].some(x => x && fieldKey(x) === k)); if (t) return { tb: t.id, tpl: null, tn: tr(t.name) };
+  const p = presets.find(p => p.doc && fieldKey(p.name) === k); return p ? { tb: "", tpl: p.doc, tn: p.name } : null;
+}
+const tplNames = () => [...TPL.map(t => tr(t.name)), ...presets.filter(p => p.doc && hasFields(p.doc)).map(p => p.name)].filter((n, i, a) => a.indexOf(n) === i);
+const tplName = () => LW.tb ? tr(TPL.find(t => t.id === LW.tb).name) : LW.tn || tr("My template");
+const rowTpl = r => { const c = cellOf(r, colOf("template")); return c && findTpl(c) || LW; };
+function usedTpls() { const c = colOf("template"), out = [LW]; if (c >= 0) for (const n of new Set(LW.rows.map(r => cellOf(r, c)).filter(Boolean))) { const t = findTpl(n); if (t && !out.some(x => x.tb === t.tb && x.tpl === t.tpl)) out.push(t); } return out; }
+const lwFields = () => { const m = new Map(); for (const t of usedTpls()) for (const f of fieldsOfTpl(t)) if (!m.has(f.key)) m.set(f.key, f); return [...m.values()]; };
+const colLabel = f => f.key in COLNAME ? colWord(f.key) : f.label;
+function lwCols() { // the columns follow the template: new fields get a column, and empty columns it doesn't use go away
+  const f = lwFields(), want = f.map(x => [x.key, colLabel(x)]); if (f.some(x => x.key === "qr")) for (const k of ["mobile", "email"]) if (!want.some(w => w[0] === k)) want.push([k, colWord(k)]);
+  const same = { people: ["people", "name"], name: ["name", "people"] }, has = (k, a) => (same[k] || [k]).includes(a), empty = LW.rows.every(rowEmpty);
+  for (let c = LW.cols.length - 1; c >= 0; c--) { const a = aliasOf(LW.cols[c]); if (!["project", "floor", "template"].includes(a) && !want.some(([k]) => has(k, a)) && !LW.rows.some(r => String(r.c[c] || "").trim())) { LW.cols.splice(c, 1); LW.rows.forEach(r => r.c.splice(c, 1)); LW.map = {}; delete LW.qr.fix; } }
+  for (const [k, n] of want) if (!LW.cols.some(c => has(k, aliasOf(c)))) { LW.cols.push(n); LW.rows.forEach(r => r.c.push("")); }
+  if (empty) { const at = c => { const a = aliasOf(c), i = want.findIndex(([k]) => has(k, a)); return i < 0 ? -1 : i; }; LW.cols.sort((a, b) => at(a) - at(b)); LW.rows = [1, 2, 3].map(() => blankRow(LW.cols.length)); LW.map = {}; delete LW.qr.fix; }
+  for (const k in LW.map) if (LW.map[k] === -1) delete LW.map[k]; lwMap();
 }
 function lwMap() { // fields find their column by name; a choice made by hand stays
   const keys = LW.cols.map(aliasOf), old = LW.map, m = {};
@@ -4967,9 +5003,9 @@ function lwMap() { // fields find their column by name; a choice made by hand st
     if (key in old && old[key] < LW.cols.length) { m[key] = old[key]; continue; }
     let i = keys.indexOf(key); if (i < 0 && key === "people") i = keys.indexOf("name"); if (i < 0 && key === "name") i = keys.indexOf("people"); m[key] = i;
   }
-  LW.map = m; const q = LW.qr; for (const [k, a] of [["name", ["people", "name"]], ["mobile", ["mobile"]], ["email", ["email"]], ["title", ["title"]], ["org", ["company"]]]) if (!(k in q) || q[k] >= LW.cols.length || q[k] === -1 && !q.set) q[k] = a.map(x => keys.indexOf(x)).find(i => i >= 0) ?? -1;
-  if (!q.set) q.kind = m.qr >= 0 || (q.mobile < 0 && q.email < 0) ? "text" : "card";
+  LW.map = m; const q = LW.qr; for (const [k, a] of [["name", ["people", "name"]], ["mobile", ["mobile"]], ["email", ["email"]], ["title", ["title"]], ["org", ["company"]]]) if (!(k in q) || q[k] >= LW.cols.length || !q.fix) q[k] = a.map(x => keys.indexOf(x)).find(i => i >= 0) ?? -1;
 }
+const qrKind = () => LW.qr.set ? LW.qr.kind : "auto"; // auto: the link where there is one, else a contact card from phone or email
 // ---------- one row as a finished design ----------
 const partsOf = s => String(s ?? "").split(/\s*[;\n]\s*/).map(x => x.trim());
 const cellOf = (r, i) => i >= 0 ? String(r.c[i] ?? "").trim() : "";
@@ -4978,9 +5014,9 @@ function rowData(r) {
   const m = LW.map, q = LW.qr, who = m.people >= 0 ? m.people : m.name >= 0 ? m.name : q.name, names = partsOf(cellOf(r, who ?? -1)), one = names.filter(Boolean).length <= 1;
   const part = (i, k) => one ? cellOf(r, i) : partsOf(cellOf(r, i))[k] || "";
   const qrOf = (nm, k) => {
-    if (q.kind !== "card") return linkOf(part(m.qr ?? -1, k));
+    const kind = qrKind(), link = kind === "card" ? "" : linkOf(part(m.qr ?? -1, k)); if (kind === "text" || link) return link;
     const n = (nm || part(q.name, k)).split(/\s+/), last = n.length > 1 ? n.pop() : "", f = { first: n.join(" "), last, mobile: part(q.mobile, k), email: part(q.email, k), title: part(q.title, k), org: cellOf(r, q.org) && (partsOf(cellOf(r, q.org))[k] || partsOf(cellOf(r, q.org))[0]) };
-    return f.mobile || f.email || f.org || f.title ? qrString("vcard", f) : "";
+    return f.mobile || f.email || (kind === "card" && (f.org || f.title)) ? qrString("vcard", f) : "";
   };
   const people = names.map((n, k) => ({ name: n, k })).filter(p => p.name).map(p => ({ name: p.name, qr: qrOf(p.name, p.k) }));
   return { people, get: k => k === "qr" ? (people[0] ? people[0].qr : qrOf("", 0)) : k === "people" ? people.map(p => p.name).join("\n") : k === "name" && m.name >= 0 ? partsOf(cellOf(r, m.name)).filter(Boolean).join("\n") : cellOf(r, m[k] ?? -1) };
@@ -4992,16 +5028,22 @@ function nameOfMac(mac) { // the label's own name, if this phone knows it
 const macTail = n => (String(n).match(/[0-9A-F]{12}$/i) || [""])[0].toUpperCase();
 const rowName = r => r.m ? (r.n && macTail(r.n) === r.m ? r.n : nameOfMac(r.m)) : "";
 const rowModel = r => { const n = rowName(r); return (n && modelOf(n)) || doc.model; };
-const LWWARN = { small: "Very small text", noqr: "No QR data", qrsmall: "QR code too dense to scan: use fewer people or shorter data", qrlong: "Too much data for one QR code", nolabel: "No label yet", badmac: "Address isn't complete", dup: "Same label as another row", size: "Label not recognized: pick it with Bluetooth once" };
+const LWWARN = { small: "Very small text", noqr: "No QR data", qrsmall: "QR code too dense to scan: use fewer people or shorter data", qrlong: "Too much data for one QR code", nolabel: "No label yet", badmac: "Address isn't complete", dup: "Same label as another row", size: "Label not recognized: pick it with Bluetooth once", notpl: "No template with this name, so the chosen one is used" };
+const softWarn = w => w === "nolabel"; // the address is optional
 function buildRow(r) {
-  const model = rowModel(r), data = rowData(r), tb = /^people/.test(LW.tb) && !data.people.length ? "room" : LW.tb; // nobody in the room: just its name, big
-  const base = tb ? tplDoc(tb, model) : convertDoc(cloneDoc(deserializeDoc(LW.tpl)), model), o = fillDoc(base, data), w = o.warns;
+  const model = rowModel(r), data = rowData(r), T = rowTpl(r), tb = /^people/.test(T.tb) && !data.people.length ? "room" : T.tb; // nobody in the room: just its name, big
+  const base = tb ? tplDoc(tb, model) : convertDoc(cloneDoc(deserializeDoc(T.tpl)), model), o = fillDoc(base, data), w = o.warns; const tn = cellOf(r, colOf("template")); if (tn && !findTpl(tn)) w.push("notpl");
   if (!r.m) w.push("nolabel"); else if (r.m.length !== 12) w.push("badmac"); else { if (LW.rows.some(x => x !== r && !x.x && x.m === r.m)) w.push("dup"); if (!modelOf(rowName(r) || "x")) w.push("size"); }
   return o;
 }
-const rowTitle = (r, i) => partsOf(cellOf(r, LW.map.room >= 0 ? LW.map.room : r.c.findIndex(v => String(v).trim())))[0] || `${tr("Row")} ${i + 1}`;
+const roomCol = () => LW.map.room >= 0 ? LW.map.room : colOf("room");
+const rowTitle = (r, i) => partsOf(cellOf(r, roomCol() >= 0 && cellOf(r, roomCol()) ? roomCol() : r.c.findIndex((v, k) => String(v).trim() && !["project", "floor", "template"].includes(aliasOf(LW.cols[k])))))[0] || `${tr("Row")} ${i + 1}`;
 const lwRows = () => LW.rows.map((r, i) => [r, i]).filter(([r]) => !rowEmpty(r));
-const lwReady = async () => { if (hasQrField() || (LW.tpl && !LW.tb && LW.tpl.objects.some(o => o.type === "qr"))) await loadLib("qrgen"); const fams = LW.tb ? ["Heebo"] : [...new Set(LW.tpl.objects.map(o => o.font).filter(Boolean))]; await Promise.all(fams.flatMap(f => [true, false].map(b => loadFont({ font: f, bold: b, size: 40 })))); if (LW.rows.some(r => r.c.some(v => hasEmo(String(v)))) || (LW.tpl && LW.tpl.objects.some(o => o.type === "text" && hasEmo(o.t)))) await loadEmoji(); };
+const lwReady = async () => {
+  const own = usedTpls().filter(t => !t.tb && t.tpl).map(t => t.tpl); if (hasQrField() || own.some(d => d.objects.some(o => o.type === "qr"))) await loadLib("qrgen");
+  const fams = [...new Set(["Heebo", ...own.flatMap(d => d.objects.map(o => o.font)).filter(Boolean)])]; await Promise.all(fams.flatMap(f => [true, false].map(b => loadFont({ font: f, bold: b, size: 40 }))));
+  if (LW.rows.some(r => r.c.some(v => hasEmo(String(v)))) || own.some(d => d.objects.some(o => o.type === "text" && hasEmo(o.t)))) await loadEmoji();
+};
 
 // ---------- the window ----------
 function openLists() {
@@ -5020,7 +5062,7 @@ $("lwBack").onclick = () => lwGo(lwStep - 1); $("lwNext").onclick = () => lwGo(l
 // step 1: which list, which template
 function lwTemplates() {
   $("lwSel").innerHTML = LISTS.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join(""); $("lwSel").value = LW.id;
-  const own = presets.filter(p => p.doc && hasFields(p.doc)), g = $("lwTpls"), run = lwRun, model = doc.model; g.innerHTML = "";
+  const own = presets.filter(p => p.doc && hasFields(p.doc)), g = $("lwTpls"), run = lwRun, model = doc.model; g.innerHTML = `<button type="button" class="lwcard lwnewt" id="lwNewT">${ic("plus")}<span>New template</span></button>`; $("lwNewT").onclick = () => tplEdit(null);
   const card = (on, name, mk, pick, user) => {
     const b = document.createElement("button"), c = document.createElement("canvas"), t = document.createElement("span"); b.type = "button"; b.className = "lwcard" + (on ? " on" : ""); b.setAttribute("aria-pressed", on); t.textContent = name; if (user) t.dataset.notr = ""; b.append(c, t); b.onclick = () => { pick(); lwCols(); lwSave(); lwTemplates(); }; g.append(b);
     c.width = MODELS[model][1]; c.height = MODELS[model][2]; return async () => { if (run !== lwRun) return; const d = mk(); await docFonts(d); drawFor(d, c); };
@@ -5034,16 +5076,28 @@ $("lwSel").onchange = () => { LW = LISTS.find(l => l.id === $("lwSel").value); l
 $("lwNew").onclick = () => { newList(); lwGo(1); };
 $("lwRen").onclick = () => { const n = ask("Name of this list", LW.name); if (n) { LW.name = n.slice(0, 60); lwGo(1); } };
 $("lwDel").onclick = () => { if (!confirm(`Delete the list "${LW.name}"? Labels and rooms stay as they are.`)) return; LISTS = LISTS.filter(l => l !== LW); LW = LISTS[0] || newList(); lwMap(); lwGo(1); };
-$("lwEditTpl").onclick = async () => { // the template opens as a normal design
-  if (!isBlank(doc) && isDirty(labState()) && !confirm("This replaces the design on the main screen, which isn't saved. Continue?")) return;
-  const d = LW.tb ? tplDoc(LW.tb, doc.model) : deserializeDoc(LW.tpl); $("lw").close(); await loadLib("qrgen").catch(() => {}); await useDoc(d); openEditor(); status("Change the template, then save it as a preset (bookmark). It shows up in Labels from a list.", true);
-};
+$("lwEditTpl").onclick = () => tplEdit(LW);
+// making or changing a template: the editor opens on top of the list, the design on the main screen stays as it is
+async function tplEdit(t) {
+  const own = t && !t.tb && presets.find(p => JSON.stringify(p.doc) === JSON.stringify(t.tpl)), d = !t ? newDoc(doc.model) : t.tb ? tplDoc(t.tb, doc.model) : convertDoc(deserializeDoc(t.tpl), doc.model);
+  await loadLib("qrgen").catch(() => {}); await docFonts(d); ED.tpl = { own, base: !t ? "" : t.tb ? tr(TPL.find(x => x.id === t.tb).name) : t.tn };
+  openEditor(d); $("edTitle").textContent = t ? "Change template" : "New template"; $("edPreset").hidden = true; showTab("text"); $("fldRow").hidden = false; $("fldBtn").classList.add("on");
+}
+$("ed").addEventListener("close", () => { if (!ED.tpl) return; ED.tpl = null; $("edTitle").textContent = "Edit"; $("edPreset").hidden = false; $("fldRow").hidden = true; $("fldBtn").classList.remove("on"); });
+function tplDone() { // Done in the editor, while it is on a template
+  const { own, base } = ED.tpl, d = serializeDoc(ED.doc); if (!hasFields(ED.doc) && !confirm("This template has no fields, so every label will look the same. Save it anyway?")) return;
+  let p = own; if (p) { const was = JSON.stringify(p.doc); for (const l of LISTS) if (l.tpl && JSON.stringify(l.tpl) === was) l.tpl = structuredClone(d); p.doc = d; }
+  else { let n = ask("Name of this template", base ? `${base} 2` : `${tr("My template")} ${presets.length + 1}`); if (!n) return; n = n.slice(0, 55); let k = 2, u = n; while (findTpl(u)) u = `${n} (${k++})`; p = { name: u, doc: d }; presets.push(p); }
+  if (!store.set("presets2", presets)) { if (!own) presets.pop(); alert("Couldn't save: phone storage is full. Delete a preset that has photos."); return; }
+  LW.tb = ""; LW.tpl = structuredClone(d); LW.tn = p.name; lwCols(); renderPresets(); $("ed").close(); lwGo(1); const c = $("lwTpls").querySelector(".on"); if (c) c.scrollIntoView({ block: "center" }); status(`Template "${p.name}" saved.`, true);
+}
 // step 2: the table
 function lwTable() {
   const n = LW.cols.length, t = $("lwTab"), bad = new Set();
   t.innerHTML = `<thead><tr><th></th>${LW.cols.map((c, i) => `<th><div class="lwh"><input data-h="${i}" dir="auto" aria-label="${esc(tr("Column name"))}"><button type="button" class="lwx" data-dc="${i}" aria-label="${esc(tr("Delete column"))}">${ic("x")}</button></div></th>`).join("")}<th><div class="lwh lwl">${tr("Label (MAC)")}</div></th><th></th></tr></thead><tbody>${LW.rows.map((r, i) => `<tr data-r="${i}"><td class="lwn">${i + 1}</td>${LW.cols.map((c, k) => `<td><input data-c="${k}" dir="auto"></td>`).join("")}<td><div class="lwm"><input data-m dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="4F:00:00:12:41:FE"><button type="button" class="lwb" data-pk aria-label="${esc(tr("Choose the label"))}">${ic("bt")}</button></div></td><td><button type="button" class="lwx" data-dr aria-label="${esc(tr("Delete row"))}">${ic("x")}</button></td></tr>`).join("")}</tbody>`;
   t.querySelectorAll("[data-h]").forEach(e => { e.value = LW.cols[+e.dataset.h]; });
   t.querySelectorAll("tbody tr").forEach(tr => { const r = LW.rows[+tr.dataset.r]; tr.querySelectorAll("[data-c]").forEach(e => { e.value = r.c[+e.dataset.c] ?? ""; }); tr.querySelector("[data-m]").value = macShow(r.m); });
+  $("lwTplNames").innerHTML = tplNames().map(n => `<option value="${esc(n)}">`).join(""); const tc = colOf("template"); if (tc >= 0) t.querySelectorAll(`tbody [data-c="${tc}"]`).forEach(e => e.setAttribute("list", "lwTplNames"));
   lwCount();
 }
 const macShow = m => m && m.length === 12 ? fmtMac(m) : m || "";
@@ -5091,37 +5145,45 @@ const lwUse = mac => { if (!pickCb || !LW) return ""; const i = LW.rows.findInde
 $("lwWalk").onclick = () => pickLabels(lwRows().filter(([r]) => !r.m).map(([, i]) => i));
 // step 3: which column goes into which field
 function lwMatch() {
-  const f = lwFields(), first = (lwRows()[0] || [])[0], opts = `<option value="-1">${tr("Nothing")}</option>` + LW.cols.map((c, i) => `<option value="${i}">${esc(c || `${tr("Column")} ${i + 1}`)}</option>`).join("");
+  lwMap(); const f = lwFields(), first = (lwRows()[0] || [])[0], opts = `<option value="-1">${tr("Nothing")}</option>` + LW.cols.map((c, i) => `<option value="${i}">${esc(c || `${tr("Column")} ${i + 1}`)}</option>`).join("");
   const line = (key, label, cur, attr) => `<label class="lwf"><span>${label}</span><select ${attr}="${esc(key)}" data-v="${cur}">${opts}</select><small dir="auto" data-notr>${esc(first ? cellOf(first, cur).slice(0, 60) : "")}</small></label>`;
   const q = LW.qr, qr = f.some(x => x.key === "qr");
   $("lwMap").innerHTML = f.filter(x => x.key !== "qr").map(x => line(x.key, `<b dir="auto">{${esc(x.key in COLNAME && !LW.tpl ? colWord(x.key) : x.label)}}</b>`, LW.map[x.key] ?? -1, "data-f")).join("") || `<p class="hint">${tr("This template has no fields besides the QR code, or none at all. Add some in the editor: Text → Field.")}</p>`;
-  $("lwQr").hidden = !qr; if (qr) { setVal("lwqk", q.kind); $("lwQrF").innerHTML = q.kind === "card" ? [["name", "Name"], ["mobile", "Phone"], ["email", "Email"], ["title", "Job title"], ["org", "Company"]].map(([k, l]) => line(k, esc(tr(l)), q[k] ?? -1, "data-q")).join("") : line("qr", esc(tr("Link or text")), LW.map.qr ?? -1, "data-f"); }
-  $("lw3").querySelectorAll("select").forEach(s => { s.value = s.dataset.v; s.onchange = () => { if (s.dataset.f) LW.map[s.dataset.f] = +s.value; else { LW.qr[s.dataset.q] = +s.value; LW.qr.set = true; } lwMatch(); lwSave(); }; });
+  $("lwQr").hidden = !qr; if (qr) { const k = qrKind(), link = line("qr", esc(tr("Link or text")), LW.map.qr ?? -1, "data-f"); setVal("lwqk", k); $("lwQrA").hidden = k !== "auto"; $("lwQrF").innerHTML = (k === "card" ? "" : link) + (k === "text" ? "" : [["name", "Name"], ["mobile", "Phone"], ["email", "Email"], ["title", "Job title"], ["org", "Company"]].map(([k, l]) => line(k, esc(tr(l)), q[k] ?? -1, "data-q")).join("")); }
+  $("lw3").querySelectorAll("select").forEach(s => { s.value = s.dataset.v; s.onchange = () => { if (s.dataset.f) LW.map[s.dataset.f] = +s.value; else { LW.qr[s.dataset.q] = +s.value; LW.qr.fix = true; } lwMatch(); lwSave(); }; });
 }
-onChip("lwqk", v => { if (!LW || LW.qr.kind === v) return; LW.qr.kind = v; LW.qr.set = true; lwMatch(); lwSave(); });
+onChip("lwqk", v => { if (!LW || qrKind() === v) return; if (v === "auto") delete LW.qr.set; else { LW.qr.kind = v; LW.qr.set = true; } lwMatch(); lwSave(); });
 // step 4: every label as it will look
 function lwPlaces() {
-  const p = projects.find(x => x.id === LW.p) || curProj(); $("lwProj").innerHTML = projects.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("") + `<option value="+">${esc(tr("New project"))}</option>`; $("lwProj").value = p ? p.id : "+"; LW.p = p ? p.id : "+";
-  const fc = LW.cols.findIndex(c => aliasOf(c) === "floor"), fs = p ? p.floors : []; $("lwFloor").innerHTML = (fc >= 0 ? `<option value="col">${esc(tr("From the floor column"))}</option>` : "") + fs.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("") + `<option value="+">${esc(tr("New floor"))}</option>`;
+  const pc = colOf("project") >= 0, p = projects.find(x => x.id === LW.p) || curProj(); $("lwProj").innerHTML = (pc ? `<option value="col">${esc(tr("From the project column"))}</option>` : "") + projects.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("") + `<option value="+">${esc(tr("New project"))}</option>`;
+  if (!(LW.p === "col" && pc) && LW.p !== "+") LW.p = pc && !projects.some(x => x.id === LW.p) ? "col" : p ? p.id : "+"; $("lwProj").value = LW.p; lwFloors();
+}
+function lwFloors() {
+  const p = projects.find(x => x.id === LW.p), col = LW.p === "col" || colOf("floor") >= 0; $("lwFloor").innerHTML = (col ? `<option value="col">${esc(tr("From the floor column"))}</option>` : "") + (LW.p === "col" ? "" : (p ? p.floors : []).map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("") + `<option value="+">${esc(tr("New floor"))}</option>`);
   const ok = [...$("lwFloor").options].map(o => o.value); if (!ok.includes(LW.f)) LW.f = ok[0]; $("lwFloor").value = LW.f;
 }
-$("lwProj").onchange = () => { LW.p = $("lwProj").value; LW.f = ""; if (LW.p === "+") { const o = $("lwFloor"); o.innerHTML = (LW.cols.some(c => aliasOf(c) === "floor") ? `<option value="col">${esc(tr("From the floor column"))}</option>` : "") + `<option value="+">${esc(tr("New floor"))}</option>`; LW.f = o.value; } else lwPlaces(); lwSave(); };
+$("lwProj").onchange = () => { LW.p = $("lwProj").value; LW.f = ""; lwFloors(); lwSave(); };
 $("lwFloor").onchange = () => { LW.f = $("lwFloor").value; lwSave(); };
 async function lwCheck() {
   const run = lwRun, rows = lwRows(), g = $("lwCards"); lwPlaces(); g.innerHTML = rows.length ? "" : `<p class="hint">${tr("The list is empty. Go back to List and fill in some rows.")}</p>`; $("lwSum").textContent = ""; $("lwDo").disabled = true; if (!rows.length) return;
   const cards = rows.map(([r, i]) => { const b = document.createElement("button"); b.type = "button"; b.className = "lwcard" + (r.x ? " off" : ""); const m = MODELS[rowModel(r)]; b.innerHTML = `<canvas width="${m[1]}" height="${m[2]}"></canvas><b dir="auto" data-notr></b><small data-notr dir="ltr"></small><em></em>`; b.querySelector("b").textContent = rowTitle(r, i); b.querySelector("small").textContent = r.m ? macShow(r.m) : ""; b.onclick = () => lwOpen(i); g.append(b); return b; });
-  try { await lwReady(); } catch (e) { alert(e.message); return; } let warn = 0;
+  try { await lwReady(); } catch (e) { alert(e.message); return; } let warn = 0, none = 0;
   for (const [k, [r]] of rows.entries()) {
-    if (run !== lwRun) return; const { doc: d, warns } = buildRow(r); drawFor(d, cards[k].querySelector("canvas")); if (warns.length && !r.x) warn++; cards[k].classList.toggle("warnc", warns.length > 0); cards[k].querySelector("em").textContent = r.x ? "Left out" : warns.length ? LWWARN[warns[0]] : ""; if (k % 3 === 2) await sleep(0);
+    if (run !== lwRun) return; const { doc: d, warns } = buildRow(r); drawFor(d, cards[k].querySelector("canvas")); warns.sort((a, b) => softWarn(a) - softWarn(b)); const bad = warns.some(w => !softWarn(w)); if (bad && !r.x) warn++; else if (warns.length && !r.x) none++; cards[k].classList.toggle("warnc", bad); cards[k].querySelector("em").textContent = r.x ? "Left out" : warns.length ? LWWARN[warns[0]] : ""; if (k % 3 === 2) await sleep(0);
   }
-  const n = rows.filter(([r]) => !r.x).length, l = rows.filter(([r]) => !r.x && r.m.length === 12).length; $("lwSum").textContent = `${n} label${n === 1 ? "" : "s"}, ${warn} to look at`; $("lwDo").disabled = !n; $("lwDoT").textContent = l ? `Save ${l} to rooms` : "Create the rooms";
+  const n = rows.filter(([r]) => !r.x).length, l = rows.filter(([r]) => !r.x && r.m.length === 12).length; $("lwSum").textContent = `${n} label${n === 1 ? "" : "s"}, ${warn} to look at${none ? `, ${none} without an address yet` : ""}`; $("lwDo").disabled = !n; $("lwDoT").textContent = l ? `Save ${l} to rooms` : "Create the rooms";
 }
 let lwAt = -1;
 function lwOpen(i) {
   lwAt = i; const r = LW.rows[i], { doc: d, warns } = buildRow(r); drawFor(d, $("lwBigC")); $("lwBigT").textContent = rowTitle(r, i); $("lwBigM").textContent = `${r.m ? macShow(r.m) + " · " : ""}${MODELS[d.model][0]} · ${d.w}×${d.h}`;
+  const tc = cellOf(r, colOf("template")), tns = tplNames(); if (tc && !tns.some(n => fieldKey(n) === fieldKey(tc))) tns.push(tc); $("lwBigTp").innerHTML = `<option value="">${esc(`${tr("Same as the list")} (${tplName()})`)}</option>` + tns.map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join(""); $("lwBigTp").value = tc ? tns.find(n => { const a = findTpl(n), b = findTpl(tc); return a && b ? a.tb === b.tb && a.tpl === b.tpl : fieldKey(n) === fieldKey(tc); }) || "" : "";
   $("lwBigW").innerHTML = warns.map(w => `<li>${esc(tr(LWWARN[w]))}</li>`).join(""); $("lwBigX").checked = !r.x; if (!$("lwBig").open) $("lwBig").showModal();
 }
 $("lwBigX").onchange = () => { LW.rows[lwAt].x = !$("lwBigX").checked; lwSave(); lwRun++; lwCheck(); };
+$("lwBigTp").onchange = async () => { // another template for this one label
+  const n = $("lwBigTp").value; let c = colOf("template"); if (c < 0) { if (!n) return; LW.cols.push(colWord("template")); LW.rows.forEach(r => r.c.push("")); c = LW.cols.length - 1; }
+  LW.rows[lwAt].c[c] = n; lwCols(); lwSave(); await lwReady().catch(() => {}); lwOpen(lwAt); lwRun++; lwCheck();
+};
 $("lwBigL").onclick = () => { $("lwBig").close(); pickLabels([lwAt]); };
 $("lwBigE").onclick = () => { $("lwBig").close(); lwGo(2); const e = $("lwTab").querySelector(`[data-r="${lwAt}"] input`); if (e) { e.scrollIntoView({ block: "center" }); e.focus(); } };
 $("lwBigO").onclick = async () => {
@@ -5132,24 +5194,29 @@ $("lwBigO").onclick = async () => {
 $("lwDo").onclick = async () => {
   const rows = lwRows().filter(([r]) => !r.x), lab = rows.filter(([r]) => r.m.length === 12 && rowName(r)), macs = lab.map(([r]) => r.m); if (new Set(macs).size !== macs.length) { alert("Two rows use the same label. Fix the rows marked in the list first."); return; }
   const over = macs.filter(m => labOf(m).draft).length; if (over && !confirm(`${over} label${over === 1 ? " has" : "s have"} a saved design that wasn't sent yet. Replace ${over === 1 ? "it" : "them"}?`)) return;
-  let p = projects.find(x => x.id === LW.p); if (!p) { const n = ask("Name of the new project", LW.name); if (!n) return; p = { id: uid(), name: n.slice(0, 80), floors: [] }; projects.push(p); LW.p = p.id; }
-  const fc = LW.cols.findIndex(c => aliasOf(c) === "floor"), floorBy = n => { let f = p.floors.find(x => fieldKey(x.name) === fieldKey(n)); if (!f) { f = { id: uid(), name: n.slice(0, 60), rooms: [] }; p.floors.push(f); } return f; };
-  let fix = null; if (LW.f !== "col") { fix = p.floors.find(x => x.id === LW.f); if (!fix) { const n = ask("Name of the new floor", floorName(p.floors.length + 1)); if (!n) { if (!p.floors.length && !p.name) projects.pop(); return; } fix = floorBy(n); LW.f = fix.id; } }
-  $("lwDo").disabled = true; busyOn("Saving the designs…"); let saved_ = 0, same = 0, rooms = 0, ok = true; const rc = LW.map.room >= 0 ? LW.map.room : LW.cols.findIndex(c => aliasOf(c) === "room");
+  const byProj = LW.p === "col", pc = colOf("project"), fc = colOf("floor"), touched = []; let p = null, fix = null;
+  const floorBy = (p, n) => { let f = p.floors.find(x => fieldKey(x.name) === fieldKey(n)); if (!f) { f = { id: uid(), name: n.slice(0, 60), rooms: [] }; p.floors.push(f); } return f; };
+  const projBy = n => { let q = projects.find(x => fieldKey(x.name) === fieldKey(n)); if (!q) { q = { id: uid(), name: n.slice(0, 80), floors: [] }; projects.push(q); } if (!touched.includes(q)) touched.push(q); return q; };
+  if (!byProj) {
+    p = projects.find(x => x.id === LW.p); let pn = "", fn = ""; if (!p && !(pn = ask("Name of the new project", LW.name))) return;
+    if (LW.f !== "col") { fix = p && p.floors.find(x => x.id === LW.f); if (!fix && !(fn = ask("Name of the new floor", floorName((p ? p.floors.length : 0) + 1)))) return; }
+    if (!p) { p = { id: uid(), name: pn.slice(0, 80), floors: [] }; projects.push(p); LW.p = p.id; } if (LW.f !== "col" && !fix) { fix = floorBy(p, fn); LW.f = fix.id; } touched.push(p);
+  }
+  $("lwDo").disabled = true; busyOn("Saving the designs…"); let saved_ = 0, same = 0, rooms = 0, ok = true; const rc = roomCol();
   try {
     await lwReady();
     for (const [r, i] of rows) {
-      const fl = cellOf(r, fc), f = fix || floorBy(fl ? (/^-?\d+$/.test(fl) ? floorName(+fl) : fl) : floorName(1)), rn = (rc >= 0 && cellOf(r, rc) || rowTitle(r, i)).slice(0, 60);
+      if (byProj) p = projBy(cellOf(r, pc) || LW.name); const fl = cellOf(r, fc), f = fix || floorBy(p, fl ? (/^-?\d+$/.test(fl) ? floorName(+fl) : fl) : floorName(1)), rn = (rc >= 0 && cellOf(r, rc) || rowTitle(r, i)).slice(0, 60);
       let room = f.rooms.find(x => fieldKey(x.name) === fieldKey(rn)); if (!room) { room = { id: uid(), name: rn, devices: [] }; f.rooms.push(room); rooms++; }
       const name = r.m.length === 12 && rowName(r); if (!name) continue; const { doc: d } = buildRow(r), s = serializeDoc(d);
       const h = findDev(p, r.m); if (h && h.r !== room) { h.r.devices = h.r.devices.filter(x => x !== h.d); room.devices.push(h.d); } else if (!h) room.devices.push({ mac: r.m, name, model: modelOf(name), nick: "" });
       if (labOf(r.m).sent && docSig(s) === keptSig(labOf(r.m).sent)) { same++; await labPut(r.m, { draft: null }); } else { saved_++; ok = await labPut(r.m, { draft: { doc: s, t: Date.now() } }) && ok; }
       if (i % 5 === 4) await sleep(0);
     }
-    store.set("labels", [...new Set([...lab.map(([r]) => rowName(r)), ...saved()])].slice(0, 300)); activeProj = p.id; saveProjects(); lwSaveNow();
+    store.set("labels", [...new Set([...lab.map(([r]) => rowName(r)), ...saved()])].slice(0, 300)); if (touched[0]) activeProj = touched[0].id; saveProjects(); lwSaveNow();
   } finally { busyOff(); $("lwDo").disabled = false; }
   if (!ok) { alert("Couldn't save every design: the phone's storage is full."); }
-  const cur = curMac(); if (cur && macs.includes(cur) && labOf(cur).draft) await useDoc(await sentToDoc(labOf(cur).draft)); updateSummary(); renderDevices(); showLast(); $("lw").close(); openDrawer("projDrawer");
+  const cur = curMac(); if (cur && macs.includes(cur) && labOf(cur).draft) await useDoc(await sentToDoc(labOf(cur).draft)); updateSummary(); renderDevices(); showLast(); $("lw").close(); openDrawer("projDrawer"); const left = macs.filter(m => labOf(m).draft); if (left.length > 1) openSendAll(left);
   status(`${saved_} design${saved_ === 1 ? "" : "s"} saved, ready to send${same ? `, ${same} already on their label` : ""}${rooms ? `, ${rooms} new room${rooms === 1 ? "" : "s"}` : ""}.`, true);
 };
 
@@ -5181,15 +5248,15 @@ async function readXlsx(z) { // the first sheet, as text
   return out;
 }
 const xesc = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-async function makeXlsx(rows, help) { // help: a second sheet that explains the first
+async function makeXlsx(rows, extra = [], drop) { // extra: more sheets [name, rows]; drop: a column with choices { col, ref }
   const E = s => new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s), col = i => { let s = ""; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }, wid = rows => rows[0].map((_, i) => Math.min(90, Math.max(10, ...rows.map(r => String(r[i] ?? "").length + 2)))), R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", P = "http://schemas.openxmlformats.org/package/2006", CT = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
-  const sheet = rows => E(`<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${LANG === "he" ? ' rightToLeft="1"' : ""}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wid(rows).map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${x}" style="0" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, k) => `<c r="${col(k)}${i + 1}" s="${i ? 0 : 1}" t="inlineStr"><is><t xml:space="preserve">${xesc(v ?? "")}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`);
-  return makeZip([["[Content_Types].xml", E(`<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/>${help ? `<Override PartName="/xl/worksheets/sheet2.xml" ContentType="${CT}worksheet+xml"/>` : ""}<Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`), true],
+  const sheet = (rows, dv) => E(`<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${LANG === "he" ? ' rightToLeft="1"' : ""}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wid(rows).map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${x}" style="0" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, k) => `<c r="${col(k)}${i + 1}" s="${i ? 0 : 1}" t="inlineStr"><is><t xml:space="preserve">${xesc(v ?? "")}</t></is></c>`).join("")}</row>`).join("")}</sheetData>${dv ? `<dataValidations count="1"><dataValidation type="list" allowBlank="1" showErrorMessage="0" sqref="${col(dv.col)}2:${col(dv.col)}${LIST_MAX + 1}"><formula1>${xesc(dv.ref)}</formula1></dataValidation></dataValidations>` : ""}</worksheet>`);
+  return makeZip([["[Content_Types].xml", E(`<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/>${extra.map((_, i) => `<Override PartName="/xl/worksheets/sheet${i + 2}.xml" ContentType="${CT}worksheet+xml"/>`).join("")}<Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`), true],
     ["_rels/.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`), true],
-    ["xl/workbook.xml", E(`<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Labels" sheetId="1" r:id="rId1"/>${help ? `<sheet name="${xesc(tr("How to fill it in"))}" sheetId="2" r:id="rId3"/>` : ""}</sheets></workbook>`), true],
-    ["xl/_rels/workbook.xml.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/>${help ? `<Relationship Id="rId3" Type="${R}/worksheet" Target="worksheets/sheet2.xml"/>` : ""}</Relationships>`), true],
+    ["xl/workbook.xml", E(`<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Labels" sheetId="1" r:id="rId1"/>${extra.map(([n], i) => `<sheet name="${xesc(n)}" sheetId="${i + 2}" r:id="rId${i + 3}"/>`).join("")}</sheets></workbook>`), true],
+    ["xl/_rels/workbook.xml.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/>${extra.map((_, i) => `<Relationship Id="rId${i + 3}" Type="${R}/worksheet" Target="worksheets/sheet${i + 2}.xml"/>`).join("")}</Relationships>`), true],
     ["xl/styles.xml", E(`<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf numFmtId="49" applyNumberFormat="1"/><xf numFmtId="49" fontId="1" applyNumberFormat="1" applyFont="1"/></cellXfs></styleSheet>`), true],
-    ["xl/worksheets/sheet1.xml", sheet(rows), true], ...(help ? [["xl/worksheets/sheet2.xml", sheet(help), true]] : [])]);
+    ["xl/worksheets/sheet1.xml", sheet(rows, drop), true], ...extra.map(([, x], i) => [`xl/worksheets/sheet${i + 2}.xml`, sheet(x), true])]);
 }
 
 // ---------- bringing a table in ----------
@@ -5199,19 +5266,25 @@ const isExample = r => /^(?:example|דוגמה)\s*:/i.test(r.find(x => x) || "")
 function openImp(raw, src) {
   const all = raw.length; raw = raw.filter(r => !isExample(r)); const skipped = all - raw.length;
   IM = { raw: raw.slice(0, LIST_MAX + 1), src, skipped }; const h = raw[0] || [], known = h.filter(c => ALIAS[aliasOf(c)] || LW.cols.some(x => fieldKey(x) === fieldKey(c) && fieldKey(c))).length;
-  $("imHead").checked = (raw.length > 1 || skipped > 0) && known > 0 && !h.some(looksMac); $("imPaste").hidden = src === "file"; impShow(); const { rows, cols } = impRead(false), k = new Set(rows.map(r => fieldKey(r.c[impKey(cols)] || ""))); $("imJoin").checked = rows.length > 1 && k.size < rows.length && cols.length > 1; impShow(); if (!$("lwImp").open) $("lwImp").showModal();
+  $("imHead").checked = (raw.length > 1 || skipped > 0) && known > 0 && !h.some(looksMac); $("imPaste").hidden = src === "file"; $("imAdd").classList.remove("on"); const { cols } = impRead(false); $("imJoin").checked = cols.length > 1 && impRead(true).rows.length < impRead(false).rows.length; impShow(); if (!$("lwImp").open) $("lwImp").showModal();
 }
 const impKey = cols => { const i = cols.findIndex(c => aliasOf(c) === "room"); return i < 0 ? 0 : i; };
 function impRead(join = $("imJoin").checked) {
   const raw = IM.raw, head = $("imHead").checked, n = Math.max(0, ...raw.map(r => r.length)), body = (head ? raw.slice(1) : raw).map(r => Array.from({ length: n }, (_, i) => r[i] || "")).slice(0, LIST_MAX);
   let cols = Array.from({ length: n }, (_, i) => head ? raw[0][i] || `${tr("Column")} ${i + 1}` : "");
-  const share = i => { const v = body.map(r => r[i]).filter(Boolean); return v.length ? v.filter(looksMac).length / v.length : 0; }; let mi = cols.findIndex((c, i) => (aliasOf(c) === "mac" && share(i) > 0) || share(i) >= 0.6);
+  const share = i => { const v = body.map(r => r[i]).filter(Boolean); return v.length ? v.filter(looksMac).length / v.length : 0; }; let mi = cols.findIndex((c, i) => aliasOf(c) === "mac" && share(i) > 0); if (mi < 0) mi = cols.findIndex((c, i) => share(i) >= 0.6);
+  const mac = v => looksMac(v) || /^[0-9a-f:-]{8,}$/i.test(v) ? macRead(v) : ""; // some rows without an address, or with a dash or a note there, are fine
+  for (const k of ["project", "floor"]) { const c = cols.findIndex(x => aliasOf(x) === k), o = k === "floor" ? cols.findIndex(x => aliasOf(x) === "project") : -1; if (c >= 0) body.forEach((r, i) => { if (!r[c] && i && (o < 0 || fieldKey(r[o]) === fieldKey(body[i - 1][o]))) r[c] = body[i - 1][c]; }); } // empty means the same as above
   const keep = cols.map((_, i) => i).filter(i => i !== mi && !(body.length && !body.some(r => r[i]) && (aliasOf(cols[i]) === "mac" || head && OPTCOL.includes(aliasOf(cols[i])) && (aliasOf(cols[i]) === "qr" || !lwFields().some(f => f.key === aliasOf(cols[i]))))));
-  let rows = body.map(r => ({ c: keep.map(i => r[i]), m: mi >= 0 ? macRead(r[mi]) : "", n: mi >= 0 && /^(easyTag|WOLINK_)/i.test(r[mi]) ? r[mi] : "" })); cols = keep.map(i => cols[i]);
+  let rows = body.map(r => ({ c: keep.map(i => r[i]), m: mi >= 0 ? mac(r[mi]) : "", n: mi >= 0 && /^(easyTag|WOLINK_)/i.test(r[mi]) ? r[mi] : "" })); cols = keep.map(i => cols[i]);
   if (!head) cols = cols.map((_, i) => LW.cols[i] || `${tr("Column")} ${i + 1}`);
   if (join && cols.length > 1) { // several rows of one room become one: what differs is joined, in the same order everywhere
-    const k = impKey(cols), g = new Map(); for (const r of rows) { const key = fieldKey(r.c[k]) || Symbol(); if (!g.has(key)) g.set(key, []); g.get(key).push(r); }
-    rows = [...g.values()].map(a => ({ c: cols.map((_, i) => a.every(r => r.c[i] === a[0].c[i]) && (i === k || a.length === 1 || !["people", "name", "mobile", "email", "qr", "title"].includes(aliasOf(cols[i]))) ? a[0].c[i] : a.some(r => r.c[i]) ? a.map(r => r.c[i]).join("; ") : ""), m: (a.find(r => r.m) || a[0]).m, n: (a.find(r => r.n) || a[0]).n }));
+    const k = impKey(cols), isRoom = aliasOf(cols[k]) === "room", by = ["project", "floor"].map(a => cols.findIndex(c => aliasOf(c) === a)).filter(i => i >= 0 && i !== k), tc = cols.findIndex(c => aliasOf(c) === "template"), g = new Map(), last = new Map(); let prev = null, n = 0;
+    for (const r of rows) { // the same room on another floor, with another template or with another address is a label of its own; no room at all means the room above
+      if (!r.c[k] && isRoom && prev && !(r.m && prev.m && r.m !== prev.m)) { r.c[k] = prev.c[k]; for (const i of by) r.c[i] ||= prev.c[i]; }
+      const key = r.c[k] ? [k, ...by].map(i => fieldKey(r.c[i])).join("|") : `#${n++}`; const t = tc >= 0 ? fieldKey(r.c[tc]) : ""; let id = last.get(key); if (id !== undefined && t && g.get(id).some(x => x.c[tc] && fieldKey(x.c[tc]) !== t)) id = last.get(key + "|" + t); if (id === undefined || (r.m && g.get(id).some(x => x.m && x.m !== r.m))) { id = `${key}#${g.size}`; g.set(id, []); } last.set(key, id); if (t) last.set(key + "|" + t, id); g.get(id).push(r); prev = r;
+    }
+    rows = [...g.values()].map(a => ({ c: cols.map((_, i) => ["project", "floor", "template"].includes(aliasOf(cols[i])) ? (a.find(r => r.c[i]) || a[0]).c[i] : a.every(r => r.c[i] === a[0].c[i]) && (i === k || a.length === 1 || !["people", "name", "mobile", "email", "qr", "title"].includes(aliasOf(cols[i]))) ? a[0].c[i] : a.some(r => r.c[i]) ? a.map(r => r.c[i]).join("; ") : ""), m: (a.find(r => r.m) || a[0]).m, n: (a.find(r => r.n) || a[0]).n }));
   }
   return { cols, rows };
 }
@@ -5226,18 +5299,20 @@ $("imHead").onchange = $("imJoin").onchange = impShow;
 $("imText").addEventListener("input", () => { const t = $("imText").value; if (t.trim()) openImp(parseTable(t), "paste"); else { IM = null; impShow(); } });
 $("lwPaste").onclick = () => { IM = null; $("imText").value = ""; $("imPaste").hidden = false; impShow(); $("lwImp").showModal(); $("imText").focus(); };
 function impUse(add) {
-  const { cols, rows } = impRead(), key = c => fieldKey(c);
+  const { cols, rows } = impRead(), key = c => fieldKey(c), whole = !add && cols.some(c => aliasOf(c) === "project");
+  if (whole && IM.fresh) { const pc = cols.findIndex(c => aliasOf(c) === "project"); newList((rows.map(r => r.c[pc]).find(Boolean) || "").slice(0, 60)); }
   if (add) {
     const at = cols.map(c => { let i = LW.cols.findIndex(x => key(x) === key(c)); if (i < 0) i = LW.cols.findIndex(x => aliasOf(x) === aliasOf(c)); if (i < 0) { LW.cols.push(c); LW.rows.forEach(r => r.c.push("")); i = LW.cols.length - 1; } return i; });
     LW.rows = [...LW.rows.filter(r => !rowEmpty(r)), ...rows.map(r => { const c = Array(LW.cols.length).fill(""); at.forEach((i, k) => { c[i] = r.c[k]; }); return { ...r, c }; })];
   } else { // a newer version of the same list keeps the labels that were already chosen
-    const ok = LW.cols.findIndex(c => aliasOf(c) === "room"), old = new Map(LW.rows.filter(r => r.m).map(r => [key(r.c[ok < 0 ? 0 : ok]), r])), k = impKey(cols); let kept = 0;
-    if (!rows.some(r => r.m)) for (const r of rows) { const o = old.get(key(r.c[k])); if (o) { r.m = o.m; r.n = o.n; old.delete(key(r.c[k])); kept++; } }
-    LW.cols = cols; LW.rows = rows; LW.map = {}; LW.qr = { kind: "text" }; if (kept) status(`${kept} label${kept === 1 ? "" : "s"} kept for the same rooms.`, true);
+    const at = c => { const i = c.findIndex(x => aliasOf(x) === "room"); return i < 0 ? 0 : i; }, both = ["project", "floor"].filter(a => [LW.cols, cols].every(c => c.some(x => aliasOf(x) === a))), rk = (c, r) => [r.c[at(c)], ...both.map(a => r.c[c.findIndex(x => aliasOf(x) === a)])].map(key).join("|"), old = new Map(LW.rows.filter(r => r.m).map(r => [rk(LW.cols, r), r])); let kept = 0; const taken = new Set(rows.map(r => r.m).filter(Boolean));
+    for (const r of rows) { const o = !r.m && old.get(rk(cols, r)); if (o && !taken.has(o.m)) { r.m = o.m; r.n = o.n; taken.add(o.m); kept++; } }
+    if (cols.some(c => aliasOf(c) === "project")) { LW.p = "col"; LW.f = "col"; }
+    LW.cols = cols; LW.rows = rows; LW.map = {}; delete LW.qr.fix; if (kept) status(`${kept} label${kept === 1 ? "" : "s"} kept for the same rooms.`, true);
   }
-  for (const k in LW.map) if (LW.map[k] === -1) delete LW.map[k]; LW.rows = LW.rows.slice(0, LIST_MAX); lwMap(); $("lwImp").close(); lwGo(2); lwSaveNow();
+  for (const k in LW.map) if (LW.map[k] === -1) delete LW.map[k]; LW.rows = LW.rows.slice(0, LIST_MAX); lwMap(); $("lwImp").close(); lwGo(whole ? 4 : 2); lwSaveNow();
 }
-$("imRep").onclick = () => { if (!LW.rows.every(rowEmpty) && !confirm("Replace all rows of this list?")) return; impUse(false); }; $("imAdd").onclick = () => impUse(true);
+$("imRep").onclick = () => { IM.fresh = !LW.rows.every(rowEmpty) && colOf("project") < 0 && impRead().cols.some(c => aliasOf(c) === "project"); if (!IM.fresh && !LW.rows.every(rowEmpty) && !confirm("Replace all rows of this list?")) return; impUse(false); }; $("imAdd").onclick = () => impUse(true);
 const cleanTpl = d => { try { const x = deserializeDoc(d); return x && MODELS[x.model] && x.w === MODELS[x.model][1] && x.h === MODELS[x.model][2] ? serializeDoc(x) : null; } catch { return null; } };
 async function listFile(f) {
   if (f.size > 40e6) throw new Error("the file is too big"); const buf = await f.arrayBuffer(), h = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
@@ -5245,30 +5320,49 @@ async function listFile(f) {
   let j = null; if (h[0] === 0x50 && h[1] === 0x4B) { const z = await readZip(buf); if (!z.has("label-studio.json")) { openImp(await readXlsx(z), "file"); return; } j = await readExport(new File([buf], f.name)); } else { const t = csvText(buf); if (/^\s*\{/.test(t)) try { j = await readExport(new File([buf], f.name)); } catch {} if (!j) { openImp(parseTable(t), "file"); return; } }
   if (j.app !== "label-studio" || j.kind !== "list" || !j.list || !Array.isArray(j.list.cols) || !Array.isArray(j.list.rows)) throw new Error("this Label Studio file isn't a list. Import it where it belongs, for example under Presets or Projects");
   const l = j.list, n = Math.min(60, l.cols.length), num = v => Number.isInteger(v) && v >= -1 && v < n ? v : -1, own = l.tpl ? cleanTpl(l.tpl) : null, tb = TPL.some(t => t.id === l.tb) ? l.tb : own ? "" : "people";
-  const L = { id: uid(), name: String(l.name || "List").slice(0, 60), tb, tpl: tb ? null : own, tn: String(l.tn || "").slice(0, 60), cols: l.cols.slice(0, n).map(c => String(c).slice(0, 60)), rows: l.rows.slice(0, LIST_MAX).filter(r => r && Array.isArray(r.c)).map(r => ({ c: Array.from({ length: n }, (_, i) => String(r.c[i] ?? "").slice(0, 2000)), m: String(r.m || "").replace(/[^0-9A-F]/gi, "").toUpperCase().slice(0, 12), n: String(r.n || "").slice(0, 60), ...(r.x ? { x: true } : {}) })), map: Object.fromEntries(Object.entries(l.map || {}).map(([k, v]) => [k, num(v)])), qr: { kind: l.qr && l.qr.kind === "card" ? "card" : "text", ...(l.qr && l.qr.set ? { set: true } : {}), ...Object.fromEntries(["name", "mobile", "email", "title", "org"].map(k => [k, num((l.qr || {})[k])])) } };
-  if (!L.rows.length) L.rows = [blankRow(n)]; LISTS.push(L); LW = L; lwMap(); lwSaveNow(); lwGo(2); status(`List "${L.name}" imported.`, true); if (L.tpl) afterImport(j, [L.tpl]);
+  const L = { id: uid(), name: String(l.name || "List").slice(0, 60), tb, tpl: tb ? null : own, tn: String(l.tn || "").slice(0, 60), cols: l.cols.slice(0, n).map(c => String(c).slice(0, 60)), rows: l.rows.slice(0, LIST_MAX).filter(r => r && Array.isArray(r.c)).map(r => ({ c: Array.from({ length: n }, (_, i) => String(r.c[i] ?? "").slice(0, 2000)), m: String(r.m || "").replace(/[^0-9A-F]/gi, "").toUpperCase().slice(0, 12), n: String(r.n || "").slice(0, 60), ...(r.x ? { x: true } : {}) })), map: Object.fromEntries(Object.entries(l.map || {}).map(([k, v]) => [k, num(v)])), qr: { kind: l.qr && l.qr.kind === "card" ? "card" : "text", ...(l.qr && l.qr.set ? { set: true } : {}), ...(l.qr && l.qr.fix ? { fix: true } : {}), ...Object.fromEntries(["name", "mobile", "email", "title", "org"].map(k => [k, num((l.qr || {})[k])])) } };
+  if (!L.rows.length) L.rows = [blankRow(n)]; let more = 0; for (const t of Array.isArray(l.tpls) ? l.tpls.slice(0, 60) : []) { const d = t && typeof t.name === "string" && t.doc && cleanTpl(t.doc); if (d && !findTpl(t.name)) { presets.push({ name: t.name.slice(0, 60), doc: d }); more++; } } if (more) { store.set("presets2", presets); renderPresets(); }
+  LISTS.push(L); LW = L; lwMap(); lwSaveNow(); lwGo(2); status(`List "${L.name}" imported.`, true); if (L.tpl) afterImport(j, [L.tpl]);
 }
-for (const id of ["lwFile", "lwFile1"]) $(id).onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { await listFile(f); } catch (err) { alert("Couldn't import: " + err.message + "."); } };
+for (const id of ["lwFile", "lwFile1", "lwFile2"]) $(id).onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; $("lwBlankDlg").close(); try { await listFile(f); } catch (err) { alert("Couldn't import: " + err.message + "."); } };
 // ---------- taking it out ----------
 const listTable = () => [[...LW.cols, "MAC"], ...lwRows().map(([r]) => [...r.c.map(v => String(v ?? "")), macShow(r.m)])];
-// an empty file with the right columns for this template, two sample rows and an explanation
-const OPTCOL = ["qr", "mobile", "email", "title", "company", "floor"];
-function blankCols() {
-  const f = lwFields(), has = k => f.some(x => x.key === k), qr = has("qr"), ppl = has("people"), c = f.filter(x => x.key !== "qr").map(x => ({ k: x.key, n: x.key in COLNAME ? colWord(x.key) : x.label }));
-  for (const k of [...(qr ? ["qr", "mobile", "email", "title", "company"] : []), "floor"]) if (!has(k) || k === "qr") c.push({ k, n: colWord(k), opt: true });
-  c.push({ k: "mac", n: "MAC", opt: true }); const he = LANG === "he";
-  const say = { room: ["Room name or number. One label per room.", "204", ppl ? "204" : he ? "חדר ישיבות" : "Meeting room"], people: ["One person per row, with the room written again. Or several in one cell, with ; between them.", he ? "דנה לוי" : "Dana Levi", he ? "יוסי כהן" : "Sam Cohen"], name: ["The person's name.", he ? "דנה לוי" : "Dana Levi", he ? "יוסי כהן" : "Sam Cohen"],
-    qr: ["A link or text for the QR code. Leave the column empty to get a contact card from the columns after it.", "https://example.com/dana", ""], mobile: ["For the contact card in the QR code.", "050-0000001", "050-0000002"], email: ["For the contact card in the QR code.", "dana@example.com", "sam@example.com"],
-    title: [has("title") ? "The person's job title." : "For the contact card in the QR code.", he ? "מנהלת" : "Manager", he ? "מפתח" : "Developer"], company: ["For the contact card in the QR code.", "", ""], floor: ["Which floor of the project the room is on.", he ? "קומה 2" : "Floor 2", he ? "קומה 2" : "Floor 2"], mac: ["The label's Bluetooth address, if you know it. You can also choose the labels in the app later.", "4F:00:00:12:34:56", ""] };
-  return c.map(x => { const v = say[x.k], [t, a, b] = v && (x.opt || ["room", "people", "name", "title", "floor"].includes(x.k)) ? v : [`Replaces {${x.n}} in the design.`, v ? v[1] : "…", v ? v[2] : "…"]; return { ...x, t: tr(t), a, b }; });
+// files to fill in: for the chosen template, or for a whole project with floors, rooms and a template per room
+const OPTCOL = ["qr", "mobile", "email", "title", "company", "floor", "project", "template"];
+let blWhole = false;
+function blankCols(whole = blWhole) {
+  const he = LANG === "he", W_ = (e, h) => he ? h : e, own = presets.filter(p => p.doc && hasFields(p.doc)), std = ["room", "people", "name", ...OPTCOL];
+  const f = whole ? [...new Map(own.flatMap(p => fieldsOf(p.doc)).filter(x => !std.includes(x.key)).map(x => [x.key, x])).values()] : lwFields().filter(x => !["qr", "template"].includes(x.key)), has = k => f.some(x => x.key === k), qr = whole || lwFields().some(x => x.key === "qr"), ppl = whole || has("people"), c = [];
+  const opt = k => { if (!has(k)) c.push({ k, n: colWord(k), opt: true }); };
+  if (whole) { c.push({ k: "project", n: colWord("project") }); opt("floor"); c.push({ k: "room", n: colWord("room") }); opt("template"); opt("people"); } else if (colOf("template") >= 0) opt("template");
+  c.push(...f.map(x => ({ k: x.key, n: colLabel(x), opt: whole }))); if (qr) ["qr", "mobile", "email", "title", "company"].forEach(opt);
+  c.push({ k: "mac", n: "MAC", opt: true });
+  const card = "For the contact card in the QR code.", dana = W_("Dana Levi", "דנה לוי"), sam = W_("Sam Cohen", "יוסי כהן"), meet = W_("Meeting room", "חדר ישיבות"), tn = i => tr(TPL[i].name);
+  const say = { // what to write, then the example rows
+    project: ["Name of the project. If empty, the same as the row above.", W_("Main office", "משרד ראשי"), W_("Main office", "משרד ראשי"), W_("Main office", "משרד ראשי")], floor: [whole ? "Name or number of the floor. If empty, the same as the row above." : "Which floor of the project the room is on.", "1", "1", "2"],
+    room: ["Room name or number. One label per room.", "101", ppl ? "101" : meet, whole ? meet : ""], template: ["The design of this label: one of the names on the Templates sheet. If empty, the template chosen in the app.", tn(2), tn(2), tn(0)],
+    people: ["One person per row, with the room written again. Or several in one cell, with ; between them.", dana, sam, ""], name: ["The person's name.", dana, sam, ""],
+    qr: ["A link or text for the QR code. Where it is empty, the code is a contact card from the phone or email.", "https://example.com/dana", "", ""], mobile: [card, "050-0000001", "050-0000002", ""], email: [card, "dana@example.com", "sam@example.com", ""], title: [has("title") ? "The person's job title." : card, W_("Manager", "מנהלת"), W_("Developer", "מפתח"), ""], company: [card, "", "", ""],
+    mac: ["The label's Bluetooth address, for the labels you know it of. You can choose the others in the app later.", "4F:00:00:12:34:56", "", ""] };
+  return c.map(x => { const v = say[x.k], known = v && (x.opt || ["room", "people", "name", "title", "project"].includes(x.k)) && !(whole && has(x.k)), [t, ...ex] = known ? v : [`Replaces {${x.n}} in the design.`, ...(v ? v.slice(1) : ["…", "…", ""])]; return { ...x, t: tr(t), ex }; });
 }
 const exWord = () => LANG === "he" ? "דוגמה: " : "Example: ";
-const blankRows = c => [c.map(x => x.n), ...["a", "b"].map(k => c.map((x, i) => (i ? "" : exWord()) + x[k]))];
-$("lwBlank").onclick = $("exB").onclick = () => {
-  $("lwExpDlg").close(); $("lwBlankT").innerHTML = `<table class="lwtab"><tbody>${blankCols().map(x => `<tr><td data-notr dir="auto"><b>${esc(x.n)}</b>${x.opt ? `<br><small>${esc(tr("Optional"))}</small>` : ""}</td><td data-notr style="white-space:normal">${esc(x.t)}</td></tr>`).join("")}</tbody></table>`; $("lwBlankDlg").showModal();
+const blankRows = c => [c.map(x => x.n), ...(blWhole ? [0, 1, 2] : [0, 1]).map(k => c.map((x, i) => (i ? "" : exWord()) + (x.ex[k] ?? "")))];
+const tplTable = () => [[tr("Template"), tr("Columns it uses")], ...tplNames().map(n => [n, fieldsOfTpl(findTpl(n)).map(colLabel).join(", ")])];
+function blankShow(whole) {
+  blWhole = whole; setVal("lwbk", whole ? "all" : "one"); $("lwBlankH").textContent = whole ? "One file for a whole project: its floors, rooms, people, labels and the template of each room. Fill it in on any computer, then import it here." : "These are the columns for the chosen template. Fill the file in on any computer, then tap Import."; const c = blankCols();
+  $("lwBlankT").innerHTML = `<table class="lwtab"><tbody>${c.map(x => `<tr><td data-notr dir="auto"><b>${esc(x.n)}</b>${x.opt ? `<br><small>${esc(tr("Optional"))}</small>` : ""}</td><td data-notr style="white-space:normal">${esc(x.t)}${x.k === "template" ? `<br><small>${tplNames().map(n => `<bdi>${esc(n)}</bdi>`).join(" · ")}</small>` : ""}</td></tr>`).join("")}</tbody></table>`;
+  if (!$("lwBlankDlg").open) $("lwBlankDlg").showModal();
+}
+onChip("lwbk", v => { if ($("lwBlankDlg").open && blWhole !== (v === "all")) blankShow(v === "all"); });
+$("lwBlank").onclick = $("exB").onclick = () => { $("lwExpDlg").close(); blankShow(colOf("project") >= 0); };
+$("projFile").onclick = () => { closeSide($("projDrawer")); openLists(); blankShow(true); };
+const blankName = () => blWhole ? tr("Project to fill in") : `${tr("List to fill in")} - ${fileSafe(tplName())}`;
+$("blX").onclick = async () => {
+  $("lwBlankDlg").close(); const c = blankCols(), tc = c.findIndex(x => x.k === "template"), T = tplTable(), tn = tr("Templates");
+  const help = [[tr("Column"), tr("What to write"), tr("Optional")], ...c.map(x => [x.n, x.t, x.opt ? "✓" : ""]), ["", "", ""], ["", tr("Keep the first row as it is. The example rows are left out when you import, so you can leave them or delete them."), ""]];
+  shareFile(await makeXlsx(blankRows(c), [[tr("How to fill it in"), help], ...(tc >= 0 ? [[tn, T]] : [])], tc >= 0 ? { col: tc, ref: `'${tn}'!$A$2:$A$${T.length}` } : null), blankName() + ".xlsx", LW.name);
 };
-const blankName = () => `${tr("List to fill in")} - ${fileSafe(LW.tb ? tr(TPL.find(t => t.id === LW.tb).name) : LW.tn || tr("My template"))}`;
-$("blX").onclick = async () => { $("lwBlankDlg").close(); const c = blankCols(); shareFile(await makeXlsx(blankRows(c), [[tr("Column"), tr("What to write"), tr("Optional")], ...c.map(x => [x.n, x.t, x.opt ? "✓" : ""]), ["", "", ""], ["", tr("Keep the first row as it is. The example rows are left out when you import, so you can leave them or delete them."), ""]]), blankName() + ".xlsx", LW.name); };
 $("blC").onclick = () => { $("lwBlankDlg").close(); shareFile(new Blob(["\ufeff" + blankRows(blankCols()).map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv" }), blankName() + ".csv", LW.name); };
 async function shareFile(blob, name, text) { // the phone's share sheet in the app, a download on the web
   if (window.LS_shareFile) { try { await window.LS_shareFile(name, await b64(blob), text); } catch (e) { if (!/cancel/i.test(e.message || "")) alert(tr("Couldn't share:") + " " + e.message); } return; }
@@ -5278,10 +5372,63 @@ const csvCell = v => { v = String(v); return /[",\n;\t]/.test(v) ? '"' + v.repla
 $("lwExp").onclick = () => $("lwExpDlg").showModal();
 $("exX").onclick = async () => { $("lwExpDlg").close(); shareFile(await makeXlsx(listTable()), fileSafe(LW.name) + ".xlsx", LW.name); };
 $("exC").onclick = () => { $("lwExpDlg").close(); shareFile(new Blob(["\ufeff" + listTable().map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv" }), fileSafe(LW.name) + ".csv", LW.name); };
-$("exA").onclick = () => { $("lwExpDlg").close(); const { id, p, f, ...l } = LW; exportDlg({ title: `${tr("Share")} "${LW.name}"`, name: LW.name, docs: LW.tpl ? [LW.tpl] : [], text: "Label Studio list: open Label Studio → Labels from a list → Import, and pick this file.", obj: () => ({ app: "label-studio", kind: "list", v: 1, list: l }) }); };
+$("exA").onclick = () => { $("lwExpDlg").close(); const { id, p, f, ...l } = LW; exportDlg({ title: `${tr("Share")} "${LW.name}"`, name: LW.name, docs: usedTpls().filter(t => t.tpl).map(t => t.tpl), text: "Label Studio list: open Label Studio → Labels from a list → Import, and pick this file.", obj: () => ({ app: "label-studio", kind: "list", v: 1, list: { ...l, tpls: colOf("template") < 0 ? [] : usedTpls().slice(1).filter(t => !t.tb).map(t => ({ name: t.tn, doc: t.tpl })) } }) }); };
 $("mLists").onclick = () => { closeSide($("menu")); openLists(); }; $("projLists").onclick = () => { closeSide($("projDrawer")); openLists(); };
 // ---------- about ----------
 document.querySelector('#aboutDlg [data-open]').onclick = () => openDrawer("licDlg"); document.querySelector("#licDlg [data-back]").onclick = () => openDrawer("aboutDlg"); $("abNews").onclick = () => { closeSide($("aboutDlg")); openNews(); };
+
+// ================= sending the saved designs of many labels, one after another =================
+// In the Android app this runs by itself. Chrome shows its own list for every label, and only after a tap, so there each label needs one tap.
+const SA = { items: [], run: false, stop: false, ok: false };
+const saAuto = () => !!NATIVE, saOpen = () => SA.items.filter(x => x.on && (x.st === "wait" || x.st === "fail")), saNext = () => SA.items.find(x => x.on && x.st === "wait") || SA.items.find(x => x.on && x.st === "fail");
+const SATXT = { wait: "Waiting", send: "Sending…", ok: "Sent", unsure: "No reply. Check the screen.", fail: "" };
+function openSendAll(macs) {
+  const at = new Map(projects.flatMap(p => p.floors.flatMap(f => f.rooms.flatMap(r => r.devices.map(d => [d.mac, { d, r, f, p }]))))), many = new Set(macs.map(m => at.get(m) && at.get(m).p)).size > 1;
+  SA.items = macs.filter(m => at.has(m) && labOf(m).draft).map(m => { const { d, r, f, p } = at.get(m); return { mac: m, name: d.name, title: d.nick ? `${r.name} · ${d.nick}` : r.name, sub: `${many ? p.name + " · " : ""}${f.name} · ${short(d.name)}`, on: true, st: "wait", msg: "" }; });
+  if (!SA.items.length) { status("There are no saved designs waiting to be sent."); return; }
+  SA.run = SA.stop = SA.ok = false; saDraw(); if (!$("saDlg").open) $("saDlg").showModal();
+}
+function saDraw() {
+  $("saHint").textContent = saAuto() ? "Keep the app open and stay near the labels. The ones out of reach stay in the list, so you can walk closer and try them again." : "Chrome asks for each label: tap the button, then pick the label in Chrome's list. The Android app sends them all by itself.";
+  $("saList").innerHTML = SA.items.map((x, i) => `<label class="sai st-${x.st}"><input type="checkbox" data-i="${i}"${x.on ? " checked" : ""}${SA.run || x.st === "ok" ? " disabled" : ""}><span class="pat"><b data-notr dir="auto">${esc(x.title)}</b><span class="hint" data-notr>${esc(x.sub)}</span></span><em>${esc(x.msg || SATXT[x.st])}</em></label>`).join("");
+  $("saList").querySelectorAll("input").forEach(e => e.onchange = () => { SA.items[+e.dataset.i].on = e.checked; saFoot(); }); saFoot();
+}
+function saFoot() {
+  const n = saOpen().length, done = SA.items.filter(x => x.st === "ok" || x.st === "unsure").length, nx = saNext(), again = n && !SA.items.some(x => x.on && x.st === "wait");
+  $("saSum").textContent = `${done} of ${SA.items.length} sent`; $("saBar").max = SA.items.length; $("saBar").value = done; $("saGo").disabled = SA.stop;
+  $("saGoT").textContent = SA.stop ? "Stopping after this label…" : SA.run && saAuto() ? "Stop" : !n ? "Done" : !saAuto() && SA.ok ? `Send ${nx.title}` : again ? `Try ${n} again` : `Send ${n} labels`;
+  if (SA.run && !saAuto()) $("saGo").disabled = true;
+}
+async function saOne(x) {
+  let device = null; const say = t => { x.msg = tr(t); const e = $("saList").children[SA.items.indexOf(x)]; if (e) e.querySelector("em").textContent = x.msg; };
+  x.st = "send"; x.msg = ""; saDraw(); const el = $("saList").children[SA.items.indexOf(x)]; if (el) el.scrollIntoView({ block: "nearest" });
+  try {
+    const mac = x.mac, fam = famOf(x.name), wl = fam === "wl", ez = fam === "ez", model = modelOf(x.name), kept = labOf(mac).draft; if (!kept) { x.st = "ok"; return; }
+    if (!model) throw new Error(tr("this label's size isn't known. Pick it once with Bluetooth")); if (ez && !NFC) throw new Error(tr("only the Android app can update NFC labels"));
+    if (!ez) { // Chrome opens its list straight from the tap, so this comes first
+      device = await navigator.bluetooth.requestDevice({ filters: wl && !NATIVE ? FAMS.wl.filters : [{ namePrefix: wl ? "WOLINK" : "easyTag", ...(NATIVE ? { mac } : {}) }], optionalServices: BLE_SERVICES });
+      if (wl && !NATIVE ? "WOLINK_" + idHex(device.id) !== x.name : macFromName(device.name || "") !== mac) throw new Error(tr("that is a different label, so nothing was sent"));
+    }
+    let d = await sentToDoc(kept); if (d.model !== model) d = convertDoc(d, model); if (d.objects.some(o => o.type === "qr")) await loadLib("qrgen"); await docFonts(d);
+    const cv = document.createElement("canvas"), colors = MODELS[model][3], keep = COLORS; let codes; COLORS = colors; try { codes = renderDoc(d); paint(cv, codes, d.w, d.h); } finally { COLORS = keep; }
+    const { reply, cancelled } = await pushPicture({ mac, fam, device, codes, model, w: d.w, h: d.h, colors, say, prog: (a, b) => say(`${Math.round(a / b * 100)}%`) });
+    if (cancelled) throw new Error(tr("cancelled")); x.st = reply ? "ok" : "unsure"; x.msg = "";
+    if (!await keepSent(mac, { img: cv.toDataURL(), doc: kept.doc || serializeDoc(d), t: Date.now(), ok: !!reply })) { SA.stop = true; alert("The label was updated, but the design couldn't be kept on this phone: its storage is full."); }
+  } catch (e) { x.st = "fail"; x.msg = e.name === "NotFoundError" ? tr(saAuto() ? "Not found nearby" : "Not picked") : e.message; }
+  finally { if (device && device.gatt.connected) device.gatt.disconnect(); }
+}
+$("saGo").onclick = async () => {
+  if (SA.run) { SA.stop = true; saFoot(); return; } if (!saOpen().length) { $("saDlg").close(); return; } if (busy) return;
+  if (!saAuto() && !navigator.bluetooth) { alert("This browser can't use Bluetooth."); return; }
+  if (!SA.ok) { const n = saOpen().length; if (!confirm(`Replace the screens of ${n} labels?`)) return; SA.ok = true; if (!saAuto()) { saFoot(); return; } }
+  busy = SA.run = true; $("send").disabled = true; let lock = null; try { lock = await (saAuto() && navigator.wakeLock ? navigator.wakeLock.request("screen") : null); } catch {}
+  try { if (LIVE.on) stopLive(); if (!saAuto()) await saOne(saNext()); else for (const x of saOpen()) { if (SA.stop) break; if (!x.on) continue; await saOne(x); saDraw(); await sleep(300); } }
+  finally { busy = SA.run = SA.stop = false; $("send").disabled = false; if (lock) lock.release().catch(() => {}); saDraw(); PREV = null; renderProjects(); showLast(); renderLabState(); }
+};
+$("saX").onclick = () => { if (SA.run) { SA.stop = true; saFoot(); } else $("saDlg").close(); };
+$("saDlg").addEventListener("cancel", e => { if (SA.run) { e.preventDefault(); SA.stop = true; saFoot(); } });
+const projDrafts = p => p ? p.floors.flatMap(f => f.rooms.flatMap(r => r.devices.filter(d => labOf(d.mac).draft).map(d => d.mac))) : [];
+$("projSendAll").onclick = () => { closeSide($("projDrawer")); openSendAll(projDrafts(curProj())); };
 
 // ================= ⚙️ settings panel, backup and reset =================
 const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib", "wlModel", "lists"].includes(k) || /^(last|draft):/.test(k);
@@ -5782,6 +5929,45 @@ Object.assign(HE, {
   "Which floor of the project the room is on.": "באיזו קומה בפרויקט נמצא החדר.",
   "The label's Bluetooth address, if you know it. You can also choose the labels in the app later.": "כתובת ה-Bluetooth של התווית, אם ידועה. אפשר גם לבחור את התוויות באפליקציה אחר כך.",
   "Keep the first row as it is. The example rows are left out when you import, so you can leave them or delete them.": "אל תשנו את השורה הראשונה. שורות הדוגמה לא נכנסות בייבוא, אז אפשר להשאיר או למחוק אותן.",
+  "New template": "תבנית חדשה",
+  "Change template": "שינוי תבנית",
+  "Name of this template": "שם התבנית",
+  "This template has no fields, so every label will look the same. Save it anyway?": "בתבנית אין שדות, ולכן כל התוויות ייראו אותו דבר. לשמור בכל זאת?",
+  "New template opens an empty label. Add fields like {room} or {name}, and tap Done. The list then gets a column for each of them.": "תבנית חדשה פותחת תווית ריקה. הוסיפו שדות כמו {חדר} או {שם} והקישו על סיום. לכל שדה תתווסף עמודה ברשימה.",
+  "Templates": "תבניות",
+  "Automatic": "אוטומטי",
+  "Automatic: the link where there is one, otherwise a contact card from the phone or email.": "אוטומטי: הקישור אם יש, ואחרת כרטיס איש קשר מהטלפון או מהאימייל.",
+  "No template with this name, so the chosen one is used": "אין תבנית בשם הזה, לכן נבחרה התבנית של הרשימה",
+  "From the project column": "לפי עמודת הפרויקט",
+  "Same as the list": "כמו הרשימה",
+  "Template of this label": "התבנית של התווית הזו",
+  "Saving puts every label in its room with its design. Nothing is sent yet: after saving you can send them all, or one by one.": "השמירה מכניסה כל תווית לחדר שלה עם העיצוב שלה. עדיין לא נשלח כלום: אחרי השמירה אפשר לשלוח את כולן, או אחת אחת.",
+  "This template": "התבנית הזו",
+  "Whole project": "פרויקט שלם",
+  "Project from a file": "פרויקט מקובץ",
+  "Project to fill in": "פרויקט למילוי",
+  "Columns it uses": "העמודות שלה",
+  "One file for a whole project: its floors, rooms, people, labels and the template of each room. Fill it in on any computer, then import it here.": "קובץ אחד לפרויקט שלם: קומות, חדרים, אנשים, תוויות והתבנית של כל חדר. מלאו אותו בכל מחשב וייבאו אותו כאן.",
+  "Name of the project. If empty, the same as the row above.": "שם הפרויקט. אם ריק, כמו בשורה שמעל.",
+  "Name or number of the floor. If empty, the same as the row above.": "שם או מספר הקומה. אם ריק, כמו בשורה שמעל.",
+  "The design of this label: one of the names on the Templates sheet. If empty, the template chosen in the app.": "העיצוב של התווית: אחד השמות בגיליון התבניות. אם ריק, התבנית שנבחרה באפליקציה.",
+  "A link or text for the QR code. Where it is empty, the code is a contact card from the phone or email.": "קישור או טקסט לקוד ה-QR. איפה שריק, הקוד הוא כרטיס איש קשר מהטלפון או מהאימייל.",
+  "The label's Bluetooth address, for the labels you know it of. You can choose the others in the app later.": "כתובת ה-Bluetooth של התווית, למי שידועה. את השאר אפשר לבחור באפליקציה אחר כך.",
+  "Send all": "שליחה לכולן",
+  "Send the saved design": "שליחת העיצוב השמור",
+  "Waiting": "ממתינה",
+  "Sending…": "שולח…",
+  "No reply. Check the screen.": "אין תשובה. בדקו את המסך.",
+  "Not found nearby": "לא נמצאה בקרבת מקום",
+  "Not picked": "לא נבחרה",
+  "cancelled": "בוטל",
+  "Stopping after this label…": "עוצר אחרי התווית הזו…",
+  "There are no saved designs waiting to be sent.": "אין עיצובים שמורים שמחכים לשליחה.",
+  "Keep the app open and stay near the labels. The ones out of reach stay in the list, so you can walk closer and try them again.": "השאירו את האפליקציה פתוחה והישארו ליד התוויות. תוויות רחוקות מדי נשארות ברשימה, כדי שתוכלו להתקרב ולנסות שוב.",
+  "Chrome asks for each label: tap the button, then pick the label in Chrome's list. The Android app sends them all by itself.": "Chrome שואל על כל תווית: הקישו על הכפתור ובחרו את התווית ברשימה של Chrome. אפליקציית Android שולחת לכולן לבד.",
+  "this label's size isn't known. Pick it once with Bluetooth": "גודל התווית לא ידוע. בחרו אותה פעם אחת ב-Bluetooth",
+  "only the Android app can update NFC labels": "רק אפליקציית Android יכולה לעדכן תוויות NFC",
+  "that is a different label, so nothing was sent": "זו תווית אחרת, לכן לא נשלח כלום",
   "Save shape": "שמירת צורה", "Added. Save shape keeps it in My shapes.": "נוסף. שמירת צורה תשמור אותו בצורות שלי.",
   "Draw a new shape": "ציור צורה חדשה", "Save as shape": "שמירה כצורה", "Name": "שם", "Category": "קטגוריה", "Save": "שמירה", "My shape": "הצורה שלי", "Shape name": "שם הצורה",
   "Select several": "בחירה מרובה", "Clear all": "ניקוי הכול", "Restore default shapes": "שחזור צורות ברירת מחדל", "Default shapes restored.": "צורות ברירת המחדל שוחזרו.",
@@ -5808,6 +5994,13 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^Template "(.+)" saved\.$/, "התבנית \"$1\" נשמרה."],
+  [/^Replace the screens of (\d+) labels\?$/, "להחליף את המסך של $1 תוויות?"],
+  [/^Send all (\d+) saved designs$/, "שליחת כל $1 העיצובים השמורים"],
+  [/^Send (\d+) labels$/, "שליחה ל-$1 תוויות"],
+  [/^Try (\d+) again$/, "ניסיון נוסף ל-$1"],
+  [/^(\d+) of (\d+) sent$/, "נשלחו $1 מתוך $2"],
+  [/^(\d+) labels?, (\d+) to look at, (\d+) without an address yet$/, "$1 תוויות, $2 דורשות בדיקה, $3 עוד בלי כתובת"],
   [/^Replaces (\{.+\}) in the design\.$/, "נכנס במקום $1 בעיצוב."],
   [/^(\d+) rows?, (\d+) with a label$/, "$1 שורות, $2 עם תווית"],
   [/^(\d+) labels?, (\d+) to look at$/, "$1 תוויות, $2 דורשות בדיקה"],
@@ -5895,6 +6088,7 @@ const HE_RX = [
   [/^Label Studio backup: (\d+) presets, (\d+) projects\. Restore it in ⚙️ Settings → Restore\.$/, "גיבוי Label Studio: $1 תבניות, $2 פרויקטים. משחזרים בהגדרות ← שחזור."],
   [/^Replace everything in this app with the backup from (.+)\? What's here now will be lost\.$/, "להחליף את כל מה שבאפליקציה בגיבוי מ-$1? מה שיש כאן עכשיו יימחק."],
   [/^Waiting for the label… (\d+) s$/, "ממתין לתווית… $1 שנ׳"],
+  [/^Send ((?!to label$).+)$/, "שליחה: $1"],
 ];
 // pieces inside longer lines (label size details, places)
 const HE_SUB = [["black/white/red/yellow", "שחור/לבן/אדום/צהוב"], ["black/white/red", "שחור/לבן/אדום"], ["black/white", "שחור/לבן"], ["size unknown", "גודל לא ידוע"], ["address needed", "חסרה כתובת"], ["not seen now", "לא נראית כעת"], ["unknown model", "דגם לא ידוע"]];
