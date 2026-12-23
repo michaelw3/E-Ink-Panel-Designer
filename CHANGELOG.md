@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.1 (bug fix) – 2026-12-23
+- Emoji inside text are drawn properly. Before, they were filled with the text color, so ⛔ became a red dot.
+- Web app: the bars at the top and bottom of the screen match the app instead of being blue.
+
 ## 0.43.0 (new feature) – 2026-12-23
 - New pictures in Shapes: clean black outlines with red areas, sharp at any size and the same on every phone. They replace the phone's own emoji, which turned blotchy in three colors. Any emoji you type uses them too.
 - Save shape: a button under the canvas in every tab. It saves whatever is selected, also several items together, to My shapes or another category. Emoji and built-in shapes stay sharp when you resize them later.

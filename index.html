@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#0e1014">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.43.0</title>
+<title>Label Studio v0.43.1</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -291,7 +291,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.43.0 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.43.1 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -388,7 +388,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.43.0</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.43.1</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -1006,7 +1006,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.43.0";
+const VERSION = "0.43.1";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -1669,10 +1669,27 @@ const cloneDoc = d => ({ model: d.model, w: d.w, h: d.h, bg: d.bg.slice(), objec
 // ---------- drawing objects into a class array ----------
 const scratch = document.createElement("canvas"), sg = scratch.getContext("2d", { willReadFrequently: true });
 function scratchSize(w, h) { if (scratch.width < w) scratch.width = w; if (scratch.height < h) scratch.height = h; sg.clearRect(0, 0, scratch.width, scratch.height); }
+// Emoji inside text are drawn with the same drawings as in Shapes. In the line they are replaced by a wide space, and the browser tells where it ends up (right for Hebrew and mixed lines too)
+const EMO_RX = /\p{RI}\p{RI}|[0-9#*]\ufe0f?\u20e3|(?:\p{Emoji_Presentation}|\p{Extended_Pictographic}\ufe0f)[\u{1f3fb}-\u{1f3ff}]?(?:\u200d\p{Extended_Pictographic}\ufe0f?[\u{1f3fb}-\u{1f3ff}]?)*/gu;
+const hasEmo = s => s.search(EMO_RX) >= 0, GAP = "\u2003", spotCache = new Map();
+function lineSpots(parts, font, gap, rtl) { // left edge of every gap, from the left end of the line
+  const key = JSON.stringify([parts, font, rtl]); if (spotCache.has(key)) return spotCache.get(key);
+  const e = document.createElement("div"); e.dir = rtl ? "rtl" : "ltr"; e.style.cssText = "position:absolute;left:0;top:0;visibility:hidden;white-space:pre;width:max-content;letter-spacing:0"; e.style.font = font;
+  parts.forEach((p, i) => { if (i) { const g = document.createElement("i"); g.style.cssText = `display:inline-block;height:1px;width:${gap}px`; e.append(g); } e.append(p); });
+  document.body.append(e); const L = e.getBoundingClientRect().left, r = [...e.children].map(g => g.getBoundingClientRect().left - L); e.remove();
+  if (spotCache.size > 200) spotCache.clear(); spotCache.set(key, r); return r;
+}
 function textLayout(t) {
-  const lines = t.t.split("\n"); sg.font = fontStr(t);
+  const emos = [], lines = t.t.split("\n").map((l, i) => {
+    if (!hasEmo(l)) return l;
+    if (!EMO) { loadEmoji().then(() => { if (EMO) { drawMain(); if ($("ed").open) edRender(); } }); return l; }
+    const parts = [""], vs = []; let at = 0;
+    for (const m of l.matchAll(EMO_RX)) { const v = emoOf(m[0]); if (!v) continue; parts[parts.length - 1] += l.slice(at, m.index); parts.push(""); vs.push([m[0], v]); at = m.index + m[0].length; }
+    if (!vs.length) return l; parts[parts.length - 1] += l.slice(at); emos[i] = { parts, vs }; return parts.join(GAP);
+  });
+  sg.font = fontStr(t);
   const widths = lines.map(l => sg.measureText(l).width), wmax = Math.max(1, ...widths), lh = t.size * 1.2, hh = lines.length * lh;
-  return { lines, widths, wmax, lh, hh, bb: [t.x - wmax / 2 - t.size * 0.2, t.y - hh / 2 - t.size * 0.05, t.x + wmax / 2 + t.size * 0.2, t.y + hh / 2 + t.size * 0.05] };
+  return { lines, emos, widths, wmax, lh, hh, bb: [t.x - wmax / 2 - t.size * 0.2, t.y - hh / 2 - t.size * 0.05, t.x + wmax / 2 + t.size * 0.2, t.y + hh / 2 + t.size * 0.05] };
 }
 function rasterText(t, out, w, h) {
   const L = textLayout(t); t.bb = L.bb;
@@ -1690,13 +1707,21 @@ function rasterText(t, out, w, h) {
     else if (t.align === "right") { sg.textAlign = "right"; sg.fillText(l, t.x + L.wmax / 2, y); }
     else { sg.textAlign = "center"; sg.fillText(l, t.x, y); }
   });
-  sg.restore();
+  const gap = sg.measureText(GAP).width; sg.restore();
   const d = sg.getImageData(0, 0, rw, rh).data, boxc = t.color === 1 ? 0 : 1;
   for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) {
     const k = ((y - y0) * rw + (x - x0)) * 4;
     if (d[k + 3] < 128) continue;
     if (d[k] > 128) out[y * w + x] = t.color; else if (d[k + 2] > 128) out[y * w + x] = boxc;
   }
+  L.emos.forEach((e, i) => {
+    const wide = L.widths[i], left = t.align === "left" ? t.x - L.wmax / 2 : t.align === "right" ? t.x + L.wmax / 2 - wide : t.x - wide / 2;
+    const s = Math.max(8, Math.round(t.size * 1.4)), cy = t.y - L.hh / 2 + L.lh * (i + 0.5) - t.size * 0.04, spots = lineSpots(e.parts, fontStr(t), gap, hasHeb(L.lines[i]));
+    e.vs.forEach(([ch, v], k) => {
+      const p = shapePixels("emoji", s, 0, ch, v), X = Math.round(left + spots[k] + gap / 2 - s / 2), Y = Math.round(cy - s / 2);
+      for (let y = Math.max(0, -Y); y < s && Y + y < h; y++) for (let x = Math.max(0, -X); x < s && X + x < w; x++) { const c = p.cls[y * s + x]; if (c !== 255) out[(Y + y) * w + X + x] = c; }
+    });
+  });
 }
 function rasterImg(o, out, w, h) {
   const x0 = Math.round(o.x - o.dw / 2), y0 = Math.round(o.y - o.dh / 2);
@@ -1878,7 +1903,7 @@ function paint(canvas, cls, w, h) {
   for (let i = 0; i < w * h; i++) { const p = PALETTE[cls[i]] || PALETTE[1]; img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255; }
   g.putImageData(img, 0, 0);
 }
-const docFonts = d => Promise.all(d.objects.filter(o => o.type === "text").map(loadFont));
+const docFonts = d => Promise.all([...d.objects.filter(o => o.type === "text").map(loadFont), d.objects.some(o => o.type === "text" && hasEmo(o.t)) ? loadEmoji() : null]);
 
 // ---------- saving documents ----------
 function serializeDoc(d) {
@@ -4657,7 +4682,9 @@ $("sDefModel").onchange = () => {
   if (S.defModel && !target) { setModel(S.defModel); drawMain(); status(`Canvas set to ${modelText(S.defModel)}.`); }
 };
 onChip("sLang", v => { setS("lang", v); const l = v === "auto" ? (/^he|^iw/i.test(navigator.language || "") ? "he" : "en") : v; if (l !== LANG) { status("Switching language…"); setTimeout(() => location.reload(), 150); } });
-onChip("sTheme", v => { setS("theme", v); document.documentElement.dataset.theme = v; });
+onChip("sTheme", v => { setS("theme", v); document.documentElement.dataset.theme = v; barColor(); });
+const barColor = () => { document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim(); }; // the phone's bars around the web app
+barColor(); matchMedia("(prefers-color-scheme: dark)").addEventListener("change", barColor);
 onChip("sScanSec", v => setS("scanSec", +v));
 onChip("sMinRssi", v => { setS("minRssi", +v); renderDevices(); });
 onChip("sConfirm", v => setS("confirm", v));
