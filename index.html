@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.46.0</title>
+<title>Label Studio v0.47.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -299,7 +299,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.46.0 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.47.0 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -397,7 +397,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.46.0</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.47.0</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <div id="toast" class="toast" popover="manual" role="status"></div>
 <dialog id="presetsPanel" class="side">
@@ -547,6 +547,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="panel" id="p-text" hidden>
     <div id="plSel" hidden>
       <p class="hint" style="margin:0">Shows the people of each room. The names here are examples.</p>
+      <div class="chips segm" data-name="pldir" style="margin-top:8px"><button class="chip" data-v="auto">Automatic</button><button class="chip" data-v="col">Vertical</button><button class="chip" data-v="row">Horizontal</button></div>
       <label class="field"><span>Width %</span><input id="plW" type="range" min="10" max="100" value="88"></label><label class="field"><span>Height %</span><input id="plH" type="range" min="10" max="100" value="60"></label>
       <div class="row" style="margin-top:8px;flex-wrap:wrap;justify-content:flex-start;gap:8px"><button id="plFont" type="button" class="btn fontbtn" aria-label="Font"></button><div class="chips segm" data-name="plal"><button class="chip" data-v="right" aria-label="Align right"><i data-ic="alignR"></i></button><button class="chip" data-v="center" aria-label="Center"><i data-ic="alignC"></i></button><button class="chip" data-v="left" aria-label="Align left"><i data-ic="alignL"></i></button></div><div class="chips colors" data-name="plcol"></div><label class="tog"><input id="plQr" type="checkbox"> QR code for each person</label><button id="plDel" class="btn danger"><i data-ic="trash"></i>Delete</button></div>
     </div>
@@ -781,6 +782,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li><li>The path above the label shows its project, floor and room. Tap the room to switch to another room on that floor, the floor to pick another floor and room, or the project to pick project, floor and room. This only changes which label you work on; nothing is moved.</li><li>Each label keeps its own design. The line under the canvas says if it was sent, saved but not sent, or not saved. <b>Save</b> keeps it for that label without sending. When you switch labels with unsaved changes, the app asks first.</li><li>A label with nothing saved opens empty. <b>Use previous design</b> puts the last design there, so you can send the same one to several labels.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>Labels from a list</span></summary><div class="hbody"><p>Make many labels at once: one template, and a list with one row per label. Open it from the menu or from Projects.</p><ul>
 <li><b>Template</b>: pick a ready-made one, or tap <b>New template</b>: an empty label opens, and you add fields such as <b>{room}</b> or <b>{name}</b> under Text, and <b>From a list</b> under QR. The list then gets a column for each field. Every preset with fields can be used too.</li>
+<li><b>People list</b> shows everyone in the room, with or without a QR code each. Tap it in the editor to list them <b>Vertical</b> or <b>Horizontal</b>. The names you see there are samples.</li>
 <li><b>List</b>: type it, paste cells from Excel or Google Sheets, or import .xlsx or .csv (up to 500 rows). A column with the label's address (MAC) is recognized. If each person has a row, rows of the same room are joined. Without addresses, <b>Choose labels one by one</b> walks you through the rooms.</li>
 <li><b>File to fill in</b>: an empty Excel or CSV file with the right columns for your template, sample rows and an explanation. Send it to whoever has the details, then import it.</li>
 <li><b>Whole project</b>: the same kind of file with columns for project, floor, room and template, so every room can have its own design. Get it with <b>Project from a file</b> under Projects. Importing it creates the project with its floors, rooms and labels. The MAC column is always there, and rows without an address are fine.</li>
@@ -845,6 +847,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li><li>הנתיב מעל התווית מציג את הפרויקט, הקומה והחדר שלה. הקישו על החדר כדי לעבור לחדר אחר באותה קומה, על הקומה כדי לבחור קומה וחדר, או על הפרויקט כדי לבחור פרויקט, קומה וחדר. זה רק מחליף את התווית שעליה עובדים; שום דבר לא זז.</li><li>לכל תווית יש עיצוב משלה. השורה מתחת לקנבס מראה אם הוא נשלח, נשמר ולא נשלח, או לא נשמר. <b>שמירה</b> שומרת אותו לתווית בלי לשלוח. כשעוברים לתווית אחרת עם שינויים שלא נשמרו, האפליקציה שואלת קודם.</li><li>תווית שלא נשמר לה כלום נפתחת ריקה. <b>שימוש בעיצוב הקודם</b> מביא לשם את העיצוב האחרון, כדי לשלוח אותו לכמה תוויות.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>תוויות מרשימה</span></summary><div class="hbody"><p>יוצרים הרבה תוויות בבת אחת: תבנית אחת ורשימה עם שורה לכל תווית. פותחים מהתפריט או מהפרויקטים.</p><ul>
 <li><b>תבנית</b>: בוחרים תבנית מוכנה, או מקישים על <b>תבנית חדשה</b>: נפתחת תווית ריקה, ומוסיפים שדות כמו <b>{חדר}</b> או <b>{שם}</b> תחת טקסט, ו<b>מרשימה</b> תחת QR. לכל שדה מתווספת עמודה ברשימה. אפשר להשתמש גם בכל תבנית שמורה עם שדות.</li>
+<li><b>רשימת אנשים</b> מציגה את כל מי שבחדר, עם או בלי קוד QR לכל אחד. הקישו עליה בעורך כדי לסדר <b>לאורך</b> או <b>לרוחב</b>. השמות שמופיעים שם הם דוגמה.</li>
 <li><b>רשימה</b>: מקלידים, מדביקים תאים מ-Excel או מ-Google Sheets, או מייבאים קובץ ‎.xlsx או ‎.csv (עד 500 שורות). עמודה עם כתובת התווית (MAC) מזוהה לבד. אם יש שורה לכל אדם, שורות של אותו חדר מתאחדות. בלי כתובות, <b>בחירת תוויות אחת אחת</b> מעבירה אתכם בין החדרים.</li>
 <li><b>קובץ למילוי</b>: קובץ Excel או CSV ריק עם העמודות המתאימות לתבנית, שורות לדוגמה והסבר. שולחים למי שמחזיק בפרטים, ואז מייבאים.</li>
 <li><b>פרויקט שלם</b>: קובץ כזה עם עמודות לפרויקט, קומה, חדר ותבנית, כך שלכל חדר יכול להיות עיצוב משלו. מקבלים אותו דרך <b>פרויקט מקובץ</b> תחת פרויקטים. הייבוא יוצר את הפרויקט עם הקומות, החדרים והתוויות. עמודת ה-MAC תמיד שם, ושורות בלי כתובת הן בסדר.</li>
@@ -881,7 +884,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dbody abt">
     <img src="icons/icon-192.png" width="84" height="84" alt="">
     <h3 data-notr>Label Studio</h3>
-    <p class="hint"><span>Version 0.46.0</span> · <span class="bld" data-notr></span></p>
+    <p class="hint"><span>Version 0.47.0</span> · <span class="bld" data-notr></span></p>
     <p>Design e-ink labels on your phone and send them over Bluetooth or NFC. No account, no cloud: your designs, lists and projects stay on this device.</p>
     <p class="abn"><span>Developed by</span><b data-notr>Michael Werner</b></p>
     <div class="abl"><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer" target="_blank" rel="noopener"><i data-ic="code"></i>Source code on GitHub</a><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer/issues" target="_blank" rel="noopener"><i data-ic="mail"></i>Report a problem or suggest something</a><button class="btn" data-open="licDlg"><i data-ic="note"></i>Open-source licenses</button><button class="btn" id="abNews"><i data-ic="spark"></i>What's new</button></div>
@@ -1123,7 +1126,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.46.0";
+const VERSION = "0.47.0";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -4855,17 +4858,26 @@ function peopleItems(o, list) { // the box { x, y, w, h } filled with ordinary t
   if (!o.qr || !list.some(p => p.qr)) { // names only: one block, or two columns when that makes them clearly bigger
     const names = list.map(p => p.name), al = o.align || "center";
     const block = (part, x, w) => { const t = fitText({ ...base, t: part.join("\n"), x, y: o.y, size: o.h * 0.36, align: al }, w, o.h, part.length === 1), W1 = textLayout(t).wmax; if (al === "left") t.x = x - w / 2 + W1 / 2; if (al === "right") t.x = x + w / 2 - W1 / 2; return t; };
-    const one = [block(names, o.x, o.w)]; if (n < 4) return one;
+    if (o.dir === "row" && n > 1) { // side by side, all the same size
+      const cw = o.w / n, t = names.map((nm, i) => fitText({ ...base, t: nm, x: o.x + ((rtl ? n - 1 - i : i) - (n - 1) / 2) * cw, y: o.y, size: o.h * 0.36, align: "center" }, cw * 0.92, o.h)), s = Math.min(...t.map(x => x.size)); t.forEach(x => x.size = s); return t;
+    }
+    const one = [block(names, o.x, o.w)]; if (n < 4 || o.dir === "col") return one;
     const half = Math.ceil(n / 2), w = o.w * 0.48, L = o.x - o.w * 0.26, R = o.x + o.w * 0.26, two = [block(names.slice(0, half), rtl ? R : L, w), block(names.slice(half), rtl ? L : R, w)], s = Math.min(two[0].size, two[1].size);
     if (s < one[0].size * 1.25) return one;
     const lh = s * 1.2; two.forEach((t, i) => { const k = i ? n - half : half; t.size = s; t.y = o.y - (half - k) * lh / 2; const W1 = textLayout(t).wmax, cx = (i === 0) === rtl ? R : L; t.x = al === "left" ? cx - w / 2 + W1 / 2 : al === "right" ? cx + w / 2 - W1 / 2 : cx; });
     return two;
   }
+  if (o.dir === "col") { // one below the other: the code, and the name beside it
+    const ch = o.h / n, q = Math.min(ch * 0.92, o.w * 0.45), gap = Math.max(6, q * 0.12), nw = o.w - q - gap, s = rtl ? 1 : -1;
+    const T = list.map(p => fitText({ ...base, t: p.name || "", x: 0, y: 0, size: Math.min(ch * 0.42, o.h * 0.2), align: rtl ? "right" : "left" }, nw, ch * 0.92)), size = Math.min(...T.filter(t => t.t).map(t => t.size)); T.forEach(t => t.size = size);
+    const wide = T.map(t => t.t ? textLayout(t).wmax : 0), all = q + gap + Math.max(...wide), al = o.align || "center", mid = al === "left" ? x0 + all / 2 : al === "right" ? x0 + o.w - all / 2 : o.x, edge = mid + s * all / 2; // the outer side of the codes
+    return list.flatMap((p, i) => { const cy = y0 + (i + 0.5) * ch, t = T[i], r = []; if (p.qr) r.push({ type: "qr", text: p.qr, bytes: utf8Str(p.qr), qtype: "text", qf: { text: p.qr }, x: edge - s * q / 2, y: cy, size: q, color: 0 }); if (t.t) { t.x = edge - s * (q + gap + wide[i] / 2); t.y = cy; r.push(t); } return r; });
+  }
   // with QR codes: try every number of columns, name under the code or beside it, and keep the biggest codes
   let best = null;
-  for (let c = 1; c <= n; c++) {
+  for (let c = o.dir === "row" ? n : 1; c <= n; c++) {
     const r = Math.ceil(n / c), cw = o.w / c, ch = o.h / r, th = Math.min(ch * 0.3, o.h * 0.16);
-    for (const side of [false, true]) { const q = side ? Math.min(ch * 0.96, cw * 0.46) : Math.min(cw * 0.94, ch - th), nw = side ? cw - q - 8 : cw * 0.94; if (nw < 24) continue; const score = q * (side && nw < q ? 0.9 : 1); if (!best || score > best.score + 0.5) best = { score, c, r, cw, ch, th, side, q, nw }; }
+    for (const side of o.dir === "row" ? [false] : [false, true]) { const q = side ? Math.min(ch * 0.96, cw * 0.46) : Math.min(cw * 0.94, ch - th), nw = side ? cw - q - 8 : cw * 0.94; if (nw < 24) continue; const score = q * (side && nw < q ? 0.9 : 1); if (!best || score > best.score + 0.5) best = { score, c, r, cw, ch, th, side, q, nw }; }
   }
   const out = [], b = best, tx = [];
   list.forEach((p, i) => {
@@ -4958,10 +4970,11 @@ $("plH").addEventListener("input", () => editSel(o => { if (o.type === "people")
 $("plQr").onchange = () => editSel(o => { if (o.type === "people") o.qr = $("plQr").checked; });
 $("plDel").onclick = () => deleteSel();
 $("plFont").onclick = () => pickFont($("plFont").value, "", f => { setFontBtn("plFont", f); editSel(o => { o.font = f; }); loadFont({ font: f, size: 40, bold: true }).then(edRender); });
+onChip("pldir", v => editSel(o => { if (o.type === "people") { if (v === "auto") delete o.dir; else o.dir = v; } }));
 onChip("plcol", v => editSel(o => { if (o.type === "people") o.color = +v; })); onChip("plal", v => editSel(o => { if (o.type === "people") o.align = v; }));
 function peoplePanel(o) {
   const on = !!o && o.type === "people"; $("plSel").hidden = !on; $("tMain").hidden = on; if (!on) return;
-  $("plW").value = Math.round(o.w / W * 100); $("plH").value = Math.round(o.h / H * 100); $("plQr").checked = !!o.qr; setFontBtn("plFont", o.font || "Heebo"); setVal("plcol", o.color || 0); setVal("plal", o.align || "center");
+  $("plW").value = Math.round(o.w / W * 100); $("plH").value = Math.round(o.h / H * 100); $("plQr").checked = !!o.qr; setFontBtn("plFont", o.font || "Heebo"); setVal("plcol", o.color || 0); setVal("plal", o.align || "center"); setVal("pldir", o.dir || "auto");
 }
 $("qField").onclick = async () => {
   try { await loadLib("qrgen"); } catch (e) { alert(e.message); return; }
@@ -5968,6 +5981,8 @@ Object.assign(HE, {
   "this label's size isn't known. Pick it once with Bluetooth": "גודל התווית לא ידוע. בחרו אותה פעם אחת ב-Bluetooth",
   "only the Android app can update NFC labels": "רק אפליקציית Android יכולה לעדכן תוויות NFC",
   "that is a different label, so nothing was sent": "זו תווית אחרת, לכן לא נשלח כלום",
+  "Vertical": "לאורך",
+  "Horizontal": "לרוחב",
   "Save shape": "שמירת צורה", "Added. Save shape keeps it in My shapes.": "נוסף. שמירת צורה תשמור אותו בצורות שלי.",
   "Draw a new shape": "ציור צורה חדשה", "Save as shape": "שמירה כצורה", "Name": "שם", "Category": "קטגוריה", "Save": "שמירה", "My shape": "הצורה שלי", "Shape name": "שם הצורה",
   "Select several": "בחירה מרובה", "Clear all": "ניקוי הכול", "Restore default shapes": "שחזור צורות ברירת מחדל", "Default shapes restored.": "צורות ברירת המחדל שוחזרו.",

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.47.0 (new feature) – 2026-12-23
+- People list: choose Vertical (one below the other, with each name beside its QR code), Horizontal, or Automatic.
+
 ## 0.46.0 (new feature) – 2026-12-23
 - New template, right in the template picker: opens an empty label in the editor, where you add {room}, {name} and other fields. Change this template works the same way, and your design on the main screen stays as it is.
 - The list follows the template: every field gets its column, and empty columns it doesn't need go away.
