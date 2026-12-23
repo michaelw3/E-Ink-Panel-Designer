@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.42.0</title>
+<title>Label Studio v0.43.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -135,6 +135,7 @@ dialog.full[open]{display:flex;flex-direction:column}
 #ed .panel,#prep .panel{flex:none;height:clamp(170px,36dvh,340px);max-height:none}
 #ed .stage{align-items:safe flex-start;padding:12px 10px}
 .zoombar{display:flex;align-items:center;gap:8px;padding:4px 12px;font-size:12px;color:var(--mut);background:var(--stage)}
+.zoombar .btn{flex:none;height:34px;min-height:0;padding:0 10px;font-size:12.5px}
 .zoombar .icon{width:34px;height:34px;border-radius:10px}
 .zoombar .icon svg.ic{width:16px;height:16px}
 .panel{padding:12px 16px 10px;max-height:38dvh;overflow:auto;background:var(--card);border-top:1px solid var(--line)}
@@ -290,7 +291,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.42.0 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.43.0 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -387,7 +388,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.42.0</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.43.0</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -502,10 +503,10 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 
 <!-- ================= canvas editor ================= -->
 <dialog id="ed" class="full">
-  <div class="edtop"><button id="edCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b>Edit design</b><span class="sp"></span>
+  <div class="edtop"><button id="edCancel" class="icon" aria-label="Cancel"><i data-ic="x"></i></button><b>Edit</b><span class="sp"></span>
     <button id="edUndo" class="icon plain" aria-label="Undo"><i data-ic="undo"></i></button><button id="edRedo" class="icon plain" aria-label="Redo"><i data-ic="redo"></i></button><button id="edPreset" class="icon plain" aria-label="Save as preset"><i data-ic="bookmark"></i></button><button id="edDone" class="primary sm">Done</button></div>
   <div class="stage" id="edStage"><canvas id="edCanvas"></canvas></div>
-  <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out"><i data-ic="minus"></i></button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in"><i data-ic="plus"></i></button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span></div>
+  <div class="zoombar"><button id="zoomOut" class="icon" aria-label="Zoom out"><i data-ic="minus"></i></button><span id="zoomV">Fit</span><button id="zoomIn" class="icon" aria-label="Zoom in"><i data-ic="plus"></i></button><span id="edHint" style="margin-left:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0"></span><button id="zSave" class="btn" hidden><i data-ic="bookmark"></i>Save shape</button></div>
   <div class="panel" id="p-move">
     <div class="row" style="margin-bottom:8px;justify-content:flex-start;gap:10px"><span class="hint" style="margin:0">Select</span><div class="chips segm" data-name="msel" style="flex:1"><button class="chip" data-v="tap">Tap</button><button class="chip" data-v="box">Box</button><button class="chip" data-v="lasso">Lasso</button></div></div>
     <div class="btnrow" id="objActs" style="margin-top:0"><button id="oFront" class="btn" title="To front"><i data-ic="front"></i>Front</button><button id="oUp" class="btn" aria-label="Up one layer"><i data-ic="up"></i></button><button id="oDown" class="btn" aria-label="Down one layer"><i data-ic="dn"></i></button><button id="oBack" class="btn" title="To back"><i data-ic="backL"></i>Back</button><button id="oDup" class="btn"><i data-ic="copy"></i>Copy</button><button id="oSaveShape" class="btn"><i data-ic="bookmark"></i>Save as shape</button><button id="oDel" class="btn danger" aria-label="Delete"><i data-ic="trash"></i></button></div>
@@ -564,7 +565,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <div class="row" id="sEmojiRow" style="margin-top:8px" hidden><input id="eText" type="text" placeholder="Or type / paste any emoji" style="flex:1"><button id="eAdd" class="btn"><i data-ic="plus"></i>Add</button></div>
     <div class="btnrow"><button id="sManage" class="btn"><i data-ic="edit"></i>Edit</button><button id="sDraw" class="btn"><i data-ic="pen"></i>Draw a new shape</button><label class="file btn"><input id="shImport" type="file" accept="image/*,.zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label><button id="shExport" class="btn"><i data-ic="share"></i>Export</button></div>
     <p class="hint" style="margin-top:4px">Import a picture to turn it into a shape, or a shapes file someone shared. Export shares your own shapes (in Edit: the selected ones).</p>
-    <p class="hint" id="sHint">Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. To save your own: Draw a new shape, or select anything on the canvas, then Move → Save as shape. Tap + to add a category.</p>
+    <p class="hint" id="sHint">Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. To save your own: Draw a new shape, or select anything on the canvas and tap Save shape. Tap + to add a category.</p>
   </div>
   <div class="panel" id="p-qr" hidden>
     <div class="chips" id="qrNew"><button class="chip" data-v="url"><i data-ic="globe"></i>Website</button><button class="chip" data-v="vcard"><i data-ic="user"></i>Contact card</button><button class="chip" data-v="wifi"><i data-ic="wifi"></i>Wi-Fi</button><button class="chip" data-v="tel"><i data-ic="phone"></i>Phone call</button><button class="chip" data-v="email"><i data-ic="mail"></i>Email</button><button class="chip" data-v="text"><i data-ic="note"></i>Text</button></div>
@@ -748,8 +749,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>For a photo of a label: shoot straight on, even light, no reflections, and put the four corners on the grey screen.</li>
 <li>QR codes in photos are found and redrawn sharp.</li>
 <li>In <i data-ic="palette" class="hi"></i><b>Colors</b>, <i data-ic="clean" class="hi"></i><b>Clean background</b> gives clean white. If thin text disappears, lower <b>Remove specks</b>.</li></ul></div></details>
-<details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>Shapes</span></summary><div class="hbody"><ul><li>Tabs: <b>Symbols, Holidays, Work, Sport, Emoji, My shapes</b>. Tap a tile to add it, then resize or recolor it.</li>
-<li><b>Your own shapes</b>: select anything on the canvas, then Move → <i data-ic="bookmark" class="hi"></i><b>Save as shape</b>, pick a name and category. <i data-ic="pen" class="hi"></i><b>Draw a new shape</b> opens an empty canvas of its own: set its size, draw with pen, line, box, circle, fill or eraser, then Save. In Edit, select one of your shapes and tap Draw a new shape to redraw it.</li>
+<details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>Shapes</span></summary><div class="hbody"><ul><li>Tabs: <b>Symbols, Holidays, Work, Sport, Emoji, My shapes</b>. Tap a tile to add it, then resize or recolor it.</li><li>Any emoji you type or paste becomes a drawing made for these labels. Add it, then tap <b>Save shape</b> to keep it in My shapes.</li>
+<li><b>Your own shapes</b>: select anything on the canvas, tap <i data-ic="bookmark" class="hi"></i><b>Save shape</b> under the canvas (it is there in every tab, also for several ticked items), pick a name and category. <i data-ic="pen" class="hi"></i><b>Draw a new shape</b> opens an empty canvas of its own: set its size, draw with pen, line, box, circle, fill or eraser, then Save. In Edit, select one of your shapes and tap Draw a new shape to redraw it.</li>
 <li>The tabs scroll sideways (arrows show there are more). Tap <b>+</b> to add your own category; in Edit you can rename or delete it (its shapes move to My shapes).</li>
 <li><i data-ic="edit" class="hi"></i><b>Edit</b> (next to the tabs): select shapes to rename, move to another category or delete. Settings → <b>Restore default shapes</b> brings back built-in ones.</li>
 <li><b>Import</b> a picture to make it a shape, or a shapes file someone shared. <b>Export</b> shares your own shapes.</li></ul></div></details>
@@ -803,8 +804,8 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>לצילום של תווית: צלמו ישר מול התווית, בתאורה אחידה ובלי השתקפויות, ושימו את ארבע הפינות על המסך האפור.</li>
 <li>קודי QR בצילום מזוהים ומצוירים מחדש חדים.</li>
 <li>ב<i data-ic="palette" class="hi"></i><b>צבעים</b>, <i data-ic="clean" class="hi"></i><b>ניקוי רקע</b> נותן לבן נקי. אם טקסט דק נעלם, הורידו את <b>הסרת נקודות</b>.</li></ul></div></details>
-<details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>צורות</span></summary><div class="hbody"><ul><li>לשוניות: <b>סמלים, חגים, עבודה, ספורט, אימוג׳י, הצורות שלי</b>. הקישו על צורה כדי להוסיף, ואז שנו גודל או צבע.</li>
-<li><b>צורות משלכם</b>: בחרו כל פריט בקנבס ואז הזזה ← <i data-ic="bookmark" class="hi"></i><b>שמירה כצורה</b>, בחרו שם וקטגוריה. <i data-ic="pen" class="hi"></i><b>ציור צורה חדשה</b> פותח קנבס ריק משלו: קבעו גודל, ציירו בעט, קו, מלבן, עיגול, מילוי או מחק, ואז שמירה. בעריכה, בחרו צורה שלכם והקישו ציור צורה חדשה כדי לצייר אותה מחדש.</li>
+<details class="hsec" open data-tab="shapes"><summary><span class="mi"><i data-ic="shapes" class="hi"></i></span><span>צורות</span></summary><div class="hbody"><ul><li>לשוניות: <b>סמלים, חגים, עבודה, ספורט, אימוג׳י, הצורות שלי</b>. הקישו על צורה כדי להוסיף, ואז שנו גודל או צבע.</li><li>כל אימוג׳י שמקלידים או מדביקים הופך לציור שמתאים לתוויות האלה. הוסיפו אותו והקישו <b>שמירת צורה</b> כדי לשמור אותו בצורות שלי.</li>
+<li><b>צורות משלכם</b>: בחרו כל פריט בקנבס והקישו <i data-ic="bookmark" class="hi"></i><b>שמירת צורה</b> מתחת לקנבס (הכפתור מופיע בכל לשונית, גם לכמה פריטים מסומנים), בחרו שם וקטגוריה. <i data-ic="pen" class="hi"></i><b>ציור צורה חדשה</b> פותח קנבס ריק משלו: קבעו גודל, ציירו בעט, קו, מלבן, עיגול, מילוי או מחק, ואז שמירה. בעריכה, בחרו צורה שלכם והקישו ציור צורה חדשה כדי לצייר אותה מחדש.</li>
 <li>הלשוניות נגללות הצידה (חיצים מראים שיש עוד). הקישו <b>+</b> כדי להוסיף קטגוריה משלכם; בעריכה אפשר לשנות לה שם או למחוק אותה (הצורות עוברות להצורות שלי).</li>
 <li><i data-ic="edit" class="hi"></i><b>עריכה</b> (ליד הלשוניות): בחרו צורות לשינוי שם, העברה לקטגוריה אחרת או מחיקה. הגדרות ← <b>שחזור צורות ברירת מחדל</b> מחזיר את המובנות.</li>
 <li><b>ייבוא</b> תמונה כדי להפוך אותה לצורה, או קובץ צורות ששיתפו איתכם. <b>ייצוא</b> משתף את הצורות שלכם.</li></ul></div></details>
@@ -852,6 +853,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
       <div class="lic" data-notr><b>qrcode-generator</b><span class="hint">MIT License · Copyright (c) 2009 Kazuhiko Arase</span><span class="hint lf" >Drawing QR codes</span><a href="https://github.com/kazuhikoarase/qrcode-generator" target="_blank" rel="noopener">github.com/kazuhikoarase/qrcode-generator</a></div>
       <div class="lic" data-notr><b>jsQR</b><span class="hint">Apache License 2.0 · Copyright Cosmo Wolfe</span><span class="hint lf" >Reading QR codes from photos</span><a href="https://github.com/cozmo/jsQR" target="_blank" rel="noopener">github.com/cozmo/jsQR</a></div>
       <div class="lic" data-notr><b>43 fonts</b><span class="hint">SIL Open Font License 1.1 (Permanent Marker: Apache License 2.0) · Copyright their authors</span><span class="hint lf">Fonts for text and for the app itself</span><a href="fonts/LICENSES.txt" target="_blank" rel="noopener">fonts/LICENSES.txt</a></div>
+      <div class="lic" data-notr><b>OpenMoji</b><span class="hint">Creative Commons Attribution-ShareAlike 4.0 · All emojis designed by OpenMoji, the open-source emoji and icon project</span><span class="hint lf">Emoji and pictures in Shapes. Changed here: colors reduced to black, white, red and yellow, restroom signs redrawn. libs/emoji.json is under the same license.</span><a href="https://openmoji.org" target="_blank" rel="noopener">openmoji.org</a></div>
       <div class="lic" data-notr data-apponly><b>Capacitor</b><span class="hint">MIT License · Copyright (c) 2017-present Drifty Co.</span><span class="hint lf" >Runs the app on Android</span><a href="https://github.com/ionic-team/capacitor" target="_blank" rel="noopener">github.com/ionic-team/capacitor</a></div>
       <div class="lic" data-notr data-apponly><b>capacitor-file-opener</b><span class="hint">MIT License · Copyright (c) 2022 Robin Genz</span><span class="hint lf">Opening the update on Android</span><a href="https://github.com/capawesome-team/capacitor-plugins" target="_blank" rel="noopener">github.com/capawesome-team/capacitor-plugins</a></div>
       <div class="lic" data-notr data-apponly><b>@capacitor/filesystem, @capacitor/share, @capacitor/file-transfer</b><span class="hint">MIT License · Copyright (c) 2020-present Ionic</span><span class="hint lf" >Saving and sharing files on Android</span><a href="https://github.com/ionic-team/capacitor-plugins" target="_blank" rel="noopener">github.com/ionic-team/capacitor-plugins</a></div>
@@ -1004,7 +1006,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.42.0";
+const VERSION = "0.43.0";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -1709,7 +1711,31 @@ function rasterImg(o, out, w, h) {
   }
 }
 const shapeCache = new Map();
-// Emoji become shapes: dark parts black, red parts red, light parts white, with a black outline so they read on the label
+// Emoji drawings (OpenMoji, reduced to the label's colors): the same on every phone and sharp at any size. A drawing is kept in the design itself (o.v),
+// as a list of [path, fill, line, line width, cap*3+join, matrix] on a 72×72 field; colors 0 black, 1 white, 2 red, 3 yellow, -1 none
+let EMO = null, emoP = null;
+const emoKey = ch => ch.replace(/\ufe0f|[\u{1f3fb}-\u{1f3ff}]/gu, "");
+const loadEmoji = () => emoP ||= fetch("libs/emoji.json").then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { EMO = j; }).catch(() => { emoP = null; });
+const emoOf = ch => EMO && ch !== "_" && EMO[emoKey(ch)] || null;
+const okDrawing = v => Array.isArray(v) && v.length < 400 && v.every(o => Array.isArray(o) && typeof o[0] === "string" && Number.isInteger(o[1]) && Number.isInteger(o[2]) && o[1] < 4 && o[2] < 4);
+function drawingPixels(v, size, color) {
+  const k = size / 72, yel = COLORS === "BWRY", RGB = [[0, 0, 0], [255, 255, 255], [255, 0, 0], [255, 255, 0]], css = c => `rgb(${RGB[c === 3 && !yel ? 1 : c]})`;
+  scratchSize(size, size); sg.save();
+  for (const [d, f, l, w = 1, cj = 0, m] of v) {
+    const p = new Path2D(d); m ? sg.setTransform(k * m[0], k * m[1], k * m[2], k * m[3], k * m[4], k * m[5]) : sg.setTransform(k, 0, 0, k, 0, 0);
+    if (f >= 0) { sg.fillStyle = css(f); sg.fill(p); }
+    if (l >= 0) { sg.strokeStyle = css(l); sg.lineWidth = Math.max(w, 1.6 / k); sg.lineCap = ["butt", "round", "square"][cj / 3 | 0]; sg.lineJoin = ["miter", "round", "bevel"][cj % 3]; sg.stroke(p); }
+  }
+  sg.restore();
+  const a = sg.getImageData(0, 0, size, size).data, cls = new Uint8Array(size * size).fill(255);
+  for (let i = 0; i < cls.length; i++) {
+    const q = i * 4; if (a[q + 3] < 128) continue;
+    let b = 0, bd = 1e9; for (let c = 0; c < (yel ? 4 : 3); c++) { const e = (a[q] - RGB[c][0]) ** 2 + (a[q + 1] - RGB[c][1]) ** 2 + (a[q + 2] - RGB[c][2]) ** 2; if (e < bd) { bd = e; b = c; } }
+    cls[i] = b || color;
+  }
+  return { w: size, h: size, cls };
+}
+// Without a drawing (older designs, brand-new emoji) the phone's own emoji are converted: dark parts black, red parts red, light parts white, with a black outline so they read on the label
 function emojiPixels(ch, size, color) {
   const pad = Math.ceil(size * 0.06) + 2, S = size + pad * 2; scratchSize(S, S);
   sg.save(); sg.font = `${Math.round(size * 0.86)}px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif`; sg.textAlign = "center"; sg.textBaseline = "middle";
@@ -1759,11 +1785,11 @@ function emojiOk(ch) {
   // a big blank blob with only an outline isn't worth it; thin line drawings (⚙️ 🎵) are fine
   return inside > 0 && ((ink - p.edges) / inside > 0.05 || inside / (p.w * p.h) < 0.3);
 }
-function shapePixels(kind, size, color, ch) {
-  const key = kind + (ch || "") + size + "/" + color + (kind === "emoji" && COLORS === "BWRY" ? "y" : "");
+function shapePixels(kind, size, color, ch, v) {
+  const key = kind + (ch || "") + (v ? "v" : "") + size + "/" + color + (kind === "emoji" && COLORS === "BWRY" ? "y" : "");
   if (shapeCache.has(key)) return shapeCache.get(key);
   let res;
-  if (kind === "emoji") res = emojiPixels(ch, size, color);
+  if (kind === "emoji") res = v ? drawingPixels(v, size, color) : emojiPixels(ch, size, color);
   else if (SPRITES[kind]) {
     const sp = SPRITES[kind], cell = Math.max(1, Math.floor(size / sp[0].length)), sw = cell * sp[0].length, sh = cell * sp.length, cls = new Uint8Array(sw * sh).fill(255);
     sp.forEach((row, r) => [...row].forEach((ch, c) => {
@@ -1806,7 +1832,7 @@ function rasterShape(o, out, w, h) {
     ring(m, t * 2); ring(m2, Math.max(1, Math.round(t / 2)));
     o.bb = [0, 0, w, h]; return;
   }
-  const p = xformPixels(o.kind === "custom" ? bmpPixels(o.bmp, Math.max(8, Math.round(o.size)), o.color) : shapePixels(o.kind, Math.max(8, Math.round(o.size)), o.color, o.ch), o.rot, o.fx, o.fy), x0 = Math.round(o.x - p.w / 2), y0 = Math.round(o.y - p.h / 2);
+  const p = xformPixels(o.kind === "custom" ? bmpPixels(o.bmp, Math.max(8, Math.round(o.size)), o.color) : shapePixels(o.kind, Math.max(8, Math.round(o.size)), o.color, o.ch, o.v), o.rot, o.fx, o.fy), x0 = Math.round(o.x - p.w / 2), y0 = Math.round(o.y - p.h / 2);
   o.bb = [x0, y0, x0 + p.w, y0 + p.h];
   for (let y = Math.max(0, y0); y < Math.min(h, y0 + p.h); y++) for (let x = Math.max(0, x0); x < Math.min(w, x0 + p.w); x++) {
     const c = p.cls[(y - y0) * p.w + (x - x0)]; if (c !== 255) out[y * w + x] = c;
@@ -3010,6 +3036,7 @@ function renderLayers() {
   const none = bgEmpty(), row = ul.querySelector(".bgrow");
   if (row && !none) { const b = document.createElement("button"); b.className = "icon"; b.innerHTML = ic("trash"); b.setAttribute("aria-label", tr("Wipe background")); b.onclick = e => { e.stopPropagation(); wipeBg(); }; row.append(b); }
   $("cErase").disabled = $("dWipe").disabled = none;
+  $("zSave").hidden = !(mMode ? mPick.size : ED.sel >= 0 && ED.doc.objects[ED.sel]);
   $("mSelect").classList.toggle("on", mMode); $("mBar").hidden = !mMode; $("objActs").hidden = mMode || ED.sel < 0;
   $("mDel").disabled = !mPick.size; $("mDel").innerHTML = ic("trash") + (mPick.size ? `Delete (${mPick.size})` : "Delete");
   if (!objs.length && !mMode) ul.insertAdjacentHTML("afterbegin", "");
@@ -3299,8 +3326,8 @@ let SHAPE_CATS = BASE_CATS.slice();
 const E = t => t.split(" ").filter(Boolean);
 const DEF_SHAPES = [
   ...["star5", "circle", "square", "arrowR", "arrowL", "arrowU", "arrowD", "check", "cross", "warn", "info", "home", "pin", "wifi", "clock", "bubble", "heart", "frame", "bitbot"].map(k => ({ cat: "symbols", kind: k })),
-  ...["menorah", "star", "candles", "dreidel", "shofar", "pomegranate", "xtree", "bell", "gift", "snowflake", "crescent", "lantern", "diya", "egg", "pumpkin", "balloons", "fireworks", "shamrock", "cake"].map(k => ({ cat: "holidays", kind: k })),
-  ...E("🕎 ✡️ 🕯️ 🍯 🍎 🎭 🍷 🎄 🎅 ⛄ 🔔 🎁 ⭐ 🌙 ☪️ 🏮 🧧 🐉 🪔 🥚 🐰 🐣 🎃 👻 🦃 🍀 💘 🌹 🎆 🎇 🎉 🎊 🎈 🎂 🍾 🥂").map(ch => ({ cat: "holidays", ch })),
+  ...["menorah", "star", "candles", "dreidel", "shofar", "pomegranate", "xtree", "bell", "gift", "snowflake", "lantern", "diya", "egg", "pumpkin", "balloons", "fireworks", "shamrock", "cake"].map(k => ({ cat: "holidays", kind: k })),
+  ...E("🕎 ✡️ 🕯️ 🍯 🍎 🎭 🍷 🎄 🎅 ⛄ 🔔 🎁 ⭐ 🌙 ☪️ 🏮 🧧 🐉 🪔 🥚 🐰 🐣 🎃 👻 🦃 🍀 💘 🌹 🎉 🎊 🎈 🎂 🍾 🥂").map(ch => ({ cat: "holidays", ch })),
   ...E("💼 💻 🖥️ 🖨️ 📱 ☎️ 📞 📧 ✉️ 📅 🗓️ 📌 📎 ✂️ 📝 📊 📈 🔒 🔓 🔑 🗑️ ⏰ ⌛ 🔌 📶 💡 🔧 🔨 ⚙️ 🧰 ☕ 🍽️ 🚻 🚹 🚺 ♿ 🅿️ 🚭 🚫 ⛔ ♻️ 🧯 🚪 🛗 ✅ ❌ ❗ ❓ ⚠️ ℹ️ 🆗 🆕").map(ch => ({ cat: "work", ch })),
   ...E("⚽ 🏀 🏈 ⚾ 🎾 🏐 🏓 🏸 🥊 🥋 🏊 🚴 🏃 🏋️ 🧘 ⛳ 🎯 🎳 ⛷️ 🏄 🛹 🏆 🥇 🥈 🥉 🏅 ⏱️ 🚲").map(ch => ({ cat: "sport", ch })),
   ...E("😀 😁 😂 😉 😊 😍 🤩 😘 😎 🤓 🥳 😴 🤔 😮 😢 😡 🤖 💀 👽 👍 👎 👋 👏 🙏 💪 ✌️ 👌 ❤️ 💔 💯 🔥 ☀️ ❄️ ☂️ 🌈 🍕 🍔 🍓 🍉 🍺 🌻 🌲 🐶 🐱 🐭 🐻 🐼 🦁 🐸 🐔 🐟 🦋 🐞 🎵 🎧 📷 🚗 ✈️ 🚀 🏠 🛒 🔴 ⚫").map(ch => ({ cat: "emoji", ch })),
@@ -3339,10 +3366,11 @@ function newCat() {
   if (!saveSL()) { SL.cats.pop(); return null; } buildCats(); return k;
 }
 function tilePixels(d) {
-  if (d.custom) return bmpPixels(d.bmp, 56, -1);
-  if (d.ch) return shapePixels("emoji", 56, 0, d.ch);
+  if (d.src) return xformPixels(shapePixels(d.src.kind, 112, d.src.color, d.src.ch, d.src.v), d.src.rot, d.src.fx, d.src.fy);
+  if (d.custom) return bmpPixels(d.bmp, Math.min(112, Math.max(56, d.bmp.w, d.bmp.h)), -1);
+  if (d.ch) return shapePixels("emoji", 112, 0, d.ch, emoOf(d.ch));
   if (d.kind === "frame") { const cls = new Uint8Array(56 * 40).fill(255); for (let y = 0; y < 40; y++) for (let x = 0; x < 56; x++) if (x < 3 || y < 3 || x > 52 || y > 36 || ((x === 6 || x === 49) && y > 5 && y < 34) || ((y === 6 || y === 33) && x > 5 && x < 50)) cls[y * 56 + x] = 0; return { w: 56, h: 40, cls }; }
-  return shapePixels(d.kind, 56, 0);
+  return shapePixels(d.kind, 112, 0);
 }
 let fillRun = 0;
 async function renderShapes() {
@@ -3353,11 +3381,11 @@ async function renderShapes() {
   $("smRename").disabled = sPick.size !== 1; $("smMove").disabled = $("smDel").disabled = !sPick.size;
   $("smDel").innerHTML = ic("trash") + (sPick.size ? `Delete (${sPick.size})` : "Delete");
   $("sEmojiRow").hidden = sEdit;
-  const g = $("sGrid"), items = libItems(sCat);
-  g.innerHTML = items.length ? "" : `<div class="empty">${sCat === "mine" ? "No shapes of your own yet. Draw one with Draw a new shape, or select anything on the canvas and tap Move → Save as shape." : "No shapes here. Settings → Restore default shapes brings back the built-in ones."}</div>`;
+  const g = $("sGrid"), items = libItems(sCat); if (!EMO && items.some(d => d.ch)) { await loadEmoji(); if (run !== fillRun) return; }
+  g.innerHTML = items.length ? "" : `<div class="empty">${sCat === "mine" ? "No shapes of your own yet. Draw one with Draw a new shape, or select anything on the canvas and tap Save shape." : "No shapes here. Settings → Restore default shapes brings back the built-in ones."}</div>`;
   for (let i = 0; i < items.length; i++) {
     const d = items[i];
-    if (d.ch && !okEmoji(d.ch)) continue; // this phone's font can't draw it well
+    if (d.ch && !emoOf(d.ch) && !okEmoji(d.ch)) continue; // this phone's font can't draw it well
     const b = document.createElement("button"); b.className = "stile" + (sPick.has(d.id) ? " on" : ""); b.title = d.name; b.setAttribute("aria-label", d.name); b.dataset.id = d.id;
     const p = tilePixels(d), cv = document.createElement("canvas"); paint(cv, p.cls.map(v => v === 255 ? 1 : v), p.w, p.h);
     b.append(cv); b.insertAdjacentHTML("beforeend", `<span class="tk">${ic("check")}</span>`);
@@ -3384,17 +3412,19 @@ $("sManage").onclick = () => { sEdit = !sEdit; sPick.clear(); renderShapes(); };
 function addFromLib(d) {
   pushUndo();
   const big = Math.round(Math.min(W, H) * 0.6);
-  const o = d.custom ? { type: "shape", kind: "custom", bmp: { w: d.bmp.w, h: d.bmp.h, cls: d.bmp.cls.slice() }, name: d.name, size: Math.min(big, Math.max(d.bmp.w, d.bmp.h)), color: -1 }
-    : d.ch ? { type: "shape", kind: "emoji", ch: d.ch, size: Math.round(Math.min(W, H) * 0.5), color: 0 }
+  const v = d.ch ? emoOf(d.ch) : null;
+  const o = d.src ? { type: "shape", ...structuredClone(d.src), size: big } : d.custom ? { type: "shape", kind: "custom", bmp: { w: d.bmp.w, h: d.bmp.h, cls: d.bmp.cls.slice() }, name: d.name, size: Math.min(big, Math.max(d.bmp.w, d.bmp.h)), color: -1 }
+    : d.ch ? { type: "shape", kind: "emoji", ch: d.ch, ...(v ? { v } : {}), size: v ? big : Math.round(Math.min(W, H) * 0.5), color: 0 }
     : { type: "shape", kind: d.kind, size: d.kind === "frame" ? W : big, color: 0 };
   ED.doc.objects.push({ ...o, x: W / 2, y: H / 2 }); select(ED.doc.objects.length - 1);
 }
 function addEmoji(ch) { addFromLib({ ch }); }
-$("eAdd").onclick = () => {
+$("eAdd").onclick = async () => {
   const v = $("eText").value.trim(); if (!v) { $("eText").focus(); return; }
   const ch = [...new Intl.Segmenter().segment(v)][0].segment;
-  if (!emojiOk(ch)) { alert(`${ch} doesn't convert well on this phone (the font doesn't draw it, or it turns into a blank shape). Try another one.`); return; }
-  addEmoji(ch); $("eText").value = "";
+  await loadEmoji();
+  if (!emoOf(ch) && !emojiOk(ch)) { alert(`${ch} doesn't convert well on this phone (the font doesn't draw it, or it turns into a blank shape). Try another one.`); return; }
+  addEmoji(ch); $("eText").value = ""; $("eText").blur(); $("edHint").textContent = tr("Added. Save shape keeps it in My shapes.");
 };
 // edit mode: rename, move to another category, delete (built-in ones are hidden and can be restored in Settings)
 const libFind = id => id.startsWith("c:") ? SL.custom.find(c => c.id === id) : null;
@@ -3493,10 +3523,10 @@ $("sdSave").onclick = () => {
   $("shName").value = ""; $("shCat").value = sCat === "emoji" || !SHAPE_CATS.some(c => c[0] === sCat) ? "mine" : sCat;
   $("shOk").dataset.w = ""; SHAPE_PENDING = bmp; SD.closeAfter = true; $("shapeDlg").showModal();
 };
-// pixels of one item on its own, cropped to what is drawn
-function objBitmap(o) {
-  const out = new Uint8Array(W * H).fill(255), f = { qr: rasterQR, text: rasterText, img: rasterImg, paint: rasterPaint, shape: rasterShape }[o.type];
-  if (!f) return null; f(o, out, W, H);
+// pixels of one or more items on their own, cropped to what is drawn
+function objBitmap(...os) {
+  const out = new Uint8Array(W * H).fill(255);
+  for (const o of os) { const f = { qr: rasterQR, text: rasterText, img: rasterImg, paint: rasterPaint, shape: rasterShape }[o.type]; if (f) f(o, out, W, H); }
   let x0 = W, y0 = H, x1 = -1, y1 = -1;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (out[y * W + x] !== 255) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) return null;
@@ -3504,24 +3534,32 @@ function objBitmap(o) {
   for (let y = 0; y < h; y++) cls.set(out.subarray((y + y0) * W + x0, (y + y0) * W + x0 + w), y * w);
   return { w, h, cls };
 }
-$("oSaveShape").onclick = () => {
-  const o = sel(); if (!o) return;
-  const bmp = objBitmap(o); if (!bmp) { alert("There's nothing drawn in this item to save."); return; }
-  $("shName").value = o.type === "text" ? o.t.split("\n")[0].slice(0, 24) : tr(objName(o));
-  $("shCat").value = sCat; $("shOk").dataset.w = ""; SHAPE_PENDING = bmp; $("shapeDlg").showModal();
+const pickedObjs = () => mMode ? ED.doc.objects.filter(o => mPick.has(o)) : sel() ? [sel()] : [];
+$("oSaveShape").onclick = $("zSave").onclick = () => {
+  const os = pickedObjs(), o = os[0]; if (!o) return;
+  // built-in shapes and emoji stay drawings, so they are sharp at any size; everything else is saved as pixels
+  const src = os.length === 1 && o.type === "shape" && o.kind !== "custom" && o.kind !== "frame" ? Object.fromEntries(["kind", "ch", "v", "color", "rot", "fx", "fy"].filter(k => o[k] !== undefined).map(k => [k, structuredClone(o[k])])) : null;
+  const bmp = src ? xformPixels(shapePixels(o.kind, 96, o.color, o.ch, o.v), o.rot, o.fx, o.fy) : objBitmap(...os); if (!bmp) { alert("There's nothing drawn in this item to save."); return; }
+  $("shName").value = os.length > 1 ? "" : o.type === "text" ? o.t.split("\n")[0].slice(0, 24) : tr(objName(o));
+  $("shCat").value = sCat.startsWith("u:") ? sCat : "mine"; $("shOk").dataset.w = ""; SHAPE_PENDING = { w: bmp.w, h: bmp.h, cls: bmp.cls, src }; $("shapeDlg").showModal();
 };
 let SHAPE_PENDING = null;
 $("shCat").onchange = () => { if ($("shCat").value !== "+") return; const k = newCat(); $("shCat").value = k || "mine"; };
 $("shOk").onclick = () => {
   if (!SHAPE_PENDING) return;
   const name = $("shName").value.trim() || tr("My shape"), cat = $("shCat").value || "mine";
-  SL.custom.push({ id: "c:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, cat, bmp: SHAPE_PENDING });
+  SL.custom.push({ id: "c:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, cat, bmp: { w: SHAPE_PENDING.w, h: SHAPE_PENDING.h, cls: SHAPE_PENDING.cls }, ...(SHAPE_PENDING.src ? { src: SHAPE_PENDING.src } : {}) });
   if (!saveSL()) { SL.custom.pop(); return; }
   SHAPE_PENDING = null; $("shapeDlg").close(); sCat = cat; emojiChecked = true;
   if (SD.closeAfter) { SD.closeAfter = false; $("shapeDraw").close(); renderShapes(); }
   $("edHint").textContent = tr("Saved. Find it under Shapes.");
 };
 let emojiChecked = false;
+// the drawing of an imported shape, or null if it isn't one this app can draw
+function shapeSrc(s) {
+  if (!s || !(s.kind === "emoji" ? typeof s.ch === "string" && s.ch.length < 40 && okDrawing(s.v) : typeof s.kind === "string" && s.kind !== "frame" && Object.hasOwn(SHAPES, s.kind) && s.kind !== "custom")) return null;
+  return { kind: s.kind, ...(s.kind === "emoji" ? { ch: s.ch, v: s.v } : {}), color: [0, 1, 2, 3].includes(s.color) ? s.color : 0, rot: [90, 180, 270].includes(s.rot) ? s.rot : 0, fx: !!s.fx, fy: !!s.fy };
+}
 // import: a picture (prepared like a photo, then saved as a shape) or a shapes file; export: your own shapes
 function catFor(it) {
   if (it.catName) { const f = SHAPE_CATS.find(c => c[2] && c[1] === it.catName); if (f) return f[0]; const k = "u:" + Date.now().toString(36) + SL.cats.length; SL.cats.push({ k, n: String(it.catName).slice(0, 30) }); buildCats(); return k; }
@@ -3536,10 +3574,10 @@ $("shImport").onchange = async e => {
   let added = 0, same = 0, bad = 0;
   for (const it of list) {
     const b = it && it.bmp; if (!b || !(b.w > 0) || !(b.h > 0) || b.w * b.h > 2000000 || !Array.isArray(b.cls)) { bad++; continue; }
-    const cls = unrle(b.cls, b.w * b.h); if (cls.some(v => v !== 0 && v !== 1 && v !== 2 && v !== 255)) { bad++; continue; }
+    const cls = unrle(b.cls, b.w * b.h); if (cls.some(v => v > 3 && v !== 255)) { bad++; continue; }
     const name = String(it.name || "Shape").slice(0, 40), cat = catFor(it), key = rle(cls).join(",");
     if (SL.custom.some(c => c.name === name && rle(c.bmp.cls).join(",") === key)) { same++; continue; }
-    SL.custom.push({ id: "c:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, cat, bmp: { w: b.w, h: b.h, cls } }); added++;
+    SL.custom.push({ id: "c:" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name, cat, bmp: { w: b.w, h: b.h, cls }, ...(shapeSrc(it.src) ? { src: shapeSrc(it.src) } : {}) }); added++;
   }
   if (added && !saveSL()) return;
   $("edHint").textContent = tr(`Shapes: ${added} added${same ? `, ${same} already here` : ""}${bad ? `, ${bad} couldn't be read` : ""}.`);
@@ -3549,7 +3587,7 @@ $("shExport").onclick = () => {
   const own = sEdit && sPick.size ? SL.custom.filter(c => sPick.has(c.id)) : SL.custom;
   if (!own.length) { alert(sEdit && sPick.size ? "Only your own shapes can be exported. Select some from My shapes or another tab." : "You have no shapes of your own yet."); return; }
   exportDlg({ title: tr("Share shapes"), name: own.length === 1 ? own[0].name : `${own.length} shapes`, text: "Label Studio shapes: open Label Studio → Edit → Shapes → Import, and pick this file.",
-    obj: () => ({ app: "label-studio", kind: "shapes", v: 1, shapes: own.map(c => ({ name: c.name, cat: c.cat, catName: (SL.cats.find(x => x.k === c.cat) || {}).n, bmp: { w: c.bmp.w, h: c.bmp.h, cls: rle(c.bmp.cls) } })) }) });
+    obj: () => ({ app: "label-studio", kind: "shapes", v: 1, shapes: own.map(c => ({ name: c.name, cat: c.cat, catName: (SL.cats.find(x => x.k === c.cat) || {}).n, bmp: { w: c.bmp.w, h: c.bmp.h, cls: rle(c.bmp.cls) }, ...(c.src ? { src: c.src } : {}) })) }) });
 };
 $("sSize").addEventListener("input", () => editSel(o => o.size = +$("sSize").value));
 // ---------- QR builder: website, contact card (with website), Wi-Fi, phone, email, text ----------
@@ -4977,7 +5015,7 @@ Object.assign(HE, {
   "The checkered parts stay see-through on the label. Changing the canvas size keeps your drawing in the middle.": "החלקים המשובצים נשארים שקופים בתווית. שינוי גודל הקנבס משאיר את הציור באמצע.",
   "The canvas is empty. Draw something first.": "הקנבס ריק. ציירו משהו קודם.", "New category": "קטגוריה חדשה", "New category name": "שם הקטגוריה החדשה", "+ New category…": "+ קטגוריה חדשה…",
   "Rename category": "שינוי שם הקטגוריה", "Delete category": "מחיקת הקטגוריה", "Category name": "שם הקטגוריה", "More tabs": "עוד לשוניות",
-  "Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. To save your own: Draw a new shape, or select anything on the canvas, then Move → Save as shape. Tap + to add a category.": "הקישו על צורה כדי להוסיף אותה. הקישו עליה בקנבס כדי להזיז, לשנות גודל או צבע. לשמירת צורה משלכם: ציור צורה חדשה, או בחרו משהו בקנבס ואז הזזה ← שמירה כצורה. הקישו + כדי להוסיף קטגוריה.", "Specs": "מפרט", "Editor": "עורך", "Shapes & QR": "צורות ו-QR", "Problems": "בעיות",
+  "Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. To save your own: Draw a new shape, or select anything on the canvas and tap Save shape. Tap + to add a category.": "הקישו על צורה כדי להוסיף אותה. הקישו עליה בקנבס כדי להזיז, לשנות גודל או צבע. לשמירת צורה משלכם: ציור צורה חדשה, או בחרו משהו בקנבס והקישו שמירת צורה. הקישו + כדי להוסיף קטגוריה.", "Specs": "מפרט", "Editor": "עורך", "Shapes & QR": "צורות ו-QR", "Problems": "בעיות",
   "Export": "ייצוא", "Import a picture to turn it into a shape, or a shapes file someone shared. Export shares your own shapes (in Edit: the selected ones).": "ייבאו תמונה כדי להפוך אותה לצורה, או קובץ צורות ששיתפו איתכם. ייצוא משתף את הצורות שלכם (בעריכה: את הנבחרות).",
   "That file isn't a picture or a Label Studio shapes file.": "הקובץ הזה אינו תמונה או קובץ צורות של Label Studio.", "You have no shapes of your own yet.": "אין לכם עדיין צורות משלכם.",
   "That's a presets, projects or backup file. Import it from Presets, Projects or Settings instead.": "זה קובץ תבניות, פרויקטים או גיבוי. ייבאו אותו מתבניות, פרויקטים או הגדרות.",
@@ -4990,12 +5028,13 @@ Object.assign(HE, {
   "Four-color labels (with yellow)": "תוויות ארבעה צבעים (עם צהוב)", "They exist for most sizes, but send pictures differently. With one in hand and a Bluetooth capture from nRF Connect, support could be added.": "הן קיימות ברוב הגדלים אבל מקבלות תמונות בצורה אחרת. עם תווית כזו ביד והקלטת Bluetooth מ-nRF Connect אפשר להוסיף תמיכה.",
   "Battery-free NFC labels": "תוויות NFC ללא סוללה", "Updated by holding the phone against them. Chrome doesn't let web pages do that; it would need the Android app.": "מתעדכנות בהצמדת הטלפון אליהן. Chrome לא מאפשר לדפי אינטרנט לעשות זאת; זה ידרוש את אפליקציית האנדרואיד.",
   "Symbols": "סמלים", "Holidays": "חגים", "Work": "עבודה", "Sport": "ספורט", "My shapes": "הצורות שלי", "Rename": "שינוי שם", "Move to…": "העברה אל…",
+  "Save shape": "שמירת צורה", "Added. Save shape keeps it in My shapes.": "נוסף. שמירת צורה תשמור אותו בצורות שלי.",
   "Draw a new shape": "ציור צורה חדשה", "Save as shape": "שמירה כצורה", "Name": "שם", "Category": "קטגוריה", "Save": "שמירה", "My shape": "הצורה שלי", "Shape name": "שם הצורה",
   "Select several": "בחירה מרובה", "Clear all": "ניקוי הכול", "Restore default shapes": "שחזור צורות ברירת מחדל", "Default shapes restored.": "צורות ברירת המחדל שוחזרו.",
   "Brings back built-in shapes you deleted, renamed or moved. Your own shapes stay.": "מחזיר צורות מובנות שמחקתם, ששיניתם את שמן או שהעברתם. הצורות שלכם נשארות.",
   "Bring back all built-in shapes, with their original names and categories? Your own shapes stay.": "להחזיר את כל הצורות המובנות עם השמות והקטגוריות המקוריים? הצורות שלכם נשארות.",
   "Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. To save your own: select anything on the canvas, then Move → Save as shape.": "הקישו על צורה כדי להוסיף אותה. הקישו עליה בקנבס כדי להזיז, לשנות גודל או צבע. לשמירת צורה משלכם: בחרו כל פריט בקנבס ואז הזזה ← שמירה כצורה.",
-  "No shapes of your own yet. Draw one with Draw a new shape, or select anything on the canvas and tap Move → Save as shape.": "אין עדיין צורות משלכם. ציירו אחת עם ציור צורה חדשה, או בחרו פריט בקנבס והקישו הזזה ← שמירה כצורה.",
+  "No shapes of your own yet. Draw one with Draw a new shape, or select anything on the canvas and tap Save shape.": "אין עדיין צורות משלכם. ציירו אחת עם ציור צורה חדשה, או בחרו פריט בקנבס והקישו שמירת צורה.",
   "No shapes here. Settings → Restore default shapes brings back the built-in ones.": "אין כאן צורות. הגדרות ← שחזור צורות ברירת מחדל מחזיר את המובנות.",
   "Draw your shape, then Move → tap it → Save as shape.": "ציירו את הצורה ואז הזזה ← הקישו עליה ← שמירה כצורה.", "Saved. Find it under Shapes.": "נשמר. תמצאו אותה בצורות.",
   "There's nothing drawn in this item to save.": "אין בפריט הזה שום דבר מצויר לשמירה.", "Christmas tree": "עץ חג המולד", "Bell": "פעמון", "Gift": "מתנה", "Snowflake": "פתית שלג",

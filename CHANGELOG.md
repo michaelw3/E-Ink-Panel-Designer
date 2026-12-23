@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.43.0 (new feature) – 2026-12-23
+- New pictures in Shapes: clean black outlines with red areas, sharp at any size and the same on every phone. They replace the phone's own emoji, which turned blotchy in three colors. Any emoji you type uses them too.
+- Save shape: a button under the canvas in every tab. It saves whatever is selected, also several items together, to My shapes or another category. Emoji and built-in shapes stay sharp when you resize them later.
+- Designs you already made keep their look.
+- Fixed: shared shapes with yellow in them couldn't be imported.
+
 ## 0.42.0 (new feature) – 2026-12-22
 - Restore a sent design: the last 3 designs sent to each label are kept, so you can go back even after a wrong design was sent. Pick one from small previews. The same design is never kept twice.
 - The two older designs are stored compactly. Settings shows how much space they use, with a button to clear them.

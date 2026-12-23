@@ -108,3 +108,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## OpenMoji
+
+`libs/emoji.json` is made from OpenMoji 17.0.0, https://openmoji.org
+
+All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: colors reduced to black, white, red and yellow; some white details drawn in black; the restroom signs were redrawn. The changed file is under CC BY-SA 4.0 as well, not under the MIT License of this project.
