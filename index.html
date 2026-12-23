@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.44.0</title>
+<title>Label Studio v0.45.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -299,7 +299,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.44.0 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.45.0 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -397,7 +397,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.44.0</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.45.0</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <div id="toast" class="toast" popover="manual" role="status"></div>
 <dialog id="presetsPanel" class="side">
@@ -781,6 +781,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>Labels from a list</span></summary><div class="hbody"><p>Make many labels at once: one template, and a list with one row per label. Open it from the menu or from Projects.</p><ul>
 <li><b>Template</b>: pick a ready-made one, or your own. A template is a preset with fields such as <b>{room}</b>, <b>{name}</b> or <b>{qr}</b>. Add them in the editor: Text → <b>Field</b>, and QR → <b>From a list</b>. <b>People list</b> shows any number of people, with or without a QR code each.</li>
 <li><b>List</b>: type it, paste cells from Excel or Google Sheets, or import .xlsx or .csv (up to 500 rows). A column with the label's address (MAC) is recognized. If each person has a row, rows of the same room are joined. Without addresses, <b>Choose labels one by one</b> walks you through the rooms.</li>
+<li><b>File to fill in</b>: an empty Excel or CSV file with the right columns for your template, sample rows and an explanation. Send it to whoever has the details, then import it.</li>
 <li><b>Fields</b>: which column goes where, and whether the QR code is a link, text or a contact card made from the name, phone and email columns.</li>
 <li><b>Check</b>: see every label. Red notes mark problems. <b>Save</b> puts the designs in the rooms; you send each one when you are near it.</li>
 <li>Importing a newer list keeps the labels of rooms with the same name. Empty fields disappear from the label.</li></ul></div></details>
@@ -842,6 +843,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>תוויות מרשימה</span></summary><div class="hbody"><p>יוצרים הרבה תוויות בבת אחת: תבנית אחת ורשימה עם שורה לכל תווית. פותחים מהתפריט או מהפרויקטים.</p><ul>
 <li><b>תבנית</b>: בוחרים תבנית מוכנה או משלכם. זו תבנית עם שדות כמו <b>{חדר}</b>, <b>{שם}</b> או <b>{qr}</b>. מוסיפים אותם בעורך: טקסט ← <b>שדה</b>, ו-QR ← <b>מרשימה</b>. <b>רשימת אנשים</b> מציגה כל מספר של אנשים, עם או בלי קוד QR לכל אחד.</li>
 <li><b>רשימה</b>: מקלידים, מדביקים תאים מ-Excel או מ-Google Sheets, או מייבאים קובץ ‎.xlsx או ‎.csv (עד 500 שורות). עמודה עם כתובת התווית (MAC) מזוהה לבד. אם יש שורה לכל אדם, שורות של אותו חדר מתאחדות. בלי כתובות, <b>בחירת תוויות אחת אחת</b> מעבירה אתכם בין החדרים.</li>
+<li><b>קובץ למילוי</b>: קובץ Excel או CSV ריק עם העמודות המתאימות לתבנית, שורות לדוגמה והסבר. שולחים למי שמחזיק בפרטים, ואז מייבאים.</li>
 <li><b>שדות</b>: איזו עמודה נכנסת לאן, והאם קוד ה-QR הוא קישור, טקסט או כרטיס איש קשר מעמודות השם, הטלפון והאימייל.</li>
 <li><b>בדיקה</b>: רואים כל תווית. הערות אדומות מסמנות בעיות. <b>שמירה</b> מכניסה את העיצובים לחדרים; שולחים כל אחד כשנמצאים ליד התווית.</li>
 <li>ייבוא של רשימה חדשה יותר שומר את התוויות של חדרים עם אותו שם. שדות ריקים נעלמים מהתווית.</li></ul></div></details>
@@ -874,7 +876,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dbody abt">
     <img src="icons/icon-192.png" width="84" height="84" alt="">
     <h3 data-notr>Label Studio</h3>
-    <p class="hint"><span>Version 0.44.0</span> · <span class="bld" data-notr></span></p>
+    <p class="hint"><span>Version 0.45.0</span> · <span class="bld" data-notr></span></p>
     <p>Design e-ink labels on your phone and send them over Bluetooth or NFC. No account, no cloud: your designs, lists and projects stay on this device.</p>
     <p class="abn"><span>Developed by</span><b data-notr>Michael Werner</b></p>
     <div class="abl"><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer" target="_blank" rel="noopener"><i data-ic="code"></i>Source code on GitHub</a><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer/issues" target="_blank" rel="noopener"><i data-ic="mail"></i>Report a problem or suggest something</a><button class="btn" data-open="licDlg"><i data-ic="note"></i>Open-source licenses</button><button class="btn" id="abNews"><i data-ic="spark"></i>What's new</button></div>
@@ -894,7 +896,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
       <p class="hint">Make your own: in the editor, open Text → Field and add fields like {room} or {name}, then save it as a preset. Every preset with fields shows up here.</p>
     </section>
     <section id="lw2" hidden>
-      <div class="btnrow" style="margin-top:0"><button id="lwPaste" class="btn on"><i data-ic="copy"></i>Paste</button><label class="file btn on"><input id="lwFile" type="file" accept=".xlsx,.csv,.tsv,.txt,.zip,.json"><i data-ic="import"></i>Import</label><button id="lwAddR" class="btn"><i data-ic="plus"></i>Row</button><button id="lwAddC" class="btn"><i data-ic="plus"></i>Column</button></div>
+      <div class="btnrow" style="margin-top:0"><button id="lwPaste" class="btn on"><i data-ic="copy"></i>Paste</button><label class="file btn on"><input id="lwFile" type="file" accept=".xlsx,.csv,.tsv,.txt,.zip,.json"><i data-ic="import"></i>Import</label><button id="lwBlank" class="btn"><i data-ic="note"></i>File to fill in</button><button id="lwAddR" class="btn"><i data-ic="plus"></i>Row</button><button id="lwAddC" class="btn"><i data-ic="plus"></i>Column</button></div>
       <p class="hint" id="lwCnt"></p>
       <div class="lwscroll"><table id="lwTab" class="lwtab lwedit"></table></div>
       <div class="btnrow"><button id="lwWalk" class="btn on"><i data-ic="bt"></i>Choose labels one by one</button></div>
@@ -918,6 +920,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="row"><h2 style="margin:0">Add a table</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div id="imPaste"><textarea id="imText" rows="4" dir="auto" style="width:100%;margin-top:10px" placeholder="Paste here"></textarea></div>
   <p class="hint" id="imInfo"></p>
+  <p class="hint" id="imSkip" hidden>The example rows are left out.</p>
   <label class="tog"><input id="imHead" type="checkbox"> The first row has the column names</label>
   <div id="imJoinRow"><label class="tog"><input id="imJoin" type="checkbox"> <span id="imJoinT"></span></label></div>
   <div class="lwscroll" id="imPrev"></div>
@@ -931,8 +934,15 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 </dialog>
 <dialog id="lwExpDlg" class="sheet">
   <h2>Export this list</h2>
-  <div class="btnrow" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:10px"><button id="exX" class="btn on">Excel (.xlsx)</button><button id="exC" class="btn">CSV</button><button id="exA" class="btn">List and template, for another phone</button><button class="btn" data-close>Cancel</button></div>
+  <div class="btnrow" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:10px"><button id="exX" class="btn on">Excel (.xlsx)</button><button id="exC" class="btn">CSV</button><button id="exB" class="btn">Empty file to fill in</button><button id="exA" class="btn">List and template, for another phone</button><button class="btn" data-close>Cancel</button></div>
   <p class="hint">Excel and CSV files can be changed on a computer and imported again.</p>
+</dialog>
+<dialog id="lwBlankDlg" class="sheet">
+  <div class="row"><h2 style="margin:0">File to fill in</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <p class="hint">These are the columns for the chosen template. Fill the file in on any computer, then tap Import.</p>
+  <div class="btnrow"><button id="blX" class="btn on">Excel (.xlsx)</button><button id="blC" class="btn">CSV</button></div>
+  <p class="hint">Excel is the safer choice: in a CSV, spreadsheet programs drop the first 0 of phone numbers. Google Sheets opens both.</p>
+  <div class="lwscroll" id="lwBlankT"></div>
 </dialog>
 <dialog id="licDlg" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Open-source licenses</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -1101,7 +1111,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.44.0";
+const VERSION = "0.45.0";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -5171,29 +5181,32 @@ async function readXlsx(z) { // the first sheet, as text
   return out;
 }
 const xesc = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-async function makeXlsx(rows) {
-  const E = s => new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s), col = i => { let s = ""; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }, w = rows[0].map((_, i) => Math.min(60, Math.max(10, ...rows.map(r => String(r[i] ?? "").length + 2)))), R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", P = "http://schemas.openxmlformats.org/package/2006", CT = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
-  return makeZip([["[Content_Types].xml", E(`<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`), true],
+async function makeXlsx(rows, help) { // help: a second sheet that explains the first
+  const E = s => new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s), col = i => { let s = ""; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }, wid = rows => rows[0].map((_, i) => Math.min(90, Math.max(10, ...rows.map(r => String(r[i] ?? "").length + 2)))), R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", P = "http://schemas.openxmlformats.org/package/2006", CT = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+  const sheet = rows => E(`<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${LANG === "he" ? ' rightToLeft="1"' : ""}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${wid(rows).map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${x}" style="0" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, k) => `<c r="${col(k)}${i + 1}" s="${i ? 0 : 1}" t="inlineStr"><is><t xml:space="preserve">${xesc(v ?? "")}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`);
+  return makeZip([["[Content_Types].xml", E(`<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/>${help ? `<Override PartName="/xl/worksheets/sheet2.xml" ContentType="${CT}worksheet+xml"/>` : ""}<Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`), true],
     ["_rels/.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`), true],
-    ["xl/workbook.xml", E(`<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Labels" sheetId="1" r:id="rId1"/></sheets></workbook>`), true],
-    ["xl/_rels/workbook.xml.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`), true],
+    ["xl/workbook.xml", E(`<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Labels" sheetId="1" r:id="rId1"/>${help ? `<sheet name="${xesc(tr("How to fill it in"))}" sheetId="2" r:id="rId3"/>` : ""}</sheets></workbook>`), true],
+    ["xl/_rels/workbook.xml.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/>${help ? `<Relationship Id="rId3" Type="${R}/worksheet" Target="worksheets/sheet2.xml"/>` : ""}</Relationships>`), true],
     ["xl/styles.xml", E(`<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf numFmtId="49" applyNumberFormat="1"/><xf numFmtId="49" fontId="1" applyNumberFormat="1" applyFont="1"/></cellXfs></styleSheet>`), true],
-    ["xl/worksheets/sheet1.xml", E(`<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${LANG === "he" ? ' rightToLeft="1"' : ""}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${x}" style="0" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, k) => `<c r="${col(k)}${i + 1}" s="${i ? 0 : 1}" t="inlineStr"><is><t xml:space="preserve">${xesc(v ?? "")}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`), true]]);
+    ["xl/worksheets/sheet1.xml", sheet(rows), true], ...(help ? [["xl/worksheets/sheet2.xml", sheet(help), true]] : [])]);
 }
 
 // ---------- bringing a table in ----------
 let IM = null; // { raw: rows, src }
 const looksMac = s => /^(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}$|^(?:easyTag|WOLINK_)?[0-9a-z]{0,6}[0-9a-f]{12}$/i.test(String(s).trim()) && macRead(s).length === 12 && !/^\d{13,}$/.test(String(s).trim());
+const isExample = r => /^(?:example|דוגמה)\s*:/i.test(r.find(x => x) || ""); // the sample rows of the file to fill in
 function openImp(raw, src) {
-  IM = { raw: raw.slice(0, LIST_MAX + 1), src }; const h = raw[0] || [], known = h.filter(c => ALIAS[aliasOf(c)] || LW.cols.some(x => fieldKey(x) === fieldKey(c) && fieldKey(c))).length;
-  $("imHead").checked = raw.length > 1 && known > 0 && !h.some(looksMac); $("imPaste").hidden = src === "file"; impShow(); const { rows, cols } = impRead(false), k = new Set(rows.map(r => fieldKey(r.c[impKey(cols)] || ""))); $("imJoin").checked = rows.length > 1 && k.size < rows.length && cols.length > 1; impShow(); if (!$("lwImp").open) $("lwImp").showModal();
+  const all = raw.length; raw = raw.filter(r => !isExample(r)); const skipped = all - raw.length;
+  IM = { raw: raw.slice(0, LIST_MAX + 1), src, skipped }; const h = raw[0] || [], known = h.filter(c => ALIAS[aliasOf(c)] || LW.cols.some(x => fieldKey(x) === fieldKey(c) && fieldKey(c))).length;
+  $("imHead").checked = (raw.length > 1 || skipped > 0) && known > 0 && !h.some(looksMac); $("imPaste").hidden = src === "file"; impShow(); const { rows, cols } = impRead(false), k = new Set(rows.map(r => fieldKey(r.c[impKey(cols)] || ""))); $("imJoin").checked = rows.length > 1 && k.size < rows.length && cols.length > 1; impShow(); if (!$("lwImp").open) $("lwImp").showModal();
 }
 const impKey = cols => { const i = cols.findIndex(c => aliasOf(c) === "room"); return i < 0 ? 0 : i; };
 function impRead(join = $("imJoin").checked) {
   const raw = IM.raw, head = $("imHead").checked, n = Math.max(0, ...raw.map(r => r.length)), body = (head ? raw.slice(1) : raw).map(r => Array.from({ length: n }, (_, i) => r[i] || "")).slice(0, LIST_MAX);
   let cols = Array.from({ length: n }, (_, i) => head ? raw[0][i] || `${tr("Column")} ${i + 1}` : "");
   const share = i => { const v = body.map(r => r[i]).filter(Boolean); return v.length ? v.filter(looksMac).length / v.length : 0; }; let mi = cols.findIndex((c, i) => (aliasOf(c) === "mac" && share(i) > 0) || share(i) >= 0.6);
-  const keep = cols.map((_, i) => i).filter(i => i !== mi && !(aliasOf(cols[i]) === "mac" && !body.some(r => r[i])));
+  const keep = cols.map((_, i) => i).filter(i => i !== mi && !(body.length && !body.some(r => r[i]) && (aliasOf(cols[i]) === "mac" || head && OPTCOL.includes(aliasOf(cols[i])) && (aliasOf(cols[i]) === "qr" || !lwFields().some(f => f.key === aliasOf(cols[i]))))));
   let rows = body.map(r => ({ c: keep.map(i => r[i]), m: mi >= 0 ? macRead(r[mi]) : "", n: mi >= 0 && /^(easyTag|WOLINK_)/i.test(r[mi]) ? r[mi] : "" })); cols = keep.map(i => cols[i]);
   if (!head) cols = cols.map((_, i) => LW.cols[i] || `${tr("Column")} ${i + 1}`);
   if (join && cols.length > 1) { // several rows of one room become one: what differs is joined, in the same order everywhere
@@ -5203,10 +5216,11 @@ function impRead(join = $("imJoin").checked) {
   return { cols, rows };
 }
 function impShow() {
+  $("imSkip").hidden = true;
   if (!IM || !IM.raw.length) { $("imPrev").innerHTML = ""; $("imInfo").textContent = $("imPaste").hidden ? "" : "Copy the cells in Excel or Google Sheets and paste them here."; $("imRep").disabled = $("imAdd").disabled = true; $("imJoinRow").hidden = true; return; }
   const { cols, rows } = impRead(), mac = rows.some(r => r.m), e = $("imPrev"); $("imJoinRow").hidden = cols.length < 2; $("imJoinT").textContent = `Several rows with the same "${cols[impKey(cols)]}" are one label`;
   e.innerHTML = `<table class="lwtab"><thead><tr>${cols.map(c => `<th data-notr dir="auto">${esc(c)}</th>`).join("")}${mac ? `<th>${tr("Label (MAC)")}</th>` : ""}</tr></thead><tbody>${rows.slice(0, 5).map(r => `<tr>${r.c.map(v => `<td data-notr dir="auto">${esc(v)}</td>`).join("")}${mac ? `<td data-notr dir="ltr">${esc(macShow(r.m))}</td>` : ""}</tr>`).join("")}</tbody></table>`;
-  $("imInfo").textContent = `${rows.length} row${rows.length === 1 ? "" : "s"} found${IM.raw.length > LIST_MAX ? `. Only the first ${LIST_MAX} are used` : ""}.`; $("imRep").disabled = $("imAdd").disabled = !rows.length; $("imAdd").hidden = LW.rows.every(rowEmpty);
+  $("imSkip").hidden = !IM.skipped; $("imInfo").textContent = `${rows.length} row${rows.length === 1 ? "" : "s"} found${IM.raw.length > LIST_MAX ? `. Only the first ${LIST_MAX} are used` : ""}.`; $("imRep").disabled = $("imAdd").disabled = !rows.length; $("imAdd").hidden = LW.rows.every(rowEmpty);
 }
 $("imHead").onchange = $("imJoin").onchange = impShow;
 $("imText").addEventListener("input", () => { const t = $("imText").value; if (t.trim()) openImp(parseTable(t), "paste"); else { IM = null; impShow(); } });
@@ -5237,6 +5251,25 @@ async function listFile(f) {
 for (const id of ["lwFile", "lwFile1"]) $(id).onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { await listFile(f); } catch (err) { alert("Couldn't import: " + err.message + "."); } };
 // ---------- taking it out ----------
 const listTable = () => [[...LW.cols, "MAC"], ...lwRows().map(([r]) => [...r.c.map(v => String(v ?? "")), macShow(r.m)])];
+// an empty file with the right columns for this template, two sample rows and an explanation
+const OPTCOL = ["qr", "mobile", "email", "title", "company", "floor"];
+function blankCols() {
+  const f = lwFields(), has = k => f.some(x => x.key === k), qr = has("qr"), ppl = has("people"), c = f.filter(x => x.key !== "qr").map(x => ({ k: x.key, n: x.key in COLNAME ? colWord(x.key) : x.label }));
+  for (const k of [...(qr ? ["qr", "mobile", "email", "title", "company"] : []), "floor"]) if (!has(k) || k === "qr") c.push({ k, n: colWord(k), opt: true });
+  c.push({ k: "mac", n: "MAC", opt: true }); const he = LANG === "he";
+  const say = { room: ["Room name or number. One label per room.", "204", ppl ? "204" : he ? "חדר ישיבות" : "Meeting room"], people: ["One person per row, with the room written again. Or several in one cell, with ; between them.", he ? "דנה לוי" : "Dana Levi", he ? "יוסי כהן" : "Sam Cohen"], name: ["The person's name.", he ? "דנה לוי" : "Dana Levi", he ? "יוסי כהן" : "Sam Cohen"],
+    qr: ["A link or text for the QR code. Leave the column empty to get a contact card from the columns after it.", "https://example.com/dana", ""], mobile: ["For the contact card in the QR code.", "050-0000001", "050-0000002"], email: ["For the contact card in the QR code.", "dana@example.com", "sam@example.com"],
+    title: [has("title") ? "The person's job title." : "For the contact card in the QR code.", he ? "מנהלת" : "Manager", he ? "מפתח" : "Developer"], company: ["For the contact card in the QR code.", "", ""], floor: ["Which floor of the project the room is on.", he ? "קומה 2" : "Floor 2", he ? "קומה 2" : "Floor 2"], mac: ["The label's Bluetooth address, if you know it. You can also choose the labels in the app later.", "4F:00:00:12:34:56", ""] };
+  return c.map(x => { const v = say[x.k], [t, a, b] = v && (x.opt || ["room", "people", "name", "title", "floor"].includes(x.k)) ? v : [`Replaces {${x.n}} in the design.`, v ? v[1] : "…", v ? v[2] : "…"]; return { ...x, t: tr(t), a, b }; });
+}
+const exWord = () => LANG === "he" ? "דוגמה: " : "Example: ";
+const blankRows = c => [c.map(x => x.n), ...["a", "b"].map(k => c.map((x, i) => (i ? "" : exWord()) + x[k]))];
+$("lwBlank").onclick = $("exB").onclick = () => {
+  $("lwExpDlg").close(); $("lwBlankT").innerHTML = `<table class="lwtab"><tbody>${blankCols().map(x => `<tr><td data-notr dir="auto"><b>${esc(x.n)}</b>${x.opt ? `<br><small>${esc(tr("Optional"))}</small>` : ""}</td><td data-notr style="white-space:normal">${esc(x.t)}</td></tr>`).join("")}</tbody></table>`; $("lwBlankDlg").showModal();
+};
+const blankName = () => `${tr("List to fill in")} - ${fileSafe(LW.tb ? tr(TPL.find(t => t.id === LW.tb).name) : LW.tn || tr("My template"))}`;
+$("blX").onclick = async () => { $("lwBlankDlg").close(); const c = blankCols(); shareFile(await makeXlsx(blankRows(c), [[tr("Column"), tr("What to write"), tr("Optional")], ...c.map(x => [x.n, x.t, x.opt ? "✓" : ""]), ["", "", ""], ["", tr("Keep the first row as it is. The example rows are left out when you import, so you can leave them or delete them."), ""]]), blankName() + ".xlsx", LW.name); };
+$("blC").onclick = () => { $("lwBlankDlg").close(); shareFile(new Blob(["\ufeff" + blankRows(blankCols()).map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv" }), blankName() + ".csv", LW.name); };
 async function shareFile(blob, name, text) { // the phone's share sheet in the app, a download on the web
   if (window.LS_shareFile) { try { await window.LS_shareFile(name, await b64(blob), text); } catch (e) { if (!/cancel/i.test(e.message || "")) alert(tr("Couldn't share:") + " " + e.message); } return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); status(`Saved ${name} to your downloads.`, true);
@@ -5731,6 +5764,24 @@ Object.assign(HE, {
   "Couldn't save every design: the phone's storage is full.": "לא כל העיצובים נשמרו: האחסון בטלפון מלא.",
   "This design still has empty fields, like {room}. They are filled in under Labels from a list. Send it as it is?": "בעיצוב הזה יש עדיין שדות ריקים, כמו {חדר}. ממלאים אותם דרך תוויות מרשימה. לשלוח כמו שהוא?",
   "Project": "פרויקט",
+  "File to fill in": "קובץ למילוי",
+  "Empty file to fill in": "קובץ ריק למילוי",
+  "List to fill in": "רשימה למילוי",
+  "How to fill it in": "איך ממלאים",
+  "What to write": "מה כותבים",
+  "Optional": "לא חובה",
+  "The example rows are left out.": "שורות הדוגמה לא ייכנסו.",
+  "These are the columns for the chosen template. Fill the file in on any computer, then tap Import.": "אלה העמודות של התבנית שנבחרה. מלאו את הקובץ בכל מחשב והקישו על ייבוא.",
+  "Excel is the safer choice: in a CSV, spreadsheet programs drop the first 0 of phone numbers. Google Sheets opens both.": "Excel בטוח יותר: בקובץ CSV תוכנות גיליונות מוחקות את ה-0 הראשון של מספרי טלפון. Google Sheets פותח את שניהם.",
+  "Room name or number. One label per room.": "שם או מספר החדר. תווית אחת לכל חדר.",
+  "One person per row, with the room written again. Or several in one cell, with ; between them.": "אדם אחד בכל שורה, וכותבים שוב את החדר. או כמה אנשים בתא אחד עם ; ביניהם.",
+  "The person's name.": "שם האדם.",
+  "A link or text for the QR code. Leave the column empty to get a contact card from the columns after it.": "קישור או טקסט לקוד ה-QR. אם העמודה ריקה, ייווצר כרטיס איש קשר מהעמודות שאחריה.",
+  "For the contact card in the QR code.": "לכרטיס איש הקשר בקוד ה-QR.",
+  "The person's job title.": "התפקיד של האדם.",
+  "Which floor of the project the room is on.": "באיזו קומה בפרויקט נמצא החדר.",
+  "The label's Bluetooth address, if you know it. You can also choose the labels in the app later.": "כתובת ה-Bluetooth של התווית, אם ידועה. אפשר גם לבחור את התוויות באפליקציה אחר כך.",
+  "Keep the first row as it is. The example rows are left out when you import, so you can leave them or delete them.": "אל תשנו את השורה הראשונה. שורות הדוגמה לא נכנסות בייבוא, אז אפשר להשאיר או למחוק אותן.",
   "Save shape": "שמירת צורה", "Added. Save shape keeps it in My shapes.": "נוסף. שמירת צורה תשמור אותו בצורות שלי.",
   "Draw a new shape": "ציור צורה חדשה", "Save as shape": "שמירה כצורה", "Name": "שם", "Category": "קטגוריה", "Save": "שמירה", "My shape": "הצורה שלי", "Shape name": "שם הצורה",
   "Select several": "בחירה מרובה", "Clear all": "ניקוי הכול", "Restore default shapes": "שחזור צורות ברירת מחדל", "Default shapes restored.": "צורות ברירת המחדל שוחזרו.",
@@ -5757,6 +5808,7 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^Replaces (\{.+\}) in the design\.$/, "נכנס במקום $1 בעיצוב."],
   [/^(\d+) rows?, (\d+) with a label$/, "$1 שורות, $2 עם תווית"],
   [/^(\d+) labels?, (\d+) to look at$/, "$1 תוויות, $2 דורשות בדיקה"],
   [/^Save (\d+) to rooms$/, "שמירת $1 לחדרים"],

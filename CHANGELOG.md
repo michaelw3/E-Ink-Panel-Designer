@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.45.0 (new feature) – 2026-12-23
+- Labels from a list → List → File to fill in: an empty Excel or CSV file with the right columns for the chosen template, also for your own templates. It has two example rows and a sheet that explains each column. The example rows are left out when you import it.
+
 ## 0.44.0 (new feature) – 2026-12-23
 - Labels from a list (menu, or Projects): one template and a list make many labels at once. Four ready-made templates for rooms and people, with or without QR codes, or your own.
 - Fields in designs: add {room}, {name}, {people} or any name of your own in Text → Field, and {qr} in the QR tab. People list arranges any number of names, with a QR code each if you like.
