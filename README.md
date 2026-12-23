@@ -25,6 +25,7 @@
 ## What it does
 
 - **Find labels nearby**, closest first with signal strength, and see which one you're connected to.
+- **Labels from a list**: one template with fields like `{room}`, `{name}` or `{qr}` plus an Excel, CSV or pasted list makes many labels at once.
 - **Design in a full editor:** text in 41 fonts (26 with Hebrew) with a search picker, your own imported fonts, shapes (symbols, holidays, work, sport, emoji, your own), photos with crop, keystone and cleanup tools, free drawing, and QR codes for websites, contacts or both.
 - **Select by tap, box or lasso,** move, resize, recolor, rotate and flip, with undo and redo.
 - **Projects** with floors and rooms (a wizard creates many at once), so you always know which label is where.

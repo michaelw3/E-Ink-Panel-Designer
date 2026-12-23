@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.43.2</title>
+<title>Label Studio v0.44.0</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -249,6 +249,12 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 [dir=rtl] .tabwrap .tsc.r::before{transform:rotate(135deg)}[dir=rtl] .tabwrap .tsc.l::before{transform:rotate(-45deg)}
 .chip:active,.btn:active{filter:brightness(1.35);transform:scale(.97)}[data-theme=light] .chip:active,[data-theme=light] .btn:active{filter:brightness(.9)}
 .toast{position:fixed;inset:auto 0 calc(96px + env(safe-area-inset-bottom));margin:0 auto;width:max-content;max-width:min(92vw,440px);padding:12px 18px;border:1.5px solid var(--acc);border-radius:14px;background:var(--card2);color:var(--fg);font-size:14.5px;font-weight:500;line-height:1.4;text-align:center;overflow-wrap:anywhere;box-shadow:0 8px 28px rgba(0,0,0,.45);pointer-events:none}.toast:popover-open{animation:toastin .18s ease-out}@keyframes toastin{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.toast:popover-open{animation:none}}
+.abt{text-align:center}.abt img{border-radius:20px;margin-top:8px}.abt h3{margin:10px 0 0;font-size:22px}.abt>p.hint{margin:4px 0 12px}.abn{display:flex;flex-direction:column;gap:2px;margin:18px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}.abn span{color:var(--mut);font-size:13px}.abn b{font-size:18px}.abl{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}.abl a{text-decoration:none}
+#lw{overflow:hidden}.lwsteps{display:flex;gap:4px;padding:0 12px 10px;border-bottom:1px solid var(--line)}.lwsteps button{flex:1 1 auto;padding:0 6px;display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;border-radius:10px;border:1px solid transparent;background:none;color:var(--mut);font-size:13px;font-weight:500;min-width:0}.lwsteps i{font-style:normal;width:20px;height:20px;line-height:20px;border-radius:50%;background:var(--card2);font-size:11.5px;text-align:center;flex:none}.lwsteps .on{color:var(--fg);background:var(--card);border-color:var(--line)}.lwsteps .on i{background:var(--acc);color:var(--onacc)}
+.lwbody{flex:1;overflow:auto;padding:14px 16px 24px;width:100%;max-width:900px;margin:0 auto;box-sizing:border-box}.lwbody h4{margin:18px 0 10px}.lwfoot{display:flex;align-items:center;gap:8px;padding:10px 16px calc(10px + var(--sab));border-top:1px solid var(--line);background:var(--card)}.lwfoot .sp{flex:1}
+.lwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.lwcard{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;border:1.5px solid var(--line);border-radius:14px;background:var(--card);color:var(--fg);font-size:13px;text-align:center;min-width:0}.lwcard canvas{width:100%;border-radius:6px;background:#fff;margin-bottom:4px}.lwcard b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}.lwcard small{color:var(--mut);font-size:11px}.lwcard em{font-style:normal;font-size:11.5px;color:var(--mut);line-height:1.3}.lwcard.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}.lwcard.warnc em{color:var(--bad)}.lwcard.off{opacity:.45}
+.lwscroll{overflow:auto;border:1px solid var(--line);border-radius:12px;max-width:100%}.lwscroll:empty{display:none}.lwtab{border-collapse:collapse;font-size:13.5px;min-width:100%}.lwtab th,.lwtab td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:6px 8px;text-align:start;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lwtab tr:last-child td{border-bottom:0}.lwtab th{background:var(--card2);font-weight:600}.lwedit th,.lwedit td{padding:0;max-width:none;overflow:visible}.lwedit input{width:148px;min-height:42px;border:0;border-radius:0;background:none;color:inherit;font:inherit;padding:0 10px;margin:0}.lwedit th input{font-weight:600;width:112px}.lwedit input:focus{outline:2px solid var(--acc);outline-offset:-2px}.lwedit [data-m]{width:160px;font-variant-numeric:tabular-nums}.lwedit .bad{color:var(--bad)}.lwedit input::placeholder{color:var(--mut);opacity:.45}.lwn{color:var(--mut);text-align:center!important;min-width:30px}.lwh,.lwm{display:flex;align-items:center}.lwl{padding:0 10px}.lwx,.lwb{display:grid;place-items:center;width:38px;height:42px;background:none;border:0;color:var(--mut);flex:none}.lwx .ic{width:16px;height:16px}.lwb{color:var(--acc)}.lwb .ic{width:20px;height:20px}
+.lwf{display:grid;grid-template-columns:minmax(90px,1fr) 1.4fr;gap:2px 10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}.lwf small{grid-column:2;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lwf select{min-width:0;width:100%}.lwto{display:flex;gap:10px}.lwto .qf{flex:1;min-width:0}.lwto select{width:100%}#lwBigC{display:block;width:100%;max-height:52vh;object-fit:contain;border:1px solid var(--line);border-radius:12px;margin:10px 0 0;background:#fff}#lwBigW{color:var(--bad);font-size:13px;margin:0 0 8px;padding-inline-start:20px}#lwBigW:empty{display:none}
 .chip.addcat{border-style:dashed}
 .chip.preset small{opacity:.6;font-size:11px;margin-inline-start:6px}
 .lic{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.lic .hint{margin:0}.lic a{font-size:13px;word-break:break-all}
@@ -293,7 +299,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.43.2 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.44.0 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -381,16 +387,17 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li><button data-go="scanDrawer"><span class="mi"><i data-ic="bt"></i></span>Find labels<span class="ms" id="mLabel"></span></button></li>
     <li><button data-go="projDrawer"><span class="mi"><i data-ic="building"></i></span>Projects<span class="ms" id="mProj"></span></button></li>
     <li><button data-go="presetsPanel"><span class="mi"><i data-ic="bookmark"></i></span>Presets<span class="ms" id="mPresets"></span></button></li>
+    <li><button id="mLists"><span class="mi"><i data-ic="copy"></i></span>Labels from a list</button></li>
     </ul><div class="msep"></div><ul class="mlist"><li><button data-go="settingsPanel"><span class="mi"><i data-ic="sliders"></i></span>Settings</button></li>
     <li><button data-go="panelsDlg"><span class="mi"><i data-ic="tag"></i></span>Supported labels</button></li>
-    <li><button data-go="licDlg"><span class="mi"><i data-ic="code"></i></span>Open-source licenses</button></li>
     <li><button data-go="help"><span class="mi"><i data-ic="help"></i></span>Help</button></li>
     <li><button data-go="news"><span class="mi"><i data-ic="spark"></i></span>What's new</button></li>
+    <li><button data-go="aboutDlg"><span class="mi"><i data-ic="user"></i></span>About</button></li>
     <li id="mApkRow"><button data-go="apk"><span class="mi"><i data-ic="phoneDev"></i></span>Android app<span class="ms">APK</span></button></li>
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.43.2</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.44.0</span> · <span class="bld" data-notr></span></div>
 </dialog>
 <div id="toast" class="toast" popover="manual" role="status"></div>
 <dialog id="presetsPanel" class="side">
@@ -470,7 +477,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="dbody">
     <div class="row"><select id="projSel" style="flex:1"></select><button id="projNew" class="btn"><i data-ic="plus"></i>New</button></div>
     <div id="projTree"></div>
-    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projBulk" class="btn"><i data-ic="layers"></i>Add several</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
+    <div class="btnrow" id="projNormal"><button id="projAddFloor" class="btn"><i data-ic="plus"></i>Floor</button><button id="projBulk" class="btn"><i data-ic="layers"></i>Add several</button><button id="projLists" class="btn"><i data-ic="copy"></i>From a list</button><button id="projEdit" class="btn"><i data-ic="edit"></i>Edit</button><button id="projShare" class="btn"><i data-ic="share"></i>Share</button><label class="file btn"><input id="projImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
     <div class="btnrow" id="projEditBar" hidden><button id="projRename" class="btn">Rename project</button><button id="projShareAll" class="btn"><i data-ic="share"></i>Share all projects</button><span style="flex:1"></span><button id="projDelete" class="btn danger"><i data-ic="trash"></i>Delete project</button><button id="projEditDone" class="btn on">Done</button></div>
     <p class="hint">Tap a label to select it for sending. Edit shows rename, move and delete. Deleting only removes it from the project; the label isn't changed.</p>
   </div>
@@ -537,8 +544,15 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <button id="dWipe" class="btn" style="margin-top:8px" hidden><i data-ic="trash"></i>Wipe background</button>
   </div>
   <div class="panel" id="p-text" hidden>
+    <div id="plSel" hidden>
+      <p class="hint" style="margin:0">Shows the people of each room. The names here are examples.</p>
+      <label class="field"><span>Width %</span><input id="plW" type="range" min="10" max="100" value="88"></label><label class="field"><span>Height %</span><input id="plH" type="range" min="10" max="100" value="60"></label>
+      <div class="row" style="margin-top:8px;flex-wrap:wrap;justify-content:flex-start;gap:8px"><button id="plFont" type="button" class="btn fontbtn" aria-label="Font"></button><div class="chips segm" data-name="plal"><button class="chip" data-v="right" aria-label="Align right"><i data-ic="alignR"></i></button><button class="chip" data-v="center" aria-label="Center"><i data-ic="alignC"></i></button><button class="chip" data-v="left" aria-label="Align left"><i data-ic="alignL"></i></button></div><div class="chips colors" data-name="plcol"></div><label class="tog"><input id="plQr" type="checkbox"> QR code for each person</label><button id="plDel" class="btn danger"><i data-ic="trash"></i>Delete</button></div>
+    </div>
+    <div id="tMain">
     <textarea id="tText" rows="2" dir="auto" placeholder="Type text, then tap the canvas to place it"></textarea>
-    <div class="btnrow" style="margin-top:6px"><button id="tAdd" class="btn"><i data-ic="plus"></i>Add in center</button><button id="tDel" class="btn danger" hidden><i data-ic="trash"></i>Delete text</button></div>
+    <div class="btnrow" style="margin-top:6px"><button id="tAdd" class="btn"><i data-ic="plus"></i>Add in center</button><button id="fldBtn" class="btn"><i data-ic="code"></i>Field</button><button id="tDel" class="btn danger" hidden><i data-ic="trash"></i>Delete text</button></div>
+    <div id="fldBox"><div id="fldRow" class="chips" style="margin-top:8px" hidden></div></div>
     <div class="row" style="margin-top:6px;flex-wrap:wrap;justify-content:flex-start;gap:6px">
       <button id="tFont" type="button" class="btn fontbtn" aria-label="Font"></button>
       <button id="tBold" class="btn" aria-label="Bold"><i data-ic="bold"></i></button><button id="tItal" class="btn" aria-label="Italic"><i data-ic="italic"></i></button>
@@ -546,6 +560,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     </div>
     <label class="field"><span>Size <b id="tSizeV">60</b></span><input id="tSize" type="range" min="8" max="300" value="60"></label>
     <div class="row" style="margin-top:6px;justify-content:flex-start;gap:12px"><div class="chips colors" data-name="tcol"></div><label class="tog"><input id="tBox" type="checkbox"> Box behind</label></div>
+    </div>
   </div>
   <div class="panel" id="p-image" hidden>
     <div class="btnrow" style="margin-top:2px"><label class="file btn"><input id="iCam" type="file" accept="image/*" capture="environment"><i data-ic="camera"></i>Camera</label><label class="file btn"><input id="iGal" type="file" accept="image/*"><i data-ic="image"></i>Gallery</label></div>
@@ -571,7 +586,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <p class="hint" id="sHint">Tap a shape to add it. Tap it on the canvas to move, resize or recolor it. To save your own: Draw a new shape, or select anything on the canvas and tap Save shape. Tap + to add a category.</p>
   </div>
   <div class="panel" id="p-qr" hidden>
-    <div class="chips" id="qrNew"><button class="chip" data-v="url"><i data-ic="globe"></i>Website</button><button class="chip" data-v="vcard"><i data-ic="user"></i>Contact card</button><button class="chip" data-v="wifi"><i data-ic="wifi"></i>Wi-Fi</button><button class="chip" data-v="tel"><i data-ic="phone"></i>Phone call</button><button class="chip" data-v="email"><i data-ic="mail"></i>Email</button><button class="chip" data-v="text"><i data-ic="note"></i>Text</button></div>
+    <div class="chips" id="qrNew"><button class="chip" data-v="url"><i data-ic="globe"></i>Website</button><button class="chip" data-v="vcard"><i data-ic="user"></i>Contact card</button><button class="chip" data-v="wifi"><i data-ic="wifi"></i>Wi-Fi</button><button class="chip" data-v="tel"><i data-ic="phone"></i>Phone call</button><button class="chip" data-v="email"><i data-ic="mail"></i>Email</button><button class="chip" data-v="text"><i data-ic="note"></i>Text</button></div><div class="btnrow"><button id="qField" class="btn"><i data-ic="copy"></i>From a list {qr}</button></div>
     <div id="qSel" hidden>
       <div id="qRow" class="row" style="margin-top:8px"><span class="hint" id="qInfo" style="margin:0"></span><button id="qEdit" class="btn on"><i data-ic="edit"></i>Edit QR</button></div>
       <label class="field"><span>Size</span><input id="qSize" type="range" min="40" max="1000" value="300"></label>
@@ -647,7 +662,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
   <div class="row"><h2 id="dpTitle" style="margin:0">Add a label</h2><button id="dpClose" class="icon" aria-label="Close"><i data-ic="x"></i></button></div>
   <p class="hint" id="dpHint" style="margin:6px 0 0"></p>
   <div class="scanrow"><button id="dpScan" class="btn on"><i data-ic="bt"></i>Scan</button><button id="dpNfc" class="btn on" hidden><i data-ic="nfc"></i>Scan NFC</button></div>
-  <ul id="dpList"></ul>
+  <ul id="dpList"></ul><button id="dpSkip" class="btn wide" hidden>Skip this one</button>
 </dialog>
 <dialog id="qrDlg" class="sheet">
   <div class="row"><h2 style="margin:0">QR code</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -763,6 +778,12 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="layers" class="hi"></i><b>Add several</b> adds more floors and rooms to the open project the same way. Floor and single room buttons still work as before.</li>
 <li><b>＋ Label</b> in a room: stand next to the label and pick the closest one, then name it (like "Door").</li>
 <li>Tap a label in a project to select it, then Send. <i data-ic="edit" class="hi"></i><b>Edit</b> shows rename, move and delete. <i data-ic="share" class="hi"></i><b>Share</b> sends a project; others use <i data-ic="import" class="hi"></i><b>Import</b>.</li><li>The path above the label shows its project, floor and room. Tap the room to switch to another room on that floor, the floor to pick another floor and room, or the project to pick project, floor and room. This only changes which label you work on; nothing is moved.</li><li>Each label keeps its own design. The line under the canvas says if it was sent, saved but not sent, or not saved. <b>Save</b> keeps it for that label without sending. When you switch labels with unsaved changes, the app asks first.</li><li>A label with nothing saved opens empty. <b>Use previous design</b> puts the last design there, so you can send the same one to several labels.</li></ul></div></details>
+<details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>Labels from a list</span></summary><div class="hbody"><p>Make many labels at once: one template, and a list with one row per label. Open it from the menu or from Projects.</p><ul>
+<li><b>Template</b>: pick a ready-made one, or your own. A template is a preset with fields such as <b>{room}</b>, <b>{name}</b> or <b>{qr}</b>. Add them in the editor: Text → <b>Field</b>, and QR → <b>From a list</b>. <b>People list</b> shows any number of people, with or without a QR code each.</li>
+<li><b>List</b>: type it, paste cells from Excel or Google Sheets, or import .xlsx or .csv (up to 500 rows). A column with the label's address (MAC) is recognized. If each person has a row, rows of the same room are joined. Without addresses, <b>Choose labels one by one</b> walks you through the rooms.</li>
+<li><b>Fields</b>: which column goes where, and whether the QR code is a link, text or a contact card made from the name, phone and email columns.</li>
+<li><b>Check</b>: see every label. Red notes mark problems. <b>Save</b> puts the designs in the rooms; you send each one when you are near it.</li>
+<li>Importing a newer list keeps the labels of rooms with the same name. Empty fields disappear from the label.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>Presets and sharing</span></summary><div class="hbody"><ul><li><b>Save current</b> keeps a design. Tap a preset to load it; it fits any label size.</li>
 <li><b>Save current</b>, or the <i data-ic="bookmark" class="hi"></i> button in the editor, asks for a name and where the preset belongs: all projects, one project or one floor. <b>Show</b> at the top picks which presets you see.</li>
 <li>To use a preset on another floor or project, <b>Select</b> it and tap <i data-ic="move" class="hi"></i><b>Move or copy</b>. Sharing a project includes its presets; importing presets puts them in the place shown under Show.</li>
@@ -818,6 +839,12 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li><i data-ic="layers" class="hi"></i><b>הוספת כמה</b> מוסיף עוד קומות וחדרים לפרויקט הפתוח באותה דרך. הכפתורים להוספת קומה או חדר בודד עובדים כמו קודם.</li>
 <li><b>＋ תווית</b> בחדר: עמדו ליד התווית, בחרו את הקרובה ביותר ותנו לה שם (למשל "דלת").</li>
 <li>הקישו על תווית בפרויקט כדי לבחור אותה ואז שליחה. <i data-ic="edit" class="hi"></i><b>עריכה</b> מציגה שינוי שם, העברה ומחיקה. <i data-ic="share" class="hi"></i><b>שיתוף</b> שולח פרויקט; אחרים משתמשים ב<i data-ic="import" class="hi"></i><b>ייבוא</b>.</li><li>הנתיב מעל התווית מציג את הפרויקט, הקומה והחדר שלה. הקישו על החדר כדי לעבור לחדר אחר באותה קומה, על הקומה כדי לבחור קומה וחדר, או על הפרויקט כדי לבחור פרויקט, קומה וחדר. זה רק מחליף את התווית שעליה עובדים; שום דבר לא זז.</li><li>לכל תווית יש עיצוב משלה. השורה מתחת לקנבס מראה אם הוא נשלח, נשמר ולא נשלח, או לא נשמר. <b>שמירה</b> שומרת אותו לתווית בלי לשלוח. כשעוברים לתווית אחרת עם שינויים שלא נשמרו, האפליקציה שואלת קודם.</li><li>תווית שלא נשמר לה כלום נפתחת ריקה. <b>שימוש בעיצוב הקודם</b> מביא לשם את העיצוב האחרון, כדי לשלוח אותו לכמה תוויות.</li></ul></div></details>
+<details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="copy" class="hi"></i></span><span>תוויות מרשימה</span></summary><div class="hbody"><p>יוצרים הרבה תוויות בבת אחת: תבנית אחת ורשימה עם שורה לכל תווית. פותחים מהתפריט או מהפרויקטים.</p><ul>
+<li><b>תבנית</b>: בוחרים תבנית מוכנה או משלכם. זו תבנית עם שדות כמו <b>{חדר}</b>, <b>{שם}</b> או <b>{qr}</b>. מוסיפים אותם בעורך: טקסט ← <b>שדה</b>, ו-QR ← <b>מרשימה</b>. <b>רשימת אנשים</b> מציגה כל מספר של אנשים, עם או בלי קוד QR לכל אחד.</li>
+<li><b>רשימה</b>: מקלידים, מדביקים תאים מ-Excel או מ-Google Sheets, או מייבאים קובץ ‎.xlsx או ‎.csv (עד 500 שורות). עמודה עם כתובת התווית (MAC) מזוהה לבד. אם יש שורה לכל אדם, שורות של אותו חדר מתאחדות. בלי כתובות, <b>בחירת תוויות אחת אחת</b> מעבירה אתכם בין החדרים.</li>
+<li><b>שדות</b>: איזו עמודה נכנסת לאן, והאם קוד ה-QR הוא קישור, טקסט או כרטיס איש קשר מעמודות השם, הטלפון והאימייל.</li>
+<li><b>בדיקה</b>: רואים כל תווית. הערות אדומות מסמנות בעיות. <b>שמירה</b> מכניסה את העיצובים לחדרים; שולחים כל אחד כשנמצאים ליד התווית.</li>
+<li>ייבוא של רשימה חדשה יותר שומר את התוויות של חדרים עם אותו שם. שדות ריקים נעלמים מהתווית.</li></ul></div></details>
 <details class="hsec" open data-tab="projects"><summary><span class="mi"><i data-ic="bookmark" class="hi"></i></span><span>תבניות ושיתוף</span></summary><div class="hbody"><ul><li><b>שמירת הנוכחי</b> שומר עיצוב. הקישו על תבנית כדי לטעון אותה; היא מתאימה לכל גודל תווית.</li>
 <li><b>שמירת הנוכחי</b>, או כפתור <i data-ic="bookmark" class="hi"></i> בעורך, מבקש שם ולאן התבנית שייכת: כל הפרויקטים, פרויקט אחד או קומה אחת. <b>הצג</b> למעלה בוחר אילו תבניות רואים.</li>
 <li>כדי להשתמש בתבנית בקומה או בפרויקט אחר, <b>בחרו</b> אותה והקישו <i data-ic="move" class="hi"></i><b>העברה או העתקה</b>. שיתוף פרויקט כולל את התבניות שלו; ייבוא תבניות מכניס אותן למקום שמוצג תחת הצג.</li>
@@ -841,6 +868,71 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <li>השתמשו ב-Chrome באנדרואיד (Samsung Internet ו-Brave חוסמים Bluetooth). מופיעה גרסה ישנה? סגרו את האפליקציה ופתחו שוב.</li></ul></div></details>
   </div>
   </div>
+</dialog>
+<dialog id="aboutDlg" class="side">
+  <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>About</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <div class="dbody abt">
+    <img src="icons/icon-192.png" width="84" height="84" alt="">
+    <h3 data-notr>Label Studio</h3>
+    <p class="hint"><span>Version 0.44.0</span> · <span class="bld" data-notr></span></p>
+    <p>Design e-ink labels on your phone and send them over Bluetooth or NFC. No account, no cloud: your designs, lists and projects stay on this device.</p>
+    <p class="abn"><span>Developed by</span><b data-notr>Michael Werner</b></p>
+    <div class="abl"><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer" target="_blank" rel="noopener"><i data-ic="code"></i>Source code on GitHub</a><a class="btn" href="https://github.com/michaelw3/E-Ink-Panel-Designer/issues" target="_blank" rel="noopener"><i data-ic="mail"></i>Report a problem or suggest something</a><button class="btn" data-open="licDlg"><i data-ic="note"></i>Open-source licenses</button><button class="btn" id="abNews"><i data-ic="spark"></i>What's new</button></div>
+    <p class="hint">Free and open source under the MIT License. Copyright (c) 2026 Michael Werner. Not connected to the makers of the labels.</p>
+  </div>
+</dialog>
+<dialog id="lw" class="full">
+  <div class="edtop"><button id="lwX" class="icon" aria-label="Close"><i data-ic="x"></i></button><b>Labels from a list</b><span class="sp"></span><button id="lwExp" class="btn"><i data-ic="share"></i>Export</button></div>
+  <div class="lwsteps" id="lwSteps"><button data-v="1"><i>1</i><span>Template</span></button><button data-v="2"><i>2</i><span>List</span></button><button data-v="3"><i>3</i><span>Fields</span></button><button data-v="4"><i>4</i><span>Check</span></button></div>
+  <div id="lwBody" class="lwbody">
+    <section id="lw1">
+      <div class="row" style="gap:8px"><select id="lwSel" style="flex:1;min-width:0" aria-label="List" data-notr></select><button id="lwNew" class="btn"><i data-ic="plus"></i>New</button></div>
+      <div class="btnrow" style="margin-top:8px"><label class="file btn"><input id="lwFile1" type="file" accept=".xlsx,.csv,.tsv,.txt,.zip,.json"><i data-ic="import"></i>Import</label><button id="lwRen" class="btn"><i data-ic="edit"></i>Rename</button><button id="lwDel" class="btn danger"><i data-ic="trash"></i>Delete</button></div>
+      <h4>Template</h4>
+      <div id="lwTpls" class="lwgrid"></div>
+      <div class="btnrow"><button id="lwEditTpl" class="btn"><i data-ic="edit"></i>Change this template</button></div>
+      <p class="hint">Make your own: in the editor, open Text → Field and add fields like {room} or {name}, then save it as a preset. Every preset with fields shows up here.</p>
+    </section>
+    <section id="lw2" hidden>
+      <div class="btnrow" style="margin-top:0"><button id="lwPaste" class="btn on"><i data-ic="copy"></i>Paste</button><label class="file btn on"><input id="lwFile" type="file" accept=".xlsx,.csv,.tsv,.txt,.zip,.json"><i data-ic="import"></i>Import</label><button id="lwAddR" class="btn"><i data-ic="plus"></i>Row</button><button id="lwAddC" class="btn"><i data-ic="plus"></i>Column</button></div>
+      <p class="hint" id="lwCnt"></p>
+      <div class="lwscroll"><table id="lwTab" class="lwtab lwedit"></table></div>
+      <div class="btnrow"><button id="lwWalk" class="btn on"><i data-ic="bt"></i>Choose labels one by one</button></div>
+      <p class="hint">Several people in one room: separate them with a semicolon (;), and their links or phone numbers in the same order. The label's address can stay empty until you are next to it.</p>
+    </section>
+    <section id="lw3" hidden>
+      <p class="hint" style="margin-top:0">Which column goes where. The example is from your first row.</p>
+      <div id="lwMap"></div>
+      <div id="lwQr" hidden><h4>QR code</h4><div class="chips segm" data-name="lwqk"><button class="chip" data-v="text">Link or text</button><button class="chip" data-v="card">Contact card</button></div><div id="lwQrF"></div><p class="hint">A contact card saves the person's details on the phone that scans it. More details make a denser code.</p></div>
+    </section>
+    <section id="lw4" hidden>
+      <div class="lwto"><label class="qf"><span>Project</span><select id="lwProj" data-notr></select></label><label class="qf"><span>Floor</span><select id="lwFloor" data-notr></select></label></div>
+      <p class="hint" id="lwSum"></p>
+      <div id="lwCards" class="lwgrid"></div>
+      <p class="hint">Saving puts every label in its room with its design. Nothing is sent yet: pick a room and tap Send when you are near the label.</p>
+    </section>
+  </div>
+  <div class="lwfoot"><button id="lwBack" class="btn">Back</button><span class="sp"></span><button id="lwNext" class="primary sm">Next</button><button id="lwDo" class="primary sm" hidden><i data-ic="check"></i><span id="lwDoT">Save</span></button></div>
+</dialog>
+<dialog id="lwImp" class="sheet">
+  <div class="row"><h2 style="margin:0">Add a table</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <div id="imPaste"><textarea id="imText" rows="4" dir="auto" style="width:100%;margin-top:10px" placeholder="Paste here"></textarea></div>
+  <p class="hint" id="imInfo"></p>
+  <label class="tog"><input id="imHead" type="checkbox"> The first row has the column names</label>
+  <div id="imJoinRow"><label class="tog"><input id="imJoin" type="checkbox"> <span id="imJoinT"></span></label></div>
+  <div class="lwscroll" id="imPrev"></div>
+  <div class="btnrow"><button id="imRep" class="btn on"><i data-ic="check"></i>Use this table</button><button id="imAdd" class="btn"><i data-ic="plus"></i>Add below my rows</button></div>
+</dialog>
+<dialog id="lwBig" class="sheet">
+  <div class="row"><h2 id="lwBigT" style="margin:0" dir="auto" data-notr></h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
+  <canvas id="lwBigC"></canvas><p class="hint" id="lwBigM" data-notr dir="ltr" style="text-align:center"></p><ul id="lwBigW" data-notr></ul>
+  <label class="tog"><input id="lwBigX" type="checkbox"> Include this label</label>
+  <div class="btnrow"><button id="lwBigO" class="btn on"><i data-ic="edit"></i>Open on canvas</button><button id="lwBigL" class="btn"><i data-ic="bt"></i>Choose the label</button><button id="lwBigE" class="btn"><i data-ic="note"></i>Edit the row</button></div>
+</dialog>
+<dialog id="lwExpDlg" class="sheet">
+  <h2>Export this list</h2>
+  <div class="btnrow" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:10px"><button id="exX" class="btn on">Excel (.xlsx)</button><button id="exC" class="btn">CSV</button><button id="exA" class="btn">List and template, for another phone</button><button class="btn" data-close>Cancel</button></div>
+  <p class="hint">Excel and CSV files can be changed on a computer and imported again.</p>
 </dialog>
 <dialog id="licDlg" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Open-source licenses</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
@@ -1009,7 +1101,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.43.2";
+const VERSION = "0.44.0";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -1896,6 +1988,7 @@ function renderDoc(d) {
     else if (o.type === "img") rasterImg(o, out, d.w, d.h);
     else if (o.type === "paint") rasterPaint(o, out, d.w, d.h);
     else if (o.type === "shape") rasterShape(o, out, d.w, d.h);
+    else if (o.type === "people") rasterPeople(o, out, d.w, d.h);
   }
   for (let i = 0; i < out.length; i++) { if (out[i] === 255) out[i] = 1; else if (out[i] >= nCol()) out[i] = COLORS === "BWR" ? 2 : 0; } // yellow shows as red, and red as black, on screens without them
   return out;
@@ -1906,7 +1999,7 @@ function paint(canvas, cls, w, h) {
   for (let i = 0; i < w * h; i++) { const p = PALETTE[cls[i]] || PALETTE[1]; img.data[i * 4] = p[0]; img.data[i * 4 + 1] = p[1]; img.data[i * 4 + 2] = p[2]; img.data[i * 4 + 3] = 255; }
   g.putImageData(img, 0, 0);
 }
-const docFonts = d => Promise.all([...d.objects.filter(o => o.type === "text").map(loadFont), d.objects.some(o => o.type === "text" && hasEmo(o.t)) ? loadEmoji() : null]);
+const docFonts = d => Promise.all([...d.objects.filter(o => o.type === "text").map(loadFont), ...d.objects.filter(o => o.type === "people").map(o => loadFont({ ...o, size: 40 })), d.objects.some(o => o.type === "text" && hasEmo(o.t)) ? loadEmoji() : null]);
 
 // ---------- saving documents ----------
 function serializeDoc(d) {
@@ -1970,7 +2063,8 @@ function convertDoc(d, model) {
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) bg[y * w + x] = d.bg[Math.min(d.h - 1, Math.floor(y / sy)) * d.w + Math.min(d.w - 1, Math.floor(x / sx))];
   const objects = d.objects.map(o => {
     const r = { ...o, x: o.x * sx, y: o.y * sy };
-    if (o.type === "text") r.size = o.size * s;
+    if (o.type === "text") { r.size = o.size * s; if (o.fw) { r.fw = o.fw * sx; r.fh = o.fh * sy; } }
+    if (o.type === "people") { r.w = o.w * sx; r.h = o.h * sy; }
     if (o.type === "shape") r.size = o.kind === "frame" ? w : o.size * s;
     if (o.type === "qr") r.size = o.size * s;
     if (o.type === "paint") { r.cls = new Uint8Array(w * h); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) r.cls[y * w + x] = o.cls[Math.min(d.h - 1, Math.floor(y / sy)) * d.w + Math.min(d.w - 1, Math.floor(x / sx))]; }
@@ -2478,12 +2572,14 @@ $("send").onclick = async () => {
   if (fam !== "et" && !modelOf(target.name)) { if (!await ensureModel(target.name)) return; }
   const m = modelOf(target.name);
   if (m && m !== doc.model) setModel(m);
+  if (hasFields(doc) && !confirm("This design still has empty fields, like {room}. They are filled in under Labels from a list. Send it as it is?")) return;
   if (!window.qrcode && doc.objects.some(o => o.type === "qr")) { alert("The QR code in this design can't be drawn, so nothing was sent. Close the app and open it again."); loadLib("qrgen").then(drawMain).catch(() => {}); return; }
   busy = true; $("send").disabled = true;
-  const prog = $("prog"); let device;
+  const prog = $("prog"), typed = fam === "et" && /^easyTag[0-9A-F]{12}$/.test(target.name) && !target.device; let device; // known by its address only, so its full name isn't known
   try {
     // Chrome only opens its picker straight from a tap, so ask before any other dialog
-    if (!ez) device = target.device || await navigator.bluetooth.requestDevice({ filters: wl && !NATIVE ? FAMS.wl.filters : [{ name: target.name }], optionalServices: BLE_SERVICES });
+    if (!ez) device = target.device || await navigator.bluetooth.requestDevice({ filters: wl && !NATIVE ? FAMS.wl.filters : typed ? [{ namePrefix: "easyTag", ...(NATIVE ? { mac } : {}) }] : [{ name: target.name }], optionalServices: BLE_SERVICES });
+    if (typed && macFromName(device.name || "") !== mac) { alert("That is a different label. Nothing was sent. Pick the label you selected, or select the other one first."); return; }
     if (wl && !NATIVE && "WOLINK_" + idHex(device.id) !== target.name) { alert("That is a different label. Nothing was sent. Pick the label you selected, or select the other one first."); return; }
     const inProj = S.confirm === "project" && placeOf(target.name);
     if (!inProj && !confirm(`Replace the screen of ${short(target.name)}?`)) { status("Cancelled."); return; }
@@ -3059,12 +3155,12 @@ function edRender() {
 function select(i) {
   ED.sel = i; ED.pending = true;
   const o = sel();
-  if (o && ED.tab !== "move" && ED.tab !== "draw") { const t = { text: "text", img: "image", shape: "shapes", qr: "qr", paint: "move" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
+  if (o && ED.tab !== "move" && ED.tab !== "draw") { const t = { text: "text", img: "image", shape: "shapes", qr: "qr", paint: "move", people: "text" }[o.type]; if (t !== ED.tab) { showTab(t); return; } }
   updatePanels(); edRender();
   if (o) { const p = $("p-" + ED.tab); if (p) p.scrollTop = 0; } // the selected item's controls are at the top of the panel
 }
-const objName = o => o.type === "text" ? o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "Image" : o.type === "qr" ? "QR code" : o.type === "paint" ? (o.piece ? "Piece" : "Drawing layer") : o.kind === "emoji" ? o.ch + " Emoji" : o.kind === "custom" ? (o.name || "My shape") : SHAPES[o.kind];
-const objIcon = o => ({ text: "type", img: "image", qr: "qr", paint: "pen" })[o.type] || "shapes";
+const objName = o => o.type === "text" ? o.t.split("\n")[0].slice(0, 18) : o.type === "img" ? "Image" : o.type === "qr" ? "QR code" : o.type === "people" ? "People list" : o.type === "paint" ? (o.piece ? "Piece" : "Drawing layer") : o.kind === "emoji" ? o.ch + " Emoji" : o.kind === "custom" ? (o.name || "My shape") : SHAPES[o.kind];
+const objIcon = o => ({ text: "type", img: "image", qr: "qr", paint: "pen", people: "user" })[o.type] || "shapes";
 // several at once: "Select several" turns the layer list into checkboxes
 let mMode = false; const mPick = new Set();
 function renderLayers() {
@@ -3109,7 +3205,7 @@ function updatePanels() {
   $("iSel").hidden = !(o && o.type === "img");
   if (o && o.type === "img") { const pct = Math.round(o.dw / o.bw * 100); $("iSize").value = pct; $("iSizeV").textContent = pct; $("iTrans").checked = !!o.trans; $("iEdit").hidden = !o.prep; }
   $("sSel").hidden = !(o && o.type === "shape");
-  $("oSaveShape").hidden = !o;
+  peoplePanel(o); $("oSaveShape").hidden = !o;
   $("pcSel").hidden = !(o && o.type === "paint");
   if (o && o.type === "paint") { const c = o.cls.find(v => v !== 255); if (c !== undefined) setVal("pcol", c); }
   $("qSel").hidden = !(o && o.type === "qr");
@@ -3171,6 +3267,7 @@ ecv.onpointermove = e => {
   else {
     const f = Math.max(0.05, Math.hypot(p[0] - d.c[0], p[1] - d.c[1]) / Math.max(1, Math.hypot(d.start[0] - d.c[0], d.start[1] - d.c[1])));
     if (o.type === "text") o.size = Math.max(6, d.orig.size * f);
+    if (o.type === "people") { o.w = Math.max(40, Math.min(W * 2, 2 * Math.abs(p[0] - o.x))); o.h = Math.max(24, Math.min(H * 2, 2 * Math.abs(p[1] - o.y))); }
     if (o.type === "shape") o.size = Math.max(8, d.orig.size * f);
     if (o.type === "img") { o.dw = Math.max(4, Math.round(d.orig.dw * f)); o.dh = Math.max(4, Math.round(d.orig.dh * f)); }
   }
@@ -3570,7 +3667,7 @@ $("sdSave").onclick = () => {
 // pixels of one or more items on their own, cropped to what is drawn
 function objBitmap(...os) {
   const out = new Uint8Array(W * H).fill(255);
-  for (const o of os) { const f = { qr: rasterQR, text: rasterText, img: rasterImg, paint: rasterPaint, shape: rasterShape }[o.type]; if (f) f(o, out, W, H); }
+  for (const o of os) { const f = { qr: rasterQR, text: rasterText, img: rasterImg, paint: rasterPaint, shape: rasterShape, people: rasterPeople }[o.type]; if (f) f(o, out, W, H); }
   let x0 = W, y0 = H, x1 = -1, y1 = -1;
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (out[y * W + x] !== 255) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
   if (x1 < 0) return null;
@@ -4265,13 +4362,14 @@ function renderPick() {
   $("dpList").innerHTML = list.length ? list.map((d, i) => {
     const mac = macFromName(d.name), h = mac && findDev(p, mac), m = modelOf(d.name);
     return `<li data-n="${esc(d.name)}" class="${fresh(d) ? "" : "stale"}">${sigHTML(d) || `<span class="tile sm">${ic(famOf(d.name) === "ez" ? "nfc" : "bt")}</span>`}<div class="dvt"><b>${esc(short(d.name))}</b>${i === 0 && fresh(d) ? ' <span class="badge">closest</span>' : ""}
-      <div class="hint">${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}${h ? ` · in ${esc(h.f.name)} › ${esc(h.r.name)}` : ""}</div></div></li>`;
+      <div class="hint">${m ? MODELS[m][0] + " " + MODELS[m][1] + "×" + MODELS[m][2] : "size unknown"}${h ? ` · in ${esc(h.f.name)} › ${esc(h.r.name)}` : ""}${lwUse(mac) ? ` · ${tr("used for")} ${esc(lwUse(mac))}` : ""}</div></div></li>`;
   }).join("") : '<p class="hint">No labels yet. Tap Scan.</p>';
 }
 $("dpList").onclick = e => { const li = e.target.closest("li[data-n]"); if (li) assign(li.dataset.n); };
 $("dpScan").onclick = () => scanAny(name => { renderPick(); assign(name); });
 $("dpClose").onclick = () => { $("devPick").close(); if (LIVE.on) stopLive(); };
 async function assign(name) {
+  if (pickCb) return pickCb(name);
   if (!await ensureModel(name)) return;
   const p = curProj(), mac = macFromName(name); if (!p || !pickTo) return;
   if (!mac) { alert("This label's address isn't known. Enter it under Screen size and address → Enter address manually first."); return; }
@@ -4681,8 +4779,479 @@ async function selectLabel(name) { // true when the label was selected; false wh
 }
 const labMark = mac => { const r = labOf(mac); return r.draft ? "Saved, not sent yet" : r.sent ? "Sent" : ""; };
 
+// ================= fields: a design with {room}, {name}… is a template; every row of a list fills it =================
+const FIELD_RX = /\{([^{}\n]{1,40})\}/g;
+const fieldKey = s => String(s).trim().toLowerCase().replace(/["'׳״._-]+/g, " ").replace(/\s+/g, " ").trim();
+// the usual names for the same thing, in English and Hebrew, so columns find their field by themselves
+const ALIAS = {
+  room: ["room", "room name", "room number", "room no", "area", "חדר", "שם חדר", "שם החדר", "מספר חדר", "אזור"],
+  people: ["people", "names", "employees", "persons", "members", "אנשים", "שמות", "עובדים"],
+  name: ["name", "full name", "employee", "person", "שם", "שם מלא", "שם עובד", "שם העובד", "עובד"],
+  title: ["title", "job title", "role", "job", "position", "תפקיד", "תואר"],
+  floor: ["floor", "level", "קומה"], company: ["company", "org", "organization", "department", "team", "חברה", "מחלקה", "צוות", "ארגון"],
+  mobile: ["mobile", "cell", "cellphone", "phone", "tel", "telephone", "phone number", "נייד", "טלפון", "טלפון נייד", "מספר טלפון", "סלולרי"],
+  email: ["email", "e mail", "mail", "אימייל", "מייל", "דואל", "דוא ל", "דואר אלקטרוני"],
+  qr: ["qr", "qr code", "link", "url", "website", "web", "קישור", "אתר", "קוד qr", "לינק"],
+  mac: ["mac", "mac address", "bluetooth", "bluetooth mac", "ble", "ble mac", "label", "label mac", "address", "כתובת mac", "מאק", "תווית", "כתובת תווית", "בלוטוס"],
+};
+const aliasOf = s => { const k = fieldKey(s); return Object.keys(ALIAS).find(a => ALIAS[a].includes(k)) || k; };
+const COLNAME = { room: "Room", people: "People", name: "Name", title: "Job title", qr: "QR", mobile: "Phone", email: "Email", company: "Company", floor: "Floor" };
+const qrTexts = o => o.qf ? Object.values(o.qf).filter(v => typeof v === "string") : [o.text || ""];
+function fieldsOf(d) { // every field a design uses, by key, in order; people items need the people (and maybe their QR codes)
+  const out = new Map(), add = (s, qr) => { for (const m of String(s).matchAll(FIELD_RX)) { const k = aliasOf(m[1]); out.set(k, { key: k, label: m[1].trim(), qr: qr || !!(out.get(k) || {}).qr }); } };
+  for (const o of d.objects || []) {
+    if (o.type === "text") add(o.t); else if (o.type === "qr") qrTexts(o).forEach(t => add(t, true));
+    else if (o.type === "people") { if (!out.has("people")) out.set("people", { key: "people", label: "people" }); if (o.qr) out.set("qr", { key: "qr", label: "qr", qr: true }); }
+  }
+  return [...out.values()];
+}
+const hasFields = d => fieldsOf(d).length > 0;
+
+// ---------- text that has to fit ----------
+function fitText(t, mw, mh, brk = true) { // makes the text smaller, or breaks one long line in two, until it fits
+  const need = o => { const L = textLayout(o); return Math.min(1, mw / L.wmax, mh / L.hh); };
+  let k = need(t); if (k >= 1) return t;
+  const words = t.t.split(/ +/);
+  if (brk && !t.t.includes("\n") && words.length > 1 && k < 0.85) {
+    let best = null; for (let i = 1; i < words.length; i++) { const o = { ...t, t: words.slice(0, i).join(" ") + "\n" + words.slice(i).join(" ") }, q = need(o); if (!best || q > best[0]) best = [q, o.t]; }
+    if (best[0] > k * 1.12) { k = best[0]; t.t = best[1]; }
+  }
+  t.size = Math.max(6, t.size * k * 0.985); return t;
+}
+// ---------- people: one box that arranges any number of names, with or without a QR code each ----------
+const SAMPLE = n => Array.from({ length: n }, (_, i) => ({ name: `${tr("Name")} ${i + 1}`, qr: "https://example.com/" + (i + 1) }));
+function peopleItems(o, list) { // the box { x, y, w, h } filled with ordinary text and QR items
+  const n = list.length, x0 = o.x - o.w / 2, y0 = o.y - o.h / 2, base = { type: "text", font: o.font || "Heebo", bold: o.bold !== false, italic: !!o.italic, color: o.color || 0, box: false }; if (!n) return [];
+  const rtl = LANG === "he" || list.some(p => hasHeb(p.name || ""));
+  if (!o.qr || !list.some(p => p.qr)) { // names only: one block, or two columns when that makes them clearly bigger
+    const names = list.map(p => p.name), al = o.align || "center";
+    const block = (part, x, w) => { const t = fitText({ ...base, t: part.join("\n"), x, y: o.y, size: o.h * 0.36, align: al }, w, o.h, part.length === 1), W1 = textLayout(t).wmax; if (al === "left") t.x = x - w / 2 + W1 / 2; if (al === "right") t.x = x + w / 2 - W1 / 2; return t; };
+    const one = [block(names, o.x, o.w)]; if (n < 4) return one;
+    const half = Math.ceil(n / 2), w = o.w * 0.48, L = o.x - o.w * 0.26, R = o.x + o.w * 0.26, two = [block(names.slice(0, half), rtl ? R : L, w), block(names.slice(half), rtl ? L : R, w)], s = Math.min(two[0].size, two[1].size);
+    if (s < one[0].size * 1.25) return one;
+    const lh = s * 1.2; two.forEach((t, i) => { const k = i ? n - half : half; t.size = s; t.y = o.y - (half - k) * lh / 2; const W1 = textLayout(t).wmax, cx = (i === 0) === rtl ? R : L; t.x = al === "left" ? cx - w / 2 + W1 / 2 : al === "right" ? cx + w / 2 - W1 / 2 : cx; });
+    return two;
+  }
+  // with QR codes: try every number of columns, name under the code or beside it, and keep the biggest codes
+  let best = null;
+  for (let c = 1; c <= n; c++) {
+    const r = Math.ceil(n / c), cw = o.w / c, ch = o.h / r, th = Math.min(ch * 0.3, o.h * 0.16);
+    for (const side of [false, true]) { const q = side ? Math.min(ch * 0.96, cw * 0.46) : Math.min(cw * 0.94, ch - th), nw = side ? cw - q - 8 : cw * 0.94; if (nw < 24) continue; const score = q * (side && nw < q ? 0.9 : 1); if (!best || score > best.score + 0.5) best = { score, c, r, cw, ch, th, side, q, nw }; }
+  }
+  const out = [], b = best, tx = [];
+  list.forEach((p, i) => {
+    const row = Math.floor(i / b.c), inRow = Math.min(b.c, n - row * b.c), k = i % b.c, pos = rtl ? inRow - 1 - k : k, cx = o.x + (pos - (inRow - 1) / 2) * b.cw, cy = y0 + (row + 0.5) * b.ch;
+    const t = { ...base, t: p.name || "", align: "center" }; let mh = b.th;
+    if (!p.qr) { t.x = cx; t.y = cy; t.size = b.ch * 0.3; mh = b.ch * 0.8; if (t.t) out.push(fitText(t, b.cw * 0.92, mh)); return; }
+    const q = { type: "qr", text: p.qr, bytes: utf8Str(p.qr), qtype: "text", qf: { text: p.qr }, x: cx, y: cy, size: b.q, color: 0 };
+    if (b.side) { const d = (b.cw - b.q) / 2, s = rtl ? 1 : -1; q.x = cx + s * d; t.x = cx - s * (b.q + 4) / 2; t.y = cy; t.size = b.ch * 0.34; mh = b.ch * 0.9; fitText(t, b.nw, mh); }
+    else { q.y = cy - b.th / 2; t.x = cx; t.y = cy + b.ch / 2 - b.th / 2; t.size = b.th * 0.8; fitText(t, b.nw, b.th); }
+    out.push(q); if (t.t) { out.push(t); tx.push(t); }
+  });
+  const lim = Math.min(...tx.filter(t => !t.t.includes("\n")).map(t => t.size)) * 1.35; for (const t of tx) if (t.size > lim) t.size = lim; // names next to each other look alike
+  return out;
+}
+function rasterPeople(o, out, w, h) {
+  for (const p of peopleItems(o, SAMPLE(o.qr ? 3 : 3))) (p.type === "qr" ? rasterQR : rasterText)(p, out, w, h);
+  o.bb = [o.x - o.w / 2, o.y - o.h / 2, o.x + o.w / 2, o.y + o.h / 2];
+}
+
+// ---------- filling ----------
+const linkOf = s => { s = String(s || "").trim(); return s && !/\s/.test(s) && !/^[a-z][a-z0-9+.-]*:/i.test(s) && !s.includes("@") && /^(www\.)?([\w-]+\.)+[a-z]{2,}(\/.*)?$/i.test(s) ? "https://" + s : s; };
+// v: { get: key -> text, people: [{ name, qr }] }. Lines whose fields are all empty disappear, and so do empty items
+function fillDoc(d, v) {
+  const w = d.w, h = d.h, warns = new Set(), objects = [];
+  const put = s => { let any = false, got = false; const r = String(s).replace(FIELD_RX, (m, f) => { any = true; const x = v.get(aliasOf(f), f); if (x) got = true; return x || ""; }); return any && !got ? null : r; };
+  for (const o of d.objects) {
+    if (o.type === "people") {
+      const items = peopleItems(o, v.people); if (o.qr && v.people.length && !v.people.some(p => p.qr)) warns.add("noqr"); objects.push(...items); continue;
+    }
+    if (o.type === "text" && o.t.search(FIELD_RX) >= 0) {
+      const t = { ...o, t: o.t.split("\n").map(put).filter(l => l !== null).join("\n").replace(/[ \t]+$/gm, "").trim() }; delete t.bb; if (!t.t) continue;
+      const mw = Math.min(o.fw || 1e9, 2 * Math.min(o.x, w - o.x) * 0.97), mh = Math.min(o.fh || 1e9, 2 * Math.min(o.y, h - o.y) * 0.99); objects.push(fitText(t, mw, mh)); continue;
+    }
+    if (o.type === "qr" && qrTexts(o).some(t => t.search(FIELD_RX) >= 0)) {
+      const q = { ...o, qf: {} }; delete q.bb; let ok = false; for (const [k, s] of Object.entries(o.qf || { text: o.text })) { const has = typeof s === "string" && s.search(FIELD_RX) >= 0, x = has ? put(s) : s; if (has && x) ok = true; q.qf[k] = x === null ? "" : x; }
+      if (!ok) { warns.add("noqr"); continue; }
+      const sec = val.qrSec; val.qrSec = o.qsec || sec; if ((q.qtype || "text") === "url") q.qf.url = linkOf(q.qf.url.replace(/^https?:\/\/(?=https?:)/i, "")); q.text = qrString(q.qtype || "text", q.qf); val.qrSec = sec;
+      if (!q.text) { warns.add("noqr"); continue; } q.bytes = utf8Str(q.text); objects.push(q); continue;
+    }
+    objects.push(o.type === "paint" ? { ...o, cls: o.cls.slice() } : { ...o });
+  }
+  const out = { model: d.model, w, h, bg: d.bg.slice(), objects };
+  for (const o of objects) {
+    if (o.type === "text" && o.size < Math.max(11, h * 0.028)) warns.add("small");
+    if (o.type === "qr" && window.qrcode) { const m = qrMatrix(o.bytes); if (!m) warns.add("qrlong"); else if (Math.floor(o.size / (m.n + 4)) < 2) warns.add("qrsmall"); }
+  }
+  return { doc: out, warns: [...warns] };
+}
+
+// ---------- ready-made templates, drawn for each label size ----------
+const TPL = [
+  { id: "room", name: "Room name", make: (d, { w, h, T }) => [T("{room}", w / 2, h / 2, h * 0.42, { fw: w * 0.84, fh: h * 0.68 })] },
+  { id: "people", name: "Room and people", bar: 0.34, make: (d, { w, h, T, P }) => [T("{room}", w / 2, h * 0.185, h * 0.21, { fw: w * 0.88, fh: h * 0.25 }), P(w / 2, h * 0.665, w * 0.88, h * 0.52, false)] },
+  { id: "peopleqr", name: "Room, people and QR codes", bar: 0.25, make: (d, { w, h, T, P }) => [T("{room}", w / 2, h * 0.14, h * 0.155, { fw: w * 0.88, fh: h * 0.18 }), P(w / 2, h * 0.625, w * 0.92, h * 0.64, true)] },
+  { id: "person", name: "One person with a QR code", make: (d, { w, h, T, Q }) => { const s = Math.min(h * 0.62, w * 0.4), r = LANG === "he", tw = w * 0.92 - s, qx = r ? w * 0.045 + s / 2 : w * 0.955 - s / 2, tx = r ? w * 0.955 - tw / 2 : w * 0.045 + tw / 2;
+    return [T("{room}", tx, h * 0.2, h * 0.13, { fw: tw, fh: h * 0.2, color: 2 }), T("{name}", tx, h * 0.5, h * 0.2, { fw: tw, fh: h * 0.36 }), T("{title}", tx, h * 0.8, h * 0.1, { fw: tw, fh: h * 0.2, bold: false }), Q(qx, h * 0.5, s)]; } },
+];
+function tplDoc(id, model) {
+  const t = TPL.find(x => x.id === id), d = newDoc(model), { w, h } = d;
+  const T = (t, x, y, size, o = {}) => ({ type: "text", t, x, y, size, font: "Heebo", bold: true, italic: false, align: "center", color: 0, box: false, ...o });
+  const P = (x, y, pw, ph, qr) => ({ type: "people", x, y, w: pw, h: ph, qr, font: "Heebo", bold: true, color: 0, align: "center" });
+  const Q = (x, y, size) => ({ type: "qr", text: "{qr}", bytes: utf8Str("{qr}"), qtype: "text", qf: { text: "{qr}" }, x, y, size, color: 0 });
+  if (t.bar) { const y0 = Math.round(h * t.bar), th = Math.max(2, Math.round(h * 0.012)), a = Math.round(w * 0.05), b = w - a; for (let y = y0; y < y0 + th; y++) for (let x = a; x < b; x++) d.bg[y * w + x] = 2; }
+  d.objects = t.make(d, { w, h, T, P, Q }); return d;
+}
+// drawing a design for another label type than the one on the main screen
+function drawFor(d, cv) { const keep = COLORS; COLORS = MODELS[d.model][3]; try { paint(cv, renderDoc(d), d.w, d.h); } finally { COLORS = keep; } }
+
+// ---------- editor: putting fields into a design ----------
+const isTyped = () => $("tText").selectionStart ?? $("tText").value.length;
+function putField(f) {
+  const o = sel(), ta = $("tText");
+  if (o && o.type === "text") { const a = ta === document.activeElement || ta.dataset.at ? Math.min(+(ta.dataset.at ?? isTyped()), ta.value.length) : ta.value.length; ta.value = ta.value.slice(0, a) + f + ta.value.slice(a); ta.dataset.at = a + f.length; editText(); return; }
+  ta.value = f; addText(W / 2, H / 2); ta.dataset.at = f.length;
+}
+for (const ev of ["keyup", "pointerup", "input"]) $("tText").addEventListener(ev, () => { $("tText").dataset.at = isTyped(); });
+$("fldBtn").onclick = () => { const h = $("fldRow").hidden = !$("fldRow").hidden; $("fldBtn").classList.toggle("on", !h); };
+$("fldRow").innerHTML = ["room", "name", "people", "title", "floor", "company", "mobile", "email"].map(k => `<button type="button" class="chip" data-f="${k}"></button>`).join("") + `<button type="button" class="chip" data-f="">${ic("plus")}<span>Other…</span></button><button type="button" class="chip" id="plAdd">${ic("user")}<span>People list</span></button><button type="button" class="chip" id="plAddQr">${ic("qr")}<span>People with QR codes</span></button>`;
+$("fldRow").querySelectorAll("[data-f]").forEach(b => { if (b.dataset.f) b.textContent = COLNAME[b.dataset.f]; b.onpointerdown = e => e.preventDefault(); b.onclick = () => {
+  let k = b.dataset.f && (LANG === "he" ? tr(COLNAME[b.dataset.f]) : b.dataset.f); if (!k) { k = (ask("Name of the field, the same as the column in your list", "") || "").replace(/[{}\n]/g, "").trim().slice(0, 40); if (!k) return; } putField(`{${k}}`); }; });
+function addPeople(qr) {
+  pushUndo(); ED.doc.objects.push({ type: "people", x: W / 2, y: H * 0.6, w: W * 0.88, h: H * 0.6, qr, font: S.font, bold: true, color: 0, align: "center" }); select(ED.doc.objects.length - 1); loadFont({ font: S.font, size: 40, bold: true }).then(edRender); if (qr) loadLib("qrgen").then(edRender).catch(() => {});
+}
+$("plAdd").onclick = () => addPeople(false); $("plAddQr").onclick = () => addPeople(true);
+$("plW").addEventListener("input", () => editSel(o => { if (o.type === "people") o.w = W * $("plW").value / 100; }));
+$("plH").addEventListener("input", () => editSel(o => { if (o.type === "people") o.h = H * $("plH").value / 100; }));
+$("plQr").onchange = () => editSel(o => { if (o.type === "people") o.qr = $("plQr").checked; });
+$("plDel").onclick = () => deleteSel();
+$("plFont").onclick = () => pickFont($("plFont").value, "", f => { setFontBtn("plFont", f); editSel(o => { o.font = f; }); loadFont({ font: f, size: 40, bold: true }).then(edRender); });
+onChip("plcol", v => editSel(o => { if (o.type === "people") o.color = +v; })); onChip("plal", v => editSel(o => { if (o.type === "people") o.align = v; }));
+function peoplePanel(o) {
+  const on = !!o && o.type === "people"; $("plSel").hidden = !on; $("tMain").hidden = on; if (!on) return;
+  $("plW").value = Math.round(o.w / W * 100); $("plH").value = Math.round(o.h / H * 100); $("plQr").checked = !!o.qr; setFontBtn("plFont", o.font || "Heebo"); setVal("plcol", o.color || 0); setVal("plal", o.align || "center");
+}
+$("qField").onclick = async () => {
+  try { await loadLib("qrgen"); } catch (e) { alert(e.message); return; }
+  pushUndo(); const s = Math.min(W, H) * 0.6; ED.doc.objects.push({ type: "qr", text: "{qr}", bytes: utf8Str("{qr}"), qtype: "text", qf: { text: "{qr}" }, x: W / 2, y: H / 2, size: s, color: 0 }); select(ED.doc.objects.length - 1);
+};
+
+// ================= labels from a list: one template, one row per label =================
+// a list: { id, name, tb: ready-made template | "", tpl: own template (serialized), tn: its name, cols: [names], rows: [{ c: [cells], m: MAC, n: label name, x: left out }], map: { field: column }, qr: { kind, ... } }
+let LISTS = store.get("lists", []), LW = null, lwStep = 1, lwT = 0;
+const lwSaveNow = () => { clearTimeout(lwT); lwT = 0; if (!store.set("lists", LISTS)) alert("Couldn't save: phone storage is full."); store.set("listOpen", LW && LW.id); };
+const lwSave = () => { clearTimeout(lwT); lwT = setTimeout(lwSaveNow, 500); };
+addEventListener("pagehide", () => { if (lwT) lwSaveNow(); });
+const blankRow = n => ({ c: Array(n).fill(""), m: "", n: "" }), rowEmpty = r => !r.m && r.c.every(v => !String(v).trim());
+const colWord = k => LANG === "he" ? tr(COLNAME[k] || k) : COLNAME[k] || k;
+function newList(name) { const l = { id: uid(), name: name || `${tr("List")} ${LISTS.length + 1}`, tb: "people", tpl: null, tn: "", cols: [], rows: [], map: {}, qr: { kind: "text" } }; LISTS.push(l); LW = l; lwCols(); return l; }
+const lwFields = () => fieldsOf(LW.tb ? tplDoc(LW.tb, "4F") : LW.tpl || { objects: [] });
+function lwCols() { // columns for the chosen template: a new list gets exactly those, a filled one keeps its own
+  const f = lwFields();
+  if (LW.rows.every(rowEmpty)) { LW.cols = f.map(x => x.key in COLNAME ? colWord(x.key) : x.label); LW.rows = [1, 2, 3].map(() => blankRow(LW.cols.length)); LW.map = {}; }
+  lwMap();
+}
+function lwMap() { // fields find their column by name; a choice made by hand stays
+  const keys = LW.cols.map(aliasOf), old = LW.map, m = {};
+  for (const { key } of lwFields()) {
+    if (key in old && old[key] < LW.cols.length) { m[key] = old[key]; continue; }
+    let i = keys.indexOf(key); if (i < 0 && key === "people") i = keys.indexOf("name"); if (i < 0 && key === "name") i = keys.indexOf("people"); m[key] = i;
+  }
+  LW.map = m; const q = LW.qr; for (const [k, a] of [["name", ["people", "name"]], ["mobile", ["mobile"]], ["email", ["email"]], ["title", ["title"]], ["org", ["company"]]]) if (!(k in q) || q[k] >= LW.cols.length || q[k] === -1 && !q.set) q[k] = a.map(x => keys.indexOf(x)).find(i => i >= 0) ?? -1;
+  if (!q.set) q.kind = m.qr >= 0 || (q.mobile < 0 && q.email < 0) ? "text" : "card";
+}
+// ---------- one row as a finished design ----------
+const partsOf = s => String(s ?? "").split(/\s*[;\n]\s*/).map(x => x.trim());
+const cellOf = (r, i) => i >= 0 ? String(r.c[i] ?? "").trim() : "";
+const hasQrField = () => lwFields().some(f => f.key === "qr");
+function rowData(r) {
+  const m = LW.map, q = LW.qr, who = m.people >= 0 ? m.people : m.name >= 0 ? m.name : q.name, names = partsOf(cellOf(r, who ?? -1)), one = names.filter(Boolean).length <= 1;
+  const part = (i, k) => one ? cellOf(r, i) : partsOf(cellOf(r, i))[k] || "";
+  const qrOf = (nm, k) => {
+    if (q.kind !== "card") return linkOf(part(m.qr ?? -1, k));
+    const n = (nm || part(q.name, k)).split(/\s+/), last = n.length > 1 ? n.pop() : "", f = { first: n.join(" "), last, mobile: part(q.mobile, k), email: part(q.email, k), title: part(q.title, k), org: cellOf(r, q.org) && (partsOf(cellOf(r, q.org))[k] || partsOf(cellOf(r, q.org))[0]) };
+    return f.mobile || f.email || f.org || f.title ? qrString("vcard", f) : "";
+  };
+  const people = names.map((n, k) => ({ name: n, k })).filter(p => p.name).map(p => ({ name: p.name, qr: qrOf(p.name, p.k) }));
+  return { people, get: k => k === "qr" ? (people[0] ? people[0].qr : qrOf("", 0)) : k === "people" ? people.map(p => p.name).join("\n") : k === "name" && m.name >= 0 ? partsOf(cellOf(r, m.name)).filter(Boolean).join("\n") : cellOf(r, m[k] ?? -1) };
+}
+function nameOfMac(mac) { // the label's own name, if this phone knows it
+  if (!mac) return ""; const hit = n => macTail(n) === mac;
+  return [...seen.keys(), ...saved()].find(hit) || projects.flatMap(p => p.floors.flatMap(f => f.rooms.flatMap(r => r.devices.map(d => d.name)))).find(hit) || (MODELS[mac.slice(0, 2)] && !MODELS[mac.slice(0, 2)][4] ? "easyTag" + mac : "");
+}
+const macTail = n => (String(n).match(/[0-9A-F]{12}$/i) || [""])[0].toUpperCase();
+const rowName = r => r.m ? (r.n && macTail(r.n) === r.m ? r.n : nameOfMac(r.m)) : "";
+const rowModel = r => { const n = rowName(r); return (n && modelOf(n)) || doc.model; };
+const LWWARN = { small: "Very small text", noqr: "No QR data", qrsmall: "QR code too dense to scan: use fewer people or shorter data", qrlong: "Too much data for one QR code", nolabel: "No label yet", badmac: "Address isn't complete", dup: "Same label as another row", size: "Label not recognized: pick it with Bluetooth once" };
+function buildRow(r) {
+  const model = rowModel(r), data = rowData(r), tb = /^people/.test(LW.tb) && !data.people.length ? "room" : LW.tb; // nobody in the room: just its name, big
+  const base = tb ? tplDoc(tb, model) : convertDoc(cloneDoc(deserializeDoc(LW.tpl)), model), o = fillDoc(base, data), w = o.warns;
+  if (!r.m) w.push("nolabel"); else if (r.m.length !== 12) w.push("badmac"); else { if (LW.rows.some(x => x !== r && !x.x && x.m === r.m)) w.push("dup"); if (!modelOf(rowName(r) || "x")) w.push("size"); }
+  return o;
+}
+const rowTitle = (r, i) => partsOf(cellOf(r, LW.map.room >= 0 ? LW.map.room : r.c.findIndex(v => String(v).trim())))[0] || `${tr("Row")} ${i + 1}`;
+const lwRows = () => LW.rows.map((r, i) => [r, i]).filter(([r]) => !rowEmpty(r));
+const lwReady = async () => { if (hasQrField() || (LW.tpl && !LW.tb && LW.tpl.objects.some(o => o.type === "qr"))) await loadLib("qrgen"); const fams = LW.tb ? ["Heebo"] : [...new Set(LW.tpl.objects.map(o => o.font).filter(Boolean))]; await Promise.all(fams.flatMap(f => [true, false].map(b => loadFont({ font: f, bold: b, size: 40 })))); if (LW.rows.some(r => r.c.some(v => hasEmo(String(v)))) || (LW.tpl && LW.tpl.objects.some(o => o.type === "text" && hasEmo(o.t)))) await loadEmoji(); };
+
+// ---------- the window ----------
+function openLists() {
+  LW = LISTS.find(l => l.id === store.get("listOpen", "")) || LISTS[0] || newList(); lwMap();
+  if (!$("lw").open) $("lw").showModal(); lwGo(1);
+}
+$("lwX").onclick = () => $("lw").close(); $("lw").addEventListener("close", () => { if (LW) lwSaveNow(); lwRun++; });
+let lwRun = 0;
+function lwGo(n) {
+  lwStep = n; $("lwSteps").querySelectorAll("[data-v]").forEach(b => { b.classList.toggle("on", +b.dataset.v === n); b.setAttribute("aria-current", +b.dataset.v === n ? "step" : "false"); });
+  for (let i = 1; i <= 4; i++) $("lw" + i).hidden = i !== n; $("lwBody").scrollTop = 0; $("lwBack").hidden = n === 1; $("lwNext").hidden = n === 4; $("lwDo").hidden = n !== 4; lwRun++;
+  [lwTemplates, lwTable, lwMatch, lwCheck][n - 1](); lwSave();
+}
+$("lwSteps").querySelectorAll("[data-v]").forEach(b => b.onclick = () => lwGo(+b.dataset.v));
+$("lwBack").onclick = () => lwGo(lwStep - 1); $("lwNext").onclick = () => lwGo(lwStep + 1);
+// step 1: which list, which template
+function lwTemplates() {
+  $("lwSel").innerHTML = LISTS.map(l => `<option value="${esc(l.id)}">${esc(l.name)}</option>`).join(""); $("lwSel").value = LW.id;
+  const own = presets.filter(p => p.doc && hasFields(p.doc)), g = $("lwTpls"), run = lwRun, model = doc.model; g.innerHTML = "";
+  const card = (on, name, mk, pick, user) => {
+    const b = document.createElement("button"), c = document.createElement("canvas"), t = document.createElement("span"); b.type = "button"; b.className = "lwcard" + (on ? " on" : ""); b.setAttribute("aria-pressed", on); t.textContent = name; if (user) t.dataset.notr = ""; b.append(c, t); b.onclick = () => { pick(); lwCols(); lwSave(); lwTemplates(); }; g.append(b);
+    c.width = MODELS[model][1]; c.height = MODELS[model][2]; return async () => { if (run !== lwRun) return; const d = mk(); await docFonts(d); drawFor(d, c); };
+  };
+  const jobs = TPL.map(t => card(LW.tb === t.id, t.name, () => tplDoc(t.id, model), () => { LW.tb = t.id; LW.tpl = null; LW.tn = ""; }));
+  if (LW.tpl && !LW.tb && !own.some(p => JSON.stringify(p.doc) === JSON.stringify(LW.tpl))) jobs.push(card(true, LW.tn || "My template", () => convertDoc(deserializeDoc(LW.tpl), model), () => {}, !!LW.tn));
+  for (const p of own) jobs.push(card(!LW.tb && LW.tpl && JSON.stringify(p.doc) === JSON.stringify(LW.tpl), p.name, () => convertDoc(deserializeDoc(p.doc), model), () => { LW.tb = ""; LW.tpl = structuredClone(p.doc); LW.tn = p.name; }, true));
+  (async () => { await loadLib("qrgen").catch(() => {}); for (const j of jobs) { await j(); await sleep(0); } })();
+}
+$("lwSel").onchange = () => { LW = LISTS.find(l => l.id === $("lwSel").value); lwMap(); lwGo(1); };
+$("lwNew").onclick = () => { newList(); lwGo(1); };
+$("lwRen").onclick = () => { const n = ask("Name of this list", LW.name); if (n) { LW.name = n.slice(0, 60); lwGo(1); } };
+$("lwDel").onclick = () => { if (!confirm(`Delete the list "${LW.name}"? Labels and rooms stay as they are.`)) return; LISTS = LISTS.filter(l => l !== LW); LW = LISTS[0] || newList(); lwMap(); lwGo(1); };
+$("lwEditTpl").onclick = async () => { // the template opens as a normal design
+  if (!isBlank(doc) && isDirty(labState()) && !confirm("This replaces the design on the main screen, which isn't saved. Continue?")) return;
+  const d = LW.tb ? tplDoc(LW.tb, doc.model) : deserializeDoc(LW.tpl); $("lw").close(); await loadLib("qrgen").catch(() => {}); await useDoc(d); openEditor(); status("Change the template, then save it as a preset (bookmark). It shows up in Labels from a list.", true);
+};
+// step 2: the table
+function lwTable() {
+  const n = LW.cols.length, t = $("lwTab"), bad = new Set();
+  t.innerHTML = `<thead><tr><th></th>${LW.cols.map((c, i) => `<th><div class="lwh"><input data-h="${i}" dir="auto" aria-label="${esc(tr("Column name"))}"><button type="button" class="lwx" data-dc="${i}" aria-label="${esc(tr("Delete column"))}">${ic("x")}</button></div></th>`).join("")}<th><div class="lwh lwl">${tr("Label (MAC)")}</div></th><th></th></tr></thead><tbody>${LW.rows.map((r, i) => `<tr data-r="${i}"><td class="lwn">${i + 1}</td>${LW.cols.map((c, k) => `<td><input data-c="${k}" dir="auto"></td>`).join("")}<td><div class="lwm"><input data-m dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="4F:00:00:12:41:FE"><button type="button" class="lwb" data-pk aria-label="${esc(tr("Choose the label"))}">${ic("bt")}</button></div></td><td><button type="button" class="lwx" data-dr aria-label="${esc(tr("Delete row"))}">${ic("x")}</button></td></tr>`).join("")}</tbody>`;
+  t.querySelectorAll("[data-h]").forEach(e => { e.value = LW.cols[+e.dataset.h]; });
+  t.querySelectorAll("tbody tr").forEach(tr => { const r = LW.rows[+tr.dataset.r]; tr.querySelectorAll("[data-c]").forEach(e => { e.value = r.c[+e.dataset.c] ?? ""; }); tr.querySelector("[data-m]").value = macShow(r.m); });
+  lwCount();
+}
+const macShow = m => m && m.length === 12 ? fmtMac(m) : m || "";
+const macRead = s => { s = String(s || "").trim(); const t = macTail(s); if (t && !/[:-]/.test(s)) return t; return s.replace(/[^0-9a-f]/gi, "").toUpperCase().slice(-12); };
+function lwCount() { const a = lwRows(), l = a.filter(([r]) => r.m.length === 12).length; $("lwCnt").textContent = `${a.length} row${a.length === 1 ? "" : "s"}, ${l} with a label`; $("lwWalk").disabled = !a.some(([r]) => !r.m); }
+$("lwTab").addEventListener("input", e => {
+  const t = e.target, tr = t.closest("[data-r]"); if (t.dataset.h !== undefined) { LW.cols[+t.dataset.h] = t.value; for (const k in LW.map) if (LW.map[k] === +t.dataset.h || LW.map[k] === -1) delete LW.map[k]; lwMap(); }
+  else if (tr) { const r = LW.rows[+tr.dataset.r]; if (t.dataset.c !== undefined) r.c[+t.dataset.c] = t.value; else { r.m = macRead(t.value); r.n = ""; } }
+  lwCount(); lwSave();
+});
+$("lwTab").addEventListener("change", e => { if (e.target.dataset.m !== undefined) { const r = LW.rows[+e.target.closest("[data-r]").dataset.r]; e.target.value = macShow(r.m); e.target.classList.toggle("bad", !!r.m && r.m.length !== 12); } });
+$("lwTab").addEventListener("keydown", e => { // Enter goes down, and adds a row at the end
+  if (e.key !== "Enter") return; const tr = e.target.closest("[data-r]"); if (!tr || !e.target.matches("input")) return; e.preventDefault(); const i = +tr.dataset.r, q = e.target.dataset.c !== undefined ? `[data-c="${e.target.dataset.c}"]` : "[data-m]";
+  if (i === LW.rows.length - 1) { LW.rows.push(blankRow(LW.cols.length)); lwTable(); } $("lwTab").querySelector(`[data-r="${i + 1}"] ${q}`).focus();
+});
+$("lwTab").addEventListener("paste", e => { // cells copied from a spreadsheet go into the table from here on
+  const x = (e.clipboardData || { getData: () => "" }).getData("text/plain"), t = e.target, tr = t.closest("[data-r]"); if (!tr || t.dataset.c === undefined || !/\t|\n./.test(x.trim())) return; e.preventDefault();
+  parseTable(x).forEach((cells, i) => { const at = +tr.dataset.r + i; if (at >= LIST_MAX) return; while (LW.rows.length <= at) LW.rows.push(blankRow(LW.cols.length)); cells.forEach((v, k) => { const c = +t.dataset.c + k; if (c < LW.cols.length) LW.rows[at].c[c] = v; else if (c === LW.cols.length && macRead(v).length === 12) { LW.rows[at].m = macRead(v); LW.rows[at].n = ""; } }); }); lwTable(); lwSave();
+});
+$("lwTab").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const tr = b.closest("[data-r]"), i = tr && +tr.dataset.r;
+  if (b.dataset.pk !== undefined) return pickLabels([i]);
+  if (b.dataset.dr !== undefined) { if (!rowEmpty(LW.rows[i]) && !confirm(`Delete row ${i + 1} (${rowTitle(LW.rows[i], i)})?`)) return; LW.rows.splice(i, 1); if (!LW.rows.length) LW.rows.push(blankRow(LW.cols.length)); }
+  if (b.dataset.dc !== undefined) { const c = +b.dataset.dc; if (LW.cols.length < 2) return; if (LW.rows.some(r => String(r.c[c] || "").trim()) && !confirm(`Delete the column "${LW.cols[c]}" with everything in it?`)) return; dropCol(c); }
+  lwTable(); lwSave();
+});
+function dropCol(c) { LW.cols.splice(c, 1); LW.rows.forEach(r => r.c.splice(c, 1)); const mv = o => { for (const k in o) if (typeof o[k] === "number") { if (o[k] === c) o[k] = -1; else if (o[k] > c) o[k]--; } }; mv(LW.map); mv(LW.qr); for (const k in LW.map) if (LW.map[k] === -1) delete LW.map[k]; lwMap(); }
+$("lwAddR").onclick = () => { LW.rows.push(blankRow(LW.cols.length)); lwTable(); lwSave(); $("lwTab").querySelector("tbody tr:last-child input").focus(); };
+$("lwAddC").onclick = () => { const n = ask("Name of the new column", ""); if (!n) return; LW.cols.push(n.slice(0, 40)); LW.rows.forEach(r => r.c.push("")); for (const k in LW.map) if (LW.map[k] === -1) delete LW.map[k]; lwMap(); lwTable(); lwSave(); };
+// ---------- choosing labels: one row, or all rows that have none, one after another ----------
+let pickCb = null;
+function pickLabels(idx) {
+  let k = 0;
+  const show = () => { const i = idx[k]; $("dpTitle").textContent = idx.length > 1 ? `Label for ${rowTitle(LW.rows[i], i)} (${k + 1} of ${idx.length})` : `Label for ${rowTitle(LW.rows[i], i)}`; $("dpSkip").hidden = idx.length < 2; renderPick(); };
+  const next = () => { if (++k >= idx.length) $("devPick").close(); else show(); };
+  pickCb = async name => {
+    if (!await ensureModel(name)) return; const mac = macFromName(name), r = LW.rows[idx[k]]; if (!mac) { alert("This label's address isn't known."); return; }
+    const o = LW.rows.findIndex(x => x !== r && x.m === mac); if (o >= 0) { if (!confirm(`This label is already used for ${rowTitle(LW.rows[o], o)}. Use it for ${rowTitle(r, idx[k])} instead?`)) return; LW.rows[o].m = LW.rows[o].n = ""; }
+    r.m = mac; r.n = name; store.set("labels", [name, ...saved().filter(n => n !== name)].slice(0, 50)); lwSave(); if (lwStep === 2) lwTable(); else if (lwStep === 4) lwCheck(); next();
+  };
+  $("dpSkip").onclick = next; show(); $("devPick").showModal(); if (canLive() && !LIVE.on) startLive(Math.max(S.scanSec, idx.length > 1 ? 120 : 0)).catch(() => {});
+}
+$("devPick").addEventListener("close", () => { pickCb = null; $("dpSkip").hidden = true; if (LIVE.on) stopLive(); });
+const lwUse = mac => { if (!pickCb || !LW) return ""; const i = LW.rows.findIndex(r => r.m === mac); return i < 0 ? "" : rowTitle(LW.rows[i], i); };
+$("lwWalk").onclick = () => pickLabels(lwRows().filter(([r]) => !r.m).map(([, i]) => i));
+// step 3: which column goes into which field
+function lwMatch() {
+  const f = lwFields(), first = (lwRows()[0] || [])[0], opts = `<option value="-1">${tr("Nothing")}</option>` + LW.cols.map((c, i) => `<option value="${i}">${esc(c || `${tr("Column")} ${i + 1}`)}</option>`).join("");
+  const line = (key, label, cur, attr) => `<label class="lwf"><span>${label}</span><select ${attr}="${esc(key)}" data-v="${cur}">${opts}</select><small dir="auto" data-notr>${esc(first ? cellOf(first, cur).slice(0, 60) : "")}</small></label>`;
+  const q = LW.qr, qr = f.some(x => x.key === "qr");
+  $("lwMap").innerHTML = f.filter(x => x.key !== "qr").map(x => line(x.key, `<b dir="auto">{${esc(x.key in COLNAME && !LW.tpl ? colWord(x.key) : x.label)}}</b>`, LW.map[x.key] ?? -1, "data-f")).join("") || `<p class="hint">${tr("This template has no fields besides the QR code, or none at all. Add some in the editor: Text → Field.")}</p>`;
+  $("lwQr").hidden = !qr; if (qr) { setVal("lwqk", q.kind); $("lwQrF").innerHTML = q.kind === "card" ? [["name", "Name"], ["mobile", "Phone"], ["email", "Email"], ["title", "Job title"], ["org", "Company"]].map(([k, l]) => line(k, esc(tr(l)), q[k] ?? -1, "data-q")).join("") : line("qr", esc(tr("Link or text")), LW.map.qr ?? -1, "data-f"); }
+  $("lw3").querySelectorAll("select").forEach(s => { s.value = s.dataset.v; s.onchange = () => { if (s.dataset.f) LW.map[s.dataset.f] = +s.value; else { LW.qr[s.dataset.q] = +s.value; LW.qr.set = true; } lwMatch(); lwSave(); }; });
+}
+onChip("lwqk", v => { if (!LW || LW.qr.kind === v) return; LW.qr.kind = v; LW.qr.set = true; lwMatch(); lwSave(); });
+// step 4: every label as it will look
+function lwPlaces() {
+  const p = projects.find(x => x.id === LW.p) || curProj(); $("lwProj").innerHTML = projects.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("") + `<option value="+">${esc(tr("New project"))}</option>`; $("lwProj").value = p ? p.id : "+"; LW.p = p ? p.id : "+";
+  const fc = LW.cols.findIndex(c => aliasOf(c) === "floor"), fs = p ? p.floors : []; $("lwFloor").innerHTML = (fc >= 0 ? `<option value="col">${esc(tr("From the floor column"))}</option>` : "") + fs.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join("") + `<option value="+">${esc(tr("New floor"))}</option>`;
+  const ok = [...$("lwFloor").options].map(o => o.value); if (!ok.includes(LW.f)) LW.f = ok[0]; $("lwFloor").value = LW.f;
+}
+$("lwProj").onchange = () => { LW.p = $("lwProj").value; LW.f = ""; if (LW.p === "+") { const o = $("lwFloor"); o.innerHTML = (LW.cols.some(c => aliasOf(c) === "floor") ? `<option value="col">${esc(tr("From the floor column"))}</option>` : "") + `<option value="+">${esc(tr("New floor"))}</option>`; LW.f = o.value; } else lwPlaces(); lwSave(); };
+$("lwFloor").onchange = () => { LW.f = $("lwFloor").value; lwSave(); };
+async function lwCheck() {
+  const run = lwRun, rows = lwRows(), g = $("lwCards"); lwPlaces(); g.innerHTML = rows.length ? "" : `<p class="hint">${tr("The list is empty. Go back to List and fill in some rows.")}</p>`; $("lwSum").textContent = ""; $("lwDo").disabled = true; if (!rows.length) return;
+  const cards = rows.map(([r, i]) => { const b = document.createElement("button"); b.type = "button"; b.className = "lwcard" + (r.x ? " off" : ""); const m = MODELS[rowModel(r)]; b.innerHTML = `<canvas width="${m[1]}" height="${m[2]}"></canvas><b dir="auto" data-notr></b><small data-notr dir="ltr"></small><em></em>`; b.querySelector("b").textContent = rowTitle(r, i); b.querySelector("small").textContent = r.m ? macShow(r.m) : ""; b.onclick = () => lwOpen(i); g.append(b); return b; });
+  try { await lwReady(); } catch (e) { alert(e.message); return; } let warn = 0;
+  for (const [k, [r]] of rows.entries()) {
+    if (run !== lwRun) return; const { doc: d, warns } = buildRow(r); drawFor(d, cards[k].querySelector("canvas")); if (warns.length && !r.x) warn++; cards[k].classList.toggle("warnc", warns.length > 0); cards[k].querySelector("em").textContent = r.x ? "Left out" : warns.length ? LWWARN[warns[0]] : ""; if (k % 3 === 2) await sleep(0);
+  }
+  const n = rows.filter(([r]) => !r.x).length, l = rows.filter(([r]) => !r.x && r.m.length === 12).length; $("lwSum").textContent = `${n} label${n === 1 ? "" : "s"}, ${warn} to look at`; $("lwDo").disabled = !n; $("lwDoT").textContent = l ? `Save ${l} to rooms` : "Create the rooms";
+}
+let lwAt = -1;
+function lwOpen(i) {
+  lwAt = i; const r = LW.rows[i], { doc: d, warns } = buildRow(r); drawFor(d, $("lwBigC")); $("lwBigT").textContent = rowTitle(r, i); $("lwBigM").textContent = `${r.m ? macShow(r.m) + " · " : ""}${MODELS[d.model][0]} · ${d.w}×${d.h}`;
+  $("lwBigW").innerHTML = warns.map(w => `<li>${esc(tr(LWWARN[w]))}</li>`).join(""); $("lwBigX").checked = !r.x; if (!$("lwBig").open) $("lwBig").showModal();
+}
+$("lwBigX").onchange = () => { LW.rows[lwAt].x = !$("lwBigX").checked; lwSave(); lwRun++; lwCheck(); };
+$("lwBigL").onclick = () => { $("lwBig").close(); pickLabels([lwAt]); };
+$("lwBigE").onclick = () => { $("lwBig").close(); lwGo(2); const e = $("lwTab").querySelector(`[data-r="${lwAt}"] input`); if (e) { e.scrollIntoView({ block: "center" }); e.focus(); } };
+$("lwBigO").onclick = async () => {
+  if (!isBlank(doc) && isDirty(labState()) && !confirm("This replaces the design on the main screen, which isn't saved. Continue?")) return;
+  const { doc: d } = buildRow(LW.rows[lwAt]), t = rowTitle(LW.rows[lwAt], lwAt); $("lwBig").close(); $("lw").close(); await useDoc(d); status(`${t} is on the canvas. Edit it, or pick a label and tap Send.`, true);
+};
+// saving: rooms get their label, and each label gets its design (saved, not sent)
+$("lwDo").onclick = async () => {
+  const rows = lwRows().filter(([r]) => !r.x), lab = rows.filter(([r]) => r.m.length === 12 && rowName(r)), macs = lab.map(([r]) => r.m); if (new Set(macs).size !== macs.length) { alert("Two rows use the same label. Fix the rows marked in the list first."); return; }
+  const over = macs.filter(m => labOf(m).draft).length; if (over && !confirm(`${over} label${over === 1 ? " has" : "s have"} a saved design that wasn't sent yet. Replace ${over === 1 ? "it" : "them"}?`)) return;
+  let p = projects.find(x => x.id === LW.p); if (!p) { const n = ask("Name of the new project", LW.name); if (!n) return; p = { id: uid(), name: n.slice(0, 80), floors: [] }; projects.push(p); LW.p = p.id; }
+  const fc = LW.cols.findIndex(c => aliasOf(c) === "floor"), floorBy = n => { let f = p.floors.find(x => fieldKey(x.name) === fieldKey(n)); if (!f) { f = { id: uid(), name: n.slice(0, 60), rooms: [] }; p.floors.push(f); } return f; };
+  let fix = null; if (LW.f !== "col") { fix = p.floors.find(x => x.id === LW.f); if (!fix) { const n = ask("Name of the new floor", floorName(p.floors.length + 1)); if (!n) { if (!p.floors.length && !p.name) projects.pop(); return; } fix = floorBy(n); LW.f = fix.id; } }
+  $("lwDo").disabled = true; busyOn("Saving the designs…"); let saved_ = 0, same = 0, rooms = 0, ok = true; const rc = LW.map.room >= 0 ? LW.map.room : LW.cols.findIndex(c => aliasOf(c) === "room");
+  try {
+    await lwReady();
+    for (const [r, i] of rows) {
+      const fl = cellOf(r, fc), f = fix || floorBy(fl ? (/^-?\d+$/.test(fl) ? floorName(+fl) : fl) : floorName(1)), rn = (rc >= 0 && cellOf(r, rc) || rowTitle(r, i)).slice(0, 60);
+      let room = f.rooms.find(x => fieldKey(x.name) === fieldKey(rn)); if (!room) { room = { id: uid(), name: rn, devices: [] }; f.rooms.push(room); rooms++; }
+      const name = r.m.length === 12 && rowName(r); if (!name) continue; const { doc: d } = buildRow(r), s = serializeDoc(d);
+      const h = findDev(p, r.m); if (h && h.r !== room) { h.r.devices = h.r.devices.filter(x => x !== h.d); room.devices.push(h.d); } else if (!h) room.devices.push({ mac: r.m, name, model: modelOf(name), nick: "" });
+      if (labOf(r.m).sent && docSig(s) === keptSig(labOf(r.m).sent)) { same++; await labPut(r.m, { draft: null }); } else { saved_++; ok = await labPut(r.m, { draft: { doc: s, t: Date.now() } }) && ok; }
+      if (i % 5 === 4) await sleep(0);
+    }
+    store.set("labels", [...new Set([...lab.map(([r]) => rowName(r)), ...saved()])].slice(0, 300)); activeProj = p.id; saveProjects(); lwSaveNow();
+  } finally { busyOff(); $("lwDo").disabled = false; }
+  if (!ok) { alert("Couldn't save every design: the phone's storage is full."); }
+  const cur = curMac(); if (cur && macs.includes(cur) && labOf(cur).draft) await useDoc(await sentToDoc(labOf(cur).draft)); updateSummary(); renderDevices(); showLast(); $("lw").close(); openDrawer("projDrawer");
+  status(`${saved_} design${saved_ === 1 ? "" : "s"} saved, ready to send${same ? `, ${same} already on their label` : ""}${rooms ? `, ${rooms} new room${rooms === 1 ? "" : "s"}` : ""}.`, true);
+};
+
+// ================= reading tables: pasted cells, CSV and Excel =================
+const LIST_MAX = 500;
+function parseTable(s) {
+  s = s.replace(/^\ufeff/, "").replace(/\r\n?/g, "\n"); const l1 = s.split("\n").find(l => l.trim()) || "", cnt = c => l1.replace(/"[^"]*"/g, "").split(c).length - 1, d = cnt("\t") ? "\t" : cnt(",") >= cnt(";") && cnt(",") ? "," : cnt(";") && s.split("\n").filter(l => l.trim()).every(l => l.includes(";")) ? ";" : cnt("|") ? "|" : "\t";
+  const out = [[]]; let v = "", q = false, had = false;
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i]; if (q) { if (c === '"') { if (s[i + 1] === '"') { v += '"'; i++; } else q = false; } else v += c; }
+    else if (c === '"' && !v) { q = had = true; } else if (c === d) { out[out.length - 1].push(v.trim()); v = ""; } else if (c === "\n") { out[out.length - 1].push(v.trim()); v = ""; out.push([]); } else v += c;
+  }
+  out[out.length - 1].push(v.trim()); return out.filter(r => r.some(x => x));
+}
+function csvText(buf) { // UTF-8, or the older encodings Excel uses for Hebrew and "Unicode text"
+  const b = new Uint8Array(buf); if (b[0] === 0xFF && b[1] === 0xFE) return new TextDecoder("utf-16le").decode(b); try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch { return new TextDecoder("windows-1255").decode(b); }
+}
+async function readXlsx(z) { // the first sheet, as text
+  const xml = n => { const b = z.get(n); if (!b) return null; const d = new DOMParser().parseFromString(new TextDecoder().decode(b), "application/xml"); return d.getElementsByTagName("parsererror").length ? null : d; }, T = (e, n) => [...e.getElementsByTagNameNS("*", n)];
+  const wb = xml("xl/workbook.xml"), rel = xml("xl/_rels/workbook.xml.rels"); if (!wb) throw new Error("this isn't an Excel file this app can read");
+  const vis = T(wb, "sheet").find(s => !s.getAttribute("state") || s.getAttribute("state") === "visible") || T(wb, "sheet")[0], id = vis && [...vis.attributes].find(a => a.localName === "id" && a.name !== "sheetId"), r = rel && id && T(rel, "Relationship").find(x => x.getAttribute("Id") === id.value), path = r ? r.getAttribute("Target").replace(/^\//, "") : "worksheets/sheet1.xml";
+  const sh = xml(path.startsWith("xl/") ? path : "xl/" + path); if (!sh) throw new Error("the Excel file has no sheet with data");
+  const txt = e => T(e, "t").filter(t => !t.closest || t.parentNode.localName !== "rPh").map(t => t.textContent).join(""), ss = xml("xl/sharedStrings.xml"), S_ = ss ? T(ss, "si").map(txt) : [], out = [];
+  for (const row of T(sh, "row")) {
+    const a = []; let k = 0;
+    for (const c of T(row, "c")) { const ref = (c.getAttribute("r") || "").match(/^[A-Z]+/); if (ref) { k = 0; for (const x of ref[0]) k = k * 26 + x.charCodeAt(0) - 64; k--; } const t = c.getAttribute("t"), v = T(c, "v")[0]; let s = t === "inlineStr" ? txt(c) : v ? v.textContent : ""; if (t === "s") s = S_[+s] ?? ""; else if (t === "b") s = s === "1" ? "TRUE" : "FALSE"; else if (t === "e") s = ""; else if (!t || t === "n") { const n = +s; if (s && /[eE.]/.test(s) && isFinite(n)) s = String(+n.toPrecision(15)); } if (k < 100) a[k] = s.trim(); k++; }
+    if (a.some(x => x)) out.push(Array.from(a, x => x || "")); if (out.length > LIST_MAX + 1) break;
+  }
+  return out;
+}
+const xesc = s => String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+async function makeXlsx(rows) {
+  const E = s => new TextEncoder().encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n' + s), col = i => { let s = ""; for (i++; i; i = Math.floor((i - 1) / 26)) s = String.fromCharCode(65 + (i - 1) % 26) + s; return s; }, w = rows[0].map((_, i) => Math.min(60, Math.max(10, ...rows.map(r => String(r[i] ?? "").length + 2)))), R = "http://schemas.openxmlformats.org/officeDocument/2006/relationships", M = "http://schemas.openxmlformats.org/spreadsheetml/2006/main", P = "http://schemas.openxmlformats.org/package/2006", CT = "application/vnd.openxmlformats-officedocument.spreadsheetml.";
+  return makeZip([["[Content_Types].xml", E(`<Types xmlns="${P}/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${CT}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${CT}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${CT}styles+xml"/></Types>`), true],
+    ["_rels/.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/officeDocument" Target="xl/workbook.xml"/></Relationships>`), true],
+    ["xl/workbook.xml", E(`<workbook xmlns="${M}" xmlns:r="${R}"><sheets><sheet name="Labels" sheetId="1" r:id="rId1"/></sheets></workbook>`), true],
+    ["xl/_rels/workbook.xml.rels", E(`<Relationships xmlns="${P}/relationships"><Relationship Id="rId1" Type="${R}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${R}/styles" Target="styles.xml"/></Relationships>`), true],
+    ["xl/styles.xml", E(`<styleSheet xmlns="${M}"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border/></borders><cellStyleXfs count="1"><xf/></cellStyleXfs><cellXfs count="2"><xf numFmtId="49" applyNumberFormat="1"/><xf numFmtId="49" fontId="1" applyNumberFormat="1" applyFont="1"/></cellXfs></styleSheet>`), true],
+    ["xl/worksheets/sheet1.xml", E(`<worksheet xmlns="${M}"><sheetViews><sheetView workbookViewId="0"${LANG === "he" ? ' rightToLeft="1"' : ""}><pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${w.map((x, i) => `<col min="${i + 1}" max="${i + 1}" width="${x}" style="0" customWidth="1"/>`).join("")}</cols><sheetData>${rows.map((r, i) => `<row r="${i + 1}">${r.map((v, k) => `<c r="${col(k)}${i + 1}" s="${i ? 0 : 1}" t="inlineStr"><is><t xml:space="preserve">${xesc(v ?? "")}</t></is></c>`).join("")}</row>`).join("")}</sheetData></worksheet>`), true]]);
+}
+
+// ---------- bringing a table in ----------
+let IM = null; // { raw: rows, src }
+const looksMac = s => /^(?:[0-9a-f]{2}[:-]){5}[0-9a-f]{2}$|^(?:easyTag|WOLINK_)?[0-9a-z]{0,6}[0-9a-f]{12}$/i.test(String(s).trim()) && macRead(s).length === 12 && !/^\d{13,}$/.test(String(s).trim());
+function openImp(raw, src) {
+  IM = { raw: raw.slice(0, LIST_MAX + 1), src }; const h = raw[0] || [], known = h.filter(c => ALIAS[aliasOf(c)] || LW.cols.some(x => fieldKey(x) === fieldKey(c) && fieldKey(c))).length;
+  $("imHead").checked = raw.length > 1 && known > 0 && !h.some(looksMac); $("imPaste").hidden = src === "file"; impShow(); const { rows, cols } = impRead(false), k = new Set(rows.map(r => fieldKey(r.c[impKey(cols)] || ""))); $("imJoin").checked = rows.length > 1 && k.size < rows.length && cols.length > 1; impShow(); if (!$("lwImp").open) $("lwImp").showModal();
+}
+const impKey = cols => { const i = cols.findIndex(c => aliasOf(c) === "room"); return i < 0 ? 0 : i; };
+function impRead(join = $("imJoin").checked) {
+  const raw = IM.raw, head = $("imHead").checked, n = Math.max(0, ...raw.map(r => r.length)), body = (head ? raw.slice(1) : raw).map(r => Array.from({ length: n }, (_, i) => r[i] || "")).slice(0, LIST_MAX);
+  let cols = Array.from({ length: n }, (_, i) => head ? raw[0][i] || `${tr("Column")} ${i + 1}` : "");
+  const share = i => { const v = body.map(r => r[i]).filter(Boolean); return v.length ? v.filter(looksMac).length / v.length : 0; }; let mi = cols.findIndex((c, i) => (aliasOf(c) === "mac" && share(i) > 0) || share(i) >= 0.6);
+  const keep = cols.map((_, i) => i).filter(i => i !== mi && !(aliasOf(cols[i]) === "mac" && !body.some(r => r[i])));
+  let rows = body.map(r => ({ c: keep.map(i => r[i]), m: mi >= 0 ? macRead(r[mi]) : "", n: mi >= 0 && /^(easyTag|WOLINK_)/i.test(r[mi]) ? r[mi] : "" })); cols = keep.map(i => cols[i]);
+  if (!head) cols = cols.map((_, i) => LW.cols[i] || `${tr("Column")} ${i + 1}`);
+  if (join && cols.length > 1) { // several rows of one room become one: what differs is joined, in the same order everywhere
+    const k = impKey(cols), g = new Map(); for (const r of rows) { const key = fieldKey(r.c[k]) || Symbol(); if (!g.has(key)) g.set(key, []); g.get(key).push(r); }
+    rows = [...g.values()].map(a => ({ c: cols.map((_, i) => a.every(r => r.c[i] === a[0].c[i]) && (i === k || a.length === 1 || !["people", "name", "mobile", "email", "qr", "title"].includes(aliasOf(cols[i]))) ? a[0].c[i] : a.some(r => r.c[i]) ? a.map(r => r.c[i]).join("; ") : ""), m: (a.find(r => r.m) || a[0]).m, n: (a.find(r => r.n) || a[0]).n }));
+  }
+  return { cols, rows };
+}
+function impShow() {
+  if (!IM || !IM.raw.length) { $("imPrev").innerHTML = ""; $("imInfo").textContent = $("imPaste").hidden ? "" : "Copy the cells in Excel or Google Sheets and paste them here."; $("imRep").disabled = $("imAdd").disabled = true; $("imJoinRow").hidden = true; return; }
+  const { cols, rows } = impRead(), mac = rows.some(r => r.m), e = $("imPrev"); $("imJoinRow").hidden = cols.length < 2; $("imJoinT").textContent = `Several rows with the same "${cols[impKey(cols)]}" are one label`;
+  e.innerHTML = `<table class="lwtab"><thead><tr>${cols.map(c => `<th data-notr dir="auto">${esc(c)}</th>`).join("")}${mac ? `<th>${tr("Label (MAC)")}</th>` : ""}</tr></thead><tbody>${rows.slice(0, 5).map(r => `<tr>${r.c.map(v => `<td data-notr dir="auto">${esc(v)}</td>`).join("")}${mac ? `<td data-notr dir="ltr">${esc(macShow(r.m))}</td>` : ""}</tr>`).join("")}</tbody></table>`;
+  $("imInfo").textContent = `${rows.length} row${rows.length === 1 ? "" : "s"} found${IM.raw.length > LIST_MAX ? `. Only the first ${LIST_MAX} are used` : ""}.`; $("imRep").disabled = $("imAdd").disabled = !rows.length; $("imAdd").hidden = LW.rows.every(rowEmpty);
+}
+$("imHead").onchange = $("imJoin").onchange = impShow;
+$("imText").addEventListener("input", () => { const t = $("imText").value; if (t.trim()) openImp(parseTable(t), "paste"); else { IM = null; impShow(); } });
+$("lwPaste").onclick = () => { IM = null; $("imText").value = ""; $("imPaste").hidden = false; impShow(); $("lwImp").showModal(); $("imText").focus(); };
+function impUse(add) {
+  const { cols, rows } = impRead(), key = c => fieldKey(c);
+  if (add) {
+    const at = cols.map(c => { let i = LW.cols.findIndex(x => key(x) === key(c)); if (i < 0) i = LW.cols.findIndex(x => aliasOf(x) === aliasOf(c)); if (i < 0) { LW.cols.push(c); LW.rows.forEach(r => r.c.push("")); i = LW.cols.length - 1; } return i; });
+    LW.rows = [...LW.rows.filter(r => !rowEmpty(r)), ...rows.map(r => { const c = Array(LW.cols.length).fill(""); at.forEach((i, k) => { c[i] = r.c[k]; }); return { ...r, c }; })];
+  } else { // a newer version of the same list keeps the labels that were already chosen
+    const ok = LW.cols.findIndex(c => aliasOf(c) === "room"), old = new Map(LW.rows.filter(r => r.m).map(r => [key(r.c[ok < 0 ? 0 : ok]), r])), k = impKey(cols); let kept = 0;
+    if (!rows.some(r => r.m)) for (const r of rows) { const o = old.get(key(r.c[k])); if (o) { r.m = o.m; r.n = o.n; old.delete(key(r.c[k])); kept++; } }
+    LW.cols = cols; LW.rows = rows; LW.map = {}; LW.qr = { kind: "text" }; if (kept) status(`${kept} label${kept === 1 ? "" : "s"} kept for the same rooms.`, true);
+  }
+  for (const k in LW.map) if (LW.map[k] === -1) delete LW.map[k]; LW.rows = LW.rows.slice(0, LIST_MAX); lwMap(); $("lwImp").close(); lwGo(2); lwSaveNow();
+}
+$("imRep").onclick = () => { if (!LW.rows.every(rowEmpty) && !confirm("Replace all rows of this list?")) return; impUse(false); }; $("imAdd").onclick = () => impUse(true);
+const cleanTpl = d => { try { const x = deserializeDoc(d); return x && MODELS[x.model] && x.w === MODELS[x.model][1] && x.h === MODELS[x.model][2] ? serializeDoc(x) : null; } catch { return null; } };
+async function listFile(f) {
+  if (f.size > 40e6) throw new Error("the file is too big"); const buf = await f.arrayBuffer(), h = new Uint8Array(buf, 0, Math.min(4, buf.byteLength));
+  if (h[0] === 0xD0 && h[1] === 0xCF) throw new Error("this is an old Excel file (.xls). Save it as .xlsx or CSV first");
+  let j = null; if (h[0] === 0x50 && h[1] === 0x4B) { const z = await readZip(buf); if (!z.has("label-studio.json")) { openImp(await readXlsx(z), "file"); return; } j = await readExport(new File([buf], f.name)); } else { const t = csvText(buf); if (/^\s*\{/.test(t)) try { j = await readExport(new File([buf], f.name)); } catch {} if (!j) { openImp(parseTable(t), "file"); return; } }
+  if (j.app !== "label-studio" || j.kind !== "list" || !j.list || !Array.isArray(j.list.cols) || !Array.isArray(j.list.rows)) throw new Error("this Label Studio file isn't a list. Import it where it belongs, for example under Presets or Projects");
+  const l = j.list, n = Math.min(60, l.cols.length), num = v => Number.isInteger(v) && v >= -1 && v < n ? v : -1, own = l.tpl ? cleanTpl(l.tpl) : null, tb = TPL.some(t => t.id === l.tb) ? l.tb : own ? "" : "people";
+  const L = { id: uid(), name: String(l.name || "List").slice(0, 60), tb, tpl: tb ? null : own, tn: String(l.tn || "").slice(0, 60), cols: l.cols.slice(0, n).map(c => String(c).slice(0, 60)), rows: l.rows.slice(0, LIST_MAX).filter(r => r && Array.isArray(r.c)).map(r => ({ c: Array.from({ length: n }, (_, i) => String(r.c[i] ?? "").slice(0, 2000)), m: String(r.m || "").replace(/[^0-9A-F]/gi, "").toUpperCase().slice(0, 12), n: String(r.n || "").slice(0, 60), ...(r.x ? { x: true } : {}) })), map: Object.fromEntries(Object.entries(l.map || {}).map(([k, v]) => [k, num(v)])), qr: { kind: l.qr && l.qr.kind === "card" ? "card" : "text", ...(l.qr && l.qr.set ? { set: true } : {}), ...Object.fromEntries(["name", "mobile", "email", "title", "org"].map(k => [k, num((l.qr || {})[k])])) } };
+  if (!L.rows.length) L.rows = [blankRow(n)]; LISTS.push(L); LW = L; lwMap(); lwSaveNow(); lwGo(2); status(`List "${L.name}" imported.`, true); if (L.tpl) afterImport(j, [L.tpl]);
+}
+for (const id of ["lwFile", "lwFile1"]) $(id).onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if (!f) return; try { await listFile(f); } catch (err) { alert("Couldn't import: " + err.message + "."); } };
+// ---------- taking it out ----------
+const listTable = () => [[...LW.cols, "MAC"], ...lwRows().map(([r]) => [...r.c.map(v => String(v ?? "")), macShow(r.m)])];
+async function shareFile(blob, name, text) { // the phone's share sheet in the app, a download on the web
+  if (window.LS_shareFile) { try { await window.LS_shareFile(name, await b64(blob), text); } catch (e) { if (!/cancel/i.test(e.message || "")) alert(tr("Couldn't share:") + " " + e.message); } return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 20000); status(`Saved ${name} to your downloads.`, true);
+}
+const csvCell = v => { v = String(v); return /[",\n;\t]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+$("lwExp").onclick = () => $("lwExpDlg").showModal();
+$("exX").onclick = async () => { $("lwExpDlg").close(); shareFile(await makeXlsx(listTable()), fileSafe(LW.name) + ".xlsx", LW.name); };
+$("exC").onclick = () => { $("lwExpDlg").close(); shareFile(new Blob(["\ufeff" + listTable().map(r => r.map(csvCell).join(",")).join("\r\n")], { type: "text/csv" }), fileSafe(LW.name) + ".csv", LW.name); };
+$("exA").onclick = () => { $("lwExpDlg").close(); const { id, p, f, ...l } = LW; exportDlg({ title: `${tr("Share")} "${LW.name}"`, name: LW.name, docs: LW.tpl ? [LW.tpl] : [], text: "Label Studio list: open Label Studio → Labels from a list → Import, and pick this file.", obj: () => ({ app: "label-studio", kind: "list", v: 1, list: l }) }); };
+$("mLists").onclick = () => { closeSide($("menu")); openLists(); }; $("projLists").onclick = () => { closeSide($("projDrawer")); openLists(); };
+// ---------- about ----------
+document.querySelector('#aboutDlg [data-open]').onclick = () => openDrawer("licDlg"); document.querySelector("#licDlg [data-back]").onclick = () => openDrawer("aboutDlg"); $("abNews").onclick = () => { closeSide($("aboutDlg")); openNews(); };
+
 // ================= ⚙️ settings panel, backup and reset =================
-const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib", "wlModel"].includes(k) || /^(last|draft):/.test(k);
+const APP_KEYS = k => ["doc", "presets", "presets2", "labels", "target", "model", "projects", "activeProject", "settings", "shapeLib", "wlModel", "lists"].includes(k) || /^(last|draft):/.test(k);
 let sBuilt = false;
 function settingsUI() {
   if (!sBuilt) {
@@ -5075,6 +5644,93 @@ Object.assign(HE, {
   "Battery-free NFC labels": "תוויות NFC ללא סוללה", "Updated by holding the phone against them. Chrome doesn't let web pages do that; it would need the Android app.": "מתעדכנות בהצמדת הטלפון אליהן. Chrome לא מאפשר לדפי אינטרנט לעשות זאת; זה ידרוש את אפליקציית האנדרואיד.",
   "Symbols": "סמלים", "Holidays": "חגים", "Work": "עבודה", "Sport": "ספורט", "My shapes": "הצורות שלי", "Rename": "שינוי שם", "Move to…": "העברה אל…",
   "Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. Share / export sends the presets of the project shown (as a message, to another app, or as a file). To pick only some, or to delete, move or copy them to another project, tap Select. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.": "הקישו על תבנית כדי לטעון אותה. תבנית יכולה להיות לכל הפרויקטים, לפרויקט אחד או לקומה אחת. בוחרים מה רואים תחת הצג. שיתוף / ייצוא שולח את התבניות של הפרויקט המוצג (כהודעה, לאפליקציה אחרת או כקובץ). כדי לבחור רק חלק מהן, למחוק, להעביר או להעתיק לפרויקט אחר, הקישו בחירה. תבניות מיובאות נכנסות למקום שמוצג תחת הצג. תמונות שבתוך תבניות כלולות, והתבניות של פרויקט עוברות איתו כשמשתפים אותו.",
+  "Labels from a list": "תוויות מרשימה",
+  "From a list": "מרשימה",
+  "About": "אודות",
+  "Developed by": "פותח על ידי",
+  "Source code on GitHub": "קוד המקור ב-GitHub",
+  "Report a problem or suggest something": "דיווח על בעיה או הצעה",
+  "Design e-ink labels on your phone and send them over Bluetooth or NFC. No account, no cloud: your designs, lists and projects stay on this device.": "מעצבים תוויות נייר אלקטרוני בטלפון ושולחים אותן ב-Bluetooth או ב-NFC. בלי חשבון ובלי ענן: העיצובים, הרשימות והפרויקטים נשארים במכשיר הזה.",
+  "Free and open source under the MIT License. Copyright (c) 2026 Michael Werner. Not connected to the makers of the labels.": "חינמי ובקוד פתוח ברישיון MIT. כל הזכויות שמורות (c) 2026 Michael Werner. האפליקציה אינה קשורה ליצרני התוויות.",
+  "Template": "תבנית",
+  "List": "רשימה",
+  "Fields": "שדות",
+  "Check": "בדיקה",
+  "Next": "הבא",
+  "Paste": "הדבקה",
+  "Row": "שורה",
+  "Column": "עמודה",
+  "Change this template": "שינוי התבנית הזו",
+  "Make your own: in the editor, open Text → Field and add fields like {room} or {name}, then save it as a preset. Every preset with fields shows up here.": "תבנית משלכם: בעורך פתחו טקסט ← שדה והוסיפו שדות כמו {חדר} או {שם}, ואז שמרו כתבנית. כל תבנית עם שדות מופיעה כאן.",
+  "Choose labels one by one": "בחירת תוויות אחת אחת",
+  "Several people in one room: separate them with a semicolon (;), and their links or phone numbers in the same order. The label's address can stay empty until you are next to it.": "כמה אנשים בחדר אחד: הפרידו ביניהם בנקודה-פסיק (;), ואת הקישורים או הטלפונים שלהם כתבו באותו סדר. אפשר להשאיר את כתובת התווית ריקה עד שתהיו לידה.",
+  "Which column goes where. The example is from your first row.": "איזו עמודה נכנסת לאן. הדוגמה היא מהשורה הראשונה שלכם.",
+  "Link or text": "קישור או טקסט",
+  "A contact card saves the person's details on the phone that scans it. More details make a denser code.": "כרטיס איש קשר שומר את פרטי האדם בטלפון שסורק אותו. ככל שיש יותר פרטים, הקוד צפוף יותר.",
+  "Saving puts every label in its room with its design. Nothing is sent yet: pick a room and tap Send when you are near the label.": "השמירה מכניסה כל תווית לחדר שלה עם העיצוב שלה. עדיין לא נשלח כלום: בחרו חדר והקישו על שליחה כשאתם ליד התווית.",
+  "Add a table": "הוספת טבלה",
+  "Paste here": "הדביקו כאן",
+  "The first row has the column names": "בשורה הראשונה מופיעים שמות העמודות",
+  "Use this table": "שימוש בטבלה",
+  "Add below my rows": "הוספה מתחת לשורות שלי",
+  "Include this label": "לכלול את התווית הזו",
+  "Open on canvas": "פתיחה על הקנבס",
+  "Choose the label": "בחירת התווית",
+  "Edit the row": "עריכת השורה",
+  "Export this list": "ייצוא הרשימה",
+  "List and template, for another phone": "רשימה ותבנית, לטלפון אחר",
+  "Excel and CSV files can be changed on a computer and imported again.": "אפשר לשנות קובצי Excel ו-CSV במחשב ולייבא אותם שוב.",
+  "Skip this one": "לדלג על זו",
+  "Shows the people of each room. The names here are examples.": "מציג את האנשים של כל חדר. השמות כאן הם דוגמה.",
+  "Width %": "רוחב %",
+  "Height %": "גובה %",
+  "QR code for each person": "קוד QR לכל אדם",
+  "Field": "שדה",
+  "From a list {qr}": "מרשימה {qr}",
+  "Other…": "אחר…",
+  "People list": "רשימת אנשים",
+  "People with QR codes": "אנשים עם קודי QR",
+  "People": "אנשים",
+  "Phone": "טלפון",
+  "Room and people": "חדר ואנשים",
+  "Room, people and QR codes": "חדר, אנשים וקודי QR",
+  "One person with a QR code": "אדם אחד עם קוד QR",
+  "My template": "התבנית שלי",
+  "Column name": "שם העמודה",
+  "Delete column": "מחיקת עמודה",
+  "Delete row": "מחיקת שורה",
+  "Label (MAC)": "תווית (MAC)",
+  "Nothing": "כלום",
+  "New floor": "קומה חדשה",
+  "From the floor column": "לפי עמודת הקומה",
+  "This template has no fields besides the QR code, or none at all. Add some in the editor: Text → Field.": "בתבנית הזו אין שדות מלבד קוד ה-QR, או שאין שדות בכלל. הוסיפו בעורך: טקסט ← שדה.",
+  "The list is empty. Go back to List and fill in some rows.": "הרשימה ריקה. חזרו לרשימה ומלאו כמה שורות.",
+  "Left out": "לא נכללת",
+  "Very small text": "טקסט קטן מאוד",
+  "No QR data": "אין נתונים ל-QR",
+  "QR code too dense to scan: use fewer people or shorter data": "קוד ה-QR צפוף מדי לסריקה: פחות אנשים או פחות נתונים",
+  "Too much data for one QR code": "יותר מדי נתונים לקוד QR אחד",
+  "No label yet": "עוד אין תווית",
+  "Address isn't complete": "הכתובת לא שלמה",
+  "Same label as another row": "אותה תווית כמו בשורה אחרת",
+  "Label not recognized: pick it with Bluetooth once": "התווית לא מזוהה: בחרו אותה פעם אחת ב-Bluetooth",
+  "Create the rooms": "יצירת החדרים",
+  "used for": "משמשת עבור",
+  "Name of this list": "שם הרשימה",
+  "Name of the new column": "שם העמודה החדשה",
+  "Name of the new project": "שם הפרויקט החדש",
+  "Name of the new floor": "שם הקומה החדשה",
+  "Name of the field, the same as the column in your list": "שם השדה, זהה לשם העמודה ברשימה שלכם",
+  "Copy the cells in Excel or Google Sheets and paste them here.": "העתיקו את התאים ב-Excel או ב-Google Sheets והדביקו כאן.",
+  "Replace all rows of this list?": "להחליף את כל השורות ברשימה הזו?",
+  "Saving the designs…": "שומר את העיצובים…",
+  "This replaces the design on the main screen, which isn't saved. Continue?": "הפעולה תחליף את העיצוב במסך הראשי, שלא נשמר. להמשיך?",
+  "Two rows use the same label. Fix the rows marked in the list first.": "שתי שורות משתמשות באותה תווית. תקנו קודם את השורות המסומנות.",
+  "This label's address isn't known.": "הכתובת של התווית הזו לא ידועה.",
+  "Change the template, then save it as a preset (bookmark). It shows up in Labels from a list.": "שנו את התבנית ושמרו אותה (כפתור הסימנייה). היא תופיע בתוויות מרשימה.",
+  "Couldn't save every design: the phone's storage is full.": "לא כל העיצובים נשמרו: האחסון בטלפון מלא.",
+  "This design still has empty fields, like {room}. They are filled in under Labels from a list. Send it as it is?": "בעיצוב הזה יש עדיין שדות ריקים, כמו {חדר}. ממלאים אותם דרך תוויות מרשימה. לשלוח כמו שהוא?",
+  "Project": "פרויקט",
   "Save shape": "שמירת צורה", "Added. Save shape keeps it in My shapes.": "נוסף. שמירת צורה תשמור אותו בצורות שלי.",
   "Draw a new shape": "ציור צורה חדשה", "Save as shape": "שמירה כצורה", "Name": "שם", "Category": "קטגוריה", "Save": "שמירה", "My shape": "הצורה שלי", "Shape name": "שם הצורה",
   "Select several": "בחירה מרובה", "Clear all": "ניקוי הכול", "Restore default shapes": "שחזור צורות ברירת מחדל", "Default shapes restored.": "צורות ברירת המחדל שוחזרו.",
@@ -5101,6 +5757,23 @@ for (const [k, v] of Object.entries(HE)) {
   const k2 = strip(k); if (k2 && k2 !== k && HE[k2] === undefined) HE[k2] = strip(v);
 }
 const HE_RX = [
+  [/^(\d+) rows?, (\d+) with a label$/, "$1 שורות, $2 עם תווית"],
+  [/^(\d+) labels?, (\d+) to look at$/, "$1 תוויות, $2 דורשות בדיקה"],
+  [/^Save (\d+) to rooms$/, "שמירת $1 לחדרים"],
+  [/^(\d+) rows? found\.$/, "נמצאו $1 שורות."],
+  [/^(\d+) rows? found\. Only the first (\d+) are used\.$/, "נמצאו $1 שורות. רק $2 הראשונות ייכנסו."],
+  [/^Several rows with the same "(.+)" are one label$/, "כמה שורות עם אותו \"$1\" הן תווית אחת"],
+  [/^Label for (.+) \((\d+) of (\d+)\)$/, "תווית עבור $1 ($2 מתוך $3)"],
+  [/^Label for (.+)$/, "תווית עבור $1"],
+  [/^This label is already used for (.+)\. Use it for (.+) instead\?$/, "התווית הזו כבר משמשת עבור $1. להשתמש בה עבור $2 במקום?"],
+  [/^Delete the list "(.+)"\? Labels and rooms stay as they are\.$/, "למחוק את הרשימה \"$1\"? התוויות והחדרים יישארו כמו שהם."],
+  [/^Delete row (\d+) \((.*)\)\?$/, "למחוק את שורה $1 ($2)?"],
+  [/^Delete the column "(.*)" with everything in it\?$/, "למחוק את העמודה \"$1\" עם כל מה שבה?"],
+  [/^(\d+) labels? (?:has|have) a saved design that wasn\'t sent yet\. Replace (?:it|them)\?$/, "ל-$1 תוויות יש עיצוב שמור שעוד לא נשלח. להחליף?"],
+  [/^(.+) is on the canvas\. Edit it, or pick a label and tap Send\.$/, "$1 על הקנבס. ערכו, או בחרו תווית והקישו על שליחה."],
+  [/^(\d+) labels? kept for the same rooms\.$/, "$1 תוויות נשמרו לאותם חדרים."],
+  [/^List "(.+)" imported\.$/, "הרשימה \"$1\" יובאה."],
+  [/^(\d+) designs? saved, ready to send(?:, (\d+) already on their label)?(?:, (\d+) new rooms?)?\.$/, (m, a, b, c) => `${a} עיצובים נשמרו ומוכנים לשליחה${b ? `, ${b} כבר על התווית` : ""}${c ? `, ${c} חדרים חדשים` : ""}.`],
   [/^1 earlier design, (.+)$/, "עיצוב קודם אחד, \u2066$1\u2069"], [/^(\d+) earlier designs, (.+)$/, "$1 עיצובים קודמים, \u2066$2\u2069"],
   [/^Last checked: (.+?)\. Version (\S+) is available\.$/, "נבדק לאחרונה: $1. גרסה $2 זמינה."],
   [/^Last checked: (.+?)\. You have the latest version \((\S+)\)\.$/, "נבדק לאחרונה: $1. יש לכם את הגרסה העדכנית ($2)."],

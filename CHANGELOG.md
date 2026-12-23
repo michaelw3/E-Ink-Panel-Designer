@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.44.0 (new feature) – 2026-12-23
+- Labels from a list (menu, or Projects): one template and a list make many labels at once. Four ready-made templates for rooms and people, with or without QR codes, or your own.
+- Fields in designs: add {room}, {name}, {people} or any name of your own in Text → Field, and {qr} in the QR tab. People list arranges any number of names, with a QR code each if you like.
+- Lists: type, paste from Excel or Google Sheets, or import .xlsx and .csv. Several people of one room are joined, label addresses (MAC) are recognized, and QR codes can be links, text or contact cards made from the columns.
+- Preview of every label with warnings, then save all designs to their rooms. Export to Excel, CSV, or the list with its template for another phone.
+- About screen.
+
 ## 0.43.2 (bug fix) – 2026-12-23
 - Tapping a preset now shows that it worked: the button reacts, the presets screen closes so you see the design, and a message names the preset. The preset on the canvas is marked in the list.
 - Messages that were hidden behind an open screen (moving, deleting, importing, restoring…) now pop up at the bottom.

@@ -36,8 +36,9 @@ if (Capacitor.isNativePlatform()) {
   // find one label by exact name or name prefix, scanning briefly if it hasn't been seen yet
   function findDevice(filters, ms = 10000) {
     const f = (filters && filters[0]) || {};
-    const match = n => n && (f.name ? n === f.name : f.namePrefix ? n.startsWith(f.namePrefix) : true);
+    const match = n => n && (f.mac ? n.toUpperCase().endsWith(f.mac) : f.name ? n === f.name : f.namePrefix ? n.startsWith(f.namePrefix) : true);
     if (f.name && known.has(f.name)) return Promise.resolve({ deviceId: known.get(f.name), name: f.name });
+    if (f.mac) for (const [n, id] of known) if (match(n)) return Promise.resolve({ deviceId: id, name: n });
     return new Promise((resolve, reject) => {
       const owner = (r, n) => { if (match(n)) { clearTimeout(t); stopScan(owner); resolve({ deviceId: r.device.deviceId, name: n }); } };
       const t = setTimeout(() => { stopScan(owner); reject(Object.assign(new Error("Label not found nearby."), { name: "NotFoundError" })); }, ms);
@@ -93,7 +94,7 @@ if (Capacitor.isNativePlatform()) {
       await init();
       const f = (opts && opts.filters) || [];
       // a specific label (sending): connect straight to it
-      if (f[0] && f[0].name) return makeDevice(await findDevice(f));
+      if (f[0] && (f[0].name || f[0].mac)) return makeDevice(await findDevice(f));
       // otherwise the native device list
       const d = await BleClient.requestDevice({ namePrefix: f[0] && f[0].namePrefix, optionalServices: opts && opts.optionalServices });
       if (d.name) known.set(d.name, d.deviceId);
