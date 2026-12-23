@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.43.2 (bug fix) – 2026-12-23
+- Tapping a preset now shows that it worked: the button reacts, the presets screen closes so you see the design, and a message names the preset. The preset on the canvas is marked in the list.
+- Messages that were hidden behind an open screen (moving, deleting, importing, restoring…) now pop up at the bottom.
+
 ## 0.43.1 (bug fix) – 2026-12-23
 - Emoji inside text are drawn properly. Before, they were filled with the text color, so ⛔ became a red dot.
 - Web app: the bars at the top and bottom of the screen match the app instead of being blue.

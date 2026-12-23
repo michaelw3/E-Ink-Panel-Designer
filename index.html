@@ -8,7 +8,7 @@
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="mobile-web-app-capable" content="yes">
-<title>Label Studio v0.43.1</title>
+<title>Label Studio v0.43.2</title>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* ===== Dark studio look (v0.19). Dark is the default; [data-theme=light] and "Phone setting" give the light version ===== */
@@ -247,6 +247,8 @@ details.hsec[open]>summary::after{transform:rotate(225deg)}
 .tabwrap .tsc::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;margin:0 10px}
 .tabwrap .tsc.r::before{transform:rotate(-45deg)}.tabwrap .tsc.l::before{transform:rotate(135deg)}
 [dir=rtl] .tabwrap .tsc.r::before{transform:rotate(135deg)}[dir=rtl] .tabwrap .tsc.l::before{transform:rotate(-45deg)}
+.chip:active,.btn:active{filter:brightness(1.35);transform:scale(.97)}[data-theme=light] .chip:active,[data-theme=light] .btn:active{filter:brightness(.9)}
+.toast{position:fixed;inset:auto 0 calc(96px + env(safe-area-inset-bottom));margin:0 auto;width:max-content;max-width:min(92vw,440px);padding:12px 18px;border:1.5px solid var(--acc);border-radius:14px;background:var(--card2);color:var(--fg);font-size:14.5px;font-weight:500;line-height:1.4;text-align:center;overflow-wrap:anywhere;box-shadow:0 8px 28px rgba(0,0,0,.45);pointer-events:none}.toast:popover-open{animation:toastin .18s ease-out}@keyframes toastin{from{opacity:0;transform:translateY(10px)}}@media (prefers-reduced-motion:reduce){.toast:popover-open{animation:none}}
 .chip.addcat{border-style:dashed}
 .chip.preset small{opacity:.6;font-size:11px;margin-inline-start:6px}
 .lic{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-bottom:1px solid var(--line)}.lic .hint{margin:0}.lic a{font-size:13px;word-break:break-all}
@@ -291,7 +293,7 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
 <body>
 <header class="top">
   <button id="btnMenu" class="icon" title="Menu" aria-label="Menu"><i data-ic="menu"></i></button>
-  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.43.1 <span class="bld"></span></span></div>
+  <div class="ttl"><h1>Label Studio</h1><span class="ver" data-notr>v0.43.2 <span class="bld"></span></span></div>
   <button id="btnInstall" class="btn on" hidden><i data-ic="install"></i>Install</button>
   <button id="btnHelp" class="icon" title="Help" aria-label="Help"><i data-ic="help"></i></button>
 </header>
@@ -388,8 +390,9 @@ svg.ic.hi{display:inline-block;width:16px;height:16px;vertical-align:-3px;margin
     <li id="mInstallRow" hidden><button data-go="install"><span class="mi"><i data-ic="install"></i></span>Install as app</button></li>
   </ul>
   <div style="flex:1"></div>
-  <div class="mfoot"><span>Version 0.43.1</span> · <span class="bld" data-notr></span></div>
+  <div class="mfoot"><span>Version 0.43.2</span> · <span class="bld" data-notr></span></div>
 </dialog>
+<div id="toast" class="toast" popover="manual" role="status"></div>
 <dialog id="presetsPanel" class="side">
   <div class="dhead"><button class="icon back" data-back aria-label="Back to menu"><i data-ic="back"></i></button><h2>Presets</h2><button class="icon" data-close aria-label="Close"><i data-ic="x"></i></button></div>
   <div class="dbody"><label class="qf" style="margin:0 0 10px"><span>Show</span><select id="psScope"></select></label><div class="chips" id="presets"></div><div class="btnrow" id="psNormal"><button id="save" class="btn on"><i data-ic="plus"></i>Save current</button><button id="psSelect" class="btn"><i data-ic="select"></i>Select</button><button id="psExport" class="btn"><i data-ic="share"></i>Share / export</button><label class="file btn"><input id="pImport" type="file" accept=".zip,.json,.txt,application/zip,application/x-zip-compressed,application/json,text/plain"><i data-ic="import"></i>Import</label></div>
@@ -1006,7 +1009,7 @@ function encode(codes, w, h, colors = "BWR") {
 </script>
 <script>
 // ================= core: models, helpers, image processing =================
-const VERSION = "0.43.1";
+const VERSION = "0.43.2";
 const BUILD = !window.LS_NATIVE ? "Web" : window.LS_update && window.LS_update.store ? "Play" : "APK"; // where this copy came from
 // true inside the Android app (its Bluetooth bridge loads before this script)
 const NATIVE = !!window.LS_NATIVE;
@@ -1999,7 +2002,20 @@ function buildColorChips() {
     if (cur !== undefined) setVal(g.dataset.name, +cur < nCol() ? cur : 0);
   });
 }
-function status(m) { const l = $("log"); if (l) l.textContent = m; }
+// The message line is on the main screen. When something covers it, or it is scrolled out of view, the message also pops up at the bottom for a moment
+let toastT = 0;
+function toast(m) {
+  const t = $("toast"); if (!t.showPopover) return; clearTimeout(toastT);
+  try { t.hidePopover(); } catch {} t.textContent = m; t.showPopover(); toastT = setTimeout(() => { try { t.hidePopover(); } catch {} }, Math.min(6500, 2200 + m.length * 45));
+}
+function status(m, always) {
+  const l = $("log"); if (!l) return; l.textContent = m;
+  setTimeout(() => {
+    if (l.textContent !== m && l.textContent !== tr(m) || $("nfcDlg").open) return;
+    const r = l.getBoundingClientRect(), bar = $("send").getBoundingClientRect(), seen = r.height && r.top >= 0 && r.bottom <= Math.min(innerHeight, bar.top > r.top ? bar.top : innerHeight);
+    if (always || !seen || document.querySelector("dialog[open]")) toast(m);
+  }, 80);
+}
 document.querySelectorAll("[data-close]").forEach(b => b.onclick = () => b.closest("dialog").close());
 // tap outside a help or info sheet to close it
 document.querySelectorAll("dialog.sheet").forEach(d => d.addEventListener("click", e => { if (e.target === d) { const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); } }));
@@ -2325,6 +2341,7 @@ function scHere() {
 }
 // a project view shows that project's presets (floors included) and the shared ones; "All projects (shared)" shows only the shared ones
 const psInView = q => { if (psView === "*") return true; const sc = scValid(q.scope); return psView === "" ? !sc : !sc || sc.p === psView; };
+let psLoaded = null;
 function renderPresets() {
   const sel = $("psScope"); sel.innerHTML = scOptions(true, false);
   if (!sel.querySelector(`option[value="${psView}"]`)) psView = "*";
@@ -2333,13 +2350,15 @@ function renderPresets() {
   $("presetCount").textContent = presets.length ? presets.length : "";
   const shown = presets.map((p, i) => [p, i]).filter(([p]) => psInView(p));
   if (!shown.length) box.innerHTML = `<p class="hint">${tr(presets.length ? "No presets here yet." : "No presets yet.")}</p>`;
+  const same = psLoaded && docSig(serializeDoc(doc)) === psLoaded.sig; // still on the canvas, unchanged
   shown.forEach(([p, i]) => {
     const b = document.createElement("button"), on = pSel && pSel.has(i), sc = scValid(p.scope);
-    b.className = "chip preset" + (on ? " on" : ""); b.setAttribute("data-notr", "");
-    b.innerHTML = (pSel ? ic(on ? "select" : "stop") : "") + esc(p.name) + (psView === "*" && sc ? `<small>${esc(scName(sc))}</small>` : psView !== "*" && psView !== "" && sc && sc.f ? `<small>${esc(scName(sc).split(" › ")[1] || "")}</small>` : "");
+    const cur = !pSel && psLoaded && p.doc === psLoaded.doc && same; b.className = "chip preset" + (on || cur ? " on" : ""); if (cur) b.setAttribute("aria-current", "true"); b.setAttribute("data-notr", "");
+    b.innerHTML = (pSel ? ic(on ? "select" : "stop") : cur ? ic("check") : "") + esc(p.name) + (psView === "*" && sc ? `<small>${esc(scName(sc))}</small>` : psView !== "*" && psView !== "" && sc && sc.f ? `<small>${esc(scName(sc).split(" › ")[1] || "")}</small>` : "");
     b.onclick = async () => {
       if (pSel) { pSel.has(i) ? pSel.delete(i) : pSel.add(i); renderPresets(); return; }
-      const d = deserializeDoc(p.doc); if (d) { await useDoc(d); status(`Preset "${p.name}" loaded.`); }
+      const d = deserializeDoc(p.doc); if (!d) { status(`Couldn't open preset "${p.name}".`, true); return; }
+      await useDoc(d); psLoaded = { doc: p.doc, sig: docSig(serializeDoc(doc)) }; closeSide($("presetsPanel")); status(`Preset "${p.name}" loaded.`, true);
     };
     box.append(b);
   });
@@ -5055,6 +5074,7 @@ Object.assign(HE, {
   "Four-color labels (with yellow)": "תוויות ארבעה צבעים (עם צהוב)", "They exist for most sizes, but send pictures differently. With one in hand and a Bluetooth capture from nRF Connect, support could be added.": "הן קיימות ברוב הגדלים אבל מקבלות תמונות בצורה אחרת. עם תווית כזו ביד והקלטת Bluetooth מ-nRF Connect אפשר להוסיף תמיכה.",
   "Battery-free NFC labels": "תוויות NFC ללא סוללה", "Updated by holding the phone against them. Chrome doesn't let web pages do that; it would need the Android app.": "מתעדכנות בהצמדת הטלפון אליהן. Chrome לא מאפשר לדפי אינטרנט לעשות זאת; זה ידרוש את אפליקציית האנדרואיד.",
   "Symbols": "סמלים", "Holidays": "חגים", "Work": "עבודה", "Sport": "ספורט", "My shapes": "הצורות שלי", "Rename": "שינוי שם", "Move to…": "העברה אל…",
+  "Tap a preset to load it. Presets can be for all projects, for one project or for one floor; pick which under Show. Share / export sends the presets of the project shown (as a message, to another app, or as a file). To pick only some, or to delete, move or copy them to another project, tap Select. Imported presets go to the place shown under Show. Photos inside presets are included, and a project's presets travel with it when you share the project.": "הקישו על תבנית כדי לטעון אותה. תבנית יכולה להיות לכל הפרויקטים, לפרויקט אחד או לקומה אחת. בוחרים מה רואים תחת הצג. שיתוף / ייצוא שולח את התבניות של הפרויקט המוצג (כהודעה, לאפליקציה אחרת או כקובץ). כדי לבחור רק חלק מהן, למחוק, להעביר או להעתיק לפרויקט אחר, הקישו בחירה. תבניות מיובאות נכנסות למקום שמוצג תחת הצג. תמונות שבתוך תבניות כלולות, והתבניות של פרויקט עוברות איתו כשמשתפים אותו.",
   "Save shape": "שמירת צורה", "Added. Save shape keeps it in My shapes.": "נוסף. שמירת צורה תשמור אותו בצורות שלי.",
   "Draw a new shape": "ציור צורה חדשה", "Save as shape": "שמירה כצורה", "Name": "שם", "Category": "קטגוריה", "Save": "שמירה", "My shape": "הצורה שלי", "Shape name": "שם הצורה",
   "Select several": "בחירה מרובה", "Clear all": "ניקוי הכול", "Restore default shapes": "שחזור צורות ברירת מחדל", "Default shapes restored.": "צורות ברירת המחדל שוחזרו.",
@@ -5113,6 +5133,7 @@ const HE_RX = [
   [/^Canvas set to (.+)\.$/, "גודל הקנבס הוגדר ל-$1."],
   [/^None · canvas (.+)$/, "לא נבחרה · קנבס $1"],
   [/^(\d+) problems? found$/, "נמצאו בעיות: $1"],
+  [/^Couldn't open preset "(.+)"\.$/, "לא ניתן לפתוח את התבנית \"$1\"."],
   [/^Preset "(.+)" loaded\.$/, "התבנית \"$1\" נטענה."],
   [/^⤴ Share \((\d+)\)$/, "⤴ שיתוף ($1)"], [/^🗑 Delete \((\d+)\)$/, "🗑 מחיקה ($1)"],
   [/^Delete (\d+) presets\? This can't be undone\.$/, "למחוק $1 תבניות? אי אפשר לבטל."],
