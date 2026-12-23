@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.49.0 (new feature) – 2026-12-24
+- Groups in a list: managers, crews or any other group get their own template, and everyone else keeps the template of the list. Choose who is in a group from a list of names, or write it in a Group column.
+- Files with groups: a Group column with a Groups sheet, one Excel sheet per group, several files at once, or a line such as "Group: Managers" and "Template: …" above each part. File to fill in has a Groups version.
+- One label can get another template or group at any time, also under Projects → Edit.
+- The list as it was imported is kept: see what changed since, restore it, or export it. Export gives the list as it is now, with its groups and templates.
+- Excel files: all sheets can be imported, not only the first.
+
 ## 0.48.0 (new feature) – 2026-12-23
 - People list can show each person's job title under the name.
 - The people list shows {person 1}, {person 2} instead of sample names, so it is clear that your file fills them in.
