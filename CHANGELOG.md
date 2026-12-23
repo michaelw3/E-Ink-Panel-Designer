@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.48.0 (new feature) – 2026-12-23
+- People list can show each person's job title under the name.
+- The people list shows {person 1}, {person 2} instead of sample names, so it is clear that your file fills them in.
+- The field buttons are grouped: the room, everyone in the room, one person per label, and any other column. The separate People button is gone; templates that use {people} keep working.
+- With several people on a label, {title} puts each job title on its own line.
+
 ## 0.47.0 (new feature) – 2026-12-23
 - People list: choose Vertical (one below the other, with each name beside its QR code), Horizontal, or Automatic.
 
