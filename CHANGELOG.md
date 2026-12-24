@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.49.2 (bug fix) – 2026-12-24
+- Scrolling in a side drawer or window no longer scrolls the page behind it.
+
 ## 0.49.1 (small tweak) – 2026-12-24
 - File to fill in → Groups is made for your own groups: it has their names, only the columns their templates use, an example for each group, and says which columns to fill in for each one.
 - The group window shows which columns its template needs.
